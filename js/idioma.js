@@ -13,6 +13,7 @@ const FRASES = {
   "Secciones": "Sections", "Vistas": "Views", "Rondas": "Rounds", "Fútbol Tico, portada": "Fútbol Tico, home",
   ": sitio no oficial de aficionados.": ": an unofficial fan site.",
   "Primera División de Costa Rica": "Costa Rica Primera División", "Fútbol de Costa Rica": "Costa Rican football",
+  "Fútbol Tico: tabla, partidos y noticias de Costa Rica": "Fútbol Tico: Costa Rican football table, matches and news",
   // portada
   "Gran final": "Grand final", "Final": "Final", "Semifinal": "Semi-final", "Semifinales": "Semi-finals", "Semis": "Semis", "Cuartos": "Quarters", "Cuartos de final": "Quarter-finals",
   "Ida": "First leg", "Vuelta": "Second leg", "Así llegaron": "How they got here", "global": "aggregate", "Avanza": "Through:",

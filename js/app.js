@@ -483,7 +483,7 @@ function router() {
     pintarNoticias();
     pintarVivo();
     const h1 = $app.querySelector("h1");
-    document.title = (h1 && seccion !== "inicio" ? T(h1.textContent.trim()) + " · " : "") + "Fútbol Tico";
+    document.title = seccion === "inicio" ? T("Fútbol Tico: tabla, partidos y noticias de Costa Rica") : (h1 ? T(h1.textContent.trim()) + " · " : "") + "Fútbol Tico";
     if (navega) window.scrollTo(0, 0);
     if (h1) h1.tabIndex = -1;
     if ((navega && !primera) || enTitulo) h1?.focus({ preventScroll: true });
