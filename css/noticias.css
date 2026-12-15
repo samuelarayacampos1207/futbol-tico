@@ -51,3 +51,41 @@
   .nav:has(a:last-child.activo) { mask-image: none; }
   .nav a { font-size: 15px; }
 }
+
+/* Carrusel de la portada */
+.carrusel { color: var(--tiza); background: var(--cesped); padding-top: clamp(26px, 4vw, 52px); padding-bottom: 16px; min-height: clamp(400px, 44vw, 520px); display: grid; grid-template-rows: 1fr auto; gap: 18px; }
+.contenido-vacio { align-self: center; font-size: 18px; }
+.car-pista { list-style: none; margin: 0 -8px; padding: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.car-pista::-webkit-scrollbar { display: none; }
+.car-pista li { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; display: grid; padding-inline: 8px; }
+.car-pista a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(24px, 5vw, 72px); align-items: center; }
+.car-pista a:focus-visible { outline-color: var(--tiza); outline-offset: -3px; }
+.car-texto { display: grid; gap: 18px; justify-items: start; }
+.car-datos { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 15px; }
+.car-datos span { font-weight: 600; }
+.car-datos time { opacity: .82; }
+.car-texto h2 { font: 500 clamp(28px, 3.900vw, 50px)/1.12 var(--f-titular); letter-spacing: -.012em; text-wrap: balance; max-width: 20em; }
+.car-leer { font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.car-pista a:hover .car-leer { text-decoration-thickness: 2px; }
+.car-escudos { width: clamp(180px, 22vw, 270px); aspect-ratio: 1; border: 1px solid var(--linea); border-radius: 50%; display: flex; align-items: center; justify-content: center; gap: 14px; }
+.car-escudos img.escudo.escudo { --tam: 52%; height: auto; aspect-ratio: 1; --b: 1.6px; filter: drop-shadow(var(--b) 0 0 #fff) drop-shadow(calc(var(--b) * -1) 0 0 #fff) drop-shadow(0 var(--b) 0 #fff) drop-shadow(0 calc(var(--b) * -1) 0 #fff); }
+.car-escudos.n2 img.escudo.escudo { --tam: 36%; }
+.car-mandos { display: flex; align-items: center; gap: 4px; border-top: 1px solid var(--linea); padding-top: 10px; }
+.car-mandos button { appearance: none; border: 0; background: none; color: inherit; cursor: pointer; min-width: 44px; height: 44px; display: grid; place-items: center; padding: 0; transition: opacity .18s; }
+.car-mandos button[hidden] { display: none; }
+.car-mandos button:hover { opacity: .7; }
+.car-mandos button:focus-visible { outline-color: var(--tiza); }
+.car-mandos svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+[data-car="pausa"] svg:last-child, [data-car="pausa"].parado svg:first-child { display: none; }
+[data-car="pausa"].parado svg:last-child { display: block; }
+.car-marcas { display: flex; margin-right: auto; }
+.car-marcas i { display: block; width: 34px; height: 2px; background: currentColor; opacity: .38; transition: opacity .2s; }
+.car-marcas button[aria-current] i { opacity: 1; height: 3px; }
+@media (max-width: 720px) {
+  .carrusel { min-height: 470px; }
+  .car-pista a { grid-template-columns: minmax(0, 1fr); align-content: space-between; gap: 22px; }
+  .car-texto { order: 2; gap: 14px; }
+  .car-escudos { width: 132px; gap: 8px; }
+  .car-marcas button { min-width: 34px; }
+  .car-marcas i { width: 24px; }
+}

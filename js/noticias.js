@@ -80,10 +80,100 @@ function listaNoticias(club) {
 /* ---------- huecos en otras páginas ---------- */
 const bloqueNoticias = (club = "") => `<div data-noticias="bloque" data-club="${club}"></div>`;
 function bloqueLleno(club) {
-  const ns = NOT.datos.noticias.filter((n) => !club || n.e.includes(club)).slice(0, 5);
+  const arriba = club ? [] : destacadas();
+  const ns = NOT.datos.noticias.filter((n) => (club ? n.e.includes(club) : !arriba.includes(n))).slice(0, 5);
   if (!ns.length) return "";
   return `<h2 class="seccion">Noticias <a href="#/noticias${club ? "/" + club : ""}">Ver todas</a></h2><ol class="notas breves">${ns.map((n) => filaNota(n, true)).join("")}</ol>`;
 }
+
+/* ---------- carrusel de la portada ---------- */
+const CAR = { i: 0, pausa: false, cada: 7000, espera: null };
+const huecoCarrusel = () => `<section class="carrusel banda" data-noticias="carrusel" role="region" aria-roledescription="carousel" aria-label="Noticias destacadas"><p class="contenido-vacio">${estadoNoticias()}</p></section>`;
+
+/* Las cinco más recientes, una por medio y sin repetir la misma historia */
+function destacadas() {
+  const claves = (t) => new Set(llano(t).split(/[^a-z0-9]+/).filter((w) => w.length > 4));
+  const elegidas = [];
+  const parecida = (n) => { const a = claves(n.t); return elegidas.some((x) => [...claves(x.t)].filter((w) => a.has(w)).length >= 3); };
+  for (const n of NOT.datos.noticias) {
+    if (elegidas.length === 5) break;
+    if (!elegidas.some((x) => x.f === n.f) && !parecida(n)) elegidas.push(n);
+  }
+  return elegidas;
+}
+
+function carruselHTML() {
+  const ns = destacadas();
+  if (!ns.length) return `<p class="contenido-vacio">Todavía no hay noticias.</p>`;
+  const flecha = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  return `<ol class="car-pista">${ns.map((n) => {
+    const clubes = n.e.filter((i) => EQ[i]).slice(0, 2);
+    return `<li><a ${enlaceNota(n)}>
+      <span class="car-texto"><span class="car-datos"><span>${esc(medioDe(n))}</span>${tiempoNota(n, hace(n.d))}</span>
+        <h2 lang="es">${esc(n.t)}</h2><span class="car-leer">Leer la nota</span></span>
+      ${clubes.length ? `<span class="car-escudos n${clubes.length}">${clubes.map((i) => escudo(EQ[i], "xl")).join("")}</span>` : ""}</a></li>`;
+  }).join("")}</ol>
+  <div class="car-mandos">
+    <div class="car-marcas">${ns.map((_, i) => `<button type="button" data-car="${i}" aria-label="Noticia ${i + 1} de ${ns.length}"><i></i></button>`).join("")}</div>
+    <button type="button" data-car="pausa">${flecha("M9 5v14M15 5v14")}${flecha("M8 5l11 7-11 7z")}</button>
+    <button type="button" data-car="-" aria-label="Noticia anterior">${flecha("M15 5l-7 7 7 7")}</button>
+    <button type="button" data-car="+" aria-label="Noticia siguiente">${flecha("M9 5l7 7-7 7")}</button>
+  </div>`;
+}
+
+const quieto = matchMedia("(prefers-reduced-motion: reduce)");
+const pista = () => document.querySelector(".car-pista");
+/* Marca la noticia visible; las demás no reciben el foco del teclado */
+function marcarCarrusel() {
+  const p = pista();
+  if (!p) return;
+  [...p.children].forEach((li, i) => (li.inert = i !== CAR.i));
+  document.querySelectorAll(".car-marcas button").forEach((b, i) => (i === CAR.i ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current")));
+  const b = document.querySelector('[data-car="pausa"]'), parado = CAR.pausa || quieto.matches;
+  b.classList.toggle("parado", parado);
+  b.hidden = quieto.matches;
+  b.setAttribute("aria-label", T(parado ? "Reanudar el carrusel" : "Pausar el carrusel"));
+}
+function irA(i, suave = true) {
+  const p = pista();
+  if (!p) return;
+  const antes = CAR.i;
+  CAR.i = (i + p.children.length) % p.children.length;
+  if (Math.abs(CAR.i - antes) > 1) suave = false; // no desfilar por todas al dar la vuelta
+  p.scrollTo({ left: CAR.i * p.clientWidth, behavior: suave && !quieto.matches ? "smooth" : "instant" });
+  marcarCarrusel();
+  contarCarrusel();
+}
+/* Avanza solo, salvo que alguien lo esté leyendo, lo haya pausado o la pestaña no se vea */
+function contarCarrusel() {
+  clearTimeout(CAR.espera);
+  if (!pista()) return;
+  CAR.espera = setTimeout(() => {
+    const c = document.querySelector(".carrusel");
+    const leyendo = CAR.pausa || quieto.matches || document.visibilityState !== "visible" || c?.matches(":hover") || c?.querySelector(":focus-visible");
+    leyendo ? contarCarrusel() : irA(CAR.i + 1);
+  }, CAR.cada);
+}
+function activarCarrusel() {
+  const p = pista();
+  if (!p) return;
+  let fin;
+  p.addEventListener("scroll", () => {
+    clearTimeout(fin);
+    fin = setTimeout(() => {
+      const i = Math.round(p.scrollLeft / p.clientWidth);
+      if (p.isConnected && i !== CAR.i) { CAR.i = i; marcarCarrusel(); contarCarrusel(); }
+    }, 120);
+  }, { passive: true });
+  irA(Math.min(CAR.i, p.children.length - 1), false);
+}
+window.addEventListener("resize", () => irA(CAR.i, false));
+document.addEventListener("click", (ev) => {
+  const k = ev.target.closest("[data-car]")?.dataset.car;
+  if (k == null) return;
+  if (k === "pausa") { CAR.pausa = !CAR.pausa; marcarCarrusel(); contarCarrusel(); }
+  else irA(k === "+" ? CAR.i + 1 : k === "-" ? CAR.i - 1 : +k);
+});
 
 function estadoNoticias() {
   if (!NOT.datos) return NOT.fallo ? "No se pudieron cargar las noticias. Revisa tu conexión; la página lo volverá a intentar." : "Buscando las últimas noticias…";
@@ -95,7 +185,10 @@ function pintarNoticias() {
   document.querySelectorAll("[data-noticias]").forEach((h) => {
     const club = h.dataset.club;
     if (h.dataset.noticias === "estado") h.textContent = estadoNoticias();
-    else if (NOT.datos) h.innerHTML = h.dataset.noticias === "lista" ? listaNoticias(club) : bloqueLleno(club);
+    else if (h.dataset.noticias === "carrusel") {
+      h.innerHTML = NOT.datos ? carruselHTML() : `<p class="contenido-vacio">${estadoNoticias()}</p>`;
+      activarCarrusel();
+    } else if (NOT.datos) h.innerHTML = h.dataset.noticias === "lista" ? listaNoticias(club) : bloqueLleno(club);
   });
   const activa = document.querySelector(".filtro-clubes .activa");
   if (activa) activa.parentElement.scrollLeft = activa.offsetLeft - activa.parentElement.offsetLeft - 16;
@@ -132,7 +225,7 @@ async function revisarNoticias() {
     NOT.datos = d;
     return pintarNoticias();
   }
-  document.querySelectorAll('[data-noticias="estado"]').forEach((h) => (h.textContent = estadoNoticias()));
+  document.querySelectorAll('[data-noticias="estado"], .contenido-vacio').forEach((h) => (h.textContent = estadoNoticias()));
   avisoNuevas();
 }
 

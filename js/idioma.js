@@ -37,13 +37,14 @@ const FRASES = {
   "El resumen en video aparecerá aquí cuando FUTV lo publique.": "Highlights will appear here once FUTV posts them.",
   // en vivo
   "En vivo": "Live", "En juego": "In play", "Descanso": "Half-time", "Penales": "Penalties", "Fin de los 90": "End of 90 minutes", "Fin del tiempo extra": "End of extra time",
-  "Ver el partido minuto a minuto": "Follow the match timeline", "Marcador corregido": "Score corrected", "Dato": "Stat",
+  "Marcador corregido": "Score corrected", "Dato": "Stat",
   "Sin conexión con la fuente. Se vuelve a intentar sola.": "Lost contact with the source. Retrying automatically.", "Se actualiza sola cada 20 segundos.": "Updates automatically every 20 seconds.",
   "Posesión": "Possession", "Tiros": "Shots", "Tiros al arco": "Shots on target", "Tiros de esquina": "Corners", "Faltas": "Fouls", "Fueras de juego": "Offsides", "Atajadas": "Saves",
   // noticias
   "Buscando las últimas noticias…": "Looking for the latest news…", "Todas": "All", "Todos": "All", "Medio": "Outlet", "Hoy": "Today", "Ayer": "Yesterday", "Ver más noticias": "Show more news", "Filtrar por club": "Filter by club",
   "No hay noticias de este club en las últimas dos semanas.": "No news about this club in the last two weeks.", "hace un momento": "just now",
   "No se pudieron cargar las noticias. Revisa tu conexión; la página lo volverá a intentar.": "The news could not be loaded. Check your connection; the page will try again.",
+  "Noticias destacadas": "Featured news", "Leer la nota": "Read the story", "Noticia anterior": "Previous story", "Noticia siguiente": "Next story", "Pausar el carrusel": "Pause the carousel", "Reanudar el carrusel": "Resume the carousel", "Todavía no hay noticias.": "No news yet.",
   // estadísticas
   "Los cinco goleadores": "The top five scorers", "Fase regular y eliminatorias, sin autogoles ni penales de tanda.": "Regular season and playoffs, excluding own goals and shoot-out penalties.",
   "Jugadores": "Players", "Jugador": "Player", "goles": "goals", "Goles": "Goals", "Ver a todos los jugadores": "View all players", "gol de jugada": "open-play goal", "gol de penal": "penalty goal",
@@ -102,8 +103,9 @@ const REGLAS = [
   [/^hace (\d+) (min|h)$/, "$1 $2 ago"], [/^hace (\d+) días?$/, (_, n) => num1(n, "day", "days") + " ago"],
   [/^Titulares de (\d+) medios\. Última revisión (.+)\.$/, (_, n, h) => `Headlines from ${n} outlets, in Spanish. Last checked ${T(h)}.`],
   [/^Noticias de (.+)$/, "$1 news"], [/^(\d+) noticias? nuevas?$/, (_, n) => num1(n, "new story", "new stories")],
+  [/^Noticia (\d+) de (\d+)$/, "Story $1 of $2"],
   // en vivo
-  [/^(\d+) partidos en juego$/, "$1 matches in play"], [/^En vivo: (.+)$/, "Live: $1"], [/^¡Gol de (.+)!$/, "$1 goal!"], [/^Autogol de (.+)$/, "Own goal by $1"],
+  [/^¡Gol de (.+)!$/, "$1 goal!"], [/^Autogol de (.+)$/, "Own goal by $1"],
   // estadísticas
   [/^goles, (\d+) de penal$/, "goals, $1 from penalties"], [/^(\d+) de penal$/, "$1 from penalties"], [/^(\d+) de titular$/, "$1 started"], [/^(\d+) goles?$/, (_, n) => num1(n, "goal", "goals")],
   [/^(\d+) jugador(?:es)? más tienen? los mismos goles que el quinto\.$/, (_, n) => `${num1(n, "more player has", "more players have")} as many goals as fifth place.`],

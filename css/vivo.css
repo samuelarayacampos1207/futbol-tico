@@ -2,24 +2,10 @@
 .en-vivo { display: inline-flex; align-items: center; gap: 7px; font: 600 15px/1 var(--f-texto); background: var(--rojo); color: #fff; border-radius: var(--r-s); padding: 6px 9px; }
 .en-vivo > i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: late 1.6s ease-in-out infinite; }
 @keyframes late { 50% { opacity: .25; } }
-.circulo .en-vivo { margin-top: 14px; }
 .marcador .m-res small .en-vivo { opacity: 1; margin-top: 4px; }
-.goles-vivo ul { list-style: none; margin: 0; padding: 16px 0 6px; font-weight: 500; min-height: 46px; }
-.goles-vivo ul:last-child { text-align: right; }
-.citas.goles-vivo a { display: inline; padding: 0; }
-.goles-vivo .jl:hover, .ir-partido a:hover { color: inherit; opacity: .75; }
-.ir-partido { padding: 4px 0 22px; }
-.ir-partido a { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 
-.vivos { list-style: none; margin: 24px 0 0; padding: 0 0 20px; }
-.vivos a { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) 130px; gap: 18px; align-items: center; padding: 14px 0; border-top: 1px solid var(--linea); transition: opacity .2s; }
-.vivos a:hover { opacity: .8; }
-.vivos a > span:not(.en-vivo) { display: flex; align-items: center; gap: 12px; font: 500 19px/1.06 var(--f-titular); }
-.vivos a > span:first-child { flex-direction: row-reverse; }
-.vivos b { font: 500 34px/1.06 var(--f-titular); }
-.vivos .en-vivo { justify-self: end; }
 
-#barra-vivo { background: var(--cesped); color: var(--tiza); }
+#barra-vivo { background: var(--cesped); border-bottom: 1px solid var(--linea); color: var(--tiza); }
 #barra-vivo .contenedor { display: flex; gap: 28px; overflow-x: auto; scrollbar-width: none; }
 #barra-vivo a { flex: none; display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; font-weight: 500; }
 #barra-vivo a:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -47,12 +33,6 @@
 .fp-extra .en-vivo { font-size: 13px; padding: 5px 7px; }
 
 @media (max-width: 720px) {
-  .circulo .en-vivo { font-size: 12.5px; padding: 5px 7px; margin-top: 8px; }
-  .vivos a { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; }
-  .vivos a > span:not(.en-vivo) { font-size: 19px; gap: 8px; }
-  .vivos img.escudo { --tam: 34px; }
-  .vivos b { font-size: 36px; }
-  .vivos .en-vivo { grid-column: 1 / -1; justify-self: center; }
   #aviso-gol { left: 16px; right: 16px; bottom: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .en-vivo > i, #aviso-gol { animation: none; } }

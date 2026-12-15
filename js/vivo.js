@@ -139,21 +139,6 @@ const listaGoles = (p, lado) => p.eventos.filter((e) => e.tipo === "gol" && e.eq
   .map((e) => `<li>${enlaceJ(e.jugador, apellido(JUG[e.jugador]))} ${esc(e.min)}${e.penal ? " (p)" : ""}${e.autogol ? " (AG)" : ""}</li>`).join("");
 const relojHTML = (p) => `<span class="en-vivo"><i></i><span data-reloj="${p.id}">${esc(p.reloj || "En vivo")}</span></span>`;
 
-function panelVivo(ps) {
-  if (ps.length > 1) return `<section class="hero banda cesped varios"><p class="antetitulo">En vivo</p><h1>${ps.length} partidos en juego</h1>
-    <ul class="vivos">${ps.map((p) => `<li><a href="#/partido/${p.id}"><span>${escudo(EQ[p.local], "l")}${esc(EQ[p.local].corto)}</span><b>${p.golesLocal}-${p.golesVisita}</b><span>${escudo(EQ[p.visita], "l")}${esc(EQ[p.visita].corto)}</span>${relojHTML(p)}</a></li>`).join("")}</ul></section>`;
-  const [p] = ps, L = EQ[p.local], V = EQ[p.visita];
-  const lado = (e) => `<a href="#/equipo/${e.id}" class="campo-eq">${escudo(e, "xl")}<span>${esc(e.corto)}</span></a>`;
-  return `<section class="hero banda cesped">
-    <p class="antetitulo">${esc(nombreRonda(claveRonda(p)))} · ${esc(p.estadio)}</p>
-    <h1 class="oculto">En vivo: ${esc(L.corto)} ${p.golesLocal}-${p.golesVisita} ${esc(V.corto)}</h1>
-    <div class="campo"><i class="area i"></i><i class="area d"></i>${lado(L)}
-      <a class="circulo" href="#/partido/${p.id}"><span>${p.golesLocal}-${p.golesVisita}</span>${p.penalesLocal != null ? `<small>${p.penalesLocal}-${p.penalesVisita} en penales</small>` : ""}${relojHTML(p)}</a>${lado(V)}</div>
-    <div class="citas goles-vivo"><ul>${listaGoles(p, "local")}</ul><ul>${listaGoles(p, "visita")}</ul></div>
-    <p class="ir-partido"><a href="#/partido/${p.id}">Ver el partido minuto a minuto</a></p>
-  </section>`;
-}
-
 function statsHTML(p) {
   if (!p.stats) return "";
   return `<section class="bloque"><h2 class="seccion">Estadísticas</h2><table class="stats-vivo"><thead class="oculto"><tr><th>${esc(EQ[p.local].corto)}</th><th>Dato</th><th>${esc(EQ[p.visita].corto)}</th></tr></thead><tbody>
@@ -178,7 +163,7 @@ function pintarVivo() {
   const nota = document.getElementById("nota-vivo");
   if (nota) nota.textContent = VIVO.fallo ? "Sin conexión con la fuente. Se vuelve a intentar sola." : "Se actualiza sola cada 20 segundos.";
   const h = location.hash || "#/";
-  const ps = h === "#/" ? [] : enJuego().filter((p) => h !== "#/partido/" + p.id);
+  const ps = enJuego().filter((p) => h !== "#/partido/" + p.id);
   let barra = document.getElementById("barra-vivo");
   if (!ps.length) return barra?.remove();
   if (!barra) {

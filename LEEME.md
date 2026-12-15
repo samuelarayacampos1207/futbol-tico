@@ -81,3 +81,7 @@ Luego abre http://localhost:8000.
 - El sitio se escribe en español. Las traducciones están en `js/idioma.js`: `FRASES` para textos fijos y `REGLAS` para textos con números o nombres. **Si cambias un texto del sitio, cambia también su clave allí**; si no, ese texto saldrá en español en la versión en inglés.
 - Los titulares de noticias no se traducen: se muestran como los publicó cada medio.
 - Los colores de los dos modos están al inicio de `css/estilos.css` (`:root` y `:root[data-tema="oscuro"]`).
+
+## Carrusel de la portada
+
+Muestra cinco titulares recientes: uno por medio y sin repetir la misma historia. Cambia cada 7 segundos (`CAR.cada` en `js/noticias.js`) y se detiene con el botón de pausa, al poner el mouse encima o si el sistema pide reducir el movimiento. No lleva fotos porque pertenecen a cada medio; en su lugar van los escudos de los equipos mencionados.
