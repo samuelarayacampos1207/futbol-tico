@@ -10,7 +10,7 @@ Todo es gratis: los datos vienen de la API pública de ESPN y de Wikipedia en es
 |---|---|
 | `index.html` | Estructura de la página: mancheta, menú y pie. |
 | `css/estilos.css` | Sistema visual: colores, tipografías, tamaños y movimiento. |
-| `css/cancha.css` | Césped, líneas de tiza, escudos, caras, camisetas y top 5. |
+| `css/cancha.css` | Cabecera, panel de partido, escudos, caras, camisetas y top 5. |
 | `css/estadisticas.css` | Estilos de estadísticas, fichas e historia. |
 | `js/app.js` | Dibuja portada, tabla, partidos, partido, equipos y equipo, y maneja la navegación. |
 | `js/estadisticas.js` | Dibuja goleo, estadísticas de jugadores y equipos, y la ficha de cada jugador. |
@@ -65,10 +65,10 @@ Luego abre http://localhost:8000.
 
 ## Sistema visual
 
-- **Tono:** día de partido: césped a franjas, líneas de tiza y números de camiseta.
-- **Paleta:** fondo `#f4f6ee`, superficie `#e4eada`, texto `#10271b` y verde cancha `#14713c` (único acento). El césped de las cabeceras es un material; rojo y amarillo se reservan para tarjetas, derrotas y partidos en vivo. La cabecera de cada equipo y jugador usa los colores del club.
-- **Tipografías:** Saira Extra Condensed (titulares y números) e Instrument Sans (interfaz y tablas).
-- **Radios por tamaño:** 2 px marcas · 4 px filas y chips · 8 px bloques · 14 px cancha y piezas grandes.
+- **Tono:** programa de mano de una final: serif de alto contraste, mucho aire y filetes finos.
+- **Paleta:** fondo `#f8f9f4`, superficie `#edf0e6`, texto `#14231b` y verde `#1b6540` (único acento); en oscuro, `#101713`, `#1a241e`, `#e8ede2` y `#8ecba5`. El panel verde botella se reserva para los partidos. Rojo y amarillo solo para tarjetas, derrotas y partidos en vivo. La cabecera de cada equipo y jugador lleva un tono suave del color del club.
+- **Tipografías:** Bodoni Moda (titulares y marcadores) e Instrument Sans (interfaz y tablas).
+- **Radios por tamaño:** 2 px marcas · 4 px filas y botones · 6 px bloques · 10 px cancha y piezas grandes.
 - **Movimiento:** subrayado del menú, resaltado de filas al pasar el mouse y transición suave entre páginas. Todo se desactiva si el sistema pide reducir el movimiento.
 
 > Las noticias muestran solo el titular, el medio y la hora, con enlace a la nota original. No se copian textos ni fotos.
