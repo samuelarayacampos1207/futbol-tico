@@ -1,0 +1,163 @@
+/* Piezas futboleras: césped, líneas de tiza, escudos, caras y camisetas. */
+body { overflow-x: clip; }
+
+/* ---------- césped ---------- */
+.cabecera, .cesped {
+  color: var(--tiza);
+  background: repeating-linear-gradient(90deg, var(--cesped) 0 90px, var(--cesped-2) 90px 180px) 50% 0 / auto;
+}
+.cabecera { background-attachment: scroll; border-bottom: 2px solid var(--linea); }
+.mancheta { border-bottom: 0; padding: 18px 0 6px; align-items: center; }
+.marca { font-weight: 900; font-size: clamp(36px, 5vw, 56px); }
+.marca span { color: inherit; opacity: .62; }
+.edicion, .edicion span { color: var(--tiza); opacity: .82; }
+.nav a { color: var(--tiza); opacity: .8; transition: opacity .2s; }
+.nav a:hover, .nav a.activo { color: var(--tiza); opacity: 1; }
+.nav a::after { background: var(--tiza); height: 4px; bottom: -2px; }
+
+/* Bandas de lado a lado que continúan la cabecera */
+.banda {
+  margin: calc(var(--aire) * -1) calc(50% - 50vw) clamp(28px, 4vw, 44px);
+  padding: clamp(26px, 4vw, 48px) calc(50vw - 50%) clamp(24px, 3vw, 38px);
+  position: relative; max-width: none;
+}
+.banda .antetitulo { color: inherit; opacity: .85; }
+.banda .bajada { color: inherit; opacity: .9; max-width: 620px; }
+.banda .bajada a { text-decoration-color: currentColor; }
+/* Línea de banda con su tiro de esquina */
+.titulo-pagina.cesped { border-bottom: 2px solid var(--linea); overflow: hidden; }
+.titulo-pagina.cesped::after { content: ""; position: absolute; right: -44px; bottom: -46px; width: 88px; height: 88px; border: 2px solid var(--linea); border-radius: 50%; }
+
+.seccion { position: relative; border-top: 2px solid var(--tinta); padding-right: 26px; overflow: hidden; }
+.seccion::after { content: ""; position: absolute; right: -16px; top: -18px; width: 32px; height: 32px; border: 2px solid var(--tinta); border-radius: 50%; }
+
+/* ---------- portada ---------- */
+.hero { padding-bottom: 0; margin-bottom: 0; border-bottom: 2px solid var(--linea); overflow: hidden; }
+.hero h1 { font: 900 clamp(50px, 8.6vw, 124px)/.94 var(--f-titular); text-transform: uppercase; letter-spacing: -.015em; text-wrap: balance; max-width: 11em; }
+.campo { position: relative; margin: clamp(22px, 3vw, 36px) 0 0; border: 2px solid var(--linea); border-bottom: 0; min-height: 330px; display: grid; grid-template-columns: 1fr 250px 1fr; align-items: center; padding: 34px 0 30px; }
+.campo::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 2px solid var(--linea); }
+.campo .area { position: absolute; top: 18%; bottom: 18%; width: 9%; border: 2px solid var(--linea); }
+.campo .area.i { left: -2px; } .campo .area.d { right: -2px; }
+.campo-eq { position: relative; display: grid; justify-items: center; gap: 12px; font: 800 clamp(24px, 3vw, 38px)/1 var(--f-titular); text-transform: uppercase; transition: transform .25s var(--ease); }
+.campo-eq:hover { transform: translateY(-4px); }
+.campo-eq.fuera { opacity: .5; }
+.circulo { position: relative; width: 250px; height: 250px; border-radius: 50%; border: 2px solid var(--linea); background: var(--cesped); display: grid; place-content: center; justify-items: center; font: 900 84px/.85 var(--f-titular); }
+.circulo small { font: 500 13px/1.3 var(--f-texto); margin-top: 10px; max-width: 170px; text-align: center; }
+.citas { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--linea); }
+.citas a { padding: 16px 0 20px; display: grid; gap: 2px; transition: opacity .2s; }
+.citas a:hover { opacity: .75; }
+.citas a:last-child { text-align: right; }
+.citas strong { font: 800 24px/1.05 var(--f-titular); text-transform: uppercase; }
+.citas span { font-size: 14px; opacity: .88; }
+.semis .serie { background: var(--superficie); border: 0; }
+.semis { margin-bottom: 52px; }
+
+/* ---------- escudos, caras y camisetas ---------- */
+img.escudo.escudo { border-radius: 0; background: none; box-shadow: none; object-fit: contain; }
+img.escudo.s { --tam: 26px; }
+img.escudo.l { --tam: 52px; }
+img.escudo.xl { --tam: 92px; }
+img.escudo.xxl { --tam: 150px; }
+/* Borde de calcomanía: cualquier escudo se lee sobre césped o sobre el color del club */
+.cesped img.escudo, .cab-equipo img.escudo, .top5-lider img.escudo { --b: 1.6px; filter: drop-shadow(var(--b) 0 0 #fff) drop-shadow(calc(var(--b) * -1) 0 0 #fff) drop-shadow(0 var(--b) 0 #fff) drop-shadow(0 calc(var(--b) * -1) 0 #fff); }
+.cesped img.escudo.s, .cab-equipo img.escudo.s, .top5-lider img.escudo.s { --b: .8px; }
+.campo img.escudo { --tam: clamp(96px, 13vw, 168px); }
+.marcador img.escudo { --tam: clamp(72px, 10vw, 124px); }
+
+.cara { --t-cara: 34px; display: inline-grid; place-items: center; flex: none; width: var(--t-cara); height: var(--t-cara); border-radius: 50%; overflow: hidden; background: var(--superficie); }
+.cara img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; display: block; }
+.cara.camisa { background: none; border-radius: 0; overflow: visible; }
+.cara svg { width: 100%; height: 100%; display: block; }
+.cara.m { --t-cara: 64px; }
+.con-cara { display: inline-flex; align-items: center; gap: 10px; }
+.con-cara:hover .jl { color: var(--acento); }
+
+/* ---------- top 5 de goleo ---------- */
+.top5 { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 52px); align-items: stretch; }
+.top5-lider { position: relative; overflow: hidden; border-radius: var(--r-l); min-height: 440px; background: var(--c1); color: var(--t); display: grid; align-content: space-between; padding: 24px; }
+.top5-lider .n { font: 900 clamp(190px, 21vw, 280px)/.74 var(--f-titular); letter-spacing: -.04em; }
+.top5-lider .n small { display: block; font: 600 16px/1 var(--f-texto); letter-spacing: 0; margin-top: 18px; }
+.top5-lider .foto { position: absolute; right: -2%; bottom: 0; height: 92%; width: 64%; object-fit: contain; object-position: 100% 100%; }
+.top5-lider .foto.entera { right: 0; top: 0; height: 100%; width: 52%; object-fit: cover; object-position: 50% 15%; }
+.top5-lider .cara.camisa { position: absolute; right: 4%; top: 12%; width: 48%; height: auto; }
+.top5-lider .pie-lider { position: relative; }
+.top5-lider h2 { margin: 0; font: 900 clamp(34px, 4.4vw, 58px)/.97 var(--f-titular); text-transform: uppercase; max-width: 6.5em; }
+.top5-lider p { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-weight: 600; }
+.top5-lider .foto.entera ~ .pie-lider { max-width: 45%; }
+.top5-lista { list-style: none; margin: 0; padding: 0; display: grid; align-content: stretch; }
+.top5-lista li { border-bottom: 1px solid var(--filete); display: grid; }
+.top5-lista li:first-child { border-top: 2px solid var(--tinta); }
+.top5-lista a { display: grid; grid-template-columns: 28px 76px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 12px 8px; border-radius: var(--r-s); transition: background-color .18s; }
+.top5-lista a:hover { background: var(--superficie); }
+.top5-lista .p { font: 700 22px/1 var(--f-titular); color: var(--tinta-2); }
+.top5-lista .cara { --t-cara: 76px; }
+.top5-lista strong { display: block; font: 800 27px/1 var(--f-titular); text-transform: uppercase; margin-bottom: 4px; }
+.top5-lista .eq { display: flex; align-items: center; gap: 7px; font-size: 14px; color: var(--tinta-2); margin-bottom: 7px; }
+.top5-lista .g { font: 900 62px/.8 var(--f-titular); }
+.leyenda { margin: 16px 0 0; }
+.boton { display: inline-block; font-weight: 600; background: var(--tinta); color: var(--papel); border-radius: var(--r-s); padding: 13px 18px; transition: background-color .18s; }
+.boton:hover { background: var(--acento); }
+.goleo-mas { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; margin-top: 26px; }
+.goleo-mas .nota { margin: 0; }
+.cuando { max-width: 620px; }
+
+/* Goleo en la portada */
+.lider-goleo { align-items: center; }
+.lider-goleo .cara { --t-cara: 132px; }
+.lider-goleo .cifra { font-size: 112px; }
+.goleo-lista li, .plantel li { align-items: center; }
+
+/* ---------- equipo, jugador y partido ---------- */
+.cab-equipo { background: var(--c1); color: var(--t); border-bottom: 10px solid var(--c2); padding-bottom: clamp(24px, 3vw, 38px); }
+.cab-equipo .antetitulo { color: inherit; }
+.cab-equipo h1 { font-weight: 900; }
+.cab-jugador { overflow: hidden; min-height: 300px; align-items: flex-end; }
+.cab-jugador > div { position: relative; padding-bottom: 4px; }
+.cab-jugador .retrato { align-self: flex-end; flex: none; width: clamp(150px, 24vw, 300px); margin-bottom: calc(clamp(24px, 3vw, 38px) * -1); display: block; max-height: 340px; object-fit: contain; object-position: 50% 100%; }
+.cab-jugador .retrato.entera { object-fit: cover; object-position: 50% 12%; aspect-ratio: 4 / 5; margin-bottom: 0; border-radius: var(--r-m); width: clamp(130px, 18vw, 220px); }
+.cab-jugador .cara.camisa { width: clamp(130px, 19vw, 230px); height: auto; }
+.cab-jugador .antetitulo a { display: inline-flex; align-items: center; gap: 8px; }
+.cab-jugador .antetitulo a:hover { color: inherit; text-decoration: underline; }
+.fondo-dorsal { position: absolute; right: max(2vw, calc(50vw - 600px)); top: 50%; transform: translateY(-50%); font: 900 clamp(200px, 32vw, 420px)/.75 var(--f-titular); letter-spacing: -.04em; opacity: .14; pointer-events: none; }
+
+.marcador { border-bottom: 2px solid var(--linea); }
+.marcador .antetitulo, .marcador .m-goles { color: inherit; opacity: .92; }
+.marcador .m-res i, .marcador .m-res small { color: inherit; }
+.marcador .m-res small { opacity: .9; }
+.marcador .m-eq:hover span, .marcador .jl:hover { color: inherit; text-decoration: underline; text-decoration-thickness: 2px; }
+
+.pie { margin-top: 0; border-top: 2px solid var(--tinta); }
+
+@media (max-width: 1000px) {
+  .top5 { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .titulo-pagina.cesped::after { display: none; }
+  .campo { grid-template-columns: 1fr 112px 1fr; min-height: 220px; padding: 20px 0; }
+  .campo .area { display: none; }
+  .circulo { width: 112px; height: 112px; font-size: 42px; }
+  .circulo small { font-size: 11px; margin-top: 4px; max-width: 90px; }
+  .campo-eq { font-size: 21px; }
+  .campo img.escudo { --tam: 78px; }
+  .citas strong { font-size: 19px; }
+  .citas span { font-size: 12.5px; }
+  img.escudo.xl { --tam: 64px; }
+  img.escudo.xxl { --tam: 92px; }
+  .top5-lider { min-height: 340px; padding: 18px; }
+  .top5-lider .n { font-size: 170px; }
+  .top5-lista a { grid-template-columns: 18px 60px minmax(0, 1fr) auto; gap: 10px; padding: 12px 0; }
+  .top5-lista .cara { --t-cara: 60px; }
+  .top5-lista strong { font-size: 22px; }
+  .top5-lista .g { font-size: 48px; }
+  .lider-goleo .cara { --t-cara: 92px; }
+  .lider-goleo .cifra { font-size: 84px; }
+  .cab-jugador { min-height: 0; gap: 14px; align-items: flex-end; }
+  .cab-jugador .retrato { width: 132px; }
+  .cab-jugador .cara.camisa { width: 104px; align-self: center; }
+  .cab-jugador h1 { font-size: 38px; }
+}
+
+/* Sobre el color del club, la camiseta se perfila para no perderse */
+.cab-jugador .camisa path, .top5-lider .camisa path { stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.cab-jugador .camisa svg, .top5-lider .camisa svg { overflow: visible; }
+.top5-lider { row-gap: 26px; }

@@ -177,7 +177,7 @@ def ficha(jid):
         return jid, None
     f = {}
     if base.get("displayDOB"):
-        m, d, a = base["displayDOB"].split("/")
+        d, m, a = base["displayDOB"].split("/")  # ESPN da día/mes/año
         f["nacio"] = f"{int(a):04d}-{int(m):02d}-{int(d):02d}"
     alto = re.match(r"(\d+)' (\d+)", base.get("displayHeight") or "")
     if alto:

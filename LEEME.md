@@ -10,6 +10,7 @@ Todo es gratis: los datos vienen de la API pública de ESPN y de Wikipedia en es
 |---|---|
 | `index.html` | Estructura de la página: mancheta, menú y pie. |
 | `css/estilos.css` | Sistema visual: colores, tipografías, tamaños y movimiento. |
+| `css/cancha.css` | Césped, líneas de tiza, escudos, caras, camisetas y top 5. |
 | `css/estadisticas.css` | Estilos de estadísticas, fichas e historia. |
 | `js/app.js` | Dibuja portada, tabla, partidos, partido, equipos y equipo, y maneja la navegación. |
 | `js/estadisticas.js` | Dibuja goleo, estadísticas de jugadores y equipos, y la ficha de cada jugador. |
@@ -18,6 +19,8 @@ Todo es gratis: los datos vienen de la API pública de ESPN y de Wikipedia en es
 | `actualizar.py` | Descarga de ESPN los equipos, el calendario, los resultados, las alineaciones, los eventos, la tabla y las plantillas. |
 | `js/historia.js` | Archivo histórico y fichas. **Lo genera `historia.py`.** |
 | `historia.py` | Descarga resultados desde 2010 y fichas (ESPN), y campeones y récords desde 1921 (Wikipedia). |
+| `js/fotos.js` | Enlaces a las fotos. **Lo genera `fotos.py`.** |
+| `fotos.py` | Busca la foto de cada jugador en TheSportsDB, Wikimedia Commons y ESPN. Solo acepta la que coincide en nombre y fecha de nacimiento. |
 | `.github/workflows/actualizar.yml` | Ejecuta `actualizar.py` cada 2 horas y `historia.py` los domingos, gratis. |
 
 ## Actualizar los datos a mano
@@ -58,10 +61,10 @@ Luego abre http://localhost:8000.
 
 ## Sistema visual
 
-- **Tono:** diario deportivo impreso.
-- **Paleta:** papel `#f3eee7` (fondo), superficie `#e8dfd3`, tinta `#211a17` (texto) y rojo `#d22b1f` (único acento: lo activo, la zona de clasificación, las derrotas y las cifras clave). Los grises se derivan de la tinta, nunca son neutros puros.
-- **Tipografías:** Barlow Condensed (titulares y cifras), Instrument Sans (interfaz y tablas) y Newsreader itálica (bajadas editoriales).
+- **Tono:** día de partido: césped a franjas, líneas de tiza y números de camiseta.
+- **Paleta:** fondo `#f4f6ee`, superficie `#e4eada`, texto `#10271b` y verde cancha `#14713c` (único acento). El césped de las cabeceras es un material; rojo y amarillo se reservan para tarjetas, derrotas y partidos en vivo. La cabecera de cada equipo y jugador usa los colores del club.
+- **Tipografías:** Saira Extra Condensed (titulares y números) e Instrument Sans (interfaz y tablas).
 - **Radios por tamaño:** 2 px marcas · 4 px filas y chips · 8 px bloques · 14 px cancha y piezas grandes.
 - **Movimiento:** subrayado del menú, resaltado de filas al pasar el mouse y transición suave entre páginas. Todo se desactiva si el sistema pide reducir el movimiento.
 
-> Sitio no oficial. Los escudos son círculos con los colores de cada club, no los logos oficiales.
+> Sitio no oficial. Los escudos pertenecen a cada club y se muestran desde los servidores de ESPN solo para identificar a los equipos. Las fotos pertenecen a sus autores; el crédito de cada una está en la ficha del jugador. Si alguien pide retirar una, agrega el id del jugador a `EXCLUIR` en `fotos.py`.

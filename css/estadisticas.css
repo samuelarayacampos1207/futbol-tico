@@ -12,24 +12,6 @@
 .leyenda i, .unidades i { width: 11px; height: 11px; border-radius: 50%; background: var(--tinta); flex: none; }
 .leyenda i.p, .unidades i.p { background: transparent; box-shadow: inset 0 0 0 2px var(--tinta); }
 .unidades { display: inline-flex; gap: 4px; }
-.escalon { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 20px; padding: 18px 0; border-top: 1px solid var(--tinta); }
-.escalon h2 { margin: 0; display: flex; align-items: baseline; gap: 6px; align-self: start; }
-.escalon h2 span { font: 800 64px/.8 var(--f-titular); letter-spacing: -.02em; }
-.escalon h2 small { font: italic 400 15px/1 var(--f-editorial); color: var(--tinta-3); }
-.escalon ul { list-style: none; margin: 0; padding: 0; }
-.escalon li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--filete); }
-.escalon li:last-child { border-bottom: 0; }
-.quien { display: flex; flex-direction: column; font-weight: 600; line-height: 1.3; }
-.quien small { font-weight: 400; font-size: 13px; color: var(--tinta-3); }
-.escalon.lider { grid-template-columns: 190px minmax(0, 1fr); align-items: center; }
-.escalon.lider h2 span { font-size: 190px; line-height: .76; color: var(--acento); }
-.escalon.lider li { grid-template-columns: 22px minmax(0, 1fr); }
-.escalon.lider .quien { font: 700 34px/1 var(--f-titular); text-transform: uppercase; gap: 4px; }
-.escalon.lider .quien small { font: 400 15px/1.3 var(--f-texto); text-transform: none; }
-.escalon.lider .unidades { grid-column: 2; }
-.escalon.corto p { line-height: 1.8; }
-.escalon.corto p small { color: var(--tinta-3); font-size: 11px; }
-
 .barras { list-style: none; padding: 0; margin: 0; }
 .barras li { display: grid; grid-template-columns: 58px 1fr 30px; gap: 10px; align-items: center; padding: 5px 0; font-size: 14px; }
 .barras span { color: var(--tinta-2); }
@@ -69,7 +51,7 @@
 .marcas-eq dt { font-size: 13px; color: var(--tinta-2); }
 .marcas-eq dd { margin: 0; align-self: end; font: 800 46px/.85 var(--f-titular); }
 .marcas-eq div:nth-child(-n+2) dd:not(.quienes) { font-size: 92px; }
-.marcas-eq dd small { font: italic 400 15px/1 var(--f-editorial); color: var(--tinta-3); margin-left: 5px; }
+.marcas-eq dd small { font: 400 15px/1 var(--f-texto); color: var(--tinta-3); margin-left: 5px; }
 .marcas-eq .quienes { font: 600 15px/1.25 var(--f-texto); margin-top: 8px; align-self: start; }
 
 .tabla.calor td { padding: 1px; border-bottom: 0; }
@@ -78,8 +60,6 @@
 .celda.osc { color: var(--papel); }
 
 /* ---------- ficha de jugador ---------- */
-.dorsal { font: 800 clamp(90px, 14vw, 170px)/.8 var(--f-titular); letter-spacing: -.04em; color: var(--t); background: var(--c1); box-shadow: inset 0 -8px 0 var(--c2); border-radius: var(--r-l); padding: 24px 22px 32px; flex: none; }
-.cab-jugador .antetitulo a:hover { color: var(--acento); }
 .ficha-jug { margin-top: 36px; }
 .partidos-jug, .trayecto, .titulos, .lista-h { list-style: none; padding: 0; margin: 0; }
 .partidos-jug a { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px; margin: 0 -10px; border-bottom: 1px solid var(--filete); border-radius: var(--r-s); transition: background-color .18s; }
@@ -117,7 +97,7 @@
 .duelo-barra .a { background: var(--tinta); }
 .duelo-barra .e { background: var(--filete); }
 .duelo-barra .b { background: var(--acento); }
-.resumen-h { font: italic 400 18px/1.45 var(--f-editorial); color: var(--tinta-2); margin-bottom: 36px; }
+.resumen-h { font: 400 18px/1.45 var(--f-texto); color: var(--tinta-2); margin-bottom: 36px; }
 .resumen-h strong { color: var(--tinta); font-weight: 500; }
 
 /* ---------- responsive ---------- */
@@ -128,14 +108,6 @@
 @media (max-width: 720px) {
   .subnav { gap: 2px 18px; }
   .subnav a { font-size: 17px; }
-  .escalon { grid-template-columns: 62px minmax(0, 1fr); gap: 12px; }
-  .escalon h2 { flex-direction: column; }
-  .escalon h2 span { font-size: 48px; }
-  .escalon.lider { grid-template-columns: 110px minmax(0, 1fr); }
-  .escalon.lider h2 span { font-size: 130px; }
-  .escalon.lider .quien { font-size: 26px; }
-  .escalon li { grid-template-columns: 22px minmax(0, 1fr); }
-  .escalon .unidades { grid-column: 2; }
   .leyenda i, .unidades i { width: 9px; height: 9px; }
   .filtros label { flex: 1 1 140px; }
   .filtros label:has(input) { flex-basis: 100%; }
@@ -145,8 +117,6 @@
   .marcas-eq div { grid-template-rows: auto auto 1fr; gap: 8px; }
   .marcas-eq .quienes { margin-top: 0; }
   .marcas-eq div:nth-child(-n+2) dd:not(.quienes) { font-size: 72px; }
-  .cab-jugador { align-items: flex-start; }
-  .dorsal { padding: 14px 12px 20px; font-size: 64px; }
   .titulos li { grid-template-columns: 124px minmax(0, 1fr) 36px; gap: 4px 10px; }
   .titulos small { grid-column: 1 / -1; }
   .lista-h li { grid-template-columns: minmax(0, 1fr) 54px minmax(0, 1fr); }

@@ -1,14 +1,22 @@
 /* ==========================================================
    Fútbol Tico: sistema visual
-   Tono: diario deportivo impreso. Tinta sobre papel, filetes
-   finos, titulares condensados y un único acento rojo.
+   Tono: día de partido. Césped a franjas, líneas de tiza,
+   números de camiseta y un único acento verde cancha.
    ========================================================== */
 :root {
   /* Paleta: 1 fondo, 1 superficie, 1 texto, 1 acento */
-  --papel: #f3eee7;
-  --superficie: #e8dfd3;
-  --tinta: #211a17;
-  --acento: #d22b1f;
+  --papel: #f4f6ee;
+  --superficie: #e4eada;
+  --tinta: #10271b;
+  --acento: #14713c;
+
+  /* Material: césped y tiza. Rojo y amarillo solo para tarjetas, derrotas y en vivo */
+  --cesped: #155a35;
+  --cesped-2: #186339;
+  --tiza: #f6f9ef;
+  --linea: rgb(246 249 239 / .6);
+  --rojo: #c9281d;
+  --aire: clamp(24px, 4vw, 48px);
 
   /* Derivados (no son colores nuevos) */
   --tinta-2: color-mix(in srgb, var(--tinta) 68%, var(--papel));
@@ -17,9 +25,8 @@
   --filete-fuerte: var(--tinta);
   --resalte: color-mix(in srgb, var(--acento) 8%, var(--papel));
 
-  --f-titular: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif-condensed, sans-serif;
+  --f-titular: "Saira Extra Condensed", "Arial Narrow", "Roboto Condensed", sans-serif-condensed, sans-serif;
   --f-texto: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
-  --f-editorial: "Newsreader", Georgia, "Times New Roman", serif;
 
   /* Radios escalados por tamaño */
   --r-xs: 2px;   /* tarjetas de amonestación, marcas */
@@ -42,14 +49,14 @@ h1, h2, h3, h4, p { margin: 0; }
 .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 :focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
 .contenedor { max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
-main.contenedor { padding-top: clamp(24px, 4vw, 48px); padding-bottom: 96px; min-height: 70vh; outline: none; }
+main.contenedor { padding-top: var(--aire); padding-bottom: 96px; min-height: 70vh; outline: none; }
 
 /* ---------- mancheta y navegación ---------- */
 .cabecera { background: var(--papel); border-bottom: 1px solid var(--filete-fuerte); position: sticky; top: 0; z-index: 20; }
 .mancheta { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 18px 0 10px; border-bottom: 3px double var(--filete-fuerte); }
 .marca { font: 800 clamp(34px, 5vw, 52px)/.82 var(--f-titular); text-transform: uppercase; letter-spacing: -.01em; display: flex; gap: .18em; }
 .marca span { color: var(--acento); }
-.edicion { font: italic 400 15px/1.3 var(--f-editorial); text-align: right; color: var(--tinta-2); }
+.edicion { font: 400 15px/1.3 var(--f-texto); text-align: right; color: var(--tinta-2); }
 .edicion span { font: 500 12px/1.6 var(--f-texto); font-style: normal; letter-spacing: .04em; text-transform: uppercase; color: var(--tinta-3); }
 
 .nav { display: flex; gap: clamp(16px, 3vw, 36px); overflow-x: auto; scrollbar-width: none; }
@@ -70,16 +77,15 @@ main.contenedor { padding-top: clamp(24px, 4vw, 48px); padding-bottom: 96px; min
 
 /* ---------- tipografía editorial ---------- */
 .antetitulo { font: 600 12px/1.4 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--acento); margin-bottom: 10px; }
-.titulo-pagina { margin-bottom: 32px; max-width: 760px; }
 .titulo-pagina h1 { font: 800 clamp(44px, 7vw, 84px)/.9 var(--f-titular); text-transform: uppercase; letter-spacing: -.015em; }
-.bajada { font: italic 400 clamp(18px, 2vw, 21px)/1.4 var(--f-editorial); color: var(--tinta-2); margin-top: 14px; }
+.bajada { font: 400 clamp(18px, 2vw, 21px)/1.4 var(--f-texto); color: var(--tinta-2); margin-top: 14px; }
 .bajada a { text-decoration: underline; text-decoration-color: var(--acento); }
 .seccion {
   display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
   font: 700 24px/1 var(--f-titular); text-transform: uppercase; letter-spacing: .01em;
   border-top: 3px solid var(--tinta); padding-top: 10px; margin: 48px 0 14px;
 }
-.seccion span { font: italic 400 16px/1 var(--f-editorial); text-transform: none; color: var(--tinta-3); letter-spacing: 0; }
+.seccion span { font: 400 16px/1 var(--f-texto); text-transform: none; color: var(--tinta-3); letter-spacing: 0; }
 .seccion a { margin-left: auto; font: 600 13px/1 var(--f-texto); letter-spacing: .05em; color: var(--tinta-2); border-bottom: 1px solid var(--acento); padding-bottom: 2px; transition: color .2s; }
 .seccion a:hover { color: var(--acento); }
 .col-principal > .seccion:first-child, .col-lateral > .seccion:first-child, .bloque > .seccion:first-child { margin-top: 0; }
@@ -100,11 +106,6 @@ main.contenedor { padding-top: clamp(24px, 4vw, 48px); padding-bottom: 96px; min
 .escudo.xxl { --tam: 108px; box-shadow: inset 0 0 0 5px var(--c2); }
 
 /* ---------- portada ---------- */
-.portada { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: end; padding-bottom: 40px; border-bottom: 1px solid var(--filete-fuerte); }
-.portada.sola { grid-template-columns: 1fr; }
-.portada h1 { font: 800 clamp(52px, 8.4vw, 112px)/.86 var(--f-titular); text-transform: uppercase; letter-spacing: -.02em; text-wrap: balance; }
-.portada .bajada { max-width: 560px; }
-
 .serie { background: var(--superficie); border-radius: var(--r-l); padding: 22px 22px 18px; }
 .serie .antetitulo { margin-bottom: 16px; }
 .serie-duelo { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; text-align: center; }
@@ -114,7 +115,7 @@ main.contenedor { padding-top: clamp(24px, 4vw, 48px); padding-bottom: 96px; min
 .serie-global { font: 800 46px/1 var(--f-titular); display: flex; flex-direction: column; align-items: center; }
 .serie-global i { font-style: normal; color: var(--tinta-3); margin: 0 4px; }
 .serie-global small { font: 500 11px/1.6 var(--f-texto); text-transform: uppercase; letter-spacing: .1em; color: var(--tinta-3); }
-.serie-nota { text-align: center; font: italic 400 16px/1.4 var(--f-editorial); margin-top: 12px; }
+.serie-nota { text-align: center; font: 400 16px/1.4 var(--f-texto); margin-top: 12px; }
 .serie-partidos { list-style: none; padding: 0; margin: 16px 0 0; border-top: 1px solid var(--filete); }
 .serie-partidos li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 9px 0; border-bottom: 1px solid var(--filete); font-size: 14px; }
 .serie-partidos li:last-child { border-bottom: 0; }
@@ -147,7 +148,7 @@ main.contenedor { padding-top: clamp(24px, 4vw, 48px); padding-bottom: 96px; min
 .res { justify-self: center; font: 700 26px/1 var(--f-titular); min-width: 70px; text-align: center; padding: 4px 0; border-radius: var(--r-s); }
 .res b { color: var(--tinta-3); font-weight: 600; margin: 0 3px; }
 .res.prog { font: 600 15px/1 var(--f-texto); color: var(--tinta-2); border: 1px solid var(--filete); padding: 7px 0; }
-.res.vivo { color: var(--acento); }
+.res.vivo { color: var(--rojo); }
 .fp-extra { font-size: 12px; color: var(--tinta-3); text-align: right; }
 
 /* ---------- tablas ---------- */
@@ -171,7 +172,7 @@ main.contenedor { padding-top: clamp(24px, 4vw, 48px); padding-bottom: 96px; min
 .forma i { width: 19px; height: 19px; display: inline-grid; place-items: center; font: 700 11px/1 var(--f-texto); font-style: normal; border-radius: var(--r-xs); }
 .f-G { background: var(--tinta); color: var(--papel); }
 .f-E { box-shadow: inset 0 0 0 1px var(--tinta-3); color: var(--tinta-2); }
-.f-P { background: var(--acento); color: #fff; }
+.f-P { background: var(--rojo); color: #fff; }
 .tabla.goleo .jug { font-weight: 600; }
 .tabla.goleo tr.top td { background: var(--resalte); }
 .tabla.goleo tr.top .pts { color: var(--acento); font-size: 26px; }
@@ -183,7 +184,7 @@ main.contenedor { padding-top: clamp(24px, 4vw, 48px); padding-bottom: 96px; min
 .lider-goleo div { display: flex; flex-direction: column; gap: 4px; padding-top: 6px; }
 .lider-goleo strong { font: 700 28px/1 var(--f-titular); text-transform: uppercase; }
 .lider-goleo span { color: var(--tinta-2); }
-.lider-goleo small { font: italic 400 15px/1.3 var(--f-editorial); color: var(--tinta-3); }
+.lider-goleo small { font: 400 15px/1.3 var(--f-texto); color: var(--tinta-3); }
 .goleo-lista { list-style: none; padding: 0; margin: 0; }
 .goleo-lista li { display: grid; grid-template-columns: 26px 1fr auto; gap: 8px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--filete); }
 .goleo-lista .p { color: var(--tinta-3); font: 700 16px/1 var(--f-titular); }
@@ -200,7 +201,7 @@ main.contenedor { padding-top: clamp(24px, 4vw, 48px); padding-bottom: 96px; min
 .rondas a:hover { background: var(--superficie); color: var(--tinta); }
 .rondas a.pendiente { color: var(--tinta-3); box-shadow: inset 0 0 0 1px var(--filete); background: transparent; border: 1px dashed var(--filete); }
 .rondas a.activa { background: var(--tinta); color: var(--papel); box-shadow: none; }
-.dia { font: italic 500 18px/1 var(--f-editorial); margin: 28px 0 10px; color: var(--tinta-2); }
+.dia { font: 500 18px/1 var(--f-texto); margin: 28px 0 10px; color: var(--tinta-2); }
 .dia::first-letter { text-transform: uppercase; }
 .paginar { display: flex; justify-content: space-between; margin-top: 32px; font-weight: 600; }
 .paginar a { border-bottom: 1px solid var(--acento); padding-bottom: 2px; }
@@ -255,13 +256,13 @@ main.contenedor { padding-top: clamp(24px, 4vw, 48px); padding-bottom: 96px; min
 
 .ic { display: inline-block; flex: none; vertical-align: middle; }
 .ic.gol { width: 11px; height: 11px; border-radius: 50%; background: var(--tinta); box-shadow: 0 0 0 2px var(--papel); }
-.ic.gol.ag { background: var(--acento); }
+.ic.gol.ag { background: var(--rojo); }
 .ic.amarilla, .ic.roja { width: 9px; height: 13px; border-radius: var(--r-xs); }
 .ic.amarilla { background: #e8b400; }
-.ic.roja { background: var(--acento); }
+.ic.roja { background: var(--rojo); }
 .cb { font: 600 12px/1 var(--f-texto); }
 .entra { color: #2c6b3f; }
-.sale { color: var(--acento); }
+.sale { color: var(--rojo); }
 
 .cronologia { list-style: none; padding: 0; margin: 0; position: relative; }
 .cronologia::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--filete); }
@@ -331,7 +332,7 @@ main.contenedor { padding-top: clamp(24px, 4vw, 48px); padding-bottom: 96px; min
 
 /* ---------- responsive ---------- */
 @media (max-width: 1000px) {
-  .portada, .columnas { grid-template-columns: minmax(0, 1fr); }
+  .columnas { grid-template-columns: minmax(0, 1fr); }
   .col-lateral { position: static; }
   .cifras { grid-template-columns: repeat(2, 1fr); }
   .cifras div { margin-right: 0; padding-left: 0; border-right: 0; border-bottom: 1px solid var(--filete); }

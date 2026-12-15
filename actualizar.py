@@ -28,12 +28,12 @@ COLORES = {
     "2057": ("#c8102e", "#111111"),    # Alajuelense
     "862": ("#f5c400", "#c8102e"),     # Herediano
     "7239": ("#0a2f6b", "#ffffff"),    # Cartaginés
-    "7234": ("#b3121b", "#f5c400"),    # Pérez Zeledón
+    "7234": ("#176fa3", "#ffffff"),    # Pérez Zeledón
     "859": ("#1e64c8", "#ffffff"),     # San Carlos
     "7237": ("#ef7d00", "#0d2a5c"),    # Puntarenas
     "20705": ("#0b1f3a", "#ff7a00"),   # Sporting San José
-    "131790": ("#00843d", "#ffffff"),  # Inter de San Carlos
-    "132447": ("#1a1a1a", "#e30613"),  # Escorpiones Belén
+    "131790": ("#17150f", "#c9a56a"),  # Inter de San Carlos
+    "132447": ("#0b4f97", "#f2d21b"),  # Escorpiones Belén
 }
 NOMBRE_CORTO = {"131790": "Inter SC", "859": "San Carlos", "20705": "Sporting"}
 POSICION = {"G": "POR", "D": "DEF", "M": "MED", "F": "DEL"}

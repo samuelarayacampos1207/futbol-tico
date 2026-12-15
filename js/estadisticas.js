@@ -118,12 +118,20 @@ const navStats = (a) => subnav("estadisticas", [["", "Goleo"], ["jugadores", "Ju
 
 /* ---------- goleo ---------- */
 function vistaGoleo() {
-  const lista = goleadores(), porCifra = new Map();
-  lista.forEach((g) => { if (!porCifra.has(g.goles)) porCifra.set(g.goles, []); porCifra.get(g.goles).push(g); });
+  const lista = conPuesto(goleadores(), "goles"), top = lista.slice(0, 5), [g1, ...resto] = top;
   const marcas = (g) => `<span class="unidades" aria-hidden="true">${"<i></i>".repeat(g.goles - g.penales)}${'<i class="p"></i>'.repeat(g.penales)}</span>`;
-  const bloques = [...porCifra].map(([n, gs], i) => (n > 2 || i === 0
-    ? `<section class="escalon ${i === 0 ? "lider" : ""}"><h2><span>${n}</span><small>goles</small></h2><ul>${gs.map((g) => `<li>${escudo(EQ[g.equipo], "s")}<span class="quien">${enlaceJ(g.id)}<small>${esc(EQ[g.equipo].corto)}${g.penales ? ` · ${g.penales} de penal` : ""}</small></span>${marcas(g)}</li>`).join("")}</ul></section>`
-    : `<section class="escalon corto"><h2><span>${n}</span><small>${n === 1 ? "gol" : "goles"}</small></h2><p>${gs.map((g) => `${enlaceJ(g.id)} <small>${esc(EQ[g.equipo].sigla)}</small>`).join(", ")}</p></section>`)).join("");
+  const fuera = g1 ? lista.filter((g) => g.goles === top[top.length - 1].goles).length - top.filter((g) => g.goles === top[top.length - 1].goles).length : 0;
+  const f1 = g1 && foto(g1.id);
+  const bloques = g1 ? `<div class="top5">
+    <a class="top5-lider" href="#/jugador/${g1.id}" style="${varsEquipo(EQ[g1.equipo])}">
+      ${f1 ? `<img class="foto ${f1.recorte ? "" : "entera"}" src="${esc(f1.url)}" alt="" data-jugador="${g1.id}">` : camiseta(JUG[g1.id])}
+      <span class="n">${g1.goles}<small>goles${g1.penales ? `, ${g1.penales} de penal` : ""}</small></span>
+      <div class="pie-lider"><h2>${esc(nombreJ(g1.id))}</h2><p>${escudo(EQ[g1.equipo], "s")} ${esc(EQ[g1.equipo].nombre)}</p></div></a>
+    <ol class="top5-lista" start="2">${resto.map((g) => `<li><a href="#/jugador/${g.id}"><span class="p">${g.puesto}</span>${cara(g.id)}<span><strong>${esc(nombreJ(g.id))}</strong><span class="eq">${escudo(EQ[g.equipo], "s")}${esc(EQ[g.equipo].corto)}</span>${marcas(g)}</span><span class="g">${g.goles}</span></a></li>`).join("")}</ol>
+  </div>
+  <div class="goleo-mas"><a class="boton" href="#/estadisticas/jugadores">Ver a todos los jugadores</a>
+    <p class="leyenda" style="margin:0"><i></i> gol de jugada <i class="p"></i> gol de penal</p>
+    ${fuera ? `<p class="nota">${plural(fuera, "jugador más tiene", "jugadores más tienen")} los mismos goles que el quinto.</p>` : ""}</div>` : `<p class="nota">Todavía no hay goles en el torneo.</p>`;
   const tr = [0, 0, 0, 0, 0, 0];
   let total = 0, penales = 0, autog = 0, marcador = 0;
   jugados().forEach((p) => {
@@ -131,14 +139,14 @@ function vistaGoleo() {
     p.eventos.filter((e) => e.tipo === "gol").forEach((e) => { total++; tr[tramoDe(e)]++; if (e.penal) penales++; if (e.autogol) autog++; });
   });
   const max = Math.max(...tr, 1), pj = jugados().length;
-  return `<header class="titulo-pagina"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>Goleo</h1>
-    <p class="bajada">${lista.length} jugadores han marcado. Cuenta fase regular y eliminatorias, sin autogoles ni penales de tanda.</p></header>
+  return `<header class="titulo-pagina banda cesped"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>Los cinco goleadores</h1>
+    <p class="bajada">Fase regular y eliminatorias, sin autogoles ni penales de tanda.</p></header>
   ${navStats("")}
-  <div class="columnas"><div class="col-principal"><p class="leyenda"><i></i> gol de jugada <i class="p"></i> gol de penal</p>${bloques}</div>
-  <aside class="col-lateral"><h2 class="seccion">Cuándo caen</h2>
+  ${bloques}
+  <section class="cuando"><h2 class="seccion">Cuándo caen los goles</h2>
     <ol class="barras">${TRAMOS.map((t, i) => `<li title="Minutos ${t}: ${tr[i]} goles, ${Math.round((tr[i] / (total || 1)) * 100)}% del total"><span>${t}'</span><b style="--v:${tr[i] / max}"></b><em>${tr[i]}</em></li>`).join("")}</ol>
     ${pj ? `<p class="nota">${marcador} goles en ${pj} partidos (${num(marcador / pj, 2)} por partido): ${penales} de penal y ${plural(autog, "autogol", "autogoles")}.${marcador > total ? ` De ${marcador - total} la fuente no da el autor ni el minuto.` : ""}</p>` : ""}
-  </aside></div>`;
+  </section>`;
 }
 
 /* ---------- jugadores ---------- */
@@ -154,7 +162,7 @@ function topsConcacaf() {
     return { id, n: t.length, goles: tot("totalGoals"), asist: tot("goalAssists"), remates: tot("totalShots"), atajadas: tot("saves") };
   }).filter((x) => x.n);
   if (!suma.length) return "";
-  const top = (k, t) => `<div><h3>${t}</h3><ol class="goleo-lista">${conPuesto(suma.filter((x) => x[k]).sort((a, b) => b[k] - a[k]).slice(0, 5), k).map((x) => `<li><span class="p">${x.puesto}</span><span class="nom">${enlaceJ(x.id)} <small>${esc(EQ[JUG[x.id].equipo]?.corto)}</small></span><b>${x[k]}</b></li>`).join("")}</ol></div>`;
+  const top = (k, t) => `<div><h3>${t}</h3><ol class="goleo-lista">${conPuesto(suma.filter((x) => x[k]).sort((a, b) => b[k] - a[k]).slice(0, 5), k).map((x) => `<li><span class="p">${x.puesto}</span><span class="nom con-cara">${cara(x.id)}<span>${enlaceJ(x.id)} <small>${esc(EQ[JUG[x.id].equipo]?.corto)}</small></span></span><b>${x[k]}</b></li>`).join("")}</ol></div>`;
   return `<section><h2 class="seccion">En copas de Concacaf <span>2026</span></h2>
     <p class="nota">Copa Centroamericana y Copa de Campeones sumadas. En la liga local la fuente no publica asistencias, remates ni atajadas.</p>
     <div class="tops">${top("goles", "Goles")}${top("asist", "Asistencias")}${top("remates", "Remates")}${top("atajadas", "Atajadas")}</div></section>`;
@@ -164,7 +172,7 @@ function vistaStatsJugadores() {
   const s = Object.values(statsJugadores()).map((x) => ({ ...x, nombre: nombreJ(x.id), equipoN: EQ[x.equipo]?.corto || "", pos: JUG[x.id]?.posicion, edad: JUG[x.id]?.edad ?? null }));
   const filas = () => s.filter((x) => (!filtro.equipo || x.equipo === filtro.equipo) && (!filtro.pos || x.pos === filtro.pos) && (!filtro.q || llano(x.nombre).includes(llano(filtro.q))));
   const cols = [
-    { k: "nombre", t: "Jugador", cls: "eqc fija", f: (x) => enlaceJ(x.id) },
+    { k: "nombre", t: "Jugador", cls: "eqc fija", f: (x) => `<span class="con-cara">${cara(x.id)}${enlaceJ(x.id)}</span>` },
     { k: "equipoN", t: "Equipo", cls: "eqc", f: (x) => (EQ[x.equipo] ? `<a href="#/equipo/${x.equipo}">${escudo(EQ[x.equipo], "s")}<span>${esc(x.equipoN)}</span></a>` : "") },
     { k: "goles", t: "Goles" },
     { k: "penales", t: "Penal", titulo: "Goles de penal" },
@@ -176,7 +184,7 @@ function vistaStatsJugadores() {
     { k: "rojas", t: "TR*", titulo: "Tarjetas rojas" },
     { k: "edad", t: "Edad", f: (x) => x.edad ?? "–" },
   ];
-  return `<header class="titulo-pagina"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>Jugadores</h1>
+  return `<header class="titulo-pagina banda cesped"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>Jugadores</h1>
     <p class="bajada">Toca el título de una columna para ordenar, o un nombre para abrir su ficha.</p></header>
   ${navStats("jugadores")}
   <div class="filtros"><label>Buscar<input type="search" id="f-q" value="${esc(filtro.q)}" placeholder="Nombre del jugador" autocomplete="off"></label>
@@ -219,7 +227,7 @@ function vistaStatsEquipos() {
     { k: "amp", t: "TA/PJ*", titulo: "Amarillas por partido con detalle", f: (x) => (x.amp == null ? "–" : num(x.amp, 1)) },
   ];
   const calor = s.map((x) => `<tr><td class="eqc fija"><a href="#/equipo/${x.equipo}">${escudo(x.eq, "s")}<span>${esc(x.nombre)}</span></a></td>${x.tramos.map((n, i) => `<td title="${esc(x.nombre)}, minutos ${TRAMOS[i]}: ${plural(n, "gol", "goles")}"><span class="celda ${n / maxT > 0.55 ? "osc" : ""}" style="--v:${Math.round((n / maxT) * 85)}%">${n}</span></td>`).join("")}</tr>`).join("");
-  return `<header class="titulo-pagina"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>Equipos en cifras</h1>
+  return `<header class="titulo-pagina banda cesped"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>Equipos en cifras</h1>
     <p class="bajada">Solo fase regular, para comparar a todos con los mismos partidos.</p></header>
   ${navStats("equipos")}
   <dl class="marcas-eq">${dato("Mejor ataque", "gf", "goles")}${dato("Mejor defensa", "gc", "recibidos", true)}${dato("Más vallas invictas", "cero", "partidos")}${dato("Más fuerte en casa", "ptsL", "puntos")}${dato("Mejor visitante", "ptsV", "puntos")}${dato("Racha sin perder", "invicto", "partidos")}</dl>
@@ -252,21 +260,22 @@ function vistaJugador(m) {
   const e = EQ[j.equipo], s = statsJugadores()[id], h = hist(), f = h?.fichas[id] || {};
   const tope = conPuesto(goleadores(), "goles").find((g) => g.id === id);
   const suyos = delEquipo(j.equipo).filter(fin), filas = partidosDeJugador(id);
-  const datos = [POS_UNO[j.posicion], j.edad ? j.edad + " años" : "", pais(j.pais || f.pais || ""), f.altura ? num(f.altura / 100, 2) + " m" : ""].filter(Boolean);
+  const ft = foto(id), datos = [POS_UNO[j.posicion], j.dorsal ? "Dorsal " + j.dorsal : "", j.edad ? j.edad + " años" : "", pais(j.pais || f.pais || ""), f.altura ? num(f.altura / 100, 2) + " m" : ""].filter(Boolean);
   const anos = (t) => t.split(", ").map((x) => { const [a, b] = x.split("-"); return b === "CURRENT" ? `desde ${a}` : a === b || !b ? a : `${a}-${b}`; }).join(", ");
   const cols = j.posicion === "POR" ? COLS_PORTERO : COLS_CAMPO;
   const otros = f.torneos ? `<h2 class="seccion">Copas, selección y otras ligas <span>2026</span></h2>
     <div class="desliza"><table class="tabla"><thead><tr><th class="eqc fija">Torneo</th>${cols.map(([, t]) => `<th>${t}</th>`).join("")}</tr></thead><tbody>${f.torneos.map((t) => `<tr><td class="eqc fija">${esc(torneoES(t.torneo))}</td>${cols.map(([k]) => `<td>${t[k] ?? "–"}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
-  return `<header class="cab-equipo cab-jugador" style="${varsEquipo(e)}">
-    ${j.dorsal ? `<span class="dorsal" title="Dorsal">${esc(j.dorsal)}</span>` : escudo(e, "xxl")}
-    <div><p class="antetitulo"><a href="#/equipo/${e.id}">${esc(e.nombre)}</a></p><h1>${esc(j.nombre)}</h1><p class="bajada">${datos.map(esc).join(" · ")}</p></div></header>
+  return `<header class="cab-equipo cab-jugador banda" style="${varsEquipo(e)}">
+    ${ft && j.dorsal ? `<span class="fondo-dorsal" aria-hidden="true">${esc(j.dorsal)}</span>` : ""}
+    ${ft ? `<img class="retrato ${ft.recorte ? "" : "entera"}" src="${esc(ft.url)}" alt="Foto de ${esc(j.nombre)}" data-jugador="${id}">` : camiseta(j)}
+    <div><p class="antetitulo"><a href="#/equipo/${e.id}">${escudo(e, "s")}${esc(e.nombre)}</a></p><h1>${esc(j.nombre)}</h1><p class="bajada">${datos.map(esc).join(" · ")}</p></div></header>
   <dl class="cifras">
     <div><dt>Goles</dt><dd>${s.goles}${s.penales ? ` <small>${s.penales} de penal</small>` : ""}</dd></div>
     <div><dt>Partidos*</dt><dd>${s.partidos}${s.partidos ? ` <small>${s.titular} de titular</small>` : ""}</dd></div>
     <div><dt>Tarjetas*</dt><dd>${s.amarillas}<small>${s.amarillas === 1 ? "amarilla" : "amarillas"}</small> ${s.rojas}<small>${s.rojas === 1 ? "roja" : "rojas"}</small></dd></div>
     ${tope ? `<div><dt>En el goleo</dt><dd>${tope.puesto}.º</dd></div>` : ""}
   </dl>
-  <p class="nota">* La fuente publicó el detalle de ${suyos.filter(conDetalle).length} de los ${suyos.length} partidos de ${esc(e.corto)}, así que partidos y tarjetas son cifras mínimas.</p>
+  <p class="nota">* La fuente publicó el detalle de ${suyos.filter(conDetalle).length} de los ${suyos.length} partidos de ${esc(e.corto)}, así que partidos y tarjetas son cifras mínimas.${ft ? ` Foto: <a href="${esc(ft.enlace)}" rel="noopener">${esc(ft.credito)}</a>.` : ""}</p>
   <div class="columnas ficha-jug"><div class="col-principal">${otros}
     <h2 class="seccion">Partidos en el torneo</h2>${filas ? `<ul class="partidos-jug">${filas}</ul>` : `<p class="nota">No aparece en las alineaciones ni en las incidencias publicadas.</p>`}
   </div><aside class="col-lateral"><h2 class="seccion">Trayectoria</h2>
