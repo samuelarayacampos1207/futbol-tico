@@ -218,8 +218,10 @@ def main():
             ev = {"min": texto_min, "orden": orden_min, "jugador": ids[0], "equipo": lado_evento}
             if "own-goal" in tipo:
                 ev["tipo"], ev["autogol"] = "gol", True
-                dueño = lado_de_jugador.get(ids[0], lado_evento)
-                ev["equipo"] = "visita" if dueño == "local" else "local"
+                # El gol cuenta para el rival de quien lo hizo. Sin alineación, vale el equipo
+                # del evento, que en ESPN ya es el beneficiado.
+                if ids[0] in lado_de_jugador:
+                    ev["equipo"] = "visita" if lado_de_jugador[ids[0]] == "local" else "local"
             elif "goal" in tipo or tipo == "penalty---scored":
                 ev["tipo"] = "gol"
                 if "penalty" in tipo:

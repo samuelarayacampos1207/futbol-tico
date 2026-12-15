@@ -1,8 +1,8 @@
 # Fútbol Tico
 
-Sitio web de la Primera División de Costa Rica con **datos reales**: tabla de posiciones, todos los partidos por jornada, semifinales y final, alineaciones, minuto a minuto, goleadores y la plantilla de cada club.
+Sitio web de la Primera División de Costa Rica con **datos reales**: tabla de posiciones, todos los partidos por jornada, semifinales y final, alineaciones, minuto a minuto, estadísticas de jugadores y equipos, ficha de cada jugador, plantillas e historia desde 1921.
 
-Todo es gratis: los datos vienen de la API pública de ESPN, el sitio es HTML, CSS y JavaScript sin servidor, y la actualización automática corre en GitHub Actions.
+Todo es gratis: los datos vienen de la API pública de ESPN y de Wikipedia en español, el sitio es HTML, CSS y JavaScript sin servidor, y la actualización automática corre en GitHub Actions.
 
 ## Archivos
 
@@ -10,10 +10,15 @@ Todo es gratis: los datos vienen de la API pública de ESPN, el sitio es HTML, C
 |---|---|
 | `index.html` | Estructura de la página: mancheta, menú y pie. |
 | `css/estilos.css` | Sistema visual: colores, tipografías, tamaños y movimiento. |
-| `js/app.js` | Dibuja cada página: portada, tabla, partidos, partido, goleo, equipos y equipo. |
+| `css/estadisticas.css` | Estilos de estadísticas, fichas e historia. |
+| `js/app.js` | Dibuja portada, tabla, partidos, partido, equipos y equipo, y maneja la navegación. |
+| `js/estadisticas.js` | Dibuja goleo, estadísticas de jugadores y equipos, y la ficha de cada jugador. |
+| `js/vistas-historia.js` | Dibuja campeones, récords, torneos desde 2010 y cara a cara. |
 | `js/datos.js` | Los datos. **Lo genera `actualizar.py`: no hay que editarlo a mano.** |
 | `actualizar.py` | Descarga de ESPN los equipos, el calendario, los resultados, las alineaciones, los eventos, la tabla y las plantillas. |
-| `.github/workflows/actualizar.yml` | Ejecuta `actualizar.py` cada 2 horas en GitHub, gratis. |
+| `js/historia.js` | Archivo histórico y fichas. **Lo genera `historia.py`.** |
+| `historia.py` | Descarga resultados desde 2010 y fichas (ESPN), y campeones y récords desde 1921 (Wikipedia). |
+| `.github/workflows/actualizar.yml` | Ejecuta `actualizar.py` cada 2 horas y `historia.py` los domingos, gratis. |
 
 ## Actualizar los datos a mano
 
@@ -21,7 +26,7 @@ Todo es gratis: los datos vienen de la API pública de ESPN, el sitio es HTML, C
 py actualizar.py
 ```
 
-Tarda unos 20 segundos y reescribe `js/datos.js`.
+Tarda unos 20 segundos y reescribe `js/datos.js`. Para el archivo histórico y las fichas: `py historia.py` (1 o 2 minutos).
 
 Cuando empiece el Clausura, abre `actualizar.py`, cambia `TORNEO = "Apertura"` por `TORNEO = "Clausura"` y, en enero, `TEMPORADA` sigue siendo `2026` (la temporada 2026-27 de ESPN).
 
@@ -45,7 +50,10 @@ Luego abre http://localhost:8000.
 
 - ESPN publica alineaciones solo de algunos partidos de la liga tica. Cuando no hay alineación o viene incompleta, el sitio lo dice.
 - ESPN no publica el esquema táctico. La cancha ubica a cada titular según su posición habitual (portero, defensa, medio, delantero) y solo se dibuja si el resultado es verosímil.
-- En unos pocos partidos faltan eventos de gol, así que la tabla de goleo puede diferir en 1 gol del dato oficial.
+- Tarjetas y cambios vienen solo en los partidos con alineación, así que esas cifras son mínimas. Los goles están casi completos.
+- De la liga local, ESPN no publica asistencias, remates ni atajadas. Sí los da para copas de Concacaf y selección, y se muestran aparte.
+- Los resultados de 2010 a 2012 están incompletos. Las tablas viejas se calculan con los partidos disponibles.
+- El palmarés y los récords son de Wikipedia en español (CC BY-SA 4.0): hay que conservar el crédito.
 - La API de ESPN es pública pero no tiene documentación oficial: si algún día cambia, habrá que ajustar `actualizar.py`.
 
 ## Sistema visual

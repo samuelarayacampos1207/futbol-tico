@@ -226,7 +226,7 @@ main.contenedor { padding-top: clamp(24px, 4vw, 48px); padding-bottom: 96px; min
   position: relative; aspect-ratio: 105 / 62; border-radius: var(--r-l); overflow: hidden;
   background: repeating-linear-gradient(90deg, #2c6b3f 0 6.25%, #2f7443 6.25% 12.5%);
 }
-.cancha > div:not(.ficha) { position: absolute; border: 2px solid rgba(243, 238, 231, .55); }
+.cancha > div { position: absolute; border: 2px solid rgba(243, 238, 231, .55); }
 .l-media { left: 50%; top: -2px; bottom: -2px; border-width: 0 0 0 2px !important; }
 .l-circulo { left: 50%; top: 50%; width: 17%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); }
 .l-area { top: 21%; height: 58%; width: 15.7%; }
@@ -331,7 +331,7 @@ main.contenedor { padding-top: clamp(24px, 4vw, 48px); padding-bottom: 96px; min
 
 /* ---------- responsive ---------- */
 @media (max-width: 1000px) {
-  .portada, .columnas { grid-template-columns: 1fr; }
+  .portada, .columnas { grid-template-columns: minmax(0, 1fr); }
   .col-lateral { position: static; }
   .cifras { grid-template-columns: repeat(2, 1fr); }
   .cifras div { margin-right: 0; padding-left: 0; border-right: 0; border-bottom: 1px solid var(--filete); }
@@ -341,8 +341,8 @@ main.contenedor { padding-top: clamp(24px, 4vw, 48px); padding-bottom: 96px; min
   .mancheta { padding-top: 12px; }
   .edicion { font-size: 13px; }
   .edicion span { font-size: 10px; }
-  .nav { gap: 14px; }
-  .nav a { font-size: 12px; letter-spacing: .04em; }
+  .nav { gap: 8px; justify-content: space-between; }
+  .nav a { font: 700 14.5px/1 var(--f-titular); letter-spacing: 0; }
   .fp-eq { white-space: normal; font-size: 14px; line-height: 1.2; }
   .cabecera { position: static; }
   .semis-fila, .dos, .previa, .goleo-portada { grid-template-columns: 1fr; }
