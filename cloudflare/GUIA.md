@@ -22,7 +22,8 @@ Son unos 10 minutos, gratis y una sola vez. Los menús pueden cambiar un poco de
 ## 3. Guardar el permiso
 
 1. En el Worker: **Settings** → **Variables and Secrets** → **Add**.
-2. Tipo **Secret**, nombre `GITHUB_TOKEN`, y como valor el permiso del paso 1. → **Deploy**.
+2. **Type:** Secret. **Name:** `GITHUB_TOKEN`. **Value:** pega el permiso del paso 1, que empieza por `github_pat_`.
+3. Pulsa el botón azul **Deploy**.
 
 ## 4. Poner el horario
 
