@@ -143,10 +143,10 @@ function vistaGoleo() {
     <p class="bajada">Fase regular y eliminatorias, sin autogoles ni penales de tanda.</p></header>
   ${navStats("")}
   ${bloques}
-  <section class="cuando"><h2 class="seccion">Cuándo caen los goles</h2>
+  ${total ? `<section class="cuando"><h2 class="seccion">Cuándo caen los goles</h2>
     <ol class="barras">${TRAMOS.map((t, i) => `<li title="Minutos ${t}: ${tr[i]} goles, ${Math.round((tr[i] / (total || 1)) * 100)}% del total"><span>${t}'</span><b style="--v:${tr[i] / max}"></b><em>${tr[i]}</em></li>`).join("")}</ol>
     ${pj ? `<p class="nota">${marcador} goles en ${pj} partidos (${num(marcador / pj, 2)} por partido): ${penales} de penal y ${plural(autog, "autogol", "autogoles")}.${marcador > total ? ` De ${marcador - total} la fuente no da el autor ni el minuto.` : ""}</p>` : ""}
-  </section>`;
+  </section>` : ""}`;
 }
 
 /* ---------- jugadores ---------- */
@@ -191,7 +191,7 @@ function vistaStatsJugadores() {
     <label>Equipo<select id="f-equipo"><option value="">Todos</option>${D.equipos.map((e) => `<option value="${e.id}" ${filtro.equipo === e.id ? "selected" : ""}>${esc(e.corto)}</option>`).join("")}</select></label>
     <label>Posición<select id="f-pos"><option value="">Todas</option>${Object.entries(POS_NOMBRE).map(([k, t]) => `<option value="${k}" ${filtro.pos === k ? "selected" : ""}>${t}</option>`).join("")}</select></label></div>
   ${tablaOrdenable("jug", cols, filas, { orden: "goles", limite: 40 })}
-  <p class="nota">* Los goles cubren todo el torneo. La fuente publicó alineaciones, cambios y tarjetas de solo ${jugados().filter(conDetalle).length} de los ${jugados().length} partidos, así que esas columnas son cifras mínimas, no totales.</p>
+  ${jugados().length ? `<p class="nota">* Los goles cubren todo el torneo. La fuente publicó alineaciones, cambios y tarjetas de solo ${jugados().filter(conDetalle).length} de los ${jugados().length} partidos, así que esas columnas son cifras mínimas, no totales.</p>` : sinPartidos()}
   ${topsConcacaf()}`;
 }
 document.addEventListener("input", (ev) => {
@@ -203,6 +203,10 @@ document.addEventListener("input", (ev) => {
 
 /* ---------- equipos ---------- */
 function vistaStatsEquipos() {
+  const cabeza = `<header class="titulo-pagina banda cesped"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>Equipos en cifras</h1>
+    <p class="bajada">Solo fase regular, para comparar a todos con los mismos partidos.</p></header>
+  ${navStats("equipos")}`;
+  if (!D.tabla.length || !jugados().some((p) => p.fase === "regular")) return cabeza + sinPartidos();
   const s = statsEquipos().map((x) => ({ ...x, nombre: x.eq.corto }));
   const dato = (t, k, u, menor) => {
     const v = Math[menor ? "min" : "max"](...s.map((x) => x[k]));
@@ -227,9 +231,7 @@ function vistaStatsEquipos() {
     { k: "amp", t: "TA/PJ*", titulo: "Amarillas por partido con detalle", f: (x) => (x.amp == null ? "–" : num(x.amp, 1)) },
   ];
   const calor = s.map((x) => `<tr><td class="eqc fija"><a href="#/equipo/${x.equipo}">${escudo(x.eq, "s")}<span>${esc(x.nombre)}</span></a></td>${x.tramos.map((n, i) => `<td title="${esc(x.nombre)}, minutos ${TRAMOS[i]}: ${plural(n, "gol", "goles")}"><span class="celda ${n / maxT > 0.65 ? "osc" : ""}" style="--v:${Math.round((n / maxT) * 85)}%">${n}</span></td>`).join("")}</tr>`).join("");
-  return `<header class="titulo-pagina banda cesped"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>Equipos en cifras</h1>
-    <p class="bajada">Solo fase regular, para comparar a todos con los mismos partidos.</p></header>
-  ${navStats("equipos")}
+  return `${cabeza}
   <dl class="marcas-eq">${dato("Mejor ataque", "gf", "goles")}${dato("Mejor defensa", "gc", "recibidos", true)}${dato("Más vallas invictas", "cero", "partidos")}${dato("Más fuerte en casa", "ptsL", "puntos")}${dato("Mejor visitante", "ptsV", "puntos")}${dato("Racha sin perder", "invicto", "partidos")}</dl>
   ${tablaOrdenable("eq", cols, () => s, { orden: "pts" })}
   <p class="nota">* Amarillas por partido, solo en los partidos con detalle publicado (entre ${Math.min(...dets)} y ${Math.max(...dets)} por equipo).${raros.length ? ` En ${raros.join(" y ")}, casa y visita no suman los puntos de la tabla: ESPN contó allí un partido con un resultado distinto al de la cancha.` : ""}</p>
@@ -275,7 +277,7 @@ function vistaJugador(m) {
     <div><dt>Tarjetas*</dt><dd>${s.amarillas}<small>${s.amarillas === 1 ? "amarilla" : "amarillas"}</small> ${s.rojas}<small>${s.rojas === 1 ? "roja" : "rojas"}</small></dd></div>
     ${tope ? `<div><dt>En el goleo</dt><dd>${tope.puesto}.º</dd></div>` : ""}
   </dl>
-  <p class="nota">* La fuente publicó el detalle de ${suyos.filter(conDetalle).length} de los ${suyos.length} partidos de ${esc(e.corto)}, así que partidos y tarjetas son cifras mínimas.${ft ? ` Foto: <a href="${esc(ft.enlace)}" rel="noopener">${esc(ft.credito)}</a>.` : ""}</p>
+  <p class="nota">${suyos.length ? `* La fuente publicó el detalle de ${suyos.filter(conDetalle).length} de los ${suyos.length} partidos de ${esc(e.corto)}, así que partidos y tarjetas son cifras mínimas.` : ""}${ft ? ` Foto: <a href="${esc(ft.enlace)}" rel="noopener">${esc(ft.credito)}</a>.` : ""}</p>
   <div class="columnas ficha-jug"><div class="col-principal">${otros}
     <h2 class="seccion">Partidos en el torneo</h2>${filas ? `<ul class="partidos-jug">${filas}</ul>` : `<p class="nota">No aparece en las alineaciones ni en las incidencias publicadas.</p>`}
   </div><aside class="col-lateral"><h2 class="seccion">Trayectoria</h2>

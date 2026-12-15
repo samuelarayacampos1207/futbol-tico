@@ -47,7 +47,7 @@ function vistaNoticias(m) {
     <p class="bajada" data-noticias="estado">Buscando las últimas noticias…</p></header>
   <nav class="filtro-clubes" aria-label="Filtrar por club">
     <a href="#/noticias" ${club ? "" : 'class="activa" aria-current="true"'}>Todas</a>
-    ${tabla().map((r) => EQ[r.equipo]).map((e) => `<a href="#/noticias/${e.id}" ${club === e ? 'class="activa" aria-current="true"' : ""} title="${esc(e.nombre)}">${escudo(e, "s")}<span>${esc(e.corto)}</span></a>`).join("")}
+    ${clubes().map((e) => `<a href="#/noticias/${e.id}" ${club === e ? 'class="activa" aria-current="true"' : ""} title="${esc(e.nombre)}">${escudo(e, "s")}<span>${esc(e.corto)}</span></a>`).join("")}
   </nav>
   <div data-noticias="lista" data-club="${club ? club.id : ""}"></div>`;
 }

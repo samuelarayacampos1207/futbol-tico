@@ -44,11 +44,13 @@ function rondas() {
 }
 function rondaActual() {
   const r = rondas();
-  return r.find((x) => x.partidos.some((p) => !fin(p))) || r[r.length - 1];
+  return r.find((x) => x.partidos.some((p) => !fin(p))) || r[r.length - 1] || null;
 }
 function ultimaRondaJugada() {
-  return rondas().filter((x) => x.partidos.some(fin)).pop();
+  return rondas().filter((x) => x.partidos.some(fin)).pop() || null;
 }
+/* Entre torneos puede no haber partidos ni tabla */
+const sinPartidos = () => `<p class="nota">Aún no hay partidos de este torneo.</p>`;
 
 /* Series de eliminación (ida y vuelta) */
 function series(fase) {
@@ -85,6 +87,8 @@ function resultado(p, eqId) {
 function tabla() {
   return D.tabla.map((r) => ({ ...r, dg: r.gf - r.gc, eq: EQ[r.equipo] }));
 }
+/* Los clubes en el orden de la tabla o, si aún no hay tabla, en el de la fuente */
+const clubes = () => (D.tabla.length ? tabla().map((r) => r.eq) : D.equipos);
 function goleadores() {
   const g = {};
   jugados().forEach((p) => p.eventos.forEach((e) => {
@@ -149,6 +153,7 @@ function filaPartido(p, opciones = {}) {
 }
 
 function tablaHTML(filas, compacta) {
+  if (!filas.length) return `<p class="nota">Aún no hay tabla de este torneo.</p>`;
   const cab = compacta
     ? `<tr><th class="n">#</th><th class="eqc">Equipo</th><th>PJ</th><th>DG</th><th class="pts">Pts</th></tr>`
     : `<tr><th class="n">#</th><th class="eqc">Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th class="m">GF</th><th class="m">GC</th><th>DG</th><th class="pts">Pts</th><th class="m forma-col">Racha</th></tr>`;
@@ -195,12 +200,13 @@ function vistaInicio() {
   const portada = `<h1 class="oculto">Fútbol Tico</h1>${huecoCarrusel()}
     ${f ? `<section class="semis gran-final"><h2 class="seccion">Gran final</h2>${bloqueSerie(f, titular)}</section>` : ""}
     ${f && semis.length ? `<section class="semis"><h2 class="seccion">Así llegaron <span>Semifinales</span></h2><div class="semis-fila">${semis.map((x) => bloqueSerie(x, "Semifinal")).join("")}</div></section>` : ""}`;
-  const proximos = actual.partidos.filter((p) => !fin(p));
+  const proximos = actual ? actual.partidos.filter((p) => !fin(p)) : [];
   return `
   ${portada}
   <div class="columnas">
     <div class="col-principal">
       ${bloqueNoticias()}
+      ${actual ? "" : `<h2 class="seccion">Partidos</h2>${sinPartidos()}`}
       ${proximos.length && !finales.length ? `<h2 class="seccion">Próximos partidos <span>${esc(actual.nombre)}</span></h2><div class="lista">${proximos.map((p) => filaPartido(p)).join("")}</div>` : ""}
       ${ultima ? `<h2 class="seccion">Últimos resultados <span>${esc(ultima.nombre)}</span><a href="#/partidos/${ultima.clave}">Ver ronda</a></h2>
       <div class="lista">${ultima.partidos.filter(fin).map((p) => filaPartido(p)).join("")}</div>` : ""}
@@ -216,7 +222,7 @@ function vistaInicio() {
     <aside class="col-lateral">
       <h2 class="seccion">Fase regular <a href="#/tabla">Tabla</a></h2>
       ${tablaHTML(tabla(), true)}
-      <p class="nota">Los primeros ${D.torneo.clasifican} clasifican a semifinales.</p>
+      ${D.tabla.length ? `<p class="nota">Los primeros ${D.torneo.clasifican} clasifican a semifinales.</p>` : ""}
     </aside>
   </div>`;
 }
@@ -224,15 +230,16 @@ function vistaInicio() {
 /* ---------- TABLA ---------- */
 function vistaTabla() {
   return `<header class="titulo-pagina banda cesped"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>Tabla de posiciones</h1>
-    <p class="bajada">Fase regular: ${D.torneo.jornadas} jornadas. Los primeros ${D.torneo.clasifican} pasan a semifinales.</p></header>
+    ${D.torneo.jornadas ? `<p class="bajada">Fase regular: ${D.torneo.jornadas} jornadas. Los primeros ${D.torneo.clasifican} pasan a semifinales.</p>` : ""}</header>
   ${tablaHTML(tabla(), false)}
-  <p class="nota">Racha: últimos cinco partidos (incluye eliminatorias). G ganó · E empató · P perdió.</p>`;
+  ${D.tabla.length ? `<p class="nota">Racha: últimos cinco partidos (incluye eliminatorias). G ganó · E empató · P perdió.</p>` : ""}`;
 }
 
 /* ---------- PARTIDOS ---------- */
 function vistaPartidos(m) {
   const todas = rondas();
   const sel = todas.find((r) => r.clave === m[1]) || rondaActual();
+  if (!sel) return `<header class="titulo-pagina banda cesped"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>Partidos</h1></header>${sinPartidos()}`;
   const nav = todas.map((r) => `<a href="#/partidos/${r.clave}" class="${r.clave === sel.clave ? "activa" : ""} ${r.partidos.every(fin) ? "" : "pendiente"}" ${r.clave === sel.clave ? 'aria-current="true"' : ""}>${corto(r.clave)}</a>`).join("");
   const i = todas.findIndex((r) => r.clave === sel.clave);
   const porDia = {};
@@ -356,13 +363,13 @@ function vistaPartido(m) {
 /* ---------- EQUIPOS ---------- */
 function vistaEquipos() {
   const t = tabla();
-  const filas = t.map((r) => `<a class="fila-equipo" href="#/equipo/${r.equipo}" style="${varsEquipo(r.eq)}">
+  const filas = (t.length ? t : clubes().map((eq) => ({ equipo: eq.id, eq, pos: "" }))).map((r) => `<a class="fila-equipo" href="#/equipo/${r.equipo}" style="${varsEquipo(r.eq)}">
     <span class="fe-pos">${r.pos}</span>${escudo(r.eq, "l")}
     <span class="fe-nombre"><strong>${esc(r.eq.nombre)}</strong><span>${esc(r.eq.estadio)}</span></span>
-    <span class="fe-dato">${r.pts}<small>pts</small></span>
+    <span class="fe-dato">${r.pts == null ? "" : `${r.pts}<small>pts</small>`}</span>
     <span class="fe-forma">${formaHTML(forma(r.equipo))}</span></a>`).join("");
   return `<header class="titulo-pagina banda cesped"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>Equipos</h1>
-    <p class="bajada">${D.equipos.length} clubes, ordenados por su posición en la fase regular.</p></header>
+    ${t.length ? `<p class="bajada">${D.equipos.length} clubes, ordenados por su posición en la fase regular.</p>` : ""}</header>
   <div class="lista-equipos">${filas}</div>`;
 }
 
@@ -395,13 +402,21 @@ function vistaEquipo(m) {
   </dl>` : ""}
   <div class="columnas">
     <div class="col-principal"><h2 class="seccion">Partidos <span>${partidos.length}</span></h2>
-      <div class="lista">${partidos.map((p) => filaPartido(p, { ronda: true })).join("")}</div></div>
+      ${partidos.length ? `<div class="lista">${partidos.map((p) => filaPartido(p, { ronda: true })).join("")}</div>` : sinPartidos()}</div>
     <aside class="col-lateral larga">${bloqueNoticias(e.id)}${historiaEquipo(e.id)}<h2 class="seccion">Plantilla</h2>${grupos}</aside>
   </div>`;
 }
 
 function noEncontrado() {
   return `<header class="titulo-pagina banda cesped"><h1>No encontramos esa página</h1><p class="bajada"><a href="#/">Volver a la portada</a></p></header>`;
+}
+
+/* Si una vista falla al dibujarse, queda registrado y se muestra un aviso en lugar de una página en blanco */
+function dibujar(vista, m) {
+  try { return vista(m); } catch (e) {
+    console.error(e);
+    return `<header class="titulo-pagina banda cesped"><h1>No se pudo mostrar esta página</h1><p class="bajada">Es un error del sitio. <a href="#/">Volver a la portada</a></p></header>`;
+  }
 }
 
 /* ---------- navegación ---------- */
@@ -428,13 +443,13 @@ function router() {
   for (const [re, vista, nombre, usaHistoria] of RUTAS) {
     const m = h.match(re);
     if (!m) continue;
-    html = vista(m);
+    html = dibujar(vista, m);
     seccion = nombre;
     if (usaHistoria && !hist()) cargarHistoria().then(() => {
       if ((location.hash || "#/") !== h) return;
-      html = vista(m);
+      html = dibujar(vista, m);
       pintar(false);
-    }).catch(() => {
+    }, () => {
       const aviso = document.getElementById("carga-hist");
       if (aviso) aviso.textContent = "No se pudo abrir el archivo histórico. Revisa tu conexión y recarga la página.";
     });
@@ -459,7 +474,7 @@ function router() {
   repintar = () => {
     const ruta = RUTAS.find(([re]) => re.test(h)), foco = document.activeElement?.getAttribute?.("href");
     if (!ruta || (location.hash || "#/") !== h) return;
-    html = ruta[1](h.match(ruta[0]));
+    html = dibujar(ruta[1], h.match(ruta[0]));
     pintar(false);
     if (foco) [...$app.querySelectorAll("a")].find((a) => a.getAttribute("href") === foco)?.focus({ preventScroll: true });
   };

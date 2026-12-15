@@ -18,6 +18,7 @@ const FRASES = {
   "Ida": "First leg", "Vuelta": "Second leg", "Así llegaron": "How they got here", "global": "aggregate", "Avanza": "Through:",
   "Ver todas": "View all", "Últimos resultados": "Latest results", "Próximos partidos": "Upcoming matches", "Ver ronda": "View round",
   "Goleo": "Top scorers", "Goleo completo": "All scorers", "goles, máximo anotador": "goals, leading scorer", "Fase regular": "Regular season",
+  "Aún no hay partidos de este torneo.": "There are no matches in this tournament yet.", "Aún no hay tabla de este torneo.": "There is no table for this tournament yet.",
   // tablas
   "Equipo": "Team", "PJ": "MP", "PJ*": "MP*", "G": "W", "E": "D", "P": "L", "GF": "GF", "GC": "GA", "DG": "GD", "Racha": "Form", "TA": "YC", "TR": "RC", "TA*": "YC*", "TR*": "RC*",
   "Tabla de posiciones": "Standings", "Ganó": "Won", "Empató": "Drew", "Perdió": "Lost", "G ganó": "W won", "E empató": "D drew", "P perdió.": "L lost.",
@@ -78,6 +79,7 @@ const FRASES = {
   "Elige dos equipos para ver cómo les ha ido entre ellos en la liga.": "Pick two teams to see how they have fared against each other in the league.", "Rival": "Opponent", "empate": "draw", "empates": "draws", "Últimos enfrentamientos": "Latest meetings",
   "Resultados de ESPN. Faltan partidos de los torneos más antiguos, sobre todo de 2010 a 2012.": "Results from ESPN. Some matches from the oldest tournaments are missing, mostly 2010 to 2012.",
   "Abriendo el archivo…": "Opening the archive…", "No se pudo abrir el archivo histórico. Revisa tu conexión y recarga la página.": "The history archive could not be opened. Check your connection and reload the page.",
+  "No se pudo mostrar esta página": "This page could not be displayed", "Es un error del sitio.": "This is a fault on the site.", "Foto:": "Photo:",
   "No encontramos esa página": "We couldn't find that page", "Volver a la portada": "Back to the home page",
   "Cambiar a modo oscuro": "Switch to dark mode", "Cambiar a modo claro": "Switch to light mode", "Idioma": "Language",
 };
