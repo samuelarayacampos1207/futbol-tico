@@ -160,10 +160,18 @@ def a_fecha(t):
     return (f if f.tzinfo else f.replace(tzinfo=UTC)).astimezone(UTC)
 
 
+FOTOS_ESPN = {}  # enlace -> imagen: ESPN la da en su canal, sin abrir la nota
+
+
 def leer(f):
     """Devuelve [(titular, enlace, fecha, texto de apoyo para clasificar)]."""
     t = bajar(f["url"])
     if f["tipo"] == "espn":
+        for a in json.loads(t)["articles"]:
+            fotos = [i["url"] for i in a.get("images", []) if str(i.get("url", "")).startswith(("https://a.espncdn.com/photo/", "https://espnmedia-cdn.akamaized.net/"))]
+            if fotos and a.get("links", {}).get("web"):
+                FOTOS_ESPN[a["links"]["web"]["href"]] = (
+                    "https://a.espncdn.com/combiner/i?img=" + urllib.parse.urlparse(fotos[0]).path + "&w=720&h=405" if "/photo/" in fotos[0] else fotos[0])
         return [(a["headline"], a["links"]["web"]["href"], a["published"], a.get("description", ""))
                 for a in json.loads(t)["articles"] if a.get("links", {}).get("web")]
     if f["tipo"] == "mapa":
@@ -292,6 +300,8 @@ def buscar_fotos(notas):
 def poner_fotos(lista):
     por_medio = {}
     for n in lista:
+        if not n.get("i") and n["u"] in FOTOS_ESPN:
+            n["i"] = FOTOS_ESPN[n["u"]]
         if "i" not in n and n.get("x", 0) < 3:
             por_medio.setdefault(n["f"], []).append(n)
     if por_medio:
