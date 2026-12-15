@@ -1,0 +1,40 @@
+# Busca noticias cada pocos minutos, gratis, y las deja en la rama "noticias-datos".
+# La página las lee de ahí, así no hay que volver a publicar todo el sitio por cada titular.
+name: Noticias
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"   # lo más seguido que permite GitHub; en horas de mucha carga se atrasa
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: noticias
+  cancel-in-progress: false
+
+jobs:
+  noticias:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Recuperar las noticias anteriores
+        run: |
+          if git fetch --depth 1 origin noticias-datos; then
+            git show FETCH_HEAD:noticias.json > anterior.json && mv anterior.json js/noticias.json
+          fi
+      - name: Buscar noticias
+        run: python noticias.py
+      - name: Publicar en la rama noticias-datos
+        run: |
+          git config user.name "actualizador"
+          git config user.email "actions@users.noreply.github.com"
+          archivo=$(git hash-object -w js/noticias.json)
+          carpeta=$(printf '100644 blob %s\tnoticias.json\n' "$archivo" | git mktree)
+          version=$(git commit-tree "$carpeta" -m "Noticias actualizadas")
+          git push --force origin "$version:refs/heads/noticias-datos"

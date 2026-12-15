@@ -21,6 +21,9 @@ Todo es gratis: los datos vienen de la API pública de ESPN y de Wikipedia en es
 | `historia.py` | Descarga resultados desde 2010 y fichas (ESPN), y campeones y récords desde 1921 (Wikipedia). |
 | `js/fotos.js` | Enlaces a las fotos. **Lo genera `fotos.py`.** |
 | `fotos.py` | Busca la foto de cada jugador en TheSportsDB, Wikimedia Commons y ESPN. Solo acepta la que coincide en nombre y fecha de nacimiento. |
+| `js/noticias.js`, `css/noticias.css` | Portal de noticias. Vuelve a consultar cada 2 minutos mientras la página está abierta. |
+| `noticias.py` | Junta los titulares de fútbol tico de 13 medios en `js/noticias.json`. Para agregar un medio, añade una línea en `FUENTES`. |
+| `.github/workflows/noticias.yml` | Ejecuta `noticias.py` cada 5 minutos (GitHub puede atrasarlo) y guarda el resultado en la rama `noticias-datos`. |
 | `.github/workflows/actualizar.yml` | Ejecuta `actualizar.py` cada 2 horas y `historia.py` los domingos, gratis. |
 
 ## Actualizar los datos a mano
@@ -67,4 +70,6 @@ Luego abre http://localhost:8000.
 - **Radios por tamaño:** 2 px marcas · 4 px filas y chips · 8 px bloques · 14 px cancha y piezas grandes.
 - **Movimiento:** subrayado del menú, resaltado de filas al pasar el mouse y transición suave entre páginas. Todo se desactiva si el sistema pide reducir el movimiento.
 
+> Las noticias muestran solo el titular, el medio y la hora, con enlace a la nota original. No se copian textos ni fotos.
+>
 > Sitio no oficial. Los escudos pertenecen a cada club y se muestran desde los servidores de ESPN solo para identificar a los equipos. Las fotos pertenecen a sus autores; el crédito de cada una está en la ficha del jugador. Si alguien pide retirar una, agrega el id del jugador a `EXCLUIR` en `fotos.py`.

@@ -214,6 +214,7 @@ function vistaInicio() {
   ${portada}
   <div class="columnas">
     <div class="col-principal">
+      ${bloqueNoticias()}
       ${proximos.length && !finales.length ? `<h2 class="seccion">Próximos partidos <span>${esc(actual.nombre)}</span></h2><div class="lista">${proximos.map((p) => filaPartido(p)).join("")}</div>` : ""}
       ${ultima ? `<h2 class="seccion">Últimos resultados <span>${esc(ultima.nombre)}</span><a href="#/partidos/${ultima.clave}">Ver ronda</a></h2>
       <div class="lista">${ultima.partidos.filter(fin).map((p) => filaPartido(p)).join("")}</div>` : ""}
@@ -407,7 +408,7 @@ function vistaEquipo(m) {
   <div class="columnas">
     <div class="col-principal"><h2 class="seccion">Partidos <span>${partidos.length}</span></h2>
       <div class="lista">${partidos.map((p) => filaPartido(p, { ronda: true })).join("")}</div></div>
-    <aside class="col-lateral larga">${historiaEquipo(e.id)}<h2 class="seccion">Plantilla</h2>${grupos}</aside>
+    <aside class="col-lateral larga">${bloqueNoticias(e.id)}${historiaEquipo(e.id)}<h2 class="seccion">Plantilla</h2>${grupos}</aside>
   </div>`;
 }
 
@@ -419,6 +420,7 @@ function noEncontrado() {
 /* El cuarto valor indica que la página usa js/historia.js: se pinta de una vez y se completa al llegar. */
 const RUTAS = [
   [/^#\/?$/, vistaInicio, "inicio"],
+  [/^#\/noticias(?:\/(\w+))?$/, vistaNoticias, "noticias"],
   [/^#\/tabla$/, vistaTabla, "tabla"],
   [/^#\/partidos(?:\/([\w]+))?$/, vistaPartidos, "partidos"],
   [/^#\/partido\/(\w+)$/, vistaPartido, "partidos"],
@@ -457,6 +459,7 @@ function router() {
       a.classList.toggle("activo", activo);
       activo ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
     });
+    pintarNoticias();
     const h1 = $app.querySelector("h1");
     document.title = (h1 && seccion !== "inicio" ? h1.textContent.trim() + " · " : "") + "Fútbol Tico";
     if (arriba) window.scrollTo(0, 0);
@@ -469,6 +472,7 @@ function router() {
 
 const [fa, ha] = D.actualizado.split(" ");
 document.getElementById("edicion").innerHTML = `${esc(D.torneo.nombre)}<br><span>Actualizado ${fechaCorta(fa)}, ${ha}</span>`;
-document.getElementById("pie-fuente").textContent = `Datos: ${D.fuente} y Wikipedia. Los escudos pertenecen a cada club; el crédito de cada foto está en la ficha del jugador.`;
+document.getElementById("pie-fuente").textContent = `Datos: ${D.fuente} y Wikipedia. Cada noticia pertenece al medio que la publica. Los escudos pertenecen a cada club; el crédito de cada foto está en la ficha del jugador.`;
 window.addEventListener("hashchange", router);
 router();
+revisarNoticias();

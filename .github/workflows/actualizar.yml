@@ -20,6 +20,9 @@ jobs:
           python-version: "3.12"
       - name: Descargar datos
         run: python actualizar.py
+      - name: Copia de respaldo de las noticias
+        continue-on-error: true
+        run: python noticias.py
       - name: Descargar historia y fichas (domingos, o al ejecutarlo a mano)
         if: github.event_name == 'workflow_dispatch' || github.event.schedule == '40 9 * * 0'
         continue-on-error: true
@@ -32,5 +35,5 @@ jobs:
         run: |
           git config user.name "actualizador"
           git config user.email "actions@users.noreply.github.com"
-          git add js/datos.js js/historia.js js/fotos.js
+          git add js/datos.js js/historia.js js/fotos.js js/noticias.json
           git diff --cached --quiet || (git commit -m "Datos actualizados" && git push)
