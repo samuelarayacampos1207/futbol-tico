@@ -23,6 +23,7 @@ Todo es gratis: los datos vienen de la API pública de ESPN y de Wikipedia en es
 | `fotos.py` | Busca la foto de cada jugador en TheSportsDB, Wikimedia Commons y ESPN. Solo acepta la que coincide en nombre y fecha de nacimiento. |
 | `js/noticias.js`, `css/noticias.css` | Portal de noticias. Vuelve a consultar cada 2 minutos mientras la página está abierta. |
 | `js/vivo.js`, `css/vivo.css` | Partidos en vivo. La página consulta a ESPN cada 20 segundos mientras hay un partido en juego. Las estadísticas solo salen si ESPN las publica. |
+| `js/agenda.js`, `css/agenda.css` | Cuenta regresiva, avisos de partidos (suspendido, aplazado, cancelado, retrasado, en duda), pie de página y menú del celular. Un partido sale como suspendido, aplazado o cancelado si lo dice ESPN o si lo informan al menos dos medios. |
 | `noticias.py` | Junta los titulares de fútbol tico de 13 medios en `js/noticias.json` y une cada partido con su resumen del canal de YouTube de FUTV. Para agregar un medio, añade una línea en `FUENTES`. |
 | `.github/workflows/noticias.yml` | Ejecuta `noticias.py` cada 5 minutos (GitHub puede atrasarlo) y guarda el resultado en la rama `noticias-datos`. |
 | `.github/workflows/actualizar.yml` | Ejecuta `actualizar.py` cada 2 horas y `historia.py` los domingos, gratis. |
@@ -72,7 +73,7 @@ Luego abre http://localhost:8000.
 - **Radios por tamaño:** 2 px marcas · 4 px filas y botones · 6 px bloques · 10 px cancha y piezas grandes.
 - **Movimiento:** subrayado del menú, resaltado de filas al pasar el mouse y transición suave entre páginas. Todo se desactiva si el sistema pide reducir el movimiento.
 
-> Las noticias muestran solo el titular, el medio y la hora, con enlace a la nota original. No se copian textos ni fotos.
+> Las noticias muestran solo el titular, el medio y la hora, con enlace a la nota original. La imagen es la vista previa que cada medio ofrece para compartir su nota (`og:image`): se carga desde su servidor, sin guardar copia. No se copian textos.
 >
 > Sitio no oficial. Los escudos pertenecen a cada club y se muestran desde los servidores de ESPN solo para identificar a los equipos. Las fotos pertenecen a sus autores; el crédito de cada una está en la ficha del jugador. Si alguien pide retirar una, agrega el id del jugador a `EXCLUIR` en `fotos.py`.
 
@@ -85,4 +86,4 @@ Luego abre http://localhost:8000.
 
 ## Carrusel de la portada
 
-Muestra cinco titulares recientes: uno por medio y sin repetir la misma historia. Cambia cada 7 segundos (`CAR.cada` en `js/noticias.js`) y se detiene con el botón de pausa, al poner el mouse encima o si el sistema pide reducir el movimiento. No lleva fotos porque pertenecen a cada medio; en su lugar van los escudos de los equipos mencionados.
+Muestra cinco titulares recientes: uno por medio y sin repetir la misma historia. Cambia cada 7 segundos (`CAR.cada` en `js/noticias.js`) y se detiene con el botón de pausa, al poner el mouse encima o si el sistema pide reducir el movimiento. Si una nota no tiene imagen, o la imagen falla, salen los escudos de los equipos mencionados.
