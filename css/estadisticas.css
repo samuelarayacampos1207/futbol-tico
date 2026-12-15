@@ -2,7 +2,7 @@
 .jl { transition: color .18s; }
 .jl:hover { color: var(--acento); }
 .subnav { display: flex; flex-wrap: wrap; gap: 4px 26px; border-bottom: 1px solid var(--filete); margin: 0 0 32px; }
-.subnav a { font: 700 20px/1 var(--f-titular); text-transform: uppercase; padding: 8px 0 10px; color: var(--tinta-2); border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color .18s; }
+.subnav a { font: 600 16px/1.15 var(--f-texto); padding: 8px 0 10px; color: var(--tinta-2); border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color .18s; }
 .subnav a:hover { color: var(--tinta); }
 .subnav a.activa { color: var(--tinta); border-color: var(--tinta); }
 
@@ -17,7 +17,7 @@
 .barras span { color: var(--tinta-2); }
 .barras b, .titulos b { height: 14px; width: calc(var(--v) * 100%); background: var(--tinta); border-radius: 0 var(--r-s) var(--r-s) 0; transition: background-color .18s; }
 .barras li:hover b { background: var(--acento); }
-.barras em { font: 700 18px/1 var(--f-titular); text-align: right; }
+.barras em { font: 600 14px/1.15 var(--f-texto); text-align: right; }
 
 /* ---------- filtros y tablas ordenables ---------- */
 .filtros { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 0 22px; }
@@ -27,7 +27,7 @@
 
 .tabla .fija { position: sticky; left: 0; background: var(--papel); z-index: 1; transition: background-color .18s var(--ease); }
 .tabla tbody tr:hover .fija { background: var(--superficie); }
-.tabla th.pts { font: 600 11px/1 var(--f-texto); }
+.tabla th.pts { font: 600 12px/1.1 var(--f-texto); }
 .tabla .sin-enlace { display: inline-flex; align-items: center; gap: 10px; }
 .tabla.orden { white-space: nowrap; }
 .tabla.orden th button { all: unset; cursor: pointer; padding: 6px 0; }
@@ -42,22 +42,23 @@
 .mas:hover { background: var(--tinta); color: var(--papel); }
 
 .tops { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin-top: 20px; }
-.tops h3 { font: 700 20px/1 var(--f-titular); text-transform: uppercase; padding-bottom: 8px; border-bottom: 1px solid var(--tinta); }
+.tops h3 { font: 600 16px/1.15 var(--f-texto); padding-bottom: 8px; border-bottom: 1px solid var(--tinta); }
 .tops .nom small { display: block; }
 
 /* ---------- equipos en cifras ---------- */
 .marcas-eq { display: grid; grid-template-columns: 1.5fr 1.5fr 1fr 1fr 1fr 1fr; gap: 24px; margin: 0 0 40px; }
 .marcas-eq div { display: grid; grid-template-rows: auto 84px auto; }
 .marcas-eq dt { font-size: 13px; color: var(--tinta-2); }
-.marcas-eq dd { margin: 0; align-self: end; font: 800 46px/.85 var(--f-titular); }
+.marcas-eq dd { margin: 0; align-self: end; font: 500 34px/1.06 var(--f-titular); }
 .marcas-eq div:nth-child(-n+2) dd:not(.quienes) { font-size: 92px; }
 .marcas-eq dd small { font: 400 15px/1 var(--f-texto); color: var(--tinta-3); margin-left: 5px; }
 .marcas-eq .quienes { font: 600 15px/1.25 var(--f-texto); margin-top: 8px; align-self: start; }
 
 .tabla.calor td { padding: 1px; border-bottom: 0; }
 .tabla.calor td.eqc { padding-right: 14px; }
-.celda { display: grid; place-items: center; height: 38px; min-width: 52px; border-radius: var(--r-xs); background: color-mix(in srgb, var(--tinta) var(--v), var(--superficie)); font: 700 18px/1 var(--f-titular); }
+.celda { display: grid; place-items: center; height: 38px; min-width: 52px; border-radius: var(--r-xs); background: color-mix(in srgb, var(--tinta) var(--v), var(--superficie)); font: 600 14px/1.15 var(--f-texto); }
 .celda.osc { color: var(--papel); }
+[data-tema="oscuro"] .celda { background: color-mix(in srgb, var(--acento) calc(var(--v) * .5), var(--superficie)); color: var(--tinta); }
 
 /* ---------- ficha de jugador ---------- */
 .ficha-jug { margin-top: 36px; }
@@ -74,13 +75,13 @@
 .titulos li { display: grid; grid-template-columns: 150px minmax(0, 1fr) 44px 190px; gap: 16px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--filete); }
 .tt-club a, .tt-club .sin-enlace { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; }
 .titulos b { height: 18px; }
-.tt-n { font: 800 32px/1 var(--f-titular); text-align: right; }
+.tt-n { font: 500 24px/1.06 var(--f-titular); text-align: right; }
 .titulos small { color: var(--tinta-3); font-size: 13px; }
 .t-torneo { white-space: nowrap; }
 .t-torneo.fija { font-weight: 600; }
 .nota a { text-decoration: underline; }
 .lista-h li { display: grid; grid-template-columns: 110px minmax(0, 1fr) 54px minmax(0, 1fr) 210px; gap: 10px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--filete); }
-.lista-h b { font: 700 22px/1 var(--f-titular); text-align: center; }
+.lista-h b { font: 600 18px/1.15 var(--f-texto); text-align: center; }
 .lista-h .h-l, .lista-h small { text-align: right; }
 .lista-h .gana { font-weight: 700; }
 .lista-h .h-f, .lista-h small { font-size: 13px; color: var(--tinta-3); }
@@ -91,7 +92,7 @@
 .duelo-n div { display: grid; justify-items: start; gap: 10px; }
 .duelo-n div:last-child { justify-items: end; }
 .duelo-n .emp { justify-items: center; }
-.duelo-n strong { font: 800 clamp(64px, 10vw, 120px)/.8 var(--f-titular); }
+.duelo-n strong { font: 500 clamp(47px, 7.4vw, 89px)/1.06 var(--f-titular); }
 .duelo-n .emp strong { color: var(--tinta-3); font-size: clamp(44px, 6vw, 72px); }
 .duelo-barra { display: flex; gap: 2px; height: 16px; margin-top: 18px; }
 .duelo-barra .a { background: var(--tinta); }

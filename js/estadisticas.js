@@ -14,11 +14,11 @@ function cargarHistoria() {
 }
 
 const PAISES = { Mexico: "México", Panama: "Panamá", USA: "Estados Unidos", Spain: "España", Brazil: "Brasil", Peru: "Perú", Haiti: "Haití", "Dominican Republic": "República Dominicana", Belize: "Belice", Canada: "Canadá", France: "Francia", Italy: "Italia", Japan: "Japón" };
-const pais = (p) => PAISES[p] || p;
+const pais = (p) => (IDIOMA === "en" ? (p === "USA" ? "United States" : p) : PAISES[p] || p);
 const POS_UNO = { POR: "Portero", DEF: "Defensa", MED: "Mediocampista", DEL: "Delantero" };
 const TORNEO_ES = [["Central American Cup", "Copa Centroamericana"], ["Concacaf Champions Cup", "Copa de Campeones de Concacaf"], ["Concacaf Nations League", "Liga de Naciones de Concacaf"], ["International Friendly", "Amistosos de selección"], ["U17 World Cup", "Mundial Sub-17"], ["FIFA World Cup", "Mundial"]];
-const torneoES = (t) => { for (const [a, b] of TORNEO_ES) if (t.endsWith(a)) return `${b} ${t.slice(0, -a.length).trim()}`; return t; };
-const num = (n, d = 1) => n.toLocaleString("es-CR", { minimumFractionDigits: d, maximumFractionDigits: d });
+const torneoES = (t) => { if (IDIOMA === "en") return t; for (const [a, b] of TORNEO_ES) if (t.endsWith(a)) return `${b} ${t.slice(0, -a.length).trim()}`; return t; };
+const num = (n, d = 1) => n.toLocaleString(region(), { minimumFractionDigits: d, maximumFractionDigits: d });
 const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
 const enlaceJ = (id, texto) => (JUG[id] ? `<a class="jl" href="#/jugador/${id}">${esc(texto ?? nombreJ(id))}</a>` : esc(texto ?? nombreJ(id)));
 const conDetalle = (p) => !!p.alineaciones;
@@ -226,7 +226,7 @@ function vistaStatsEquipos() {
     { k: "penales", t: "Penal", titulo: "Goles de penal" },
     { k: "amp", t: "TA/PJ*", titulo: "Amarillas por partido con detalle", f: (x) => (x.amp == null ? "–" : num(x.amp, 1)) },
   ];
-  const calor = s.map((x) => `<tr><td class="eqc fija"><a href="#/equipo/${x.equipo}">${escudo(x.eq, "s")}<span>${esc(x.nombre)}</span></a></td>${x.tramos.map((n, i) => `<td title="${esc(x.nombre)}, minutos ${TRAMOS[i]}: ${plural(n, "gol", "goles")}"><span class="celda ${n / maxT > 0.55 ? "osc" : ""}" style="--v:${Math.round((n / maxT) * 85)}%">${n}</span></td>`).join("")}</tr>`).join("");
+  const calor = s.map((x) => `<tr><td class="eqc fija"><a href="#/equipo/${x.equipo}">${escudo(x.eq, "s")}<span>${esc(x.nombre)}</span></a></td>${x.tramos.map((n, i) => `<td title="${esc(x.nombre)}, minutos ${TRAMOS[i]}: ${plural(n, "gol", "goles")}"><span class="celda ${n / maxT > 0.65 ? "osc" : ""}" style="--v:${Math.round((n / maxT) * 85)}%">${n}</span></td>`).join("")}</tr>`).join("");
   return `<header class="titulo-pagina banda cesped"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>Equipos en cifras</h1>
     <p class="bajada">Solo fase regular, para comparar a todos con los mismos partidos.</p></header>
   ${navStats("equipos")}
@@ -235,7 +235,7 @@ function vistaStatsEquipos() {
   <p class="nota">* Amarillas por partido, solo en los partidos con detalle publicado (entre ${Math.min(...dets)} y ${Math.max(...dets)} por equipo).${raros.length ? ` En ${raros.join(" y ")}, casa y visita no suman los puntos de la tabla: ESPN contó allí un partido con un resultado distinto al de la cancha.` : ""}</p>
   <h2 class="seccion">En qué momento marca cada uno</h2>
   <div class="desliza"><table class="tabla calor"><thead><tr><th class="eqc fija">Equipo</th>${TRAMOS.map((t) => `<th>${t}'</th>`).join("")}</tr></thead><tbody>${calor}</tbody></table></div>
-  <p class="nota">Goles a favor por tramo de 15 minutos. Más oscuro, más goles.</p>`;
+  <p class="nota">Goles a favor por tramo de 15 minutos. Color más intenso, más goles.</p>`;
 }
 
 /* ---------- ficha de jugador ---------- */

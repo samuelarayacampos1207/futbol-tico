@@ -35,7 +35,7 @@ const enlaceNota = (n) => `href="${esc(n.u)}" target="_blank" rel="noopener"`;
 const tiempoNota = (n, texto) => `<time datetime="${esc(n.d)}">${texto}</time>`;
 
 function filaNota(n, relativa) {
-  return `<li><a ${enlaceNota(n)}>${tiempoNota(n, relativa ? hace(n.d) : horaCR(n.d))}<span class="nota-t"><strong>${esc(n.t)}</strong><small>${esc(medioDe(n))}</small></span>${escudosDe(n)}</a></li>`;
+  return `<li><a ${enlaceNota(n)}>${tiempoNota(n, relativa ? hace(n.d) : horaCR(n.d))}<span class="nota-t"><strong lang="es">${esc(n.t)}</strong><small>${esc(medioDe(n))}</small></span>${escudosDe(n)}</a></li>`;
 }
 
 /* ---------- vista ---------- */
@@ -70,7 +70,7 @@ function listaNoticias(club) {
   });
   return `
   <a class="nota-principal" ${enlaceNota(primera)}>
-    <h2>${esc(primera.t)}</h2>
+    <h2 lang="es">${esc(primera.t)}</h2>
     <p>${escudosDe(primera)}<span>${esc(medioDe(primera))}</span>${tiempoNota(primera, hace(primera.d))}</p></a>
   ${selector}
   ${dias.map((g) => `<section class="nota-dia"><h2>${esc(nombreDia(g.d))}</h2><ol class="notas">${g.ns.map((n) => filaNota(n)).join("")}</ol></section>`).join("")}

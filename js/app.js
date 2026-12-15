@@ -10,7 +10,7 @@ const ORDEN_POS = { POR: 0, DEF: 1, MED: 2, DEL: 3 };
 
 /* ---------- utilidades ---------- */
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const fecha = (f, opts) => new Date(f + "T12:00:00").toLocaleDateString("es-CR", opts);
+const fecha = (f, opts) => new Date(f + "T12:00:00").toLocaleDateString(region(), opts);
 const fechaCorta = (f) => fecha(f, { weekday: "short", day: "numeric", month: "short" }).replace(".", "");
 const fechaLarga = (f) => fecha(f, { weekday: "long", day: "numeric", month: "long" });
 const apellido = (j) => { const p = (j?.nombre || "?").split(" "); return p.length > 1 ? p.slice(1).join(" ") : p[0]; };
@@ -111,7 +111,7 @@ function escudo(e, tam = "") {
 /* Camiseta con los colores del club, para quien no tiene foto */
 function camiseta(j) {
   const e = EQ[j?.equipo] || { color: "#5d6b60", color2: "#e4eada" };
-  return `<span class="cara camisa" aria-hidden="true"><svg viewBox="0 0 100 96"><path d="M31 6 8 18 0 42l17 7 4-8v51h58V41l4 8 17-7-8-24L69 6c-4 8-11 11-19 11S35 14 31 6z" fill="${e.color}"/><path d="M8 18 0 42l17 7 4-8V11zM92 18l8 24-17 7-4-8V11z" fill="${e.color2}" stroke="${e.color}" stroke-width="1.5"/><text x="50" y="68" text-anchor="middle" font-family="Saira Extra Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="42" fill="${textoSobre(e.color)}">${esc(j?.dorsal ?? "")}</text></svg></span>`;
+  return `<span class="cara camisa" aria-hidden="true"><svg viewBox="0 0 100 96"><path d="M31 6 8 18 0 42l17 7 4-8v51h58V41l4 8 17-7-8-24L69 6c-4 8-11 11-19 11S35 14 31 6z" fill="${e.color}"/><path d="M8 18 0 42l17 7 4-8V11zM92 18l8 24-17 7-4-8V11z" fill="${e.color2}" stroke="${e.color}" stroke-width="1.5"/><text x="50" y="64" text-anchor="middle" font-family="Instrument Sans, Segoe UI, sans-serif" font-weight="700" font-size="32" fill="${textoSobre(e.color)}">${esc(j?.dorsal ?? "")}</text></svg></span>`;
 }
 const foto = (id) => FOTOS.fotos[id];
 function cara(id, tam = "") {
@@ -462,10 +462,12 @@ function router() {
       a.classList.toggle("activo", activo);
       activo ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
     });
+    const menu = document.querySelector(".nav"), activo = menu.querySelector(".activo");
+    if (activo) menu.scrollLeft = activo.offsetLeft - menu.offsetLeft - 60;
     pintarNoticias();
     pintarVivo();
     const h1 = $app.querySelector("h1");
-    document.title = (h1 && seccion !== "inicio" ? h1.textContent.trim() + " · " : "") + "Fútbol Tico";
+    document.title = (h1 && seccion !== "inicio" ? T(h1.textContent.trim()) + " · " : "") + "Fútbol Tico";
     if (arriba) window.scrollTo(0, 0);
   };
   /* Vuelve a dibujar la misma página con datos nuevos, sin moverla ni perder el foco */
@@ -482,9 +484,12 @@ function router() {
   [t.ready, t.finished, t.updateCallbackDone].forEach((pr) => pr.catch(() => {}));
 }
 
-const [fa, ha] = D.actualizado.split(" ");
-document.getElementById("edicion").innerHTML = `${esc(D.torneo.nombre)}<br><span>Actualizado ${fechaCorta(fa)}, ${ha}</span>`;
-document.getElementById("pie-fuente").textContent = `Datos: ${D.fuente} y Wikipedia. Cada noticia pertenece al medio que la publica. Los escudos pertenecen a cada club; el crédito de cada foto está en la ficha del jugador.`;
+function pintarEdicion() {
+  const [f, h] = D.actualizado.split(" ");
+  document.getElementById("edicion").innerHTML = `${esc(D.torneo.nombre)}<br><span>Actualizado ${fechaCorta(f)}, ${h}</span>`;
+}
+pintarEdicion();
+document.getElementById("pie-fuente").textContent = `Datos: ${D.fuente} y Wikipedia, actualizados el ${D.actualizado.split(" ")[0].split("-").reverse().join("/")}. Cada noticia pertenece al medio que la publica. Los escudos pertenecen a cada club; el crédito de cada foto está en la ficha del jugador.`;
 window.addEventListener("hashchange", router);
 router();
 revisarNoticias();

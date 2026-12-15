@@ -5,11 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fútbol Tico</title>
   <meta name="description" content="Noticias, tabla de posiciones, partidos, alineaciones, estadísticas de jugadores y equipos, e historia de la Primera División de Costa Rica.">
-  <meta name="theme-color" content="#155a35">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23155a35'/><text x='16' y='23' font-family='Arial Narrow,sans-serif' font-weight='800' font-size='17' text-anchor='middle' fill='%23f3eee7'>FT</text></svg>">
+  <meta name="theme-color" content="#f8f9f4">
+  <script>
+    /* Antes de pintar, para que la página no parpadee en claro */
+    try { document.documentElement.dataset.tema = localStorage.getItem("tema") || (matchMedia("(prefers-color-scheme: dark)").matches ? "oscuro" : "claro"); } catch { document.documentElement.dataset.tema = "claro"; }
+  </script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2314402a'/><text x='16' y='23' font-family='Didot,Georgia,serif' font-weight='600' font-size='15' text-anchor='middle' fill='%23f3eee7'>FT</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@600;700;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,24,500;0,24,600;1,24,500&family=Instrument+Sans:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="css/estilos.css">
   <link rel="stylesheet" href="css/estadisticas.css">
   <link rel="stylesheet" href="css/cancha.css">
@@ -21,7 +25,17 @@
     <div class="contenedor">
       <div class="mancheta">
         <a href="#/" class="marca" aria-label="Fútbol Tico, portada">Fútbol<span>Tico</span></a>
-        <p class="edicion" id="edicion"></p>
+        <div class="mandos">
+          <p class="edicion" id="edicion"></p>
+          <div class="idiomas" role="group" aria-label="Idioma">
+            <button type="button" data-idioma="es" lang="es" title="Español" aria-pressed="true">ES</button>
+            <button type="button" data-idioma="en" lang="en" title="English" aria-pressed="false">EN</button>
+          </div>
+          <button type="button" class="tema" id="tema" aria-label="Cambiar a modo oscuro">
+            <svg class="luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/></svg>
+            <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M18.700 5.300l-1.400 1.400M6.700 17.300l-1.400 1.400"/></svg>
+          </button>
+        </div>
       </div>
       <nav class="nav" aria-label="Secciones">
         <a href="#/" data-seccion="inicio">Portada</a>
@@ -44,6 +58,7 @@
     </div>
   </footer>
 
+  <script src="js/idioma.js"></script>
   <script src="js/datos.js"></script>
   <script src="js/fotos.js"></script>
   <script src="js/estadisticas.js"></script>

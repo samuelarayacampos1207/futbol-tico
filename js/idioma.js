@@ -1,0 +1,213 @@
+/* Idioma (español o inglés) y modo claro u oscuro.
+   El sitio se escribe en español. En inglés, cada texto que aparece en la página se busca aquí:
+   primero en FRASES (texto exacto) y después en REGLAS (textos con números o nombres).
+   Lo que no está en ninguna lista se queda en español: nombres propios y titulares de prensa.
+   Si cambias un texto del sitio, cambia también su clave en este archivo. */
+const guardado = { leer: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, poner: (k, v) => { try { localStorage.setItem(k, v); } catch { /* sin almacenamiento */ } } };
+let IDIOMA = guardado.leer("idioma") === "en" ? "en" : "es";
+const region = () => (IDIOMA === "en" ? "en-US" : "es-CR");
+
+const FRASES = {
+  // navegación y pie
+  "Portada": "Home", "Noticias": "News", "Tabla": "Table", "Partidos": "Matches", "Estadísticas": "Stats", "Equipos": "Teams", "Historia": "History",
+  "Secciones": "Sections", "Vistas": "Views", "Rondas": "Rounds", "Fútbol Tico, portada": "Fútbol Tico, home",
+  ": sitio no oficial de aficionados.": ": an unofficial fan site.",
+  "Primera División de Costa Rica": "Costa Rica Primera División", "Fútbol de Costa Rica": "Costa Rican football",
+  // portada
+  "Gran final": "Grand final", "Final": "Final", "Semifinal": "Semi-final", "Semifinales": "Semi-finals", "Semis": "Semis", "Cuartos": "Quarters", "Cuartos de final": "Quarter-finals",
+  "Ida": "First leg", "Vuelta": "Second leg", "Así llegaron": "How they got here", "global": "aggregate", "Avanza": "Through:",
+  "Ver todas": "View all", "Últimos resultados": "Latest results", "Próximos partidos": "Upcoming matches", "Ver ronda": "View round",
+  "Goleo": "Top scorers", "Goleo completo": "All scorers", "goles, máximo anotador": "goals, leading scorer", "Fase regular": "Regular season",
+  // tablas
+  "Equipo": "Team", "PJ": "MP", "PJ*": "MP*", "G": "W", "E": "D", "P": "L", "GF": "GF", "GC": "GA", "DG": "GD", "Racha": "Form", "TA": "YC", "TR": "RC", "TA*": "YC*", "TR*": "RC*",
+  "Tabla de posiciones": "Standings", "Ganó": "Won", "Empató": "Drew", "Perdió": "Lost", "G ganó": "W won", "E empató": "D drew", "P perdió.": "L lost.",
+  "Racha: últimos cinco partidos (incluye eliminatorias). G ganó · E empató · P perdió.": "Form: last five matches (playoffs included). W won · D drew · L lost.",
+  "Puntos": "Points", "Goles a favor": "Goals for", "Goles en contra": "Goals against", "Ganados": "Won", "Empatados": "Drawn", "Perdidos": "Lost", "Partidos jugados": "Matches played",
+  "G · E · P": "W · D · L", "a favor": "for", "en contra": "against", "pts": "pts", "Susp.": "Susp.",
+  // partido
+  "Por jugar": "Upcoming", "Suspendido": "Suspended", "Previa": "Preview", "Las alineaciones se publican cerca de la hora del partido.": "Line-ups are published close to kick-off.",
+  "Alineaciones": "Line-ups", "Alineaciones en la cancha": "Line-ups on the pitch", "Minuto a minuto": "Timeline", "Titulares": "Starting XI", "Banca": "Bench",
+  "Ubicación aproximada según la posición habitual de cada jugador; la fuente no publica el esquema táctico.": "Approximate layout based on each player's usual position; the source does not publish formations.",
+  "La fuente no publicó la alineación de este partido.": "The source did not publish line-ups for this match.",
+  "No se dibuja la cancha porque la fuente no indica en qué puesto jugó cada titular.": "The pitch is not drawn because the source does not say where each starter played.",
+  "La fuente publicó la alineación incompleta, por eso no se dibuja la cancha.": "The source published an incomplete line-up, so the pitch is not drawn.",
+  "Sin alineación publicada": "No line-up published", "Sin alineación publicada.": "No line-up published.", "Sin incidencias registradas.": "No events recorded.",
+  "Gol": "Goal", "Autogol": "Own goal", "Autogol de": "Own goal by", "Amarilla": "Yellow card", "Roja": "Red card", "Salió": "Subbed off", "Entró": "Subbed on", "(penal)": "(penalty)", "expulsado": "sent off",
+  "Ver el resumen en video": "Watch the highlights", "Ver los penales": "Watch the shoot-out", "Buscar el resumen en el canal de FUTV": "Search for highlights on the FUTV channel",
+  "El resumen en video aparecerá aquí cuando FUTV lo publique.": "Highlights will appear here once FUTV posts them.",
+  // en vivo
+  "En vivo": "Live", "En juego": "In play", "Descanso": "Half-time", "Penales": "Penalties", "Fin de los 90": "End of 90 minutes", "Fin del tiempo extra": "End of extra time",
+  "Ver el partido minuto a minuto": "Follow the match timeline", "Marcador corregido": "Score corrected", "Dato": "Stat",
+  "Sin conexión con la fuente. Se vuelve a intentar sola.": "Lost contact with the source. Retrying automatically.", "Se actualiza sola cada 20 segundos.": "Updates automatically every 20 seconds.",
+  "Posesión": "Possession", "Tiros": "Shots", "Tiros al arco": "Shots on target", "Tiros de esquina": "Corners", "Faltas": "Fouls", "Fueras de juego": "Offsides", "Atajadas": "Saves",
+  // noticias
+  "Buscando las últimas noticias…": "Looking for the latest news…", "Todas": "All", "Todos": "All", "Medio": "Outlet", "Hoy": "Today", "Ayer": "Yesterday", "Ver más noticias": "Show more news", "Filtrar por club": "Filter by club",
+  "No hay noticias de este club en las últimas dos semanas.": "No news about this club in the last two weeks.", "hace un momento": "just now",
+  "No se pudieron cargar las noticias. Revisa tu conexión; la página lo volverá a intentar.": "The news could not be loaded. Check your connection; the page will try again.",
+  // estadísticas
+  "Los cinco goleadores": "The top five scorers", "Fase regular y eliminatorias, sin autogoles ni penales de tanda.": "Regular season and playoffs, excluding own goals and shoot-out penalties.",
+  "Jugadores": "Players", "Jugador": "Player", "goles": "goals", "Goles": "Goals", "Ver a todos los jugadores": "View all players", "gol de jugada": "open-play goal", "gol de penal": "penalty goal",
+  "Todavía no hay goles en el torneo.": "No goals in the tournament yet.", "Cuándo caen los goles": "When goals are scored",
+  "Toca el título de una columna para ordenar, o un nombre para abrir su ficha.": "Tap a column heading to sort, or a name to open the player's page.",
+  "Buscar": "Search", "Nombre del jugador": "Player name", "Posición": "Position", "Porteros": "Goalkeepers", "Defensas": "Defenders", "Mediocampistas": "Midfielders", "Delanteros": "Forwards",
+  "Portero": "Goalkeeper", "Defensa": "Defender", "Mediocampista": "Midfielder", "Delantero": "Forward",
+  "Penal": "Pen.", "Titular*": "Started*", "Titular": "Started", "Cambio*": "Sub*", "Edad": "Age", "Goles de penal": "Penalty goals", "Partidos con dos goles o más": "Matches with two or more goals",
+  "Partidos en los que consta que jugó": "Matches he is recorded as playing in", "Partidos como titular": "Matches started", "Veces que entró de cambio": "Times he came on as a substitute", "Tarjetas amarillas": "Yellow cards", "Tarjetas rojas": "Red cards",
+  "Ningún jugador coincide con la búsqueda.": "No players match your search.", "En copas de Concacaf": "In Concacaf cups",
+  "Copa Centroamericana y Copa de Campeones sumadas. En la liga local la fuente no publica asistencias, remates ni atajadas.": "Central American Cup and Champions Cup combined. For the domestic league, the source does not publish assists, shots or saves.",
+  "Asistencias": "Assists", "Remates": "Shots", "Equipos en cifras": "Teams in numbers", "Solo fase regular, para comparar a todos con los mismos partidos.": "Regular season only, so every team is compared over the same matches.",
+  "Mejor ataque": "Best attack", "Mejor defensa": "Best defence", "recibidos": "conceded", "Más vallas invictas": "Most clean sheets", "partidos": "matches", "Más fuerte en casa": "Strongest at home", "puntos": "points", "Mejor visitante": "Best away side", "Racha sin perder": "Unbeaten run",
+  "GF/PJ": "GF/MP", "GC/PJ": "GA/MP", "Valla 0": "Clean sh.", "Sin gol": "No goal", "Casa": "Home", "Visita": "Away", "Invicto": "Unbeaten", "Autores": "Scorers", "TA/PJ*": "YC/MP*",
+  "Goles a favor por partido": "Goals for per match", "Goles en contra por partido": "Goals against per match", "Partidos sin recibir gol": "Matches without conceding", "Partidos sin marcar": "Matches without scoring", "Puntos en casa": "Home points", "Puntos de visita": "Away points",
+  "Racha más larga sin perder": "Longest unbeaten run", "Jugadores distintos que marcaron": "Different players who scored", "Amarillas por partido con detalle": "Yellow cards per match with detail",
+  "En qué momento marca cada uno": "When each team scores", "Goles a favor por tramo de 15 minutos. Color más intenso, más goles.": "Goals for in 15-minute spells. Stronger colour, more goals.",
+  // jugador y equipo
+  "Partidos*": "Matches*", "Tarjetas*": "Cards*", "amarilla": "yellow", "amarillas": "yellow", "roja": "red", "rojas": "red", "En el goleo": "Scoring rank", "Partidos en el torneo": "Matches this tournament", "Trayectoria": "Career",
+  "Según ESPN; puede faltar algún equipo.": "According to ESPN; some teams may be missing.", "La fuente no tiene su trayectoria.": "The source has no career data for this player.", "Cargando…": "Loading…",
+  "No aparece en las alineaciones ni en las incidencias publicadas.": "Does not appear in the published line-ups or match events.", "Copas, selección y otras ligas": "Cups, national team and other leagues",
+  "Asist.": "Ast.", "Al arco": "On target", "Recibidas": "Fouled", "Goles rec.": "Conceded", "Máximo goleador": "Leading scorer", "Plantilla": "Squad",
+  // historia
+  "Desde 1921": "Since 1921", "Desde 2010": "Since 2010", "desde 2010": "since 2010", "Los campeones": "The champions", "Campeones": "Champions", "Récords": "Records", "Torneos desde 2010": "Tournaments since 2010", "Cara a cara": "Head to head",
+  "Campeonato por campeonato": "Season by season", "Campeón": "Champion", "Subcampeón": "Runner-up", "Goleador": "Top scorer", "Torneo": "Tournament", "Torneos": "Tournaments", "Todos los clubes": "All clubs",
+  "Marcadores de la gran final (ida, vuelta), cuando la fuente los indica. Fuente:": "Grand final scores (first leg, second leg) where the source gives them. Source:", "Wikipedia en español": "Spanish Wikipedia", ", licencia": ", licensed under",
+  "Toda la historia": "All time", "Más goles": "Most goals", "Más partidos": "Most matches", "Más veces goleador": "Most times top scorer", "Más campeonatos": "Most championships", "Tabla de todos los tiempos": "All-time table",
+  "Títulos": "Titles", "Desde": "Since", "Torneos jugados": "Tournaments played", "Primera participación": "First season", "Puntos calculados a 3 por victoria en todas las épocas. Fuente:": "Points calculated at 3 per win for every era. Source:",
+  "Mayores goleadas": "Biggest wins", "Entre los partidos disponibles en ESPN.": "Among the matches available on ESPN.", "Eliminatorias": "Playoffs", "Sin partidos de eliminatoria registrados.": "No playoff matches recorded.", "Torneo en curso.": "Tournament in progress.",
+  "final": "final", "semifinal": "semi-final", "cuartos": "quarter-final", "cuadrangular": "four-team group",
+  "Elige dos equipos para ver cómo les ha ido entre ellos en la liga.": "Pick two teams to see how they have fared against each other in the league.", "Rival": "Opponent", "empate": "draw", "empates": "draws", "Últimos enfrentamientos": "Latest meetings",
+  "Resultados de ESPN. Faltan partidos de los torneos más antiguos, sobre todo de 2010 a 2012.": "Results from ESPN. Some matches from the oldest tournaments are missing, mostly 2010 to 2012.",
+  "Abriendo el archivo…": "Opening the archive…", "No se pudo abrir el archivo histórico. Revisa tu conexión y recarga la página.": "The history archive could not be opened. Check your connection and reload the page.",
+  "No encontramos esa página": "We couldn't find that page", "Volver a la portada": "Back to the home page",
+  "Cambiar a modo oscuro": "Switch to dark mode", "Cambiar a modo claro": "Switch to light mode", "Idioma": "Language",
+};
+
+const num1 = (n, uno, varios) => `${n} ${+n === 1 ? uno : varios}`;
+const ordinal = (n) => n + (n % 100 > 10 && n % 100 < 14 ? "th" : { 1: "st", 2: "nd", 3: "rd" }[n % 10] || "th");
+const REGLAS = [
+  [/^(\d+)\.º$/, (_, n) => ordinal(+n)],
+  [/^(\d+)\.º en la fase regular$/, (_, n) => `${ordinal(+n)} in the regular season`],
+  [/^Torneo de (.+)$/, "$1 tournament"],
+  [/^Actualizado (.+)$/, "Updated $1"],
+  [/^Datos: (.+) y Wikipedia, actualizados el (\d+)\/(\d+)\/(\d+)\. Cada noticia.*$/, "Data: $1 and Wikipedia, updated $4-$3-$2. Each news story belongs to the outlet that publishes it. Crests belong to their clubs; photo credits are on each player's page."],
+  [/^(.+) y (.+) se juegan el título$/, "$1 and $2 play for the title"],
+  [/^(.+), campeón del (.+)$/, "$1, $2 champions"],
+  [/^Ida: (.+)$/, "First leg: $1"], [/^Vuelta: (.+)$/, "Second leg: $1"],
+  [/^\((\d+-\d+) en penales\)$/, "($1 on penalties)"], [/^(\d+-\d+) en penales$/, "$1 on penalties"], [/^(\d+-\d+) pen\.$/, "$1 pens"],
+  [/^Los primeros (\d+) clasifican a semifinales\.$/, "The top $1 qualify for the semi-finals."],
+  [/^Fase regular: (\d+) jornadas\. Los primeros (\d+) pasan a semifinales\.$/, "Regular season: $1 rounds. The top $2 reach the semi-finals."],
+  [/^Jornada (\d+)$/, "Round $1"],
+  [/^← (.+)$/, (_, x) => "← " + T(x)], [/^(.+) →$/, (_, x) => T(x) + " →"],
+  [/^Alineación incompleta en la fuente \((\d+) titulares\)\.$/, "Incomplete line-up in the source ($1 starters)."],
+  // noticias
+  [/^hace (\d+) (min|h)$/, "$1 $2 ago"], [/^hace (\d+) días?$/, (_, n) => num1(n, "day", "days") + " ago"],
+  [/^Titulares de (\d+) medios\. Última revisión (.+)\.$/, (_, n, h) => `Headlines from ${n} outlets, in Spanish. Last checked ${T(h)}.`],
+  [/^Noticias de (.+)$/, "$1 news"], [/^(\d+) noticias? nuevas?$/, (_, n) => num1(n, "new story", "new stories")],
+  // en vivo
+  [/^(\d+) partidos en juego$/, "$1 matches in play"], [/^En vivo: (.+)$/, "Live: $1"], [/^¡Gol de (.+)!$/, "$1 goal!"], [/^Autogol de (.+)$/, "Own goal by $1"],
+  // estadísticas
+  [/^goles, (\d+) de penal$/, "goals, $1 from penalties"], [/^(\d+) de penal$/, "$1 from penalties"], [/^(\d+) de titular$/, "$1 started"], [/^(\d+) goles?$/, (_, n) => num1(n, "goal", "goals")],
+  [/^(\d+) jugador(?:es)? más tienen? los mismos goles que el quinto\.$/, (_, n) => `${num1(n, "more player has", "more players have")} as many goals as fifth place.`],
+  [/^Minutos (.+): (\d+) goles, (\d+)% del total$/, (_, t, n, p) => `Minutes ${t}: ${num1(n, "goal", "goals")}, ${p}% of the total`],
+  [/^(.+), minutos (.+): (\d+) goles?$/, (_, e, t, n) => `${e}, minutes ${t}: ${num1(n, "goal", "goals")}`],
+  [/^(\d+) goles en (\d+) partidos \((.+) por partido\): (\d+) de penal y (\d+) autogol(?:es)?\.(?: De (\d+) la fuente no da el autor ni el minuto\.)?$/, (_, g, p, m, pe, a, s) => `${g} goals in ${p} matches (${m} per match): ${pe} from penalties and ${num1(a, "own goal", "own goals")}.${s ? ` For ${s} of them the source gives no scorer or minute.` : ""}`],
+  [/^Ver los (\d+)$/, "View all $1"],
+  [/^\* Los goles cubren todo el torneo\. .*solo (\d+) de los (\d+) partidos.*$/, "* Goals cover the whole tournament. The source published line-ups, substitutions and cards for only $1 of the $2 matches, so those columns are minimums, not totals."],
+  [/^\* Amarillas por partido, .*\(entre (\d+) y (\d+) por equipo\)\.(?: En (.+?), casa y visita.*)?$/, (_, a, b, e) => `* Yellow cards per match, only for matches with published detail (between ${a} and ${b} per team).${e ? ` For ${e.replace(/ y /g, " and ")}, home and away do not add up to the points in the table: ESPN counted one match there with a result different from the one on the pitch.` : ""}`],
+  [/^(\d+) clubes, ordenados por su posición en la fase regular\.$/, "$1 clubs, in regular-season order."],
+  // jugador
+  [/^(\d+) años$/, "$1 years old"], [/^(\d+) a$/, "$1 yrs"], [/^Dorsal (.+)$/, "No. $1"], [/^Foto de (.+)$/, "Photo of $1"],
+  [/^\* La fuente publicó el detalle de (\d+) de los (\d+) partidos de (.+), así que partidos y tarjetas son cifras mínimas\.( Foto:)?$/, (_, a, b, e, f) => `* The source published detail for ${a} of ${e}'s ${b} matches, so matches and cards are minimums.${f ? " Photo:" : ""}`],
+  [/^Entró al (.+)$/, "Came on at $1"], [/^Gol: (.+)$/, (_, m) => "Goal: " + m.replace(/\(AG\)/g, "(OG)")], [/^(\d[\d'+]*) \(AG\)$/, "$1 (OG)"],
+  [/^desde (\d{4})$/, "since $1"], [/^(.+), desde (\d{4})$/, "$1, since $2"],
+  // historia
+  [/^(\d+) títulos repartidos entre (\d+) clubes\. En 1954, 1956 y 1990 no hubo campeón\.$/, "$1 titles shared among $2 clubs. There was no champion in 1954, 1956 or 1990."],
+  [/^último: (.+)$/, "latest: $1"], [/^Con un título: (.+)$/, "With one title: $1"], [/^(\d+) partidos$/, "$1 matches"],
+  [/^(.+) es el máximo goleador de la Primera División, con (\d+) goles en (\d+) partidos\.$/, "$1 is the Primera División's all-time top scorer, with $2 goals in $3 matches."],
+  [/^Campeón: (.+)\. Subcampeón: (.+)\. Goleador: (.+), (\d+) goles\.$/, "Champion: $1. Runner-up: $2. Top scorer: $3, $4 goals."],
+  [/^Calculada con los (\d+) resultados disponibles en ESPN\. (El orden)?.*$/, (_, n, ok) => `Calculated from the ${n} results available on ESPN. ${ok ? "The order of teams level on points may differ from the official table." : "This is not the official table: some matches are missing from the source, or the tournament was played in groups."}`],
+  [/^gana (.+)$/, "$1 wins"],
+  [/^(\d+) partidos? · Goles: (.+)\. Los definidos por penales cuentan según el marcador del partido\.$/, (_, n, g) => `${num1(n, "match", "matches")} · Goals: ${g}. Matches decided on penalties count by the score of the match itself.`],
+  [/^No hay partidos entre (.+) y (.+) en el archivo\.$/, "There are no matches between $1 and $2 in the archive."],
+  [/^(\d+) títulos?$/, (_, n) => num1(n, "title", "titles")],
+  [/^(de liga, el último en (.+?)\. )?Desde (\d{4}) suma (\d+) victorias, (\d+) empates y (\d+) derrotas en (\d+) partidos registrados\.$/, (_, hay, u, d, g, e, p, n) => `${hay ? `in the league, the latest in ${u}. ` : ""}Since ${d}: ${g} wins, ${e} draws and ${p} losses in ${n} recorded matches.`],
+  [/^((?:Apertura|Clausura|Invierno|Verano) \d{4}), (.+)$/, (_, t, r) => `${t}, ${r.split(", ").map(T).join(", ")}`],
+];
+
+/* Devuelve el texto en el idioma elegido */
+function T(s) {
+  if (IDIOMA === "es") return s;
+  const t = s.replace(/\s+/g, " ").trim();
+  if (!t) return s;
+  let r = Object.hasOwn(FRASES, t) ? FRASES[t] : null;
+  if (r == null) for (const [re, por] of REGLAS) if (re.test(t)) { r = t.replace(re, por); break; }
+  if (r == null && t.includes(" · ")) r = t.split(" · ").map(T).join(" · ");
+  return r == null || r === t ? s : s.match(/^\s*/)[0] + r + s.match(/\s*$/)[0];
+}
+
+/* ---------- traducir lo que se pinta ---------- */
+const SIN_TRADUCIR = "script, style, .escudo, [lang='es']", ATRIBUTOS = ["title", "aria-label", "placeholder", "alt"];
+const original = new WeakMap();
+function cadaTexto(raiz, hacer) {
+  if (raiz.nodeType === Node.TEXT_NODE) { if (!raiz.parentElement?.closest(SIN_TRADUCIR)) hacer(raiz, "data"); return; }
+  if (raiz.nodeType !== Node.ELEMENT_NODE) return;
+  const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+  for (let n = raiz; n; n = w.nextNode()) {
+    if (n.nodeType === Node.TEXT_NODE) { if (!n.parentElement.closest(SIN_TRADUCIR)) hacer(n, "data"); }
+    else ATRIBUTOS.forEach((a) => n.hasAttribute(a) && hacer(n, a));
+  }
+}
+const leerDe = (n, k) => (k === "data" ? n.data : n.getAttribute(k));
+const ponerEn = (n, k, v) => (k === "data" ? (n.data = v) : n.setAttribute(k, v));
+function traducir(raiz) {
+  cadaTexto(raiz, (n, k) => {
+    const antes = leerDe(n, k), v = T(antes);
+    if (v === antes) return;
+    if (!original.has(n)) original.set(n, {});
+    original.get(n)[k] = [antes, v];
+    ponerEn(n, k, v);
+  });
+}
+function aEspanol() {
+  cadaTexto(document.body, (n, k) => { const o = original.get(n)?.[k]; if (o && leerDe(n, k) === o[1]) ponerEn(n, k, o[0]); });
+}
+const vigia = new MutationObserver((cambios) => {
+  cambios.forEach((c) => (c.type === "childList" ? c.addedNodes.forEach((n) => n.isConnected && traducir(n)) : traducir(c.target)));
+  vigia.takeRecords(); // lo que acabamos de escribir nosotros no se vuelve a revisar
+});
+function ponerIdioma(i) {
+  vigia.disconnect();
+  IDIOMA = i;
+  document.documentElement.lang = i === "en" ? "en" : "es-CR";
+  document.querySelectorAll("[data-idioma]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.idioma === i));
+  if (i === "es") return aEspanol();
+  traducir(document.body);
+  vigia.observe(document.body, { childList: true, characterData: true, subtree: true });
+}
+
+/* ---------- modo claro u oscuro ---------- */
+const oscuroSistema = matchMedia("(prefers-color-scheme: dark)");
+function ponerTema(t) {
+  document.documentElement.dataset.tema = t;
+  document.querySelector('meta[name="theme-color"]').content = t === "oscuro" ? "#101713" : "#f8f9f4";
+  document.getElementById("tema").setAttribute("aria-label", T(t === "oscuro" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"));
+}
+const temaActual = () => guardado.leer("tema") || (oscuroSistema.matches ? "oscuro" : "claro");
+oscuroSistema.addEventListener("change", () => ponerTema(temaActual()));
+
+document.addEventListener("click", (ev) => {
+  if (ev.target.closest("#tema")) {
+    const t = document.documentElement.dataset.tema === "oscuro" ? "claro" : "oscuro";
+    guardado.poner("tema", t);
+    ponerTema(t);
+  }
+  const b = ev.target.closest("[data-idioma]");
+  if (b && b.dataset.idioma !== IDIOMA) {
+    guardado.poner("idioma", b.dataset.idioma);
+    ponerIdioma(b.dataset.idioma);
+    ponerTema(document.documentElement.dataset.tema);
+    pintarEdicion();
+    repintar();
+  }
+});
+ponerIdioma(IDIOMA);
+ponerTema(temaActual());

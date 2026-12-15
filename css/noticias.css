@@ -6,7 +6,7 @@
 .filtro-clubes a.activa img.escudo { --b: .8px; filter: drop-shadow(var(--b) 0 0 #fff) drop-shadow(calc(var(--b) * -1) 0 0 #fff) drop-shadow(0 var(--b) 0 #fff) drop-shadow(0 calc(var(--b) * -1) 0 #fff); }
 
 .nota-principal { display: block; max-width: 960px; margin-bottom: clamp(32px, 5vw, 56px); }
-.nota-principal h2 { font: 800 clamp(38px, 5.6vw, 76px)/.98 var(--f-titular); letter-spacing: -.01em; text-wrap: balance; transition: color .18s; }
+.nota-principal h2 { font: 500 clamp(28px, 4.1vw, 56px)/1.06 var(--f-titular); letter-spacing: -.01em; text-wrap: balance; transition: color .18s; }
 .nota-principal:hover h2 { color: var(--acento); }
 .nota-principal p { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 16px; color: var(--tinta-2); }
 .nota-principal p > span:nth-child(2) { font-weight: 600; color: var(--tinta); }
@@ -14,9 +14,9 @@
 .nota-clubes:empty { display: none; }
 
 .nota-medio { margin-bottom: 8px; max-width: 280px; }
-.nota-dia { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 0 28px; border-top: 2px solid var(--tinta); margin-top: 28px; }
-.nota-dia h2 { font: 800 30px/1 var(--f-titular); text-transform: uppercase; padding-top: 16px; }
-.nota-dia h2::first-letter { text-transform: uppercase; }
+.nota-dia { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 0 28px; border-top: 1px solid var(--tinta); margin-top: 28px; }
+.nota-dia h2 { font: 500 22px/1.06 var(--f-titular); padding-top: 16px; }
+.nota-dia h2::first-letter { }
 .notas { list-style: none; margin: 0; padding: 0; }
 .notas li + li { border-top: 1px solid var(--filete); }
 .notas a { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; gap: 14px; align-items: start; padding: 15px 8px; border-radius: var(--r-s); transition: background-color .18s; }
@@ -34,7 +34,7 @@
 [data-noticias="bloque"] { margin-bottom: 44px; }
 [data-noticias="bloque"]:first-child .seccion, [data-noticias="bloque"]:first-child:empty + .seccion { margin-top: 0; }
 #nota-mas { border: 0; font-family: inherit; font-size: 16px; cursor: pointer; margin-top: 28px; }
-#nota-nuevas { position: sticky; top: 124px; z-index: 5; display: block; margin: 0 auto 24px; border: 0; cursor: pointer; font: 600 16px/1 var(--f-texto); padding: 14px 20px; border-radius: var(--r-s); color: var(--tiza); background: var(--acento); }
+#nota-nuevas { position: sticky; top: 124px; z-index: 5; display: block; margin: 0 auto 24px; border: 0; cursor: pointer; font: 600 16px/1 var(--f-texto); padding: 14px 20px; border-radius: var(--r-s); color: var(--papel); background: var(--acento); }
 
 @media (max-width: 720px) {
   .filtro-clubes { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding-inline: 16px; scrollbar-width: none; }
@@ -47,6 +47,7 @@
   .notas.breves a { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .notas.breves time { order: 2; line-height: 1.4; }
   .notas.breves .nota-clubes { display: none; }
-  .nav { gap: 5px; }
-  .nav a { font-size: clamp(12.5px, 3.75vw, 14.5px); }
+  .nav { gap: 20px; justify-content: flex-start; margin-inline: -16px; padding-inline: 16px; mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); }
+  .nav:has(a:last-child.activo) { mask-image: none; }
+  .nav a { font-size: 15px; }
 }

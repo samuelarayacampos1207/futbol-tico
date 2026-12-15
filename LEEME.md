@@ -74,3 +74,10 @@ Luego abre http://localhost:8000.
 > Las noticias muestran solo el titular, el medio y la hora, con enlace a la nota original. No se copian textos ni fotos.
 >
 > Sitio no oficial. Los escudos pertenecen a cada club y se muestran desde los servidores de ESPN solo para identificar a los equipos. Las fotos pertenecen a sus autores; el crédito de cada una está en la ficha del jugador. Si alguien pide retirar una, agrega el id del jugador a `EXCLUIR` en `fotos.py`.
+
+## Idioma y modo oscuro
+
+- Los botones **ES / EN** y el sol o la luna están arriba a la derecha. La página recuerda la elección en cada navegador. Sin elección previa, abre en español y con el modo (claro u oscuro) del teléfono o la computadora.
+- El sitio se escribe en español. Las traducciones están en `js/idioma.js`: `FRASES` para textos fijos y `REGLAS` para textos con números o nombres. **Si cambias un texto del sitio, cambia también su clave allí**; si no, ese texto saldrá en español en la versión en inglés.
+- Los titulares de noticias no se traducen: se muestran como los publicó cada medio.
+- Los colores de los dos modos están al inicio de `css/estilos.css` (`:root` y `:root[data-tema="oscuro"]`).

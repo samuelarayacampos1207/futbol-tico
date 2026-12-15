@@ -173,7 +173,7 @@ function resumenHTML(p) {
 }
 
 function pintarVivo() {
-  PARTIDOS.forEach((p) => p.reloj && document.querySelectorAll(`[data-reloj="${p.id}"]`).forEach((h) => { if (h.textContent !== p.reloj) h.textContent = p.reloj; }));
+  PARTIDOS.forEach((p) => p.reloj && document.querySelectorAll(`[data-reloj="${p.id}"]`).forEach((h) => { if (h.textContent !== T(p.reloj)) h.textContent = p.reloj; }));
   document.querySelectorAll("[data-resumen]").forEach((h) => { h.innerHTML = resumenHTML(PARTIDOS.find((p) => p.id === h.dataset.resumen)); });
   const nota = document.getElementById("nota-vivo");
   if (nota) nota.textContent = VIVO.fallo ? "Sin conexión con la fuente. Se vuelve a intentar sola." : "Se actualiza sola cada 20 segundos.";
@@ -187,7 +187,7 @@ function pintarVivo() {
     document.querySelector(".cabecera").append(barra);
   }
   const html = `<div class="contenedor">${ps.map((p) => `<a href="#/partido/${p.id}">${relojHTML(p)} ${esc(EQ[p.local].corto)} <b>${p.golesLocal}-${p.golesVisita}</b> ${esc(EQ[p.visita].corto)}</a>`).join("")}</div>`;
-  if (barra.innerHTML !== html) barra.innerHTML = html;
+  if (barra.dibujo !== html + IDIOMA) { barra.innerHTML = html; barra.dibujo = html + IDIOMA; }
 }
 
 function avisarGol(p, antes) {
@@ -195,7 +195,7 @@ function avisarGol(p, antes) {
   if (!dl && !dv) return;
   const anulado = dl < 0 || dv < 0, lado = dl > 0 ? "local" : "visita";
   const e = p.eventos.filter((x) => x.tipo === "gol" && x.equipo === lado).pop();
-  const autor = !anulado && golesDe(p.eventos) === p.golesLocal + p.golesVisita && e?.jugador ? `${e.autogol ? "Autogol de " : ""}${nombreJ(e.jugador)}, ${e.min}. ` : "";
+  const autor = !anulado && golesDe(p.eventos) === p.golesLocal + p.golesVisita && e?.jugador ? `${e.autogol ? T("Autogol de") + " " : ""}${nombreJ(e.jugador)}, ${e.min}. ` : "";
   let caja = document.getElementById("aviso-gol");
   if (!caja) {
     caja = document.createElement("div");
