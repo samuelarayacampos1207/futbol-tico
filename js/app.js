@@ -158,9 +158,9 @@ function filaPartido(p, opciones = {}) {
   const pen = p.estado === "en_vivo" ? relojHTML(p) : p.penalesLocal != null ? `<span class="pen">${p.penalesLocal}-${p.penalesVisita} pen.</span>` : "";
   return `<a class="fila-partido" href="#/partido/${p.id}">
     <span class="fp-fecha">${opciones.ronda ? `<em>${esc(nombreRonda(claveRonda(p)))}</em>` : ""}${fechaCorta(p.fecha)}</span>
-    <span class="fp-eq l ${g === "l" ? "gana" : ""}">${esc(L.corto)} ${escudo(L, "s")}</span>
+    <span class="fp-eq l ${g === "l" ? "gana" : ""}"><span class="fp-nom">${esc(L.corto)}</span> ${escudo(L, "s")}</span>
     ${centro}
-    <span class="fp-eq v ${g === "v" ? "gana" : ""}">${escudo(V, "s")} ${esc(V.corto)}</span>
+    <span class="fp-eq v ${g === "v" ? "gana" : ""}">${escudo(V, "s")} <span class="fp-nom">${esc(V.corto)}</span></span>
     <span class="fp-extra">${pen}</span>
   </a>`;
 }
@@ -280,7 +280,7 @@ function marcasJugador(p, id) {
 }
 
 function cancha(p) {
-  const X = { POR: 5, DEF: 17, MED: 31, DEL: 44 };
+  const X = { POR: 6, DEF: 18, MED: 31, DEL: 44 }; // al menos 12 entre líneas: es el ancho de cada ficha en el celular
   let fichas = "";
   for (const lado of ["local", "visita"]) {
     const eq = EQ[p[lado]], tit = p.alineaciones[lado].titulares;
@@ -509,6 +509,8 @@ function pintarEdicion() {
 }
 pintarEdicion();
 document.getElementById("pie-fuente").textContent = `Datos: ${D.fuente} y Wikipedia, actualizados el ${D.actualizado.split(" ")[0].split("-").reverse().join("/")}. Cada noticia pertenece al medio que la publica. Los escudos pertenecen a cada club; el crédito de cada foto está en la ficha del jugador.`;
+const cabecera = document.querySelector(".cabecera");
+new ResizeObserver(() => document.documentElement.style.setProperty("--alto-cabecera", cabecera.offsetHeight + "px")).observe(cabecera);
 window.addEventListener("hashchange", router);
 router();
 revisarNoticias();
