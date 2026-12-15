@@ -1,4 +1,15 @@
-/* Fútbol Tico: dibuja el sitio a partir de DATOS (js/datos.js, generado por actualizar.py). */
+/* Fútbol Tico: dibuja el sitio a partir de DATOS (js/datos.js, generado por actualizar.py).
+
+   Orden obligatorio en index.html (scripts clásicos que comparten el ámbito global):
+   1. idioma.js           T, region. Necesita la cabecera ya escrita: pone idioma y tema al cargar.
+   2. datos.js            DATOS. vistas-historia.js lo lee al cargar.
+   3. fotos.js            FOTOS
+   4. estadisticas.js     hist, cargarHistoria, enlaceJ, pais, vistaGoleo, vistaStatsJugadores, vistaStatsEquipos, vistaJugador
+   5. vistas-historia.js  eqH, historiaEquipo, vistaHistoria
+   6. noticias.js         bloqueNoticias, huecoCarrusel, pintarNoticias, revisarNoticias, vistaNoticias
+   7. vivo.js             listaGoles, relojHTML, statsHTML, pintarVivo, seguirPartidos
+   8. app.js              siempre el último: RUTAS necesita todas las vistas y router() dibuja al cargar.
+   Del 4 al 7 usan funciones de app.js (esc, EQ, tabla…), pero solo después de cargar, así que entre ellos el orden es libre. */
 
 const D = DATOS;
 const $app = document.getElementById("app");
@@ -457,7 +468,10 @@ function router() {
     });
     break;
   }
-  const pintar = (arriba = true) => {
+  /* navega: cambio de página. Si no, es la misma con datos nuevos: no se mueve y el foco vuelve a donde estaba */
+  const pintar = (navega = true) => {
+    const foco = $app.contains(document.activeElement) ? document.activeElement : null;
+    const enTitulo = foco?.tagName === "H1", enlace = foco?.getAttribute("href");
     $app.innerHTML = html;
     document.querySelectorAll(".nav a").forEach((a) => {
       const activo = a.dataset.seccion === seccion;
@@ -470,22 +484,25 @@ function router() {
     pintarVivo();
     const h1 = $app.querySelector("h1");
     document.title = (h1 && seccion !== "inicio" ? T(h1.textContent.trim()) + " · " : "") + "Fútbol Tico";
-    if (arriba) window.scrollTo(0, 0);
+    if (navega) window.scrollTo(0, 0);
+    if (h1) h1.tabIndex = -1;
+    if ((navega && !primera) || enTitulo) h1?.focus({ preventScroll: true });
+    else if (enlace) [...$app.querySelectorAll("a")].find((a) => a.getAttribute("href") === enlace)?.focus({ preventScroll: true });
   };
-  /* Vuelve a dibujar la misma página con datos nuevos, sin moverla ni perder el foco */
+  /* Vuelve a dibujar la misma página con datos nuevos */
   repintar = () => {
-    const ruta = RUTAS.find(([re]) => re.test(h)), foco = document.activeElement?.getAttribute?.("href");
+    const ruta = RUTAS.find(([re]) => re.test(h));
     if (!ruta || (location.hash || "#/") !== h) return;
     html = dibujar(ruta[1], h.match(ruta[0]));
     pintar(false);
-    if (foco) [...$app.querySelectorAll("a")].find((a) => a.getAttribute("href") === foco)?.focus({ preventScroll: true });
   };
   const animar = document.startViewTransition && document.visibilityState === "visible" && !matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!animar || primera) { primera = false; return pintar(); }
+  if (!animar || primera) { pintar(); primera = false; return; }
   const t = document.startViewTransition(() => pintar());
   [t.ready, t.finished, t.updateCallbackDone].forEach((pr) => pr.catch(() => {}));
 }
 
+/* D.actualizado ya viene en hora de Costa Rica (HORA_CR en actualizar.py): se muestra tal cual, sin convertir */
 function pintarEdicion() {
   const [f, h] = D.actualizado.split(" ");
   document.getElementById("edicion").innerHTML = `${esc(D.torneo.nombre)}<br><span>Actualizado ${fechaCorta(f)}, ${h}</span>`;
