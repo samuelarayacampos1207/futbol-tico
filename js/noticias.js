@@ -31,7 +31,7 @@ function nombreDia(clave) {
 }
 const medioDe = (n) => NOT.datos.fuentes[n.f]?.nombre || "";
 const escudosDe = (n) => `<span class="nota-clubes">${n.e.filter((i) => EQ[i]).slice(0, 4).map((i) => escudo(EQ[i], "s")).join("")}</span>`;
-const enlaceNota = (n) => `href="${esc(n.u)}" target="_blank" rel="noopener"`;
+const enlaceNota = (n) => `href="${esc(urlSegura(n.u))}" target="_blank" rel="noopener"`;
 const tiempoNota = (n, texto) => `<time datetime="${esc(n.d)}">${texto}</time>`;
 
 function filaNota(n, relativa) {

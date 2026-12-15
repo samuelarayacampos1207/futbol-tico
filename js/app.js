@@ -10,6 +10,8 @@ const ORDEN_POS = { POR: 0, DEF: 1, MED: 2, DEL: 3 };
 
 /* ---------- utilidades ---------- */
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+/* Enlaces e imágenes que llegan de fuera: solo http y https. El resto (javascript:, data:…) queda en "#" */
+const urlSegura = (u) => { try { return ["http:", "https:"].includes(new URL(u).protocol) ? String(u) : "#"; } catch { return "#"; } };
 const fecha = (f, opts) => new Date(f + "T12:00:00").toLocaleDateString(region(), opts);
 const fechaCorta = (f) => fecha(f, { weekday: "short", day: "numeric", month: "short" }).replace(".", "");
 const fechaLarga = (f) => fecha(f, { weekday: "long", day: "numeric", month: "long" });
@@ -121,7 +123,7 @@ function camiseta(j) {
 const foto = (id) => FOTOS.fotos[id];
 function cara(id, tam = "") {
   const f = foto(id);
-  const html = f ? `<span class="cara ${tam}"><img src="${esc(f.url)}" alt="" data-jugador="${id}" loading="lazy"></span>` : camiseta(JUG[id]);
+  const html = f ? `<span class="cara ${tam}"><img src="${esc(urlSegura(f.url))}" alt="" data-jugador="${id}" loading="lazy"></span>` : camiseta(JUG[id]);
   return f || !tam ? html : html.replace("cara camisa", `cara camisa ${tam}`);
 }
 /* Si una imagen externa falla, se cambia por la sigla del club o la camiseta */

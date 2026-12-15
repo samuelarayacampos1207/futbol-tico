@@ -124,7 +124,7 @@ function vistaGoleo() {
   const f1 = g1 && foto(g1.id);
   const bloques = g1 ? `<div class="top5">
     <a class="top5-lider" href="#/jugador/${g1.id}" style="${varsEquipo(EQ[g1.equipo])}">
-      ${f1 ? `<img class="foto ${f1.recorte ? "" : "entera"}" src="${esc(f1.url)}" alt="" data-jugador="${g1.id}">` : camiseta(JUG[g1.id])}
+      ${f1 ? `<img class="foto ${f1.recorte ? "" : "entera"}" src="${esc(urlSegura(f1.url))}" alt="" data-jugador="${g1.id}">` : camiseta(JUG[g1.id])}
       <span class="n">${g1.goles}<small>goles${g1.penales ? `, ${g1.penales} de penal` : ""}</small></span>
       <div class="pie-lider"><h2>${esc(nombreJ(g1.id))}</h2><p>${escudo(EQ[g1.equipo], "s")} ${esc(EQ[g1.equipo].nombre)}</p></div></a>
     <ol class="top5-lista" start="2">${resto.map((g) => `<li><a href="#/jugador/${g.id}"><span class="p">${g.puesto}</span>${cara(g.id)}<span><strong>${esc(nombreJ(g.id))}</strong><span class="eq">${escudo(EQ[g.equipo], "s")}${esc(EQ[g.equipo].corto)}</span>${marcas(g)}</span><span class="g">${g.goles}</span></a></li>`).join("")}</ol>
@@ -269,7 +269,7 @@ function vistaJugador(m) {
     <div class="desliza"><table class="tabla"><thead><tr><th class="eqc fija">Torneo</th>${cols.map(([, t]) => `<th>${t}</th>`).join("")}</tr></thead><tbody>${f.torneos.map((t) => `<tr><td class="eqc fija">${esc(torneoES(t.torneo))}</td>${cols.map(([k]) => `<td>${t[k] ?? "–"}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
   return `<header class="cab-equipo cab-jugador banda" style="${varsEquipo(e)}">
     ${ft && j.dorsal ? `<span class="fondo-dorsal" aria-hidden="true">${esc(j.dorsal)}</span>` : ""}
-    ${ft ? `<img class="retrato ${ft.recorte ? "" : "entera"}" src="${esc(ft.url)}" alt="Foto de ${esc(j.nombre)}" data-jugador="${id}">` : camiseta(j)}
+    ${ft ? `<img class="retrato ${ft.recorte ? "" : "entera"}" src="${esc(urlSegura(ft.url))}" alt="Foto de ${esc(j.nombre)}" data-jugador="${id}">` : camiseta(j)}
     <div><p class="antetitulo"><a href="#/equipo/${e.id}">${escudo(e, "s")}${esc(e.nombre)}</a></p><h1>${esc(j.nombre)}</h1><p class="bajada">${datos.map(esc).join(" · ")}</p></div></header>
   <dl class="cifras">
     <div><dt>Goles</dt><dd>${s.goles}${s.penales ? ` <small>${s.penales} de penal</small>` : ""}</dd></div>
@@ -277,7 +277,7 @@ function vistaJugador(m) {
     <div><dt>Tarjetas*</dt><dd>${s.amarillas}<small>${s.amarillas === 1 ? "amarilla" : "amarillas"}</small> ${s.rojas}<small>${s.rojas === 1 ? "roja" : "rojas"}</small></dd></div>
     ${tope ? `<div><dt>En el goleo</dt><dd>${tope.puesto}.º</dd></div>` : ""}
   </dl>
-  <p class="nota">${suyos.length ? `* La fuente publicó el detalle de ${suyos.filter(conDetalle).length} de los ${suyos.length} partidos de ${esc(e.corto)}, así que partidos y tarjetas son cifras mínimas.` : ""}${ft ? ` Foto: <a href="${esc(ft.enlace)}" rel="noopener">${esc(ft.credito)}</a>.` : ""}</p>
+  <p class="nota">${suyos.length ? `* La fuente publicó el detalle de ${suyos.filter(conDetalle).length} de los ${suyos.length} partidos de ${esc(e.corto)}, así que partidos y tarjetas son cifras mínimas.` : ""}${ft ? ` Foto: <a href="${esc(urlSegura(ft.enlace))}" rel="noopener">${esc(ft.credito)}</a>.` : ""}</p>
   <div class="columnas ficha-jug"><div class="col-principal">${otros}
     <h2 class="seccion">Partidos en el torneo</h2>${filas ? `<ul class="partidos-jug">${filas}</ul>` : `<p class="nota">No aparece en las alineaciones ni en las incidencias publicadas.</p>`}
   </div><aside class="col-lateral"><h2 class="seccion">Trayectoria</h2>
