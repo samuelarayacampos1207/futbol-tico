@@ -8,8 +8,9 @@
    5. vistas-historia.js  eqH, historiaEquipo, vistaHistoria
    6. noticias.js         bloqueNoticias, huecoCarrusel, pintarNoticias, revisarNoticias, vistaNoticias
    7. vivo.js             listaGoles, relojHTML, statsHTML, pintarVivo, seguirPartidos
-   8. app.js              siempre el último: RUTAS necesita todas las vistas y router() dibuja al cargar.
-   Del 4 al 7 usan funciones de app.js (esc, EQ, tabla…), pero solo después de cargar, así que entre ellos el orden es libre. */
+   8. agenda.js           avisoDe, proximosPartidos, tarjetaProximo, pintarCuentas, pintarPie
+   9. app.js              siempre el último: RUTAS necesita todas las vistas y router() dibuja al cargar.
+   Del 4 al 8 usan funciones de app.js (esc, EQ, tabla…), pero solo después de cargar, así que entre ellos el orden es libre. */
 
 const D = DATOS;
 const $app = document.getElementById("app");
@@ -140,7 +141,8 @@ function cara(id, tam = "") {
 /* Si una imagen externa falla, se cambia por la sigla del club o la camiseta */
 document.addEventListener("error", (ev) => {
   const d = ev.target.dataset;
-  if (d?.club) ev.target.outerHTML = siglaHTML(EQ[d.club] || eqH(d.club), d.tam);
+  if (d?.nota != null) ev.target.parentElement.outerHTML = sinImagen(d.nota.split(" "));
+  else if (d?.club) ev.target.outerHTML = siglaHTML(EQ[d.club] || eqH(d.club), d.tam);
   else if (d?.jugador) (ev.target.closest(".cara") || ev.target).outerHTML = camiseta(JUG[d.jugador]);
 }, true);
 
@@ -154,8 +156,8 @@ function filaPartido(p, opciones = {}) {
   const centro = fin(p)
     ? `<span class="res">${p.golesLocal}<b>:</b>${p.golesVisita}</span>`
     : p.estado === "en_vivo" ? `<span class="res vivo">${p.golesLocal ?? 0}<b>:</b>${p.golesVisita ?? 0}</span>`
-    : p.estado === "suspendido" ? `<span class="res prog">Susp.</span>` : `<span class="res prog">${p.hora}</span>`;
-  const pen = p.estado === "en_vivo" ? relojHTML(p) : p.penalesLocal != null ? `<span class="pen">${p.penalesLocal}-${p.penalesVisita} pen.</span>` : "";
+    : `<span class="res prog" data-hora="${p.id}">${p.hora}</span>`;
+  const pen = p.estado === "en_vivo" ? relojHTML(p) : p.penalesLocal != null ? `<span class="pen">${p.penalesLocal}-${p.penalesVisita} pen.</span>` : fin(p) ? "" : `<span data-falta="${p.id}"></span>`;
   return `<a class="fila-partido" href="#/partido/${p.id}">
     <span class="fp-fecha">${opciones.ronda ? `<em>${esc(nombreRonda(claveRonda(p)))}</em>` : ""}${fechaCorta(p.fecha)}</span>
     <span class="fp-eq l ${g === "l" ? "gana" : ""}"><span class="fp-nom">${esc(L.corto)}</span> ${escudo(L, "s")}</span>
@@ -185,7 +187,7 @@ function tablaHTML(filas, compacta) {
 /* ---------- PORTADA ---------- */
 function bloqueSerie(s, titulo) {
   const A = EQ[s.a], B = EQ[s.b];
-  const partidos = s.partidos.map((p, i) => `<li><span>${i === 0 ? "Ida" : "Vuelta"} · ${fechaCorta(p.fecha)}${p.estado === "en_vivo" ? " · En vivo" : fin(p) ? "" : " · " + p.hora}</span>
+  const partidos = s.partidos.map((p, i) => `<li><span>${i === 0 ? "Ida" : "Vuelta"} · ${fechaCorta(p.fecha)}${p.estado === "en_vivo" ? " · En vivo" : fin(p) ? "" : ` · <span data-hora="${p.id}">${p.hora}</span>`}</span>
       <a href="#/partido/${p.id}">${esc(EQ[p.local].corto)} ${conMarcador(p) ? `<b>${p.golesLocal}-${p.golesVisita}</b>` : "vs"} ${esc(EQ[p.visita].corto)}</a>
       <span class="sede">${esc(p.estadio)}</span></li>`).join("");
   const jugada = s.partidos.some(conMarcador);
@@ -210,10 +212,12 @@ function vistaInicio() {
   const titular = !f ? "" : f.ganador
     ? `${esc(EQ[f.ganador].corto)}, campeón del ${esc(D.torneo.nombre.replace("Torneo de ", ""))}`
     : `${esc(EQ[f.a].corto)} y ${esc(EQ[f.b].corto)} se juegan el título`;
+  const tarjetas = proximosPartidos().slice(0, 2), empezada = f && f.partidos.some(conMarcador);
   const portada = `<h1 class="oculto">Fútbol Tico</h1>${huecoCarrusel()}
-    ${f ? `<section class="semis gran-final"><h2 class="seccion">Gran final</h2>${bloqueSerie(f, titular)}</section>` : ""}
+    ${tarjetas.length ? `<section class="proximos"><h2 class="seccion">${f && !empezada ? `Gran final <span>${titular}</span>` : "Próximos partidos"}<a href="#/partidos">Ver todos</a></h2><div class="proximos-fila">${tarjetas.map(tarjetaProximo).join("")}</div></section>` : ""}
+    ${empezada ? `<section class="semis gran-final"><h2 class="seccion">Gran final</h2>${bloqueSerie(f, titular)}</section>` : ""}
     ${f && semis.length ? `<section class="semis"><h2 class="seccion">Así llegaron <span>Semifinales</span></h2><div class="semis-fila">${semis.map((x) => bloqueSerie(x, "Semifinal")).join("")}</div></section>` : ""}`;
-  const proximos = actual ? actual.partidos.filter((p) => !fin(p)) : [];
+  const proximos = actual ? actual.partidos.filter((p) => !fin(p) && !tarjetas.includes(p)) : [];
   return `
   ${portada}
   <div class="columnas">
@@ -357,15 +361,16 @@ function vistaPartido(m) {
     ${vivo ? "" : minutos}`;
   }
   return `
-  <header class="marcador banda cesped">
+  <header class="marcador banda cesped" data-partido="${p.id}">
     <h1 class="oculto">${esc(L.corto)} ${f ? `${p.golesLocal}-${p.golesVisita}` : "vs"} ${esc(V.corto)}</h1>
     <p class="antetitulo">${esc(nombreRonda(claveRonda(p)))} · ${fechaLarga(p.fecha)} · ${p.hora} · ${esc(p.estadio)}</p>
     <div class="marcador-fila">
       <a href="#/equipo/${L.id}" class="m-eq">${escudo(L, "xl")}<span>${esc(L.nombre)}</span></a>
       <div class="m-res">${f ? `<span>${p.golesLocal}<i>:</i>${p.golesVisita}</span>` : `<span class="hora">${p.hora}</span>`}
-        <small>${p.estado === "en_vivo" ? relojHTML(p) : f ? "Final" : p.estado === "suspendido" ? "Suspendido" : "Por jugar"}${p.penalesLocal != null ? ` · ${p.penalesLocal}-${p.penalesVisita} en penales` : ""}</small></div>
+        <small>${p.estado === "en_vivo" ? relojHTML(p) : f ? "Final" : ""}${p.penalesLocal != null ? ` · ${p.penalesLocal}-${p.penalesVisita} en penales` : ""}</small></div>
       <a href="#/equipo/${V.id}" class="m-eq">${escudo(V, "xl")}<span>${esc(V.nombre)}</span></a>
     </div>
+    ${f ? "" : `<div class="cuenta" data-cuenta="${p.id}"></div>`}
     ${f ? `<div class="m-goles"><ul>${listaGoles(p, "local")}</ul><ul>${listaGoles(p, "visita")}</ul></div>` : ""}
     ${p.estado === "en_vivo" ? `<p id="nota-vivo"></p>` : ""}
     <div class="resumen-video" data-resumen="${p.id}"></div>
@@ -473,11 +478,12 @@ function router() {
     const foco = $app.contains(document.activeElement) ? document.activeElement : null;
     const enTitulo = foco?.tagName === "H1", enlace = foco?.getAttribute("href");
     $app.innerHTML = html;
-    document.querySelectorAll(".nav a").forEach((a) => {
+    document.querySelectorAll(".nav a, .barra-movil a, #menu-mas a").forEach((a) => {
       const activo = a.dataset.seccion === seccion;
       a.classList.toggle("activo", activo);
       activo ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
     });
+    document.querySelector(".barra-movil button").classList.toggle("activo", !!document.querySelector("#menu-mas .activo"));
     const menu = document.querySelector(".nav"), activo = menu.querySelector(".activo");
     if (activo) menu.scrollLeft = activo.offsetLeft - menu.offsetLeft - 60;
     pintarNoticias();
@@ -508,7 +514,7 @@ function pintarEdicion() {
   document.getElementById("edicion").innerHTML = `${esc(D.torneo.nombre)}<br><span>Actualizado ${fechaCorta(f)}, ${h}</span>`;
 }
 pintarEdicion();
-document.getElementById("pie-fuente").textContent = `Datos: ${D.fuente} y Wikipedia, actualizados el ${D.actualizado.split(" ")[0].split("-").reverse().join("/")}. Cada noticia pertenece al medio que la publica. Los escudos pertenecen a cada club; el crédito de cada foto está en la ficha del jugador.`;
+pintarPie();
 const cabecera = document.querySelector(".cabecera");
 new ResizeObserver(() => document.documentElement.style.setProperty("--alto-cabecera", cabecera.offsetHeight + "px")).observe(cabecera);
 window.addEventListener("hashchange", router);

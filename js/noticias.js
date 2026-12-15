@@ -34,8 +34,19 @@ const escudosDe = (n) => `<span class="nota-clubes">${n.e.filter((i) => EQ[i]).s
 const enlaceNota = (n) => `href="${esc(urlSegura(n.u))}" target="_blank" rel="noopener"`;
 const tiempoNota = (n, texto) => `<time datetime="${esc(n.d)}">${texto}</time>`;
 
+/* La imagen es la que cada medio ofrece para compartir su nota. Si no hay o falla, se muestran los escudos */
+function sinImagen(ids) {
+  const es = ids.filter((i) => EQ[i]).slice(0, 2);
+  return `<span class="nota-img sin cesped">${es.length ? es.map((i) => escudo(EQ[i], "l")).join("") : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h12.500v14.500H6A2 2 0 0 1 4 17.500zM16.500 9H20v8.500a2 2 0 0 1-2 2h-1.500M7.200 9h6M7.200 12.500h6M7.200 16h3.500"/></svg>`}</span>`;
+}
+const imagenNota = (n, ya) => (n.i ? `<span class="nota-img"><img src="${esc(urlSegura(n.i))}" alt="" data-nota="${esc(n.e.join(" "))}" ${ya ? "" : 'loading="lazy"'} decoding="async"></span>` : sinImagen(n.e));
+
+function tarjetaNota(n, clase = "", relativa = true) {
+  return `<a class="nota-tarjeta ${clase}" ${enlaceNota(n)}>${imagenNota(n, clase === "grande")}
+    <span class="nota-cuerpo"><strong lang="es">${esc(n.t)}</strong><span class="nota-pie"><b>${esc(medioDe(n))}</b>${tiempoNota(n, relativa ? hace(n.d) : horaCR(n.d))}${escudosDe(n)}</span></span></a>`;
+}
 function filaNota(n, relativa) {
-  return `<li><a ${enlaceNota(n)}>${tiempoNota(n, relativa ? hace(n.d) : horaCR(n.d))}<span class="nota-t"><strong lang="es">${esc(n.t)}</strong><small>${esc(medioDe(n))}</small></span>${escudosDe(n)}</a></li>`;
+  return `<li><a ${enlaceNota(n)}>${tiempoNota(n, relativa ? hace(n.d) : horaCR(n.d))}<span class="nota-t"><strong lang="es">${esc(n.t)}</strong><small>${esc(medioDe(n))}</small></span>${imagenNota(n)}</a></li>`;
 }
 
 /* ---------- vista ---------- */
@@ -58,10 +69,10 @@ function listaNoticias(club) {
   todas.forEach((n) => (cuenta[n.f] = (cuenta[n.f] || 0) + 1));
   const medio = cuenta[NOT.medio] ? NOT.medio : "";
   const filas = todas.filter((n) => !medio || n.f === medio);
-  const [primera, ...resto] = filas;
+  const arriba = filas.slice(0, 5), resto = filas.slice(5);
   const medios = Object.entries(cuenta).sort((a, b) => b[1] - a[1]);
   const selector = `<div class="filtros nota-medio"><label>Medio <select id="nota-medio"><option value="">Todos</option>${medios.map(([id, n]) => `<option value="${esc(id)}" ${id === medio ? "selected" : ""}>${esc(NOT.datos.fuentes[id]?.nombre)} (${n})</option>`).join("")}</select></label></div>`;
-  if (!primera) return `<p class="nota">No hay noticias de este club en las últimas dos semanas.</p>`;
+  if (!arriba.length) return `<p class="nota">No hay noticias de este club en las últimas dos semanas.</p>`;
   const dias = [];
   resto.slice(0, NOT.visibles).forEach((n) => {
     const d = diaCR(n.d);
@@ -69,11 +80,9 @@ function listaNoticias(club) {
     dias[dias.length - 1].ns.push(n);
   });
   return `
-  <a class="nota-principal" ${enlaceNota(primera)}>
-    <h2 lang="es">${esc(primera.t)}</h2>
-    <p>${escudosDe(primera)}<span>${esc(medioDe(primera))}</span>${tiempoNota(primera, hace(primera.d))}</p></a>
   ${selector}
-  ${dias.map((g) => `<section class="nota-dia"><h2>${esc(nombreDia(g.d))}</h2><ol class="notas">${g.ns.map((n) => filaNota(n)).join("")}</ol></section>`).join("")}
+  <section class="nota-arriba n${arriba.length}" aria-label="Lo más reciente">${arriba.map((n, i) => tarjetaNota(n, i ? "lado" : "grande")).join("")}</section>
+  ${dias.map((g) => `<section class="nota-dia"><h2>${esc(nombreDia(g.d))}</h2><ol class="notas-rejilla">${g.ns.map((n) => `<li>${tarjetaNota(n, "", false)}</li>`).join("")}</ol></section>`).join("")}
   ${resto.length > NOT.visibles ? `<button class="boton" id="nota-mas" type="button">Ver más noticias</button>` : ""}`;
 }
 
@@ -106,12 +115,11 @@ function carruselHTML() {
   const ns = destacadas();
   if (!ns.length) return `<p class="contenido-vacio">Todavía no hay noticias.</p>`;
   const flecha = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-  return `<ol class="car-pista">${ns.map((n) => {
-    const clubes = n.e.filter((i) => EQ[i]).slice(0, 2);
+  return `<ol class="car-pista">${ns.map((n, i) => {
     return `<li><a ${enlaceNota(n)}>
-      <span class="car-texto"><span class="car-datos"><span>${esc(medioDe(n))}</span>${tiempoNota(n, hace(n.d))}</span>
+      <span class="car-texto"><span class="car-datos">${escudosDe(n)}<span>${esc(medioDe(n))}</span>${tiempoNota(n, hace(n.d))}</span>
         <h2 lang="es">${esc(n.t)}</h2><span class="car-leer">Leer la nota</span></span>
-      ${clubes.length ? `<span class="car-escudos n${clubes.length}">${clubes.map((i) => escudo(EQ[i], "xl")).join("")}</span>` : ""}</a></li>`;
+      ${imagenNota(n, !i)}</a></li>`;
   }).join("")}</ol>
   <div class="car-mandos">
     <div class="car-marcas">${ns.map((_, i) => `<button type="button" data-car="${i}" aria-label="Noticia ${i + 1} de ${ns.length}"><i></i></button>`).join("")}</div>
@@ -236,10 +244,10 @@ document.addEventListener("click", (ev) => {
     pintarNoticias();
     window.scrollTo({ top: 0 });
   } else if (ev.target.closest("#nota-mas")) {
-    const desde = document.querySelectorAll(".notas li").length;
+    const desde = document.querySelectorAll(".notas-rejilla li").length;
     NOT.visibles += 30;
     pintarNoticias();
-    document.querySelectorAll(".notas li a")[desde]?.focus({ preventScroll: true });
+    document.querySelectorAll(".notas-rejilla li a")[desde]?.focus({ preventScroll: true });
   }
 });
 document.addEventListener("change", (ev) => {

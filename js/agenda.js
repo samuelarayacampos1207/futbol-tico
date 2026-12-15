@@ -1,0 +1,110 @@
+/* Próximos partidos: cuenta regresiva y avisos (suspendido, aplazado, cancelado, retrasado, en duda).
+   Un aviso sale de dos sitios: el estado que publica ESPN y, como suele tardar, lo que informan
+   los medios (lo calcula noticias.py y viene en noticias.json como "avisos").
+   Las vistas dejan huecos con data-cuenta, data-hora y data-falta; pintarCuentas() los llena y los mantiene al día. */
+const CORTES = ["suspendido", "aplazado", "cancelado"];
+const ETIQUETA = { suspendido: "Suspendido", aplazado: "Aplazado", cancelado: "Cancelado", retrasado: "Retrasado", duda: "En duda", hora: "Hora por confirmar", espera: "Sin confirmar" };
+const ETIQUETA_CORTA = { suspendido: "Susp.", aplazado: "Aplaz.", cancelado: "Canc." };
+const porFecha = (a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora);
+const proximosPartidos = () => PARTIDOS.filter((p) => !conMarcador(p)).sort(porFecha);
+
+function avisoDe(p) {
+  if (conMarcador(p)) return null;
+  const a = NOT.datos?.avisos?.[p.id];
+  const prensa = a?.estado && a.fecha === `${p.fecha} ${p.hora}` ? a : null; // si ESPN ya cambió la fecha, el aviso caducó
+  const notas = (prensa?.notas || []).map((u) => NOT.datos.noticias.find((n) => n.u === u)).filter(Boolean);
+  if (p.estado === "suspendido") return { tipo: p.motivo || "suspendido", texto: "Así lo indica ESPN, que todavía no publica una fecha nueva.", notas };
+  if (prensa && CORTES.includes(prensa.estado)) return { tipo: prensa.estado, texto: `Lo informan ${prensa.medios} medios. ESPN todavía no publica una fecha nueva.`, notas };
+  const pasaron = Date.now() - inicioDe(p);
+  if (p.motivo === "retrasado") return { tipo: "retrasado", texto: "ESPN indica que el inicio se retrasó.", notas };
+  if (pasaron > 180 * MIN) return { tipo: "espera", texto: "Ya pasó la hora prevista y la fuente no confirma si se jugó.", notas };
+  if (pasaron > 10 * MIN) return { tipo: "retrasado", texto: "Ya pasó la hora prevista y la fuente aún no marca el inicio.", notas };
+  if (prensa) return { tipo: "duda", texto: prensa.serie ? "El partido de ida está en el aire, así que esta fecha también podría cambiar." : "Hay noticias que podrían cambiar la fecha de este partido.", notas };
+  return p.sinHora ? { tipo: "hora", texto: "La fuente todavía no confirma la hora.", notas } : null;
+}
+
+/* ---------- cuenta regresiva ---------- */
+const dosCifras = (n) => String(n).padStart(2, "0");
+function restante(p) {
+  const s = Math.max(0, Math.floor((inicioDe(p) - Date.now()) / 1000));
+  return { s, partes: [[Math.floor(s / 86400), "día", "días"], [Math.floor(s / 3600) % 24, "hora", "horas"], [Math.floor(s / 60) % 60, "min", "min"], [s % 60, "s", "s"]] };
+}
+function faltaCorta(p) {
+  const m = Math.floor((inicioDe(p) - Date.now()) / MIN), d = Math.floor(m / 1440), h = Math.floor(m / 60) % 24;
+  if (m < 1 || d > 13) return "";
+  return d ? `${d} d ${h} h` : h ? `${h} h ${m % 60} min` : `${m} min`;
+}
+
+function cuentaHTML(p, aviso) {
+  const corte = aviso && CORTES.includes(aviso.tipo), r = restante(p);
+  const reloj = corte || p.sinHora || conMarcador(p) ? "" : !r.s ? (aviso ? "" : `<p class="cuenta-ya">Por comenzar</p>`)
+    : `<div class="cuenta-reloj" role="timer" aria-label="Cuenta regresiva">${r.partes.map(([n, uno, varios]) => `<span><b>${dosCifras(n)}</b><small>${n === 1 ? uno : varios}</small></span>`).join("")}</div>`;
+  const caja = aviso ? `<div class="aviso ${corte ? "corte" : ""}"><p><strong>${ETIQUETA[aviso.tipo]}</strong> <span>${aviso.texto}</span></p>
+    ${aviso.notas.length ? `<ul>${aviso.notas.map((n) => `<li><a ${enlaceNota(n)}><span lang="es">${esc(n.t)}</span> <small>${esc(medioDe(n))}</small></a></li>`).join("")}</ul>` : ""}</div>` : "";
+  return reloj + caja;
+}
+
+function pintarCuentas() {
+  const vistos = {};
+  document.querySelectorAll("[data-cuenta], [data-hora], [data-falta]").forEach((h) => {
+    const id = h.dataset.cuenta || h.dataset.hora || h.dataset.falta;
+    if (!vistos[id]) {
+      const p = PARTIDOS.find((x) => x.id === id);
+      vistos[id] = { p, aviso: p && avisoDe(p) };
+    }
+    const { p, aviso } = vistos[id], corte = !!aviso && CORTES.includes(aviso.tipo);
+    if (!p) return;
+    h.closest("[data-partido]")?.classList.toggle("sin-fecha", corte);
+    if (h.dataset.cuenta) {
+      const r = restante(p), clave = JSON.stringify([aviso?.tipo, aviso?.texto, aviso?.notas.length, !r.s, p.estado, IDIOMA]);
+      if (h.clave !== clave) { h.clave = clave; h.innerHTML = cuentaHTML(p, aviso); return; }
+      const cifras = h.querySelectorAll(".cuenta-reloj b"), nombres = h.querySelectorAll(".cuenta-reloj small");
+      if (cifras.length) r.partes.forEach(([n, uno, varios], i) => {
+        if (cifras[i].textContent !== dosCifras(n)) cifras[i].textContent = dosCifras(n);
+        const t = n === 1 ? uno : varios;
+        if (nombres[i].textContent !== T(t)) nombres[i].textContent = t;
+      });
+      return;
+    }
+    const t = h.dataset.hora ? (corte ? ETIQUETA_CORTA[aviso.tipo] : p.hora) : corte ? "" : aviso ? ETIQUETA[aviso.tipo] : faltaCorta(p);
+    if (h.texto !== t + IDIOMA) { h.texto = t + IDIOMA; h.textContent = t; h.classList.toggle("con-aviso", !!aviso); }
+  });
+}
+setInterval(() => document.visibilityState === "visible" && pintarCuentas(), 1000);
+document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && pintarCuentas());
+
+/* ---------- tarjetas de la portada ---------- */
+function vueltaDe(p) {
+  const s = p.fase !== "regular" && series(p.fase).find((x) => x.partidos.includes(p));
+  return s && s.partidos.length > 1 ? (s.partidos[0] === p ? "Ida" : "Vuelta") : "";
+}
+function tarjetaProximo(p) {
+  const club = (id) => `<a href="#/equipo/${id}">${escudo(EQ[id], "l")}<strong>${esc(EQ[id].corto)}</strong></a>`;
+  return `<article class="proximo" data-partido="${p.id}">
+    <p class="proximo-cab">${[nombreRonda(claveRonda(p)), vueltaDe(p)].filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join(" · ")}</p>
+    <div class="proximo-duelo">${club(p.local)}<span class="proximo-vs">vs</span>${club(p.visita)}</div>
+    <p class="proximo-fecha"><span class="cuando"><span>${fechaLarga(p.fecha)}</span>, ${p.hora}</span><span>${esc(p.estadio)}</span></p>
+    <div class="cuenta" data-cuenta="${p.id}"></div>
+    <a class="proximo-ver" href="#/partido/${p.id}">Ver la previa</a>
+  </article>`;
+}
+
+/* ---------- menú del celular y pie ---------- */
+function cerrarMenu() {
+  const m = document.getElementById("menu-mas");
+  if (m.matches(":popover-open")) m.hidePopover();
+}
+window.addEventListener("hashchange", cerrarMenu);
+document.addEventListener("click", (ev) => {
+  if (ev.target.closest("#menu-mas a")) cerrarMenu();
+  if (ev.target.closest("#subir")) {
+    window.scrollTo({ top: 0, behavior: quieto.matches ? "instant" : "smooth" });
+    document.querySelector(".cabecera .marca").focus({ preventScroll: true });
+  }
+});
+/* D.actualizado ya viene en hora de Costa Rica */
+function pintarPie() {
+  const [f, h] = D.actualizado.split(" ");
+  document.getElementById("pie-clubes").innerHTML = clubes().map((e) => `<li><a href="#/equipo/${e.id}">${esc(e.corto)}</a></li>`).join("");
+  document.getElementById("pie-fuente").textContent = `Datos actualizados el ${f.split("-").reverse().join("/")}, ${h}`;
+}

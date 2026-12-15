@@ -5,17 +5,40 @@
 .filtro-clubes a.activa { background: var(--tinta); color: var(--papel); }
 .filtro-clubes a.activa img.escudo { --b: .8px; filter: drop-shadow(var(--b) 0 0 #fff) drop-shadow(calc(var(--b) * -1) 0 0 #fff) drop-shadow(0 var(--b) 0 #fff) drop-shadow(0 calc(var(--b) * -1) 0 #fff); }
 
-.nota-principal { display: block; max-width: 960px; margin-bottom: clamp(32px, 5vw, 56px); }
-.nota-principal h2 { font: 500 clamp(28px, 4.1vw, 56px)/1.06 var(--f-titular); letter-spacing: -.01em; text-wrap: balance; transition: color .18s; }
-.nota-principal:hover h2 { color: var(--acento); }
-.nota-principal p { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 16px; color: var(--tinta-2); }
-.nota-principal p > span:nth-child(2) { font-weight: 600; color: var(--tinta); }
 .nota-clubes { display: inline-flex; gap: 5px; }
 .nota-clubes:empty { display: none; }
 
-.nota-medio { margin-bottom: 8px; max-width: 280px; }
-.nota-dia { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 0 28px; border-top: 1px solid var(--tinta); margin-top: 28px; }
-.nota-dia h2 { font: 500 22px/1.06 var(--f-titular); padding-top: 16px; }
+.nota-medio { margin-bottom: 24px; max-width: 280px; }
+/* Imagen de la nota */
+.nota-img { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 10; border-radius: var(--r-m); background: var(--superficie); }
+.nota-img img:not(.escudo) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; display: block; transition: transform .4s var(--ease); }
+a:hover > .nota-img img:not(.escudo) { transform: scale(1.03); }
+.nota-img.sin { display: flex; align-items: center; justify-content: center; gap: 10%; background: var(--cesped); color: var(--tiza); }
+.nota-img.sin img.escudo { width: auto; height: 46%; }
+.nota-img.sin svg { width: 34%; max-width: 64px; fill: none; stroke: currentColor; stroke-width: 1.2; opacity: .8; }
+
+/* Tarjetas */
+.nota-tarjeta { display: grid; gap: 14px; align-content: start; border-radius: var(--r-m); }
+.nota-cuerpo { display: grid; gap: 10px; align-content: start; }
+.nota-tarjeta strong { font-weight: 600; font-size: 18px; line-height: 1.32; text-wrap: pretty; text-decoration: underline transparent; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-decoration-color .18s; }
+.nota-tarjeta:hover strong { text-decoration-color: currentColor; }
+.nota-tarjeta:visited strong { color: var(--tinta-2); }
+.nota-pie { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 14px; color: var(--tinta-2); }
+.nota-pie b { font-weight: 600; color: var(--tinta); }
+.nota-arriba { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 0 clamp(24px, 3.4vw, 48px); margin-bottom: clamp(36px, 5vw, 60px); }
+.nota-arriba.n1 { grid-template-columns: minmax(0, 760px); }
+.nota-tarjeta.grande { grid-row: 1 / span 4; gap: 18px; }
+.nota-tarjeta.grande .nota-img { border-radius: var(--r-l); }
+.nota-tarjeta.grande strong { font: 500 clamp(27px, 3.2vw, 42px)/1.12 var(--f-titular); letter-spacing: -.01em; text-wrap: balance; text-decoration-thickness: 2px; }
+.nota-tarjeta.grande .nota-pie { font-size: 15px; }
+.nota-tarjeta.lado { grid-column: 2; grid-template-columns: 148px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-top: 1px solid var(--filete); border-radius: 0; }
+.nota-tarjeta.grande + .lado { border-top: 0; padding-top: 0; }
+.nota-tarjeta.lado strong { font-size: 17px; }
+.nota-dia { border-top: 1px solid var(--tinta); margin-top: 36px; }
+.nota-dia h2 { font: 500 26px/1.1 var(--f-titular); margin: 16px 0 20px; }
+.notas-rejilla { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 28px; }
+
+/* Filas */
 .notas { list-style: none; margin: 0; padding: 0; }
 .notas li + li { border-top: 1px solid var(--filete); }
 .notas a { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; gap: 14px; align-items: start; padding: 15px 8px; border-radius: var(--r-s); transition: background-color .18s; }
@@ -24,11 +47,12 @@
 .notas strong { display: block; font-weight: 600; font-size: 18px; line-height: 1.32; text-wrap: pretty; }
 .notas small { display: block; margin-top: 4px; font-size: 14px; color: var(--tinta-2); }
 .notas a:visited strong { color: var(--tinta-2); }
-.notas.breves a { grid-template-columns: 82px minmax(0, 1fr) auto; padding: 12px 8px; }
+.notas.breves a { grid-template-columns: minmax(0, 1fr) 108px; gap: 4px 16px; padding: 14px 8px; }
+.notas.breves .nota-t { grid-column: 1; grid-row: 1; }
+.notas.breves time { grid-column: 1; grid-row: 2; line-height: 1.4; }
+.notas.breves .nota-img { grid-column: 2; grid-row: 1 / 3; aspect-ratio: 3 / 2; }
 .notas.breves strong { font-size: 16px; }
-.col-lateral .notas.breves a { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 12px 0; }
-.col-lateral .notas.breves time { order: 2; line-height: 1.4; }
-.col-lateral .notas.breves .nota-clubes { display: none; }
+.col-lateral .notas.breves a { grid-template-columns: minmax(0, 1fr) 88px; padding-inline: 0; }
 [data-noticias="bloque"]:empty { display: none; }
 [data-noticias="bloque"] { margin-bottom: 44px; }
 [data-noticias="bloque"]:first-child .seccion, [data-noticias="bloque"]:first-child:empty + .seccion { margin-top: 0; }
@@ -38,14 +62,21 @@
 @media (max-width: 720px) {
   .filtro-clubes { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding-inline: 16px; scrollbar-width: none; }
   .filtro-clubes a { flex: none; }
-  .nota-dia { grid-template-columns: minmax(0, 1fr); }
-  .nota-dia h2 { padding-bottom: 6px; }
-  .notas a { grid-template-columns: 46px minmax(0, 1fr); gap: 10px; padding: 14px 0; }
-  .notas .nota-clubes { grid-column: 2; }
-  .notas strong { font-size: 17px; }
-  .notas.breves a { grid-template-columns: minmax(0, 1fr); gap: 2px; }
-  .notas.breves time { order: 2; line-height: 1.4; }
-  .notas.breves .nota-clubes { display: none; }
+}
+@media (max-width: 1000px) {
+  .nota-arriba { grid-template-columns: minmax(0, 1fr); }
+  .nota-tarjeta.grande { grid-row: auto; margin-bottom: 24px; }
+  .nota-tarjeta.lado, .nota-tarjeta.grande + .lado { grid-column: 1; border-top: 1px solid var(--filete); padding: 16px 0; }
+  .notas-rejilla { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 720px) {
+  .notas-rejilla { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .notas-rejilla li + li { border-top: 1px solid var(--filete); }
+  .nota-dia h2 { margin-bottom: 4px; }
+  .notas-rejilla .nota-tarjeta, .nota-tarjeta.lado { grid-template-columns: minmax(0, 1fr) 112px; gap: 14px; padding: 16px 0; border-radius: 0; }
+  .notas-rejilla .nota-img, .nota-tarjeta.lado .nota-img { order: 2; aspect-ratio: 1; }
+  .notas-rejilla strong, .nota-tarjeta.lado strong { font-size: 17px; }
+  .notas.breves a { padding-inline: 0; }
 }
 
 /* Carrusel de la portada */
@@ -54,7 +85,7 @@
 .car-pista { list-style: none; margin: 0 -8px; padding: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
 .car-pista::-webkit-scrollbar { display: none; }
 .car-pista li { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; display: grid; padding-inline: 8px; }
-.car-pista a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(24px, 5vw, 72px); align-items: center; }
+.car-pista a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
 .car-pista a:focus-visible { outline-color: var(--tiza); outline-offset: -3px; }
 .car-texto { display: grid; gap: 18px; justify-items: start; }
 .car-datos { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 15px; }
@@ -63,9 +94,6 @@
 .car-texto h2 { font: 500 clamp(28px, 3.900vw, 50px)/1.12 var(--f-titular); letter-spacing: -.012em; text-wrap: balance; max-width: 20em; }
 .car-leer { font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 .car-pista a:hover .car-leer { text-decoration-thickness: 2px; }
-.car-escudos { width: clamp(180px, 22vw, 270px); aspect-ratio: 1; border: 1px solid var(--linea); border-radius: 50%; display: flex; align-items: center; justify-content: center; gap: 14px; }
-.car-escudos img.escudo.escudo { --tam: 52%; height: auto; aspect-ratio: 1; --b: 1.6px; filter: drop-shadow(var(--b) 0 0 #fff) drop-shadow(calc(var(--b) * -1) 0 0 #fff) drop-shadow(0 var(--b) 0 #fff) drop-shadow(0 calc(var(--b) * -1) 0 #fff); }
-.car-escudos.n2 img.escudo.escudo { --tam: 36%; }
 .car-mandos { display: flex; align-items: center; gap: 4px; border-top: 1px solid var(--linea); padding-top: 10px; }
 .car-mandos button { appearance: none; border: 0; background: none; color: inherit; cursor: pointer; min-width: 44px; height: 44px; display: grid; place-items: center; padding: 0; transition: opacity .18s; }
 .car-mandos button[hidden] { display: none; }
@@ -74,14 +102,18 @@
 .car-mandos svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 [data-car="pausa"] svg:last-child, [data-car="pausa"].parado svg:first-child { display: none; }
 [data-car="pausa"].parado svg:last-child { display: block; }
+.car-pista .nota-img { border-radius: var(--r-l); align-self: stretch; aspect-ratio: auto; min-height: clamp(260px, 30vw, 380px); }
+.car-pista .nota-img.sin { border: 1px solid var(--linea); }
+.car-pista .nota-img img:not(.escudo) { position: absolute; inset: 0; }
+.car-datos { align-items: center; }
 .car-marcas { display: flex; margin-right: auto; }
 .car-marcas i { display: block; width: 34px; height: 2px; background: currentColor; opacity: .38; transition: opacity .2s; }
 .car-marcas button[aria-current] i { opacity: 1; height: 3px; }
 @media (max-width: 720px) {
   .carrusel { min-height: 470px; }
-  .car-pista a { grid-template-columns: minmax(0, 1fr); align-content: space-between; gap: 22px; }
-  .car-texto { order: 2; gap: 14px; }
-  .car-escudos { width: 132px; gap: 8px; }
+  .car-pista a { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 20px; }
+  .car-texto { order: 2; gap: 14px; align-self: start; }
+  .car-pista .nota-img { min-height: 0; aspect-ratio: 16 / 10; }
   .car-marcas button { min-width: 34px; }
   .car-marcas i { width: 24px; }
 }

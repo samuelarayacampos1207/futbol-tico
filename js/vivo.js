@@ -13,6 +13,8 @@ const porSeguir = () => PARTIDOS.filter((p) => {
 const pedirESPN = (ruta) => fetch(`${ESPN}/${ruta}`, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))));
 
 /* ---------- traducir lo que manda ESPN ---------- */
+/* Igual que MOTIVOS en actualizar.py */
+const MOTIVOS = { POSTPONED: "aplazado", CANCELED: "cancelado", SUSPENDED: "suspendido", ABANDONED: "suspendido", DELAY: "retrasado" };
 const entero = (v) => (v == null || v === "" || isNaN(v) ? null : Math.trunc(+v));
 function ordenMin(t) {
   const [a, b] = String(t || "").replace(/'/g, "").split("+").map((x) => parseInt(x, 10) || 0);
@@ -60,7 +62,7 @@ function eventosResumen(p, claves) {
 }
 
 const golesDe = (evs) => evs.filter((e) => e.tipo === "gol").length;
-const firma = (p) => JSON.stringify([p.estado, p.golesLocal, p.golesVisita, p.penalesLocal, p.penalesVisita, p.eventos, p.stats, p.alineaciones]);
+const firma = (p) => JSON.stringify([p.estado, p.motivo, p.golesLocal, p.golesVisita, p.penalesLocal, p.penalesVisita, p.eventos, p.stats, p.alineaciones]);
 
 /* ---------- aplicar a nuestros partidos ---------- */
 function aplicarMarcador(p, e) {
@@ -68,9 +70,10 @@ function aplicarMarcador(p, e) {
   const L = c.competitors.find((x) => x.team.id === p.local), V = c.competitors.find((x) => x.team.id === p.visita);
   if (!L || !V) return;
   const antes = { l: p.golesLocal ?? 0, v: p.golesVisita ?? 0 };
-  p.estado = /POSTPONED|CANCELED|SUSPENDED|ABANDONED/.test(tipo.name) ? "suspendido" : tipo.completed ? "finalizado" : tipo.state === "in" ? "en_vivo" : "programado";
+  p.motivo = Object.entries(MOTIVOS).find(([k]) => tipo.name?.includes(k))?.[1];
+  p.estado = p.motivo && p.motivo !== "retrasado" ? "suspendido" : tipo.completed ? "finalizado" : tipo.state === "in" ? "en_vivo" : "programado";
   p.reloj = p.estado === "en_vivo" ? relojDe(st) : "";
-  if (p.estado === "programado") return;
+  if (!conMarcador(p)) return;
   p.golesLocal = entero(L.score) ?? 0;
   p.golesVisita = entero(V.score) ?? 0;
   if (L.shootoutScore != null && (p.reloj === "Penales" || p.estado === "finalizado") && (+L.shootoutScore || +V.shootoutScore)) {
@@ -158,6 +161,7 @@ function resumenHTML(p) {
 }
 
 function pintarVivo() {
+  pintarCuentas();
   PARTIDOS.forEach((p) => p.reloj && document.querySelectorAll(`[data-reloj="${p.id}"]`).forEach((h) => { if (h.textContent !== T(p.reloj)) h.textContent = p.reloj; }));
   document.querySelectorAll("[data-resumen]").forEach((h) => { h.innerHTML = resumenHTML(PARTIDOS.find((p) => p.id === h.dataset.resumen)); });
   const nota = document.getElementById("nota-vivo");

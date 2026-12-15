@@ -78,17 +78,22 @@ def fase_de(nombre_tipo):
     return "regular"
 
 
+# Por qué no se juega a su hora, según ESPN. js/vivo.js usa la misma lista.
+MOTIVOS = {"POSTPONED": "aplazado", "CANCELED": "cancelado", "SUSPENDED": "suspendido", "ABANDONED": "suspendido", "DELAYED": "retrasado", "DELAY": "retrasado"}
+
+
+def motivo_de(status):
+    nombre = status.get("type", {}).get("name", "")
+    return next((v for k, v in MOTIVOS.items() if k in nombre), None)
+
+
 def estado_de(status):
-    tipo = status.get("type", {})
+    tipo, motivo = status.get("type", {}), motivo_de(status)
+    if motivo and motivo != "retrasado":
+        return "suspendido"
     if tipo.get("completed"):
         return "finalizado"
-    estado = tipo.get("state")
-    if estado == "in":
-        return "en_vivo"
-    nombre = tipo.get("name", "")
-    if "POSTPONED" in nombre or "CANCELED" in nombre or "SUSPENDED" in nombre:
-        return "suspendido"
-    return "programado"
+    return "en_vivo" if tipo.get("state") == "in" else "programado"
 
 
 def minuto(clock):
@@ -134,10 +139,14 @@ def main():
             "local": local["team"]["id"], "visita": visita["team"]["id"],
             "estadio": (c.get("venue") or {}).get("fullName", ""),
             "estado": estado,
-            "golesLocal": numero(local.get("score")) if estado != "programado" else None,
-            "golesVisita": numero(visita.get("score")) if estado != "programado" else None,
+            "golesLocal": numero(local.get("score")) if estado in ("finalizado", "en_vivo") else None,
+            "golesVisita": numero(visita.get("score")) if estado in ("finalizado", "en_vivo") else None,
             "alineaciones": None, "eventos": [],
         }
+        if motivo_de(c.get("status", {})):
+            p["motivo"] = motivo_de(c["status"])
+        if c.get("timeValid") is False and estado == "programado":
+            p["sinHora"] = True
         pl, pv = (local.get("score") or {}), (visita.get("score") or {})
         if isinstance(pl, dict) and pl.get("shootoutScore") is not None:
             p["penalesLocal"], p["penalesVisita"] = numero(pl["shootoutScore"]), numero(pv.get("shootoutScore"))

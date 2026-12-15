@@ -1,7 +1,9 @@
 """Junta los titulares del fútbol tico y los guarda en js/noticias.json.
 
 Lee los canales públicos (RSS, mapas de noticias y la API de ESPN) de cada medio.
-Guarda solo titular, enlace, medio, hora y clubes mencionados: ni textos ni fotos.
+Guarda solo titular, enlace, medio, hora, clubes mencionados y la dirección de la imagen
+de vista previa que el propio medio ofrece para compartir (og:image); no copia textos ni fotos.
+También avisa si varios medios informan que un partido se suspendió o está en duda.
 Si un medio falla, se conservan sus noticias anteriores y se sigue con los demás.
 
 Uso:  python noticias.py
@@ -11,10 +13,13 @@ import datetime as dt
 import email.utils
 import html
 import json
+import os
 import pathlib
 import re
 import sys
+import time
 import unicodedata
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -127,10 +132,13 @@ def clasificar(titulo, extra, f, clubes, jugadores):
     return None
 
 
-def bajar(u):
-    p = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (compatible; FutbolTico/1.0; lector RSS)"})
-    with urllib.request.urlopen(p, timeout=30) as r:
-        return r.read(8_000_000).decode("utf-8", "replace")
+AGENTE = {"User-Agent": "Mozilla/5.0 (compatible; FutbolTico/1.0; lector RSS)"}
+
+
+def bajar(u, tope=8_000_000, espera=30):
+    p = urllib.request.Request(u, headers=AGENTE)
+    with urllib.request.urlopen(p, timeout=espera) as r:
+        return r.read(tope).decode("utf-8", "replace")
 
 
 def limpio(t):
@@ -220,6 +228,172 @@ def buscar_resumenes(clubes, partidos, previos):
     return salen
 
 
+# ---------- imagen de vista previa ----------
+FOTOS_POR_MEDIO = int(os.environ.get("FOTOS_POR_MEDIO", 8))  # por pasada; lo que falte se completa en la siguiente
+PESO_MAXIMO = 700_000
+
+
+def meta(t, nombre):
+    for m in re.findall(r"<meta\s[^>]*>", t):
+        if re.search(rf"""(?:property|name)=["']{nombre}["']""", m):
+            c = re.search(r"""content=(?:"([^"]*)"|'([^']*)')""", m)
+            return html.unescape(c.group(1) or c.group(2) or "").strip() if c else ""
+    return ""
+
+
+def pesa(u):
+    """Tamaño en bytes si la dirección responde con una imagen; None si no sirve."""
+    try:
+        with urllib.request.urlopen(urllib.request.Request(u, headers=AGENTE, method="HEAD"), timeout=12) as r:
+            tipo = r.headers.get("Content-Type", "")
+            return int(r.headers.get("Content-Length") or 0) if tipo.startswith(("image/", "application/octet-stream")) else None
+    except (OSError, ValueError):
+        return None
+
+
+def aligerar(u, ancho, alto):
+    """Pide una versión de unos 720 px cuando el medio la ofrece; "" si solo hay una imagen muy pesada."""
+    if "/resizer/v2/" in u:  # La Nación y La Teja
+        return re.sub(r"([?&])width=\d+", r"\1width=720", u)
+    if "/media-library/" in u:  # La República
+        return re.sub(r"&height=\d+", "&height=405", re.sub(r"([?&])width=\d+", r"\1width=720", re.sub(r"&coordinates=[^&]*", "", u)))
+    if "/combiner/i?" in u:  # ESPN
+        return u + "&w=720&h=405"
+    m = re.fullmatch(r"(https://\S+/wp-content/uploads/\S+?)(\.(?:jpe?g|png|webp))", u, re.I)
+    if m and ancho > 768 and alto:  # WordPress guarda una copia de 768 px
+        menor = f"{m[1]}-768x{round(768 * alto / ancho)}{m[2]}"
+        if pesa(menor) is not None:
+            return menor
+    peso = pesa(u)
+    return u if peso is not None and peso <= PESO_MAXIMO else ""
+
+
+def buscar_fotos(notas):
+    """Completa n["i"] de las notas de un mismo medio, una por una para no cargar su servidor."""
+    inicio = time.monotonic()
+    for n in notas[:FOTOS_POR_MEDIO]:
+        if time.monotonic() - inicio > 75:  # un medio lento no retrasa los titulares
+            return
+        try:
+            t = bajar(n["u"], 600_000, 15)
+            num = lambda x: int(re.sub(r"\D", "", meta(t, x)) or 0)
+            u = urllib.parse.urljoin(n["u"], meta(t, "og:image"))
+            n["i"] = aligerar(u, num("og:image:width"), num("og:image:height")) if meta(t, "og:image").strip() and u.startswith("https://") else ""
+            n.pop("x", None)
+        except urllib.error.HTTPError as e:
+            if e.code == 429:  # pide ir más despacio: se sigue en la próxima pasada
+                return
+            n["x"] = n.get("x", 0) + 1
+        except (OSError, ValueError):
+            n["x"] = n.get("x", 0) + 1
+        time.sleep(0.6)
+
+
+def poner_fotos(lista):
+    por_medio = {}
+    for n in lista:
+        if "i" not in n and n.get("x", 0) < 3:
+            por_medio.setdefault(n["f"], []).append(n)
+    if por_medio:
+        with concurrent.futures.ThreadPoolExecutor(len(por_medio)) as pool:
+            list(pool.map(buscar_fotos, por_medio.values()))
+    usos = {}
+    for n in lista:
+        if n.get("i"):
+            usos[n["i"]] = usos.get(n["i"], 0) + 1
+    for n in lista:  # una imagen repetida en muchas notas es un logotipo, no la foto de la noticia
+        if usos.get(n.get("i"), 0) > 4:
+            n["i"] = ""
+
+
+# ---------- partidos suspendidos o en duda, según la prensa ----------
+JUEGO = r"(?:final|semifinal|partido|juego|encuentro|duelo|ida|vuelta)"
+ENLACE = r"(?:\s(?:la|el|de|del|ida|vuelta|gran|partido|juego|oficialmente))*"
+VERBOS = {"suspendido": r"suspen(?:de|den|dio|dieron|dida|dido|sion)", "aplazado": r"(?:aplaza(?:n|da|do|ron)?|aplazo|aplazamiento|posterga(?:n|da|do|cion)?|postergo)",
+          "cancelado": r"cancel(?:a|an|o|aron|ada|ado|acion)"}
+PARTICIPIOS = {"suspendido": r"suspendid[oa]", "aplazado": r"(?:aplazad|postergad)[oa]", "cancelado": r"cancelad[oa]"}
+CORTES = {k: rf"\b{VERBOS[k]}{ENLACE}\s{JUEGO}\b|\b{JUEGO}(?:\s\w+){{0,6}}\s(?:queda|quedo|fue|esta|es|sera)\s{PARTICIPIOS[k]}\b" for k in VERBOS}
+POSIBLE = (r"\b(?:suspender|aplazar|postergar|cancelar)(?:ia|ian)?\b"
+           r"|\b(?:peligra|limbo|en vilo)\b|\b(?:final|partido)\sen\sduda\b|\bapela\w*|\bimpugna\w*|alineacion indebida")
+NIEGA = r"\bno (?:se )?(?:suspen|aplaz|cancel|posterg)\w*|\b(?:descarta\w*|niega\w*|desmiente\w*)(?:\s\w+){0,3}\s(?:suspen|aplaz|cancel|posterg)\w*"
+SIGUE = (r"\breprogram\w+|\bnuevas? fechas?\b|\blevanta\w*(?:\s\w+){0,2}\ssuspension|\brechaza\w*(?:\s\w+){0,3}\s(?:apelacion|recurso)"
+         r"|\bconfirma\w*(?:\s\w+){0,2}\sfechas?\b|\bluz verde\b|\bfinal si se juega")
+AJENO = r"femenin[oa]s?|ascenso|segunda division|juvenil\w*|u ?\d\d"
+TRAMITES = r"conferencias?|entradas?|boletos?"
+
+
+def lectura(titulo):
+    """Qué dice un titular sobre un partido: suspendido, aplazado, cancelado, duda, sigue o None."""
+    t = normal(titulo)
+    if hay(AJENO, t) or (hay(TRAMITES, t) and not any(re.search(p, t) for p in CORTES.values())):
+        return None
+    if re.search(NIEGA, t) or re.search(SIGUE, t):
+        return "sigue"
+    for tipo, patron in CORTES.items():
+        if re.search(patron, t):
+            return "duda" if re.search(r"\b(?:podria\w*|pide\w*|piden|solicita\w*)\b", t) or titulo.strip().endswith("?") and not titulo.strip().startswith("¿Compr") else tipo
+    if re.search(POSIBLE, t) and re.search(r"\b(?:final|partido)\b", t):
+        return "duda"
+    return None
+
+
+def buscar_avisos(lista, partidos, previos):
+    """Avisos de los próximos partidos. Hace falta que coincidan al menos dos medios distintos."""
+    inicio = lambda p: dt.datetime.fromisoformat(f"{p['fecha']}T{p['hora']}:00-06:00").astimezone(UTC)
+    sello = lambda d: d.strftime("%Y-%m-%dT%H:%M:%SZ")
+    pendientes = sorted((p for p in partidos if p["estado"] not in ("finalizado", "en_vivo")
+                         and -20 < (inicio(p) - AHORA).total_seconds() / 86400 < 12), key=inicio)
+    jugados = [p for p in partidos if p["estado"] == "finalizado"]
+    salen, leidas = {}, [(n, lectura(n["t"])) for n in lista]
+    tomados = set()  # cada titular habla del siguiente partido del club, no de los demás
+    for p in pendientes:
+        pareja, cuando = {p["local"], p["visita"]}, f"{p['fecha']} {p['hora']}"
+        antes = previos.get(p["id"], {})
+        # Si la fuente oficial cambió la fecha, lo que se publicó antes ya no cuenta
+        desde = antes.get("desde", "")
+        if antes.get("fecha") and antes["fecha"] != cuando:
+            desde = sello(AHORA)
+        ultimo = max((inicio(x) for x in jugados if pareja & {x["local"], x["visita"]}), default=None)
+        corte = max(desde, sello(ultimo) if ultimo else "", sello(AHORA - dt.timedelta(days=DIAS)))
+        mias = {}
+        for n, tipo in leidas:
+            if not tipo or n["d"] <= corte or n["u"] in tomados:
+                continue
+            es_final = p["fase"] == "final" and re.search(r"\bfinal\b", normal(n["t"]))
+            if pareja <= set(n["e"]) or es_final or (p["fase"] == "regular" and pareja & set(n["e"]) and tipo != "duda"):
+                mias.setdefault("corte" if tipo in CORTES else tipo, []).append((n, tipo))
+        def consenso(clave):
+            """Momento en que el segundo medio lo confirmó, o "" si solo lo dice uno."""
+            primeros = {}
+            for n, _ in mias.get(clave, []):
+                primeros[n["f"]] = min(primeros.get(n["f"], "9"), n["d"])
+            return sorted(primeros.values())[1] if len(primeros) > 1 else ""
+        c, d, s = consenso("corte"), consenso("duda"), consenso("sigue")
+        estado = clave = None
+        if c and c >= s:
+            clave = "corte"
+            tipos = [t for _, t in mias["corte"]]
+            estado = max(CORTES, key=tipos.count)
+        elif c:
+            estado, clave = "duda", "sigue"
+        elif (d and d > s) or (len(mias.get("corte", [])) == 1 and not s):
+            estado, clave = "duda", "duda" if d else "corte"
+        aviso = {"fecha": cuando, "desde": desde}
+        if estado:
+            notas, medios = [], set()
+            # De una suspensión interesan los primeros titulares, que la anuncian; de una duda, los últimos
+            for n, _ in sorted(mias[clave], key=lambda x: x[0]["d"], reverse=clave != "corte"):
+                if n["f"] not in medios:
+                    medios.add(n["f"])
+                    notas.append(n["u"])
+            aviso.update(estado=estado, medios=len(medios), notas=notas[:3])
+            tomados.update(n["u"] for v in mias.values() for n, _ in v)
+        elif p["fase"] != "regular" and any(salen.get(x["id"], {}).get("estado") for x in pendientes if x["fase"] == p["fase"] and {x["local"], x["visita"]} == pareja):
+            aviso.update(estado="duda", serie=True)  # si la ida no se juega, la vuelta también puede moverse
+        salen[p["id"]] = aviso
+    return salen
+
+
 def main():
     clubes, jugadores, partidos = cargar_datos()
     try:
@@ -252,7 +426,9 @@ def main():
     activas = {f["id"] for f in FUENTES}
     todas = {n["u"]: n for n in antes["noticias"] if n["d"] >= limite and n["f"] in activas}
     for u, n in frescas.items():  # si el medio edita la nota, se mantiene su hora original
-        n["d"] = min(n["d"], todas[u]["d"]) if u in todas else n["d"]
+        if u in todas:
+            n["d"] = min(n["d"], todas[u]["d"])
+            n.update({k: todas[u][k] for k in ("i", "x") if k in todas[u]})  # la imagen ya buscada se conserva
         todas[u] = n
     vistas, lista = set(), []
     for n in sorted(todas.values(), key=lambda n: n["d"], reverse=True):
@@ -260,10 +436,23 @@ def main():
         if clave not in vistas:
             vistas.add(clave)
             lista.append(n)
+    lista = lista[:MAXIMO]
+    poner_fotos(lista)
+    avisos = antes.get("avisos", {})
+    try:
+        avisos = buscar_avisos(lista, partidos, avisos)
+    except Exception as e:
+        print(f"  Avisos de partidos: falló ({str(e)[:80]})")
+    for k, a in avisos.items():
+        if a.get("estado"):
+            print(f"  Aviso: partido {k} {a['estado']} ({a.get('medios', 0)} medios)")
+    print(f"  Imágenes: {sum(bool(n.get('i')) for n in lista)} de {len(lista)} noticias")
+
     salida = {"revisado": AHORA.strftime("%Y-%m-%dT%H:%M:%SZ"),
               "fuentes": {f["id"]: {"nombre": f["nombre"], "web": f["web"], "ok": estado[f["id"]]} for f in FUENTES},
               "resumenes": {k: v for k, v in resumenes.items() if v.get("id")},
-              "noticias": lista[:MAXIMO]}
+              "avisos": avisos,
+              "noticias": lista}
     SALIDA.write_text(json.dumps(salida, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
     nuevas = len(set(frescas) - {n["u"] for n in antes["noticias"]})
     print(f"Listo: {len(salida['noticias'])} noticias, {nuevas} nuevas")
