@@ -5,10 +5,19 @@ on:
   schedule:
     - cron: "15 */2 * * *"   # cada 2 horas (hora UTC)
     - cron: "40 9 * * 0"     # domingos: también el archivo histórico
-  workflow_dispatch:          # botón "Run workflow" para actualizar a mano
+  workflow_dispatch:          # botón "Run workflow" y avisos de Cloudflare (cloudflare/robots.js)
+    inputs:
+      completo:
+        description: "Incluir historia y fotos (tarda más)"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
+
+concurrency:
+  group: datos
+  cancel-in-progress: false
 
 jobs:
   actualizar:
@@ -24,11 +33,11 @@ jobs:
         continue-on-error: true
         run: python noticias.py
       - name: Descargar historia y fichas (domingos, o al ejecutarlo a mano)
-        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '40 9 * * 0'
+        if: inputs.completo || github.event.schedule == '40 9 * * 0'
         continue-on-error: true
         run: python historia.py
       - name: Buscar fotos de jugadores nuevos
-        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '40 9 * * 0'
+        if: inputs.completo || github.event.schedule == '40 9 * * 0'
         continue-on-error: true
         run: python fotos.py 100
       - name: Guardar cambios

@@ -26,6 +26,7 @@ Todo es gratis: los datos vienen de la API pública de ESPN y de Wikipedia en es
 | `noticias.py` | Junta los titulares de fútbol tico de 13 medios en `js/noticias.json` y une cada partido con su resumen del canal de YouTube de FUTV. Para agregar un medio, añade una línea en `FUENTES`. |
 | `.github/workflows/noticias.yml` | Ejecuta `noticias.py` cada 5 minutos (GitHub puede atrasarlo) y guarda el resultado en la rama `noticias-datos`. |
 | `.github/workflows/actualizar.yml` | Ejecuta `actualizar.py` cada 2 horas y `historia.py` los domingos, gratis. |
+| `cloudflare/` | Programa y guía para que Cloudflare arranque los dos robots a su hora, porque GitHub puede atrasarlos o no arrancarlos. |
 
 ## Actualizar los datos a mano
 
