@@ -137,7 +137,7 @@ function filaPartido(p, opciones = {}) {
     ? `<span class="res">${p.golesLocal}<b>:</b>${p.golesVisita}</span>`
     : p.estado === "en_vivo" ? `<span class="res vivo">${p.golesLocal ?? 0}<b>:</b>${p.golesVisita ?? 0}</span>`
     : p.estado === "suspendido" ? `<span class="res prog">Susp.</span>` : `<span class="res prog">${p.hora}</span>`;
-  const pen = p.penalesLocal != null ? `<span class="pen">${p.penalesLocal}-${p.penalesVisita} pen.</span>` : "";
+  const pen = p.estado === "en_vivo" ? relojHTML(p) : p.penalesLocal != null ? `<span class="pen">${p.penalesLocal}-${p.penalesVisita} pen.</span>` : "";
   return `<a class="fila-partido" href="#/partido/${p.id}">
     <span class="fp-fecha">${opciones.ronda ? `<em>${esc(nombreRonda(claveRonda(p)))}</em>` : ""}${fechaCorta(p.fecha)}</span>
     <span class="fp-eq l ${g === "l" ? "gana" : ""}">${esc(L.corto)} ${escudo(L, "s")}</span>
@@ -187,6 +187,7 @@ function vistaInicio() {
   const actual = rondaActual(), ultima = ultimaRondaJugada();
   const tope = conPuesto(goleadores(), "goles");
   const lider = tope[0];
+  const vivos = enJuego();
   let portada;
   if (finales.length) {
     const f = finales[0];
@@ -196,15 +197,15 @@ function vistaInicio() {
     const ida = f.partidos[0], vuelta = f.partidos[1], empezo = f.partidos.some(fin);
     const lado = (id) => `<a href="#/equipo/${id}" class="campo-eq ${f.ganador && f.ganador !== id ? "fuera" : ""}">${escudo(EQ[id], "xl")}<span>${esc(EQ[id].corto)}</span></a>`;
     const cita = (p, t) => (p ? `<a href="#/partido/${p.id}"><strong>${t}: ${fechaCorta(p.fecha)}${fin(p) ? `, ${p.golesLocal}-${p.golesVisita}` : `, ${p.hora}`}</strong><span>${esc(p.estadio)}</span></a>` : "");
-    portada = `<section class="hero banda cesped">
+    portada = `${vivos.length ? panelVivo(vivos) : `<section class="hero banda cesped">
       <p class="antetitulo">${esc(D.torneo.liga)} · ${esc(D.torneo.fase)}</p>
       <h1>${titular}</h1>
       <div class="campo"><i class="area i"></i><i class="area d"></i>${lado(f.a)}<div class="circulo">${empezo ? `<span>${f.global[f.a]}-${f.global[f.b]}</span><small>${f.nota || "global"}</small>` : `<span>vs</span>`}</div>${lado(f.b)}</div>
       <div class="citas">${cita(ida, vuelta ? "Ida" : "Final")}${cita(vuelta, "Vuelta")}</div>
-    </section>
+    </section>`}
     ${semis.length ? `<section class="semis"><h2 class="seccion">Así llegaron <span>Semifinales</span></h2><div class="semis-fila">${semis.map((s) => bloqueSerie(s, "Semifinal")).join("")}</div></section>` : ""}`;
   } else {
-    portada = `<section class="titulo-pagina banda cesped">
+    portada = vivos.length ? panelVivo(vivos) : `<section class="titulo-pagina banda cesped">
         <p class="antetitulo">${esc(D.torneo.liga)}</p>
         <h1>${esc(D.torneo.nombre)}</h1>
         <p class="bajada">${esc(D.torneo.fase)} · ${esc(actual.nombre)}</p></section>`;
@@ -327,8 +328,6 @@ function vistaPartido(m) {
   const p = PARTIDOS.find((x) => x.id === m[1]);
   if (!p) return noEncontrado();
   const L = EQ[p.local], V = EQ[p.visita], f = fin(p) || p.estado === "en_vivo";
-  const goles = (lado) => p.eventos.filter((e) => e.tipo === "gol" && e.equipo === lado)
-    .map((e) => `<li>${enlaceJ(e.jugador, apellido(JUG[e.jugador]))} ${esc(e.min)}${e.penal ? " (p)" : ""}${e.autogol ? " (AG)" : ""}</li>`).join("");
   const al = p.alineaciones;
   const verosimil = (lado) => { const f = (al[lado].formacion || "").split("-").map(Number);
     return al[lado].completa && f[0] >= 3 && f[0] <= 5 && f[1] >= 2 && f[1] <= 6 && f[2] >= 1 && f[2] <= 3; };
@@ -341,14 +340,16 @@ function vistaPartido(m) {
     cuerpo = `<section class="bloque"><h2 class="seccion">Previa</h2><div class="previa">${info(L)}${info(V)}</div>
       <p class="nota">Las alineaciones se publican cerca de la hora del partido.</p></section>`;
   } else {
+    const minutos = `<section class="bloque"><h2 class="seccion">Minuto a minuto</h2>${cronologia(p)}</section>`, vivo = p.estado === "en_vivo";
     cuerpo = `
+    ${statsHTML(p)}${vivo ? minutos : ""}
     <section class="bloque">
       <h2 class="seccion">Alineaciones</h2>
       ${completa ? `${cancha(p)}<p class="nota nota-cancha">Ubicación aproximada según la posición habitual de cada jugador; la fuente no publica el esquema táctico.</p>`
         : `<p class="nota">${!al ? "La fuente no publicó la alineación de este partido." : al.local.completa && al.visita.completa ? "No se dibuja la cancha porque la fuente no indica en qué puesto jugó cada titular." : "La fuente publicó la alineación incompleta, por eso no se dibuja la cancha."}</p>`}
       ${al ? `<div class="dos">${listaAlineacion(p, "local")}${listaAlineacion(p, "visita")}</div>` : ""}
     </section>
-    <section class="bloque"><h2 class="seccion">Minuto a minuto</h2>${cronologia(p)}</section>`;
+    ${vivo ? "" : minutos}`;
   }
   return `
   <header class="marcador banda cesped">
@@ -357,10 +358,12 @@ function vistaPartido(m) {
     <div class="marcador-fila">
       <a href="#/equipo/${L.id}" class="m-eq">${escudo(L, "xl")}<span>${esc(L.nombre)}</span></a>
       <div class="m-res">${f ? `<span>${p.golesLocal}<i>:</i>${p.golesVisita}</span>` : `<span class="hora">${p.hora}</span>`}
-        <small>${p.estado === "en_vivo" ? "En vivo" : f ? "Final" : p.estado === "suspendido" ? "Suspendido" : "Por jugar"}${p.penalesLocal != null ? ` · ${p.penalesLocal}-${p.penalesVisita} en penales` : ""}</small></div>
+        <small>${p.estado === "en_vivo" ? relojHTML(p) : f ? "Final" : p.estado === "suspendido" ? "Suspendido" : "Por jugar"}${p.penalesLocal != null ? ` · ${p.penalesLocal}-${p.penalesVisita} en penales` : ""}</small></div>
       <a href="#/equipo/${V.id}" class="m-eq">${escudo(V, "xl")}<span>${esc(V.nombre)}</span></a>
     </div>
-    ${f ? `<div class="m-goles"><ul>${goles("local")}</ul><ul>${goles("visita")}</ul></div>` : ""}
+    ${f ? `<div class="m-goles"><ul>${listaGoles(p, "local")}</ul><ul>${listaGoles(p, "visita")}</ul></div>` : ""}
+    ${p.estado === "en_vivo" ? `<p id="nota-vivo"></p>` : ""}
+    <div class="resumen-video" data-resumen="${p.id}"></div>
   </header>
   ${cuerpo}`;
 }
@@ -433,7 +436,7 @@ const RUTAS = [
   [/^#\/equipo\/(\w+)$/, vistaEquipo, "equipos", true],
 ];
 
-let primera = true;
+let primera = true, repintar = () => {};
 function router() {
   const h = location.hash || "#/";
   let html = noEncontrado(), seccion = "";
@@ -460,9 +463,18 @@ function router() {
       activo ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
     });
     pintarNoticias();
+    pintarVivo();
     const h1 = $app.querySelector("h1");
     document.title = (h1 && seccion !== "inicio" ? h1.textContent.trim() + " · " : "") + "Fútbol Tico";
     if (arriba) window.scrollTo(0, 0);
+  };
+  /* Vuelve a dibujar la misma página con datos nuevos, sin moverla ni perder el foco */
+  repintar = () => {
+    const ruta = RUTAS.find(([re]) => re.test(h)), foco = document.activeElement?.getAttribute?.("href");
+    if (!ruta || (location.hash || "#/") !== h) return;
+    html = ruta[1](h.match(ruta[0]));
+    pintar(false);
+    if (foco) [...$app.querySelectorAll("a")].find((a) => a.getAttribute("href") === foco)?.focus({ preventScroll: true });
   };
   const animar = document.startViewTransition && document.visibilityState === "visible" && !matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!animar || primera) { primera = false; return pintar(); }
@@ -476,3 +488,4 @@ document.getElementById("pie-fuente").textContent = `Datos: ${D.fuente} y Wikipe
 window.addEventListener("hashchange", router);
 router();
 revisarNoticias();
+seguirPartidos();

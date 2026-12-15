@@ -22,7 +22,8 @@ Todo es gratis: los datos vienen de la API pública de ESPN y de Wikipedia en es
 | `js/fotos.js` | Enlaces a las fotos. **Lo genera `fotos.py`.** |
 | `fotos.py` | Busca la foto de cada jugador en TheSportsDB, Wikimedia Commons y ESPN. Solo acepta la que coincide en nombre y fecha de nacimiento. |
 | `js/noticias.js`, `css/noticias.css` | Portal de noticias. Vuelve a consultar cada 2 minutos mientras la página está abierta. |
-| `noticias.py` | Junta los titulares de fútbol tico de 13 medios en `js/noticias.json`. Para agregar un medio, añade una línea en `FUENTES`. |
+| `js/vivo.js`, `css/vivo.css` | Partidos en vivo. La página consulta a ESPN cada 20 segundos mientras hay un partido en juego. Las estadísticas solo salen si ESPN las publica. |
+| `noticias.py` | Junta los titulares de fútbol tico de 13 medios en `js/noticias.json` y une cada partido con su resumen del canal de YouTube de FUTV. Para agregar un medio, añade una línea en `FUENTES`. |
 | `.github/workflows/noticias.yml` | Ejecuta `noticias.py` cada 5 minutos (GitHub puede atrasarlo) y guarda el resultado en la rama `noticias-datos`. |
 | `.github/workflows/actualizar.yml` | Ejecuta `actualizar.py` cada 2 horas y `historia.py` los domingos, gratis. |
 

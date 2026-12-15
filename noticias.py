@@ -55,6 +55,9 @@ FUENTES = [
      "url": "https://www.lda.cr/feed/"},
 ]
 
+# Canal oficial de FUTV: sube el resumen de cada partido ("Resumen: A 1-0 B / Semifinal ida / ...")
+CANAL = "https://www.youtube.com/feeds/videos.xml?channel_id=UCAb1ZnVRP06U1iNEgN4POXw"
+
 # Nombres con los que la prensa llama a cada club (sin tildes, en minúscula).
 # "seguro" identifica al club por sí solo; "dudoso" también es un lugar u otro equipo
 # y solo cuenta cuando la noticia habla claramente de fútbol.
@@ -98,7 +101,7 @@ def cargar_datos():
     clubes = {(sporting if k == "sporting" else k): v for k, v in CLUBES.items()}
     actuales = {e["id"] for e in d["equipos"]}
     jugadores = {normal(j["nombre"]).strip(): j["equipo"] for j in d["jugadores"].values() if len(j["nombre"].split()) >= 2}
-    return {k: v for k, v in clubes.items() if k in actuales}, jugadores
+    return {k: v for k, v in clubes.items() if k in actuales}, jugadores, d["partidos"]
 
 
 def clasificar(titulo, extra, f, clubes, jugadores):
@@ -190,8 +193,35 @@ def recoger(f, clubes, jugadores):
     return len(filas), salen
 
 
+def buscar_resumenes(clubes, partidos, previos):
+    """Une cada resumen de FUTV con su partido: mismos equipos, en orden, y subido hasta 3 días después."""
+    salen = {k: v for k, v in previos.items() if k in {p["id"] for p in partidos}}
+    for b in re.findall(r"<entry>.*?</entry>", bajar(CANAL), re.S):
+        titulo, vid = campo(b, "media:title"), campo(b, "yt:videoId")
+        t = normal(titulo)
+        tipo = "id" if t.startswith("resumen") else "penales" if t.startswith("penales") else None
+        if not tipo or not re.fullmatch(r"[\w-]{11}", vid) or hay(r"femenin[oa]|menor|futsal|premier|ascenso|reservas?|u ?\d\d", t):
+            continue
+        lugar = {}
+        for k, (seguro, dudoso) in clubes.items():
+            m = re.search(rf"\b(?:{'|'.join(x for x in (seguro, dudoso) if x)})\b", t)
+            if m:
+                lugar[k] = m.start()
+        if "131790" in lugar and "859" in lugar and lugar["859"] <= lugar["131790"] + 15 and lugar["859"] > lugar["131790"]:
+            del lugar["859"]
+        orden = sorted(lugar, key=lugar.get)
+        if len(orden) != 2:
+            continue
+        subido = a_fecha(campo(b, "published"))
+        for p in partidos:
+            inicio = dt.datetime.fromisoformat(f"{p['fecha']}T{p['hora']}:00-06:00")
+            if [p["local"], p["visita"]] == orden and dt.timedelta(hours=1) < subido - inicio < dt.timedelta(days=3):
+                salen.setdefault(p["id"], {}).setdefault(tipo, vid)
+    return salen
+
+
 def main():
-    clubes, jugadores = cargar_datos()
+    clubes, jugadores, partidos = cargar_datos()
     try:
         antes = json.loads(SALIDA.read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -211,6 +241,13 @@ def main():
     if not any(estado.values()):
         sys.exit("Ningún medio respondió; se conserva el archivo anterior")
 
+    resumenes = antes.get("resumenes", {})
+    try:
+        resumenes = buscar_resumenes(clubes, partidos, resumenes)
+        print(f"  Resúmenes en video: {len(resumenes)}")
+    except Exception as e:
+        print(f"  Resúmenes en video: falló ({str(e)[:80]})")
+
     limite = (AHORA - dt.timedelta(days=DIAS)).strftime("%Y-%m-%dT%H:%M:%SZ")
     activas = {f["id"] for f in FUENTES}
     todas = {n["u"]: n for n in antes["noticias"] if n["d"] >= limite and n["f"] in activas}
@@ -225,6 +262,7 @@ def main():
             lista.append(n)
     salida = {"revisado": AHORA.strftime("%Y-%m-%dT%H:%M:%SZ"),
               "fuentes": {f["id"]: {"nombre": f["nombre"], "web": f["web"], "ok": estado[f["id"]]} for f in FUENTES},
+              "resumenes": {k: v for k, v in resumenes.items() if v.get("id")},
               "noticias": lista[:MAXIMO]}
     SALIDA.write_text(json.dumps(salida, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
     nuevas = len(set(frescas) - {n["u"] for n in antes["noticias"]})

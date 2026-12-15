@@ -100,6 +100,7 @@ function pintarNoticias() {
   const activa = document.querySelector(".filtro-clubes .activa");
   if (activa) activa.parentElement.scrollLeft = activa.offsetLeft - activa.parentElement.offsetLeft - 16;
   avisoNuevas();
+  if (NOT.datos) pintarVivo();
 }
 
 /* Las noticias que llegan con la página abierta se anuncian; no mueven lo que se está leyendo */
@@ -121,6 +122,7 @@ async function revisarNoticias() {
     if (hayNuevas && document.querySelector('[data-noticias="lista"]')) {
       NOT.nuevas = d;
       NOT.datos.revisado = d.revisado;
+      NOT.datos.resumenes = d.resumenes;
     } else {
       NOT.datos = d;
       NOT.nuevas = null;

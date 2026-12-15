@@ -1,0 +1,58 @@
+/* Partidos en vivo */
+.en-vivo { display: inline-flex; align-items: center; gap: 7px; font: 600 15px/1 var(--f-texto); letter-spacing: 0; text-transform: none; background: var(--rojo); color: #fff; border-radius: var(--r-s); padding: 6px 9px; }
+.en-vivo > i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: late 1.6s ease-in-out infinite; }
+@keyframes late { 50% { opacity: .25; } }
+.circulo .en-vivo { margin-top: 14px; }
+.marcador .m-res small .en-vivo { opacity: 1; margin-top: 4px; }
+.goles-vivo ul { list-style: none; margin: 0; padding: 16px 0 6px; font-weight: 500; min-height: 46px; }
+.goles-vivo ul:last-child { text-align: right; }
+.citas.goles-vivo a { display: inline; padding: 0; }
+.goles-vivo .jl:hover, .ir-partido a:hover { color: inherit; opacity: .75; }
+.ir-partido { padding: 4px 0 22px; }
+.ir-partido a { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+
+.vivos { list-style: none; margin: 24px 0 0; padding: 0 0 20px; }
+.vivos a { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) 130px; gap: 18px; align-items: center; padding: 14px 0; border-top: 1px solid var(--linea); transition: opacity .2s; }
+.vivos a:hover { opacity: .8; }
+.vivos a > span:not(.en-vivo) { display: flex; align-items: center; gap: 12px; font: 800 26px/1 var(--f-titular); text-transform: uppercase; }
+.vivos a > span:first-child { flex-direction: row-reverse; }
+.vivos b { font: 900 46px/1 var(--f-titular); }
+.vivos .en-vivo { justify-self: end; }
+
+#barra-vivo { background: var(--tinta); color: var(--tiza); }
+#barra-vivo .contenedor { display: flex; gap: 28px; overflow-x: auto; scrollbar-width: none; }
+#barra-vivo a { flex: none; display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; font-weight: 500; }
+#barra-vivo a:hover { text-decoration: underline; text-underline-offset: 3px; }
+#barra-vivo b { font: 800 22px/1 var(--f-titular); }
+
+#aviso-gol { position: fixed; z-index: 40; right: 20px; bottom: 20px; max-width: min(380px, calc(100vw - 32px)); background: var(--tinta); color: var(--tiza); border-radius: var(--r-m); box-shadow: 0 10px 30px rgb(16 39 27 / .3); animation: entra .3s var(--ease); }
+#aviso-gol a { display: grid; gap: 5px; padding: 16px 20px; }
+#aviso-gol strong { font: 800 30px/1 var(--f-titular); text-transform: uppercase; }
+@keyframes entra { from { transform: translateY(16px); opacity: 0; } }
+
+.stats-vivo { width: 100%; max-width: 620px; border-collapse: collapse; }
+.stats-vivo td { width: 74px; font: 700 26px/1 var(--f-titular); color: var(--tinta-2); padding: 12px 0; }
+.stats-vivo td:last-child { text-align: right; }
+.stats-vivo td.lidera { color: var(--tinta); font-weight: 900; }
+.stats-vivo th { font-weight: 500; font-size: 15px; padding: 12px 14px; }
+.balanza { display: block; height: 6px; margin-top: 8px; border-radius: var(--r-xs); background: var(--filete); overflow: hidden; }
+.balanza i { display: block; height: 100%; background: var(--tinta); }
+
+.resumen-video { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 22px; margin-top: 24px; font-size: 15px; }
+.resumen-video:empty { display: none; }
+.resumen-video a:not(.boton) { text-decoration: underline; text-underline-offset: 4px; }
+.boton.claro { background: var(--tiza); color: var(--tinta); }
+.boton.claro:hover { background: #fff; color: var(--acento); }
+#nota-vivo { font-size: 14px; opacity: .9; margin-top: 18px; }
+.fp-extra .en-vivo { font-size: 13px; padding: 5px 7px; }
+
+@media (max-width: 720px) {
+  .circulo .en-vivo { font-size: 12.5px; padding: 5px 7px; margin-top: 8px; }
+  .vivos a { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; }
+  .vivos a > span:not(.en-vivo) { font-size: 19px; gap: 8px; }
+  .vivos img.escudo { --tam: 34px; }
+  .vivos b { font-size: 36px; }
+  .vivos .en-vivo { grid-column: 1 / -1; justify-self: center; }
+  #aviso-gol { left: 16px; right: 16px; bottom: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .en-vivo > i, #aviso-gol { animation: none; } }
