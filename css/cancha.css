@@ -1,13 +1,6 @@
 /* Piezas futboleras: césped, líneas de tiza, escudos, caras y camisetas. */
-body { overflow-x: clip; }
 
-/* ---------- cabecera ---------- */
-.mancheta { border-bottom: 0; padding: 24px 0 14px; align-items: center; }
-.marca { font-size: clamp(27px, 3.4vw, 40px); font-weight: 600; letter-spacing: -.015em; gap: .22em; }
-.marca span { color: inherit; font-style: italic; font-weight: 500; }
-.cabecera { border-bottom: 1px solid var(--filete); }
-.nav a { font-weight: 500; }
-.nav a::after { height: 2px; bottom: 0; }
+/* ---------- idioma y tema ---------- */
 .mandos { display: flex; align-items: center; gap: 22px; }
 .idiomas { display: flex; align-items: center; }
 .idiomas button, .tema { appearance: none; border: 0; background: none; color: var(--tinta-2); font: 500 15px/1 var(--f-texto); min-width: 40px; min-height: 44px; cursor: pointer; transition: color .18s; }
@@ -32,7 +25,6 @@ body { overflow-x: clip; }
 .titulo-pagina.banda { padding-bottom: 0; }
 
 /* ---------- portada ---------- */
-.semis .serie { background: var(--superficie); border: 0; }
 .semis { margin-bottom: 52px; }
 
 /* ---------- escudos, caras y camisetas ---------- */
@@ -56,7 +48,7 @@ img.escudo.xxl { --tam: 150px; }
 
 /* ---------- top 5 de goleo ---------- */
 .top5 { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 52px); align-items: stretch; }
-.top5-lider { position: relative; overflow: hidden; border-radius: var(--r-l); min-height: 440px; background: var(--c1); color: var(--t); display: grid; align-content: space-between; padding: 24px; }
+.top5-lider { position: relative; overflow: hidden; border-radius: var(--r-l); min-height: 440px; background: var(--c1); color: var(--t); display: grid; align-content: space-between; row-gap: 26px; padding: 24px; }
 .top5-lider .n { font: 500 clamp(141px, 15.5vw, 207px)/1.06 var(--f-titular); letter-spacing: -.04em; }
 .top5-lider .n small { display: block; letter-spacing: 0; font: 600 16px/1 var(--f-texto); margin-top: 18px; }
 .top5-lider .foto { position: absolute; right: -2%; bottom: 0; height: 92%; width: 64%; object-fit: contain; object-position: 100% 100%; }
@@ -76,7 +68,6 @@ img.escudo.xxl { --tam: 150px; }
 .top5-lista strong { display: block; font: 500 20px/1.06 var(--f-titular); margin-bottom: 4px; }
 .top5-lista .eq { display: flex; align-items: center; gap: 7px; font-size: 14px; color: var(--tinta-2); margin-bottom: 7px; }
 .top5-lista .g { font: 500 46px/1.06 var(--f-titular); }
-.leyenda { margin: 16px 0 0; }
 .boton { display: inline-block; font-weight: 600; background: var(--tinta); color: var(--papel); border-radius: var(--r-s); padding: 13px 18px; transition: background-color .18s; }
 .boton:hover { background: var(--acento); }
 .goleo-mas { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; margin-top: 26px; }
@@ -84,15 +75,10 @@ img.escudo.xxl { --tam: 150px; }
 .cuando { max-width: 620px; }
 
 /* Goleo en la portada */
-.lider-goleo { align-items: center; }
 .lider-goleo .cara { --t-cara: 132px; }
-.lider-goleo .cifra { font-size: 112px; }
-.goleo-lista li, .plantel li { align-items: center; }
 
 /* ---------- equipo, jugador y partido ---------- */
-.cab-equipo { background: color-mix(in srgb, var(--c1) 13%, var(--papel)); border-bottom: 0; padding-bottom: clamp(24px, 3vw, 38px); }
 .cab-equipo .antetitulo { color: inherit; }
-.cab-equipo h1 { font-weight: 600; }
 .cab-jugador { overflow: hidden; min-height: 300px; align-items: flex-end; }
 .cab-jugador > div { position: relative; padding-bottom: 4px; }
 .cab-jugador .retrato { align-self: flex-end; flex: none; width: clamp(150px, 24vw, 300px); margin-bottom: calc(clamp(24px, 3vw, 38px) * -1); display: block; max-height: 340px; object-fit: contain; object-position: 50% 100%; }
@@ -102,29 +88,24 @@ img.escudo.xxl { --tam: 150px; }
 .cab-jugador .antetitulo a:hover { color: inherit; text-decoration: underline; }
 .fondo-dorsal { position: absolute; right: max(2vw, calc(50vw - 600px)); top: 50%; transform: translateY(-50%); font: 500 clamp(148px, 23.7vw, 311px)/1.06 var(--f-titular); letter-spacing: -.04em; opacity: .07; pointer-events: none; }
 
-.marcador { border-bottom: 0; }
-.marcador .antetitulo, .marcador .m-goles { color: inherit; opacity: .92; }
+.marcador .antetitulo, .marcador .m-goles { font-size: 14px; color: inherit; opacity: .92; }
 .marcador .m-res i, .marcador .m-res small { color: inherit; }
 .marcador .m-res small { opacity: .9; }
 .marcador .m-eq:hover span, .marcador .jl:hover { color: inherit; text-decoration: underline; text-decoration-thickness: 2px; }
-
-.pie { margin-top: 0; border-top: 1px solid var(--tinta); }
 
 @media (max-width: 1000px) {
   .top5 { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 720px) {
-  
   img.escudo.xl { --tam: 64px; }
   img.escudo.xxl { --tam: 92px; }
   .top5-lider { min-height: 340px; padding: 18px; }
-  .top5-lider .n { font-size: 170px; }
+  .top5-lider .n { font-size: 130px; }
   .top5-lista a { grid-template-columns: 18px 60px minmax(0, 1fr) auto; gap: 10px; padding: 12px 0; }
   .top5-lista .cara { --t-cara: 60px; }
-  .top5-lista strong { font-size: 22px; }
-  .top5-lista .g { font-size: 48px; }
+  .top5-lista strong { font-size: 18px; }
+  .top5-lista .g { font-size: 38px; }
   .lider-goleo .cara { --t-cara: 92px; }
-  .lider-goleo .cifra { font-size: 84px; }
   .cab-jugador { min-height: 0; gap: 14px; align-items: flex-end; }
   .cab-jugador .retrato { width: 132px; }
   .cab-jugador .cara.camisa { width: 104px; align-self: center; }
@@ -134,18 +115,11 @@ img.escudo.xxl { --tam: 150px; }
 /* Sobre el color del club, la camiseta se perfila para no perderse */
 .cab-jugador .camisa path, .top5-lider .camisa path { stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
 .cab-jugador .camisa svg, .top5-lider .camisa svg { overflow: visible; }
-.top5-lider { row-gap: 26px; }
 .ficha-jug .tabla tr:first-child td { font-weight: inherit; }
 
 @media (max-width: 720px) {
-  .mancheta { padding: 14px 0 4px; }
-  .edicion { display: none; }
   .mandos { gap: 8px; margin-right: -10px; }
   .seccion { font-size: 18px; }
-  .top5-lista strong { font-size: 18px; }
-  .top5-lista .g { font-size: 38px; }
-  .top5-lider .n { font-size: 130px; }
-  .lider-goleo .cifra { font-size: 72px; }
 }
 
 .gran-final .serie-duelo > a { font-size: 19px; }

@@ -16,7 +16,6 @@
 .nota-medio { margin-bottom: 8px; max-width: 280px; }
 .nota-dia { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 0 28px; border-top: 1px solid var(--tinta); margin-top: 28px; }
 .nota-dia h2 { font: 500 22px/1.06 var(--f-titular); padding-top: 16px; }
-.nota-dia h2::first-letter { }
 .notas { list-style: none; margin: 0; padding: 0; }
 .notas li + li { border-top: 1px solid var(--filete); }
 .notas a { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; gap: 14px; align-items: start; padding: 15px 8px; border-radius: var(--r-s); transition: background-color .18s; }
@@ -47,9 +46,6 @@
   .notas.breves a { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .notas.breves time { order: 2; line-height: 1.4; }
   .notas.breves .nota-clubes { display: none; }
-  .nav { gap: 20px; justify-content: flex-start; margin-inline: -16px; padding-inline: 16px; mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); }
-  .nav:has(a:last-child.activo) { mask-image: none; }
-  .nav a { font-size: 15px; }
 }
 
 /* Carrusel de la portada */
