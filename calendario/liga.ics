@@ -1418,11 +1418,11 @@ X-FECHA-ORIGINAL:2026-12-13
 END:VEVENT
 BEGIN:VEVENT
 UID:partido-401915250@futboltico.pages.dev
-DTSTAMP:20261216T045935Z
-SEQUENCE:0
+DTSTAMP:20261216T101600Z
+SEQUENCE:1
 DTSTART:20261217T020000Z
 DTEND:20261217T040000Z
-SUMMARY:SUSPENDIDO: Alajuelense vs Cartaginés
+SUMMARY:SUSPENDIDO: Alajuelense vs Sporting
 LOCATION:Alejandro Morera Soto
 DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nFina
  l\, ida\nhttps://futboltico.pages.dev/partido/401915250/
@@ -1433,15 +1433,15 @@ X-FECHA-ORIGINAL:2026-12-16
 END:VEVENT
 BEGIN:VEVENT
 UID:partido-401915248@futboltico.pages.dev
-DTSTAMP:20261216T050051Z
-SEQUENCE:1
+DTSTAMP:20261216T101600Z
+SEQUENCE:2
 DTSTART:20261220T020000Z
 DTEND:20261220T040000Z
-SUMMARY:Cartaginés vs Alajuelense
+SUMMARY:Sporting vs Alajuelense
 LOCATION:Estadio José Rafael "Fello" Meza Ivankovich
 DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nFina
- l\, vuelta\nDónde ver: FUTV\nhttps://futboltico.pages.dev/partido/4019152
- 48/
+ l\, vuelta\nDónde ver: FOX (por confirmar)\nhttps://futboltico.pages.dev/
+ partido/401915248/
 URL:https://futboltico.pages.dev/partido/401915248/
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
