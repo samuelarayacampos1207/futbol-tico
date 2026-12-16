@@ -133,5 +133,5 @@
 
 @media (max-width: 720px) {
   .tabla:not(.orden):not(.calor) th, .tabla:not(.orden):not(.calor) td { padding-left: 4px; padding-right: 4px; }
-  .tabla .n { width: 24px; }
+  .tabla .n { width: 20px; }
 }

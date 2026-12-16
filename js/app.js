@@ -214,23 +214,38 @@ function filaPartido(p, opciones = {}) {
   </a>`;
 }
 
+/* En el celular las tablas enseñan lo esencial; un botón muestra el resto (clases .m y .gep) y la columna del equipo queda fija */
+let todasColumnas = false;
+const textoColumnas = () => (todasColumnas ? "Ver menos columnas" : "Ver todas las columnas");
+const cajaTabla = (html) => `<div class="tabla-caja ${todasColumnas ? "todas" : ""}"><button type="button" class="ver-columnas" data-columnas aria-pressed="${todasColumnas}">${textoColumnas()}</button>${html}</div>`;
+document.addEventListener("click", (ev) => {
+  if (!ev.target.closest("[data-columnas]")) return;
+  todasColumnas = !todasColumnas;
+  document.querySelectorAll(".tabla-caja").forEach((c) => {
+    c.classList.toggle("todas", todasColumnas);
+    const b = c.querySelector("[data-columnas]");
+    b.setAttribute("aria-pressed", todasColumnas);
+    b.textContent = textoColumnas();
+  });
+});
 /* tipo: "" es la tabla del torneo, con la zona de clasificación; "acumulada" marca la de descenso; "local" y "visita", ninguna */
 function tablaHTML(filas, compacta, portada, tipo = "") {
   if (!filas.length) return `<p class="nota">Aún no hay tabla de este torneo.</p>`;
   const cab = compacta
     ? `<tr><th class="n">#</th><th class="eqc">Equipo</th><th>PJ</th><th>DG</th><th class="pts">Pts</th></tr>`
-    : `<tr><th class="n">#</th><th class="eqc">Equipo</th><th>PJ</th><th class="gep">G</th><th class="gep">E</th><th class="gep">P</th><th class="m">GF</th><th class="m">GC</th><th>DG</th><th class="pts">Pts</th>${tipo ? "" : `<th class="m forma-col">Racha</th>`}</tr>`;
+    : `<tr><th class="n">#</th><th class="eqc">Equipo</th><th>PJ</th><th class="gep">G</th><th class="gep">E</th><th class="gep">P</th><th class="m">GF</th><th class="m">GC</th><th>DG</th><th class="pts">Pts</th>${tipo ? "" : `<th class="forma-col">Racha</th>`}</tr>`;
   const cuerpo = filas.map((r) => {
     const dg = r.dg > 0 ? "+" + r.dg : r.dg;
     const resto = compacta
       ? `<td>${r.pj}</td><td>${dg}</td><td class="pts">${r.pts}</td>`
-      : `<td>${r.pj}</td><td class="gep">${r.pg}</td><td class="gep">${r.pe}</td><td class="gep">${r.pp}</td><td class="m">${r.gf}</td><td class="m">${r.gc}</td><td>${dg}</td><td class="pts">${r.pts}</td>${tipo ? "" : `<td class="m forma-col">${formaHTML(forma(r.equipo))}</td>`}`;
+      : `<td>${r.pj}</td><td class="gep">${r.pg}</td><td class="gep">${r.pe}</td><td class="gep">${r.pp}</td><td class="m">${r.gf}</td><td class="m">${r.gc}</td><td>${dg}</td><td class="pts">${r.pts}</td>${tipo ? "" : `<td class="forma-col">${formaHTML(forma(r.equipo))}</td>`}`;
     const zona = tipo === "acumulada" ? (r.pos === filas.length ? "descenso" : "") : tipo ? "" : r.pos < D.torneo.clasifican ? "clasifica" : r.pos === D.torneo.clasifican ? "clasifica corte" : "";
     return `<tr class="${zona}">
       <td class="n">${r.pos}</td>
-      <td class="eqc"><a href="${BASE}equipo/${r.equipo}/">${escudo(r.eq, "s")}<span>${esc(compacta || portada ? r.eq.corto : r.eq.nombre)}</span></a></td>${resto}</tr>`;
+      <td class="eqc"><a href="${BASE}equipo/${r.equipo}/">${escudo(r.eq, "s")}${compacta || portada || r.eq.corto === r.eq.nombre ? `<span>${esc(r.eq.corto)}</span>` : `<span class="en-ancho">${esc(r.eq.nombre)}</span><span class="en-angosto">${esc(r.eq.corto)}</span>`}</a></td>${resto}</tr>`;
   }).join("");
-  return `<div class="desliza"><table class="tabla ${compacta ? "compacta" : ""} ${portada ? "corta" : ""}"><thead>${cab}</thead><tbody>${cuerpo}</tbody></table></div>`;
+  const html = `<div class="desliza"><table class="tabla ${compacta ? "compacta" : ""} ${portada ? "corta" : ""}"><thead>${cab}</thead><tbody>${cuerpo}</tbody></table></div>`;
+  return compacta || portada ? html : cajaTabla(html);
 }
 
 /* ---------- PORTADA ---------- */

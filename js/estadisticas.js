@@ -122,8 +122,8 @@ function juegoHTML() {
   if (!con) return "";
   const sin = s.filter((x) => !x.n).map((x) => esc(x.nombre));
   const cols = [{ k: "nombre", t: "Equipo", cls: "eqc fija", f: (x) => `<a href="${BASE}equipo/${x.equipo}/">${escudo(x.eq, "s")}<span>${esc(x.nombre)}</span></a>` },
-    ...JUEGO.map(([k, t, titulo, d]) => ({ k, t, titulo, f: (x) => (x[k] == null ? "–" : num(x[k], d) + (k === "pos" ? "%" : "")) })),
-    { k: "n", t: "Con datos", titulo: "Partidos con estadísticas" }];
+    ...JUEGO.map(([k, t, titulo, d], i) => ({ k, t, titulo, m: i > 2, f: (x) => (x[k] == null ? "–" : num(x[k], d) + (k === "pos" ? "%" : "")) })),
+    { k: "n", t: "Con datos", titulo: "Partidos con estadísticas", m: 1 }];
   return `<h2 class="seccion">Cómo juega cada uno</h2>
   ${tablaOrdenable("juego", cols, () => s, { orden: "pos" })}
   <p class="nota">Promedios por partido, con datos de Highlightly en ${con} de los ${total} partidos de la fase regular.${sin.length ? ` La fuente no tiene los de ${sin.join(" y ")}.` : ""}</p>`;
@@ -134,7 +134,8 @@ const TABLAS = {};
 function tablaOrdenable(clave, cols, filas, opc = {}) {
   const t = (TABLAS[clave] ||= { orden: opc.orden, baja: true, todas: false });
   Object.assign(t, { cols, filas, limite: opc.limite });
-  return `<div class="desliza" id="t-${clave}">${dibujarTabla(clave)}</div>`;
+  const html = `<div class="desliza" id="t-${clave}">${dibujarTabla(clave)}</div>`;
+  return cols.some((c) => c.m) ? cajaTabla(html) : html;
 }
 function dibujarTabla(clave) {
   const t = TABLAS[clave], dir = t.baja ? -1 : 1;
@@ -144,8 +145,9 @@ function dibujarTabla(clave) {
     return (typeof x === "string" ? x.localeCompare(y) : x - y) * dir || (b.goles ?? b.pts ?? 0) - (a.goles ?? a.pts ?? 0) || a.nombre.localeCompare(b.nombre);
   });
   const ver = t.limite && !t.todas ? filas.slice(0, t.limite) : filas;
-  const cab = t.cols.map((c) => `<th class="${c.cls || ""}" ${t.orden === c.k ? `aria-sort="${t.baja ? "descending" : "ascending"}"` : ""}><button type="button" data-tabla="${clave}" data-k="${c.k}" title="${esc(c.titulo || c.t)}">${c.t}</button></th>`).join("");
-  const celda = (f, c) => `<td class="${c.cls || ""} ${t.orden === c.k ? "activa" : ""}">${c.f ? c.f(f) : f[c.k]}</td>`;
+  const clase = (c) => `${c.cls || ""} ${c.m && t.orden !== c.k ? "m" : ""}`; // la columna por la que se ordena siempre se ve
+  const cab = t.cols.map((c) => `<th class="${clase(c)}" ${t.orden === c.k ? `aria-sort="${t.baja ? "descending" : "ascending"}"` : ""}><button type="button" data-tabla="${clave}" data-k="${c.k}" title="${esc(c.titulo || c.t)}">${c.t}</button></th>`).join("");
+  const celda = (f, c) => `<td class="${clase(c)} ${t.orden === c.k ? "activa" : ""}">${c.f ? c.f(f) : f[c.k]}</td>`;
   return `<table class="tabla orden"><thead><tr>${cab}</tr></thead><tbody>${ver.map((f) => `<tr>${t.cols.map((c) => celda(f, c)).join("")}</tr>`).join("")}</tbody></table>
     ${filas.length ? "" : `<p class="nota">Ningún jugador coincide con la búsqueda.</p>`}
     ${ver.length < filas.length ? `<button type="button" class="mas" data-todas="${clave}">Ver los ${filas.length}</button>` : ""}`;
@@ -223,17 +225,17 @@ function vistaStatsJugadores() {
   const filas = () => s.filter((x) => (!filtro.equipo || x.equipo === filtro.equipo) && (!filtro.pos || x.pos === filtro.pos) && (!filtro.q || llano(x.nombre).includes(llano(filtro.q))));
   const cols = [
     { k: "nombre", t: "Jugador", cls: "eqc fija", f: (x) => `<span class="con-cara">${cara(x.id)}${enlaceJ(x.id)}</span>` },
-    { k: "equipoN", t: "Equipo", cls: "eqc", f: (x) => (EQ[x.equipo] ? `<a href="${BASE}equipo/${x.equipo}/">${escudo(EQ[x.equipo], "s")}<span>${esc(x.equipoN)}</span></a>` : "") },
+    { k: "equipoN", t: "Equipo", cls: "eqc", m: 1, f: (x) => (EQ[x.equipo] ? `<a href="${BASE}equipo/${x.equipo}/">${escudo(EQ[x.equipo], "s")}<span>${esc(x.equipoN)}</span></a>` : "") },
     { k: "goles", t: "Goles" },
-    { k: "penales", t: "Penal", titulo: "Goles de penal" },
-    { k: "dobletes", t: "2+", titulo: "Partidos con dos goles o más" },
+    { k: "penales", t: "Penal", titulo: "Goles de penal", m: 1 },
+    { k: "dobletes", t: "2+", titulo: "Partidos con dos goles o más", m: 1 },
     ...[["as", "Asist.", "Asistencias"], ["ta", "Al arco", "Tiros al arco"], ["pa", "Paradas", "Paradas"]].filter(([k]) => hayDJ(k)).map(([k, t, titulo]) => ({ k, t, titulo, f: (x) => x[k] ?? "–" })),
     { k: "partidos", t: "PJ*", titulo: "Partidos en los que consta que jugó" },
-    { k: "titular", t: "Titular*", titulo: "Partidos como titular" },
-    { k: "entro", t: "Cambio*", titulo: "Veces que entró de cambio" },
+    { k: "titular", t: "Titular*", titulo: "Partidos como titular", m: 1 },
+    { k: "entro", t: "Cambio*", titulo: "Veces que entró de cambio", m: 1 },
     { k: "amarillas", t: "TA*", titulo: "Tarjetas amarillas" },
-    { k: "rojas", t: "TR*", titulo: "Tarjetas rojas" },
-    { k: "edad", t: "Edad", f: (x) => x.edad ?? "–" },
+    { k: "rojas", t: "TR*", titulo: "Tarjetas rojas", m: 1 },
+    { k: "edad", t: "Edad", m: 1, f: (x) => x.edad ?? "–" },
   ];
   return `<header class="titulo-pagina banda"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>Jugador por jugador</h1>
     <p class="bajada">Toca el título de una columna para ordenar, o un nombre para abrir su ficha.</p></header>
@@ -271,16 +273,16 @@ function vistaStatsEquipos() {
     { k: "pts", t: "Pts", titulo: "Puntos" },
     { k: "gf", t: "GF", titulo: "Goles a favor" },
     { k: "gc", t: "GC", titulo: "Goles en contra" },
-    { k: "gfp", t: "GF/PJ", titulo: "Goles a favor por partido", f: (x) => num(x.gfp, 2) },
-    { k: "gcp", t: "GC/PJ", titulo: "Goles en contra por partido", f: (x) => num(x.gcp, 2) },
-    { k: "cero", t: "Valla 0", titulo: "Partidos sin recibir gol" },
-    { k: "sinMarcar", t: "Sin gol", titulo: "Partidos sin marcar" },
-    { k: "ptsL", t: "Casa", titulo: "Puntos en casa" },
-    { k: "ptsV", t: "Visita", titulo: "Puntos de visita" },
-    { k: "invicto", t: "Invicto", titulo: "Racha más larga sin perder" },
-    { k: "autores", t: "Autores", titulo: "Jugadores distintos que marcaron" },
-    { k: "penales", t: "Penal", titulo: "Goles de penal" },
-    { k: "amp", t: "TA/PJ*", titulo: "Amarillas por partido con detalle", f: (x) => (x.amp == null ? "–" : num(x.amp, 1)) },
+    { k: "gfp", t: "GF/PJ", titulo: "Goles a favor por partido", m: 1, f: (x) => num(x.gfp, 2) },
+    { k: "gcp", t: "GC/PJ", titulo: "Goles en contra por partido", m: 1, f: (x) => num(x.gcp, 2) },
+    { k: "cero", t: "Valla 0", titulo: "Partidos sin recibir gol", m: 1 },
+    { k: "sinMarcar", t: "Sin gol", titulo: "Partidos sin marcar", m: 1 },
+    { k: "ptsL", t: "Casa", titulo: "Puntos en casa", m: 1 },
+    { k: "ptsV", t: "Visita", titulo: "Puntos de visita", m: 1 },
+    { k: "invicto", t: "Invicto", titulo: "Racha más larga sin perder", m: 1 },
+    { k: "autores", t: "Autores", titulo: "Jugadores distintos que marcaron", m: 1 },
+    { k: "penales", t: "Penal", titulo: "Goles de penal", m: 1 },
+    { k: "amp", t: "TA/PJ*", titulo: "Amarillas por partido con detalle", m: 1, f: (x) => (x.amp == null ? "–" : num(x.amp, 1)) },
   ];
   const calor = s.map((x) => `<tr><td class="eqc fija"><a href="${BASE}equipo/${x.equipo}/">${escudo(x.eq, "s")}<span>${esc(x.nombre)}</span></a></td>${x.tramos.map((n, i) => `<td title="${esc(x.nombre)}, minutos ${TRAMOS[i]}: ${plural(n, "gol", "goles")}"><span class="celda ${n / maxT > 0.65 ? "osc" : ""}" style="--v:${Math.round((n / maxT) * 85)}%">${n}</span></td>`).join("")}</tr>`).join("");
   return `${cabeza}

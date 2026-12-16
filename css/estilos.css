@@ -224,6 +224,10 @@ main.contenedor { padding-top: var(--aire); padding-bottom: 96px; min-height: 70
 .tabla tr.clasifica .n { color: var(--acento); }
 .tabla tr.clasifica:first-child .n { color: var(--dorado); }
 .tabla tr.corte td { border-bottom: 2px solid var(--acento); }
+/* La columna del equipo queda fija al deslizar */
+.tabla .n + .eqc { position: sticky; left: 0; z-index: 1; background: var(--papel); transition: background-color .18s var(--ease); }
+.tabla tbody tr:hover .n + .eqc { background: var(--superficie); }
+.ver-columnas, .en-angosto { display: none; }
 /* Zona de descenso: con tinta y flecha, porque el rojo es solo para los partidos en vivo */
 .tabla tr:has(+ .descenso) td { border-bottom: 2px solid var(--tinta); }
 .tabla tr.descenso .n, .leyenda-zona { color: var(--tinta); }
@@ -418,7 +422,16 @@ main.contenedor { padding-top: var(--aire); padding-bottom: 96px; min-height: 70
   .fp-extra { grid-column: 1 / -1; text-align: center; }
   .fp-extra:empty { display: none; }
   .res { min-width: 60px; }
-  .tabla .m, .tabla.corta .gep { display: none; }
+  .tabla .m, .tabla .gep { display: none; }
+  .en-ancho { display: none; }
+  .en-angosto { display: inline; }
+  .tabla .forma { gap: 1px; }
+  .tabla .n + .eqc a { gap: 7px; }
+  .tabla .forma i { width: 13px; height: 18px; font-size: 11px; }
+  .tabla .forma-col { padding-right: 0 !important; }
+  .todas .tabla .m, .todas .tabla .gep { display: table-cell; }
+  .todas .tabla .n + .eqc a, .todas .tabla .fija a { max-width: 132px; }
+  .ver-columnas { display: block; margin: 0 0 8px auto; padding: 12px 0; border: 0; background: none; cursor: pointer; color: var(--acento); font: 600 var(--t-2)/1.2 var(--f-texto); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
   .proximos > .seccion a, .portada .seccion a { order: 1; }
   .proximos > .seccion span, .portada .seccion span { order: 2; flex-basis: 100%; }
   .tabla { font-size: var(--t-2); }

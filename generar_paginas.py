@@ -199,10 +199,10 @@ def tabla_html(filas=None, tipo=""):
         return '<p class="nota">Aún no hay tabla de este torneo.</p>'
     filas = "".join(
         f'<tr{zona(r)}><td class="n">{r["pos"]}</td><td class="eqc">{enlace("equipo/" + r["equipo"], escudo(r["equipo"]) + "<span>" + e(EQ[r["equipo"]]["nombre"]) + "</span>")}</td>'
-        f'<td>{r["pj"]}</td><td>{r["pg"]}</td><td>{r["pe"]}</td><td>{r["pp"]}</td><td class="m">{r["gf"]}</td><td class="m">{r["gc"]}</td><td>{r["gf"] - r["gc"]:+d}</td><td class="pts">{r["pts"]}</td>{"" if tipo else f'<td class="m forma-col">{racha(r["equipo"])}</td>'}</tr>'
+        f'<td>{r["pj"]}</td><td>{r["pg"]}</td><td>{r["pe"]}</td><td>{r["pp"]}</td><td class="m">{r["gf"]}</td><td class="m">{r["gc"]}</td><td>{r["gf"] - r["gc"]:+d}</td><td class="pts">{r["pts"]}</td>{"" if tipo else f'<td class="forma-col">{racha(r["equipo"])}</td>'}</tr>'
         for r in filas_t).replace("<td>+0</td>", "<td>0</td>")
     return ('<div class="desliza"><table class="tabla"><thead><tr><th class="n">#</th><th class="eqc">Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th>'
-            f'<th class="m">GF</th><th class="m">GC</th><th>DG</th><th class="pts">Pts</th>{"" if tipo else '<th class="m forma-col">Racha</th>'}</tr></thead><tbody>{filas}</tbody></table></div>')
+            f'<th class="m">GF</th><th class="m">GC</th><th>DG</th><th class="pts">Pts</th>{"" if tipo else '<th class="forma-col">Racha</th>'}</tr></thead><tbody>{filas}</tbody></table></div>')
 
 
 # ---------- archivo histórico ----------

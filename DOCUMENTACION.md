@@ -60,7 +60,7 @@ Reglas que guían el proyecto:
 | Cara a cara | `/historia/duelos/` | Enfrentamientos entre dos clubes |
 | Simulador | `/simulador/` | Qué pasaría con los marcadores que ponga el visitante |
 
-Además: modo claro y oscuro, español e inglés, partidos en vivo con avisos de gol, resúmenes en video del canal de FUTV, menú para celular y animación de entrada.
+Además: tablas que en el celular enseñan lo esencial, con un botón para ver todas las columnas, modo claro y oscuro, español e inglés, partidos en vivo con avisos de gol, resúmenes en video del canal de FUTV, menú para celular y animación de entrada.
 
 ## 3. Cómo funciona
 

@@ -37,7 +37,7 @@ function vistaHistoria(m) {
 /* ---------- campeones ---------- */
 let clubCampeon = "";
 const filasCampeones = () => hist().palmares.campeones.slice().reverse().filter((c) => !clubCampeon || c.campeon === clubCampeon)
-  .map((c) => `<tr><td class="eqc fija t-torneo">${esc(nombreTorneo(c.torneo))}</td><td class="eqc">${clubWiki(c.campeon)}</td><td class="eqc">${esc(c.sub)}</td><td class="t-torneo">${esc(c.final)}</td><td class="eqc">${esc(c.goleador)}</td><td class="pts">${c.goles ?? ""}</td></tr>`).join("");
+  .map((c) => `<tr><td class="eqc fija t-torneo">${esc(nombreTorneo(c.torneo))}</td><td class="eqc">${clubWiki(c.campeon)}</td><td class="eqc">${esc(c.sub)}</td><td class="t-torneo">${esc(c.final)}</td><td class="eqc m">${esc(c.goleador)}</td><td class="pts m">${c.goles ?? ""}</td></tr>`).join("");
 
 function histCampeones() {
   const cs = hist().palmares.campeones, t = {};
@@ -49,7 +49,7 @@ function histCampeones() {
   <p class="nota">Con un título: ${orden.filter((x) => x.n === 1).map((x) => `${esc(x.club)} (${esc(nombreTorneo(x.ultimo))})`).join(", ")}.</p>
   <h2 class="seccion">Campeonato por campeonato</h2>
   <div class="filtros"><label>Campeón<select id="f-campeon"><option value="">Todos los clubes</option>${orden.map((x) => `<option ${x.club === clubCampeon ? "selected" : ""}>${esc(x.club)}</option>`).join("")}</select></label></div>
-  <div class="desliza"><table class="tabla campeones"><thead><tr><th class="eqc fija">Torneo</th><th class="eqc">Campeón</th><th class="eqc">Subcampeón</th><th>Final</th><th class="eqc">Goleador</th><th>Goles</th></tr></thead><tbody id="filas-campeones">${filasCampeones()}</tbody></table></div>
+  ${cajaTabla(`<div class="desliza"><table class="tabla campeones"><thead><tr><th class="eqc fija">Torneo</th><th class="eqc">Campeón</th><th class="eqc">Subcampeón</th><th>Final</th><th class="eqc m">Goleador</th><th class="m">Goles</th></tr></thead><tbody id="filas-campeones">${filasCampeones()}</tbody></table></div>`)}
   <p class="nota">Marcadores de la gran final (ida, vuelta), cuando la fuente los indica. ${WIKI_NOTA}</p>`;
 }
 
@@ -60,9 +60,9 @@ function histRecords() {
   const palizas = partidosHist().slice().sort((a, b) => Math.abs(b.gl - b.gv) - Math.abs(a.gl - a.gv) || b.gl + b.gv - a.gl - a.gv).slice(0, 8);
   const cols = [
     { k: "nombre", t: "Equipo", cls: "eqc fija", f: (x) => esc(x.nombre) },
-    { k: "pts", t: "Pts", titulo: "Puntos" }, { k: "titulos", t: "Títulos" }, { k: "torneos", t: "Torneos", titulo: "Torneos jugados" }, { k: "pj", t: "PJ", titulo: "Partidos jugados" },
-    { k: "pg", t: "G", titulo: "Ganados" }, { k: "pe", t: "E", titulo: "Empatados" }, { k: "pp", t: "P", titulo: "Perdidos" },
-    { k: "gf", t: "GF", titulo: "Goles a favor" }, { k: "gc", t: "GC", titulo: "Goles en contra" }, { k: "desde", t: "Desde", titulo: "Primera participación" },
+    { k: "pts", t: "Pts", titulo: "Puntos" }, { k: "titulos", t: "Títulos" }, { k: "torneos", t: "Torneos", titulo: "Torneos jugados", m: 1 }, { k: "pj", t: "PJ", titulo: "Partidos jugados" },
+    { k: "pg", t: "G", titulo: "Ganados", m: 1 }, { k: "pe", t: "E", titulo: "Empatados", m: 1 }, { k: "pp", t: "P", titulo: "Perdidos", m: 1 },
+    { k: "gf", t: "GF", titulo: "Goles a favor", m: 1 }, { k: "gc", t: "GC", titulo: "Goles en contra", m: 1 }, { k: "desde", t: "Desde", titulo: "Primera participación", m: 1 },
   ];
   return `<header class="titulo-pagina banda"><p class="antetitulo">Toda la historia</p><h1>Récords</h1><p class="bajada">${esc(g.nombre)} es el máximo goleador de la Primera División, con ${g.goles} goles en ${g.pj} partidos.</p></header>
   ${navHist("records")}
@@ -92,12 +92,12 @@ function histTorneos(sel) {
   const tab = Object.values(r).sort((a, b) => b.pts - a.pts || b.gf - b.gc - (a.gf - a.gc) || b.gf - a.gf), n = tab.length;
   const completo = reg.length === n * (n - 1) && tab.every((x) => x.pj === 2 * (n - 1));
   const c = hist().palmares.campeones.find((x) => nombreTorneo(x.torneo) === t), i = todos.indexOf(t);
-  const filas = tab.map((x, k) => `<tr><td class="n">${k + 1}</td><td class="eqc">${enlaceEq(x.id)}</td><td>${x.pj}</td><td>${x.pg}</td><td>${x.pe}</td><td>${x.pp}</td><td class="m">${x.gf}</td><td class="m">${x.gc}</td><td>${x.gf > x.gc ? "+" : ""}${x.gf - x.gc}</td><td class="pts">${x.pts}</td></tr>`).join("");
+  const filas = tab.map((x, k) => `<tr><td class="n">${k + 1}</td><td class="eqc">${enlaceEq(x.id)}</td><td>${x.pj}</td><td class="gep">${x.pg}</td><td class="gep">${x.pe}</td><td class="gep">${x.pp}</td><td class="m">${x.gf}</td><td class="m">${x.gc}</td><td>${x.gf > x.gc ? "+" : ""}${x.gf - x.gc}</td><td class="pts">${x.pts}</td></tr>`).join("");
   return `<header class="titulo-pagina banda"><p class="antetitulo">Torneos desde 2010</p><h1>${esc(t)}</h1><p class="bajada">${c ? `Campeón: ${esc(c.campeon)}. Subcampeón: ${esc(c.sub)}. Goleador: ${esc(c.goleador)}, ${c.goles} goles.` : t === torneoActual ? "Torneo en curso." : ""}</p></header>
   ${navHist("torneos")}
   <div class="filtros"><label>Torneo<select id="f-torneo">${todos.map((x) => `<option value="${slug(x)}" ${x === t ? "selected" : ""}>${esc(x)}</option>`).join("")}</select></label></div>
   <div class="columnas"><div class="col-principal"><h2 class="seccion">Fase regular</h2>
-    <div class="desliza"><table class="tabla"><thead><tr><th class="n">#</th><th class="eqc">Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th class="m">GF</th><th class="m">GC</th><th>DG</th><th class="pts">Pts</th></tr></thead><tbody>${filas}</tbody></table></div>
+    ${cajaTabla(`<div class="desliza"><table class="tabla"><thead><tr><th class="n">#</th><th class="eqc">Equipo</th><th>PJ</th><th class="gep">G</th><th class="gep">E</th><th class="gep">P</th><th class="m">GF</th><th class="m">GC</th><th>DG</th><th class="pts">Pts</th></tr></thead><tbody>${filas}</tbody></table></div>`)}
     <p class="nota">Calculada con los ${reg.length} resultados disponibles en ESPN. ${completo ? "El orden entre equipos empatados puede variar del oficial." : "No es la tabla oficial: faltan partidos en la fuente o el torneo se jugó por grupos."}</p></div>
   <aside class="col-lateral"><h2 class="seccion">Eliminatorias</h2>${elim.length ? `<ul class="lista-h angosta">${elim.slice().reverse().map((p) => filaH(p, false)).join("")}</ul>` : `<p class="nota">Sin partidos de eliminatoria registrados.</p>`}</aside></div>
   <div class="paginar">${todos[i + 1] ? `<a href="${BASE}historia/torneos/${slug(todos[i + 1])}/">← ${esc(todos[i + 1])}</a>` : "<span></span>"}${todos[i - 1] ? `<a href="${BASE}historia/torneos/${slug(todos[i - 1])}/">${esc(todos[i - 1])} →</a>` : ""}</div>`;
