@@ -447,3 +447,6 @@ main.contenedor { padding-top: var(--aire); padding-bottom: 96px; min-height: 70
   .cronologia li.local .txt { padding-right: 22px; }
   .cronologia li.visita .txt { padding-left: 22px; }
 }
+
+/* Mientras abre el archivo, el pie se queda fuera de la pantalla y nada salta */
+#app:has(#carga-hist) { min-height: 100vh; }
