@@ -1,0 +1,23 @@
+{
+  "name": "Fútbol Tico",
+  "short_name": "Fútbol Tico",
+  "description": "Tabla, partidos y noticias de la Primera División de Costa Rica.",
+  "lang": "es-CR",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f9f8",
+  "theme_color": "#f7f9f8",
+  "categories": ["sports", "news"],
+  "icons": [
+    { "src": "/img/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/img/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/img/icono-lleno-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Partidos", "url": "/partidos/" },
+    { "name": "Tabla", "url": "/tabla/" },
+    { "name": "Noticias", "url": "/noticias/" }
+  ]
+}
