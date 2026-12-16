@@ -9,14 +9,639 @@
   "fundacion": {
     "fecha": "1919-06-18",
     "fuentes": [
-      "f1"
+      "rsssf",
+      "cien"
+    ]
+  },
+  "historia": {
+    "es": [
+      "La Liga nació de otro equipo. El 18 de junio de 1919, siete integrantes del Once de Abril se reunieron en el Salón París, en el centro de Alajuela, convencidos de que la provincia necesitaba un club que la representara. Ganaron su primer partido el 2 de agosto, 3-1 ante el Atlético Cartaginés.",
+      "El rojo y negro llegó por casualidad. El club había heredado el blanco y negro del Once de Abril, pero en 1925 Rodolfo Castaing fue a la tienda Siglo Nuevo por camisas de esos colores y La Libertad ya se las había llevado. Volvió con las únicas que quedaban a rayas: rojas y negras.",
+      "De «manudos» no hay una explicación segura; el historiador Ronald Castro la relaciona con los primeros años del ferrocarril. «Erizos» sí tiene origen claro: era el apodo de Juan Santamaría. El león ganó un concurso de mascotas hacia 1980.",
+      "Alajuelense jugó el primer campeonato, en 1921, y quedó último. Siete años después fue campeón. En 1941 ganó los seis partidos del torneo, algo que nadie más ha hecho, y entre 2000 y 2003 encadenó cuatro títulos.",
+      "Fuera del país abrió camino: fue el primer club tico campeón de la Concacaf, con la edición de 1986, y repitió en 2004. Desde 2023 ha ganado las cuatro Copas Centroamericanas que se han jugado."
+    ],
+    "en": [
+      "La Liga grew out of another team. On 18 June 1919, seven members of Once de Abril met at the Salón París, in the centre of Alajuela, convinced that the province needed a club to represent it. They won their first match on 2 August, 3-1 against Atlético Cartaginés.",
+      "Red and black came about by chance. The club had inherited Once de Abril's black and white, but in 1925 Rodolfo Castaing went to the Siglo Nuevo shop for shirts in those colours and found that La Libertad had already taken them. He came back with the only striped ones left: red and black.",
+      "There is no certain explanation for the nickname \"manudos\"; historian Ronald Castro links it to the early years of the railway. \"Erizos\" (hedgehogs) does have a clear origin: it was the nickname of national hero Juan Santamaría. The lion won a mascot contest around 1980.",
+      "Alajuelense played in the first league season, in 1921, and finished last. Seven years later it was champion. In 1941 it won all six matches of the tournament, something nobody else has done, and from 2000 to 2003 it won four titles in a row.",
+      "Abroad it led the way: it was the first Costa Rican club to win the Concacaf title, in the 1986 edition, and it did so again in 2004. Since 2023 it has won all four Central American Cups played so far."
+    ],
+    "fuentes": [
+      "cien",
+      "explicador",
+      "monarcas",
+      "concacaf26"
+    ]
+  },
+  "hitos": [
+    {
+      "anio": 1919,
+      "tipo": "fundacion",
+      "principal": true,
+      "es": "Fundación en el Salón París, el 18 de junio.",
+      "en": "Founded at the Salón París on 18 June.",
+      "fuentes": [
+        "cien"
+      ]
+    },
+    {
+      "anio": 1925,
+      "tipo": "colores",
+      "principal": false,
+      "es": "Adopta el rojo y negro.",
+      "en": "Adopts red and black.",
+      "fuentes": [
+        "explicador"
+      ]
+    },
+    {
+      "anio": 1928,
+      "tipo": "titulo",
+      "principal": true,
+      "es": "Primer campeonato nacional, ante Herediano.",
+      "en": "First league title, against Herediano.",
+      "fuentes": [
+        "cien"
+      ]
+    },
+    {
+      "anio": 1941,
+      "tipo": "titulo",
+      "principal": false,
+      "es": "Campeón con seis triunfos en seis partidos.",
+      "en": "Champion with six wins in six matches.",
+      "fuentes": [
+        "cien"
+      ]
+    },
+    {
+      "anio": 1942,
+      "tipo": "estadio",
+      "principal": true,
+      "es": "Estrena su estadio: 2-1 a Cartaginés, el 18 de enero.",
+      "en": "Opens its stadium: 2-1 over Cartaginés on 18 January.",
+      "fuentes": [
+        "morera75"
+      ]
+    },
+    {
+      "anio": 1960,
+      "tipo": "gira",
+      "principal": false,
+      "es": "Gira mundial de 24 partidos en 12 países, con el chileno Hugo Tassara.",
+      "en": "World tour of 24 matches in 12 countries, under Chilean coach Hugo Tassara.",
+      "fuentes": [
+        "cien"
+      ]
+    },
+    {
+      "anio": 1986,
+      "tipo": "titulo",
+      "principal": true,
+      "es": "Campeón de la Concacaf, el primero de Costa Rica. La final se jugó en febrero de 1987.",
+      "en": "Concacaf champion, the first from Costa Rica. The final was played in February 1987.",
+      "fuentes": [
+        "monarcas",
+        "cien"
+      ]
+    },
+    {
+      "anio": 2003,
+      "tipo": "titulo",
+      "principal": false,
+      "es": "Cuarto campeonato seguido.",
+      "en": "Fourth straight league title.",
+      "fuentes": [
+        "cien"
+      ]
+    },
+    {
+      "anio": 2004,
+      "tipo": "titulo",
+      "principal": true,
+      "es": "Segundo título de la Concacaf, ante Saprissa.",
+      "en": "Second Concacaf title, against Saprissa.",
+      "fuentes": [
+        "monarcas"
+      ]
+    },
+    {
+      "anio": 2013,
+      "tipo": "record",
+      "principal": false,
+      "es": "Gana 1-0 al América en el Azteca, donde ningún club tico lo había hecho.",
+      "en": "Beats América 1-0 at the Azteca, where no Costa Rican club had won before.",
+      "fuentes": [
+        "cien"
+      ]
+    },
+    {
+      "anio": 2026,
+      "tipo": "titulo",
+      "principal": false,
+      "es": "Cuarta Copa Centroamericana seguida, ante Cartaginés.",
+      "en": "Fourth straight Central American Cup, against Cartaginés.",
+      "fuentes": [
+        "concacaf26"
+      ]
+    }
+  ],
+  "copas": [
+    {
+      "ambito": "nacional",
+      "torneo": "Copa Camel",
+      "anio": 1926,
+      "rival": "La Libertad",
+      "marcador": "2-1",
+      "fuentes": [
+        "rsssf-copa",
+        "cien"
+      ]
+    },
+    {
+      "ambito": "nacional",
+      "torneo": "Copa Argentor",
+      "anio": 1928,
+      "rival": "Orión",
+      "marcador": "1-1, 3-1",
+      "fuentes": [
+        "rsssf-copa"
+      ]
+    },
+    {
+      "ambito": "nacional",
+      "torneo": "Copa Guatemala",
+      "anio": 1937,
+      "rival": "Herediano",
+      "marcador": "5-1",
+      "fuentes": [
+        "rsssf-copa"
+      ]
+    },
+    {
+      "ambito": "nacional",
+      "torneo": "Copa Borsalino",
+      "anio": 1941,
+      "rival": "La Libertad",
+      "marcador": "2-0",
+      "fuentes": [
+        "rsssf-copa"
+      ]
+    },
+    {
+      "ambito": "nacional",
+      "torneo": "Copa Gran Bretaña",
+      "anio": 1944,
+      "rival": "Gimnástica Española",
+      "marcador": "4-3",
+      "fuentes": [
+        "rsssf-copa"
+      ]
+    },
+    {
+      "ambito": "nacional",
+      "torneo": "Copa Gran Bretaña",
+      "anio": 1948,
+      "rival": "La Libertad",
+      "marcador": "5-2",
+      "fuentes": [
+        "rsssf-copa"
+      ]
+    },
+    {
+      "ambito": "nacional",
+      "torneo": "Copa Gran Bretaña",
+      "anio": 1949,
+      "rival": "Gimnástica Española",
+      "marcador": "3-1",
+      "fuentes": [
+        "rsssf-copa"
+      ]
+    },
+    {
+      "ambito": "nacional",
+      "torneo": "Copa Metropolitana",
+      "anio": 1974,
+      "rival": "Barrio México",
+      "marcador": null,
+      "fuentes": [
+        "rsssf-copa"
+      ]
+    },
+    {
+      "ambito": "nacional",
+      "torneo": "Copa Juan Santamaría",
+      "anio": 1977,
+      "rival": "Guanacasteca",
+      "marcador": "1-2, 3-1",
+      "fuentes": [
+        "rsssf-copa"
+      ]
+    },
+    {
+      "ambito": "nacional",
+      "torneo": "Torneo de Copa",
+      "anio": 2023,
+      "rival": "Saprissa",
+      "marcador": "2-0",
+      "fuentes": [
+        "rsssf-copa"
+      ]
+    },
+    {
+      "ambito": "nacional",
+      "torneo": "Torneo de Copa",
+      "anio": 2025,
+      "rival": "Puntarenas",
+      "marcador": "1-0",
+      "fuentes": [
+        "rsssf-copa"
+      ]
+    },
+    {
+      "ambito": "nacional",
+      "torneo": "Campeón de Campeones",
+      "anio": 1967,
+      "rival": "Barrio México",
+      "marcador": "1-0",
+      "fuentes": [
+        "rsssf-super"
+      ]
+    },
+    {
+      "ambito": "nacional",
+      "torneo": "Supercopa",
+      "anio": 2012,
+      "rival": "Herediano",
+      "marcador": "2-0",
+      "fuentes": [
+        "rsssf-super"
+      ]
+    },
+    {
+      "ambito": "nacional",
+      "torneo": "Recopa",
+      "anio": 2024,
+      "rival": "Saprissa",
+      "marcador": "3-1",
+      "fuentes": [
+        "recopa24"
+      ]
+    },
+    {
+      "ambito": "nacional",
+      "torneo": "Recopa",
+      "anio": 2025,
+      "rival": "Herediano",
+      "marcador": "1-0",
+      "fuentes": [
+        "recopa25"
+      ]
+    },
+    {
+      "ambito": "internacional",
+      "torneo": "Copa de Campeones de la Concacaf",
+      "anio": 1986,
+      "rival": "Transvaal",
+      "marcador": null,
+      "fuentes": [
+        "monarcas"
+      ]
+    },
+    {
+      "ambito": "internacional",
+      "torneo": "Grandes de Centroamérica",
+      "anio": 1996,
+      "rival": null,
+      "marcador": null,
+      "fuentes": [
+        "rsssf-uncaf",
+        "cien"
+      ]
+    },
+    {
+      "ambito": "internacional",
+      "torneo": "Copa Uncaf",
+      "anio": 2002,
+      "rival": "Árabe Unido",
+      "marcador": null,
+      "fuentes": [
+        "rsssf-uncaf"
+      ]
+    },
+    {
+      "ambito": "internacional",
+      "torneo": "Copa de Campeones de la Concacaf",
+      "anio": 2004,
+      "rival": "Saprissa",
+      "marcador": null,
+      "fuentes": [
+        "monarcas"
+      ]
+    },
+    {
+      "ambito": "internacional",
+      "torneo": "Copa Uncaf",
+      "anio": 2005,
+      "rival": "Olimpia",
+      "marcador": null,
+      "fuentes": [
+        "rsssf-uncaf"
+      ]
+    },
+    {
+      "ambito": "internacional",
+      "torneo": "Liga Concacaf",
+      "anio": 2020,
+      "rival": "Saprissa",
+      "marcador": "3-2",
+      "fuentes": [
+        "liga2020"
+      ]
+    },
+    {
+      "ambito": "internacional",
+      "torneo": "Copa Centroamericana",
+      "anio": 2023,
+      "rival": "Real Estelí",
+      "marcador": "3-0, 1-1",
+      "fuentes": [
+        "lateja23",
+        "rsssf-uncaf"
+      ]
+    },
+    {
+      "ambito": "internacional",
+      "torneo": "Copa Centroamericana",
+      "anio": 2024,
+      "rival": "Real Estelí",
+      "marcador": "1-1, 2-1",
+      "fuentes": [
+        "concacaf24",
+        "rsssf-uncaf"
+      ]
+    },
+    {
+      "ambito": "internacional",
+      "torneo": "Copa Centroamericana",
+      "anio": 2025,
+      "rival": "Xelajú",
+      "marcador": null,
+      "fuentes": [
+        "rsssf-uncaf"
+      ]
+    },
+    {
+      "ambito": "internacional",
+      "torneo": "Copa Centroamericana",
+      "anio": 2026,
+      "rival": "Cartaginés",
+      "marcador": "0-0, 3-1",
+      "fuentes": [
+        "concacaf26"
+      ]
+    }
+  ],
+  "notaCopas": {
+    "es": "Las copas nacionales son once torneos de Copa, un Campeón de Campeones, una Supercopa y dos Recopas.",
+    "en": "The national cups are eleven cup tournaments, one Campeón de Campeones, one Supercopa and two Recopas.",
+    "fuentes": [
+      "unafut",
+      "rsssf-copa",
+      "rsssf-super"
+    ]
+  },
+  "estadio": {
+    "nombre": "Estadio Alejandro Morera Soto",
+    "apodo": "La Catedral",
+    "inaugurado": "1942-01-18",
+    "capacidad": 17895,
+    "es": "El terreno se compró en 1940 y el primer partido fue un 2-1 sobre Cartaginés, el 18 de enero de 1942. Empezó con dos graderías de madera para 2 000 personas; la madera venía del Estadio Nacional. Se llamaba Estadio de Alajuela hasta que, en julio de 1966, recibió el nombre de Alejandro Morera Soto.",
+    "en": "The land was bought in 1940 and the first match was a 2-1 win over Cartaginés on 18 January 1942. It began with two wooden stands for 2,000 people; the wood came from the Estadio Nacional. It was called Estadio de Alajuela until July 1966, when it was named after Alejandro Morera Soto.",
+    "fuentes": [
+      "morera75",
+      "cien",
+      "rfef"
+    ]
+  },
+  "idolos": [
+    {
+      "nombre": "Alejandro Morera Soto",
+      "es": "El Mago del Balón. Debutó a los 16 años, hizo 111 goles en el club y jugó en el Barcelona entre 1933 y 1935. La IFFHS lo eligió mejor futbolista tico del siglo XX.",
+      "en": "Known as the Wizard of the Ball. He made his debut at 16, scored 111 goals for the club and played for Barcelona from 1933 to 1935. The IFFHS named him Costa Rica's best footballer of the 20th century.",
+      "fuentes": [
+        "mago",
+        "cien"
+      ]
+    },
+    {
+      "nombre": "Errol Daniels",
+      "es": "Máximo goleador del club: 196 goles entre los años sesenta y setenta.",
+      "en": "The club's top scorer: 196 goals in the sixties and early seventies.",
+      "fuentes": [
+        "goleadores",
+        "cien"
+      ]
+    },
+    {
+      "nombre": "Wílmer López",
+      "es": "El que más partidos jugó con el club: 478.",
+      "en": "The player with the most matches for the club: 478.",
+      "fuentes": [
+        "cien"
+      ]
+    },
+    {
+      "nombre": "Mauricio Montero",
+      "es": "Jugó 408 partidos. Su camisa 20 era la única retirada por el club en su centenario, en 2019.",
+      "en": "He played 408 matches. His number 20 was the only shirt the club had retired by its centenary in 2019.",
+      "fuentes": [
+        "cien"
+      ]
+    }
+  ],
+  "entrenadores": [
+    {
+      "nombre": "Óscar Ramírez",
+      "titulos": [
+        "I. 2010",
+        "V. 2011",
+        "I. 2011",
+        "I. 2012",
+        "I. 2013",
+        "A. 2025"
+      ],
+      "fuentes": [
+        "machillo",
+        "wiki-tecnicos"
+      ]
+    },
+    {
+      "nombre": "Salvador Soto",
+      "titulos": [
+        "1949",
+        "1950",
+        "1958",
+        "1966"
+      ],
+      "fuentes": [
+        "wiki-tecnicos"
+      ]
+    },
+    {
+      "nombre": "Alejandro Morera Soto",
+      "titulos": [
+        "1939",
+        "1941",
+        "1945"
+      ],
+      "fuentes": [
+        "wiki-tecnicos"
+      ]
+    },
+    {
+      "nombre": "Jorge Luis Pinto",
+      "titulos": [
+        "2001-02",
+        "2002-03"
+      ],
+      "fuentes": [
+        "cien"
+      ]
+    }
+  ],
+  "rivales": [
+    "858",
+    "862"
+  ],
+  "notaRivales": {
+    "es": "Con Saprissa juega el clásico nacional; el primero fue un 6-5 rojinegro, el 12 de octubre de 1949. Con Herediano la historia es más vieja: fue su rival en el primer partido de campeonato, en 1921.",
+    "en": "Against Saprissa it plays the clásico nacional; the first was a 6-5 win for the Liga on 12 October 1949. The history with Herediano is older: it was the opponent in its first league match, in 1921.",
+    "fuentes": [
+      "cien"
     ]
   },
   "fuentes": {
-    "f1": {
+    "rsssf": {
       "medio": "RSSSF",
       "titulo": "Fechas de fundación de los clubes",
       "url": "https://rsssf.org/tablesc/cosfound.html",
+      "consultado": "2026-12-16"
+    },
+    "cien": {
+      "medio": "La Nación",
+      "titulo": "100 datos alrededor de Alajuelense",
+      "url": "https://www.nacion.com/puro-deporte/futbol-nacional/un-vistazo-a-100-datos-alrededor-de-alajuelense/MKIWSCZHSZARRON4L4IHBAPYIQ/story/",
+      "consultado": "2026-12-16"
+    },
+    "explicador": {
+      "medio": "La Nación",
+      "titulo": "El porqué de los colores, las mascotas y los apodos",
+      "url": "https://www.nacion.com/blogs/el-explicador/el-por-que-del-color-la-mascota-los-apodos-y-las/P3EKRWUVHNEZNH6SIJQ6TKRFKU/story/",
+      "consultado": "2026-12-16"
+    },
+    "monarcas": {
+      "medio": "La Nación",
+      "titulo": "Monarcas de la Concacaf",
+      "url": "https://www.nacion.com/revista-dominical/monarcas-de-la-concacaf/IBSQEWWAURF5RHHMLHAG2ZCBEA/story/",
+      "consultado": "2026-12-16"
+    },
+    "concacaf26": {
+      "medio": "Concacaf",
+      "titulo": "Alajuelense gana la Copa Centroamericana 2026",
+      "url": "https://www.concacaf.com/competitions/central-american-cup/news/ld-alajuelense-secures-2026-central-american-cup-title",
+      "consultado": "2026-12-16"
+    },
+    "morera75": {
+      "medio": "La Nación",
+      "titulo": "El Morera Soto cumple 75 años",
+      "url": "https://www.nacion.com/puro-deporte/futbol-nacional/alajuelense-esta-de-fiesta-el-estadio-alejandro-morera-soto-cumple-75-anos-este-miercoles/NFROCAUNHRDUDLMQKVOCFKNRNU/story/",
+      "consultado": "2026-12-16"
+    },
+    "rsssf-copa": {
+      "medio": "RSSSF",
+      "titulo": "Historia de la Copa de Costa Rica",
+      "url": "https://www.rsssf.org/tablesc/coscuphist.html",
+      "consultado": "2026-12-16"
+    },
+    "rsssf-super": {
+      "medio": "RSSSF",
+      "titulo": "Historia de la Supercopa",
+      "url": "https://rsssf.org/tablesc/cossupcuphist.html",
+      "consultado": "2026-12-16"
+    },
+    "recopa24": {
+      "medio": "La Nación",
+      "titulo": "Alajuelense gana la Recopa 2024",
+      "url": "https://www.nacion.com/puro-deporte/futbol-nacional/saprissa-vs-alajuelense-en-vivo-recopa-es-un/7XHPRWEVDZFI5GMJQSJQTI3SZE/story/",
+      "consultado": "2026-12-16"
+    },
+    "recopa25": {
+      "medio": "CRHoy",
+      "titulo": "Recopa rojinegra ante Herediano",
+      "url": "https://crhoy.com/recopa-rojinegra-alajuelense-le-gano-al-herediano-primer-titulo-de-la-temporada/",
+      "consultado": "2026-12-16"
+    },
+    "rsssf-uncaf": {
+      "medio": "RSSSF",
+      "titulo": "Torneos de clubes de la Uncaf",
+      "url": "https://www.rsssf.org/tablesu/uncaf-club.html",
+      "consultado": "2026-12-16"
+    },
+    "liga2020": {
+      "medio": "El Observador",
+      "titulo": "Alajuelense, campeón de la Liga Concacaf",
+      "url": "https://observador.cr/alajuelense-le-remonta-a-saprissa-y-es-campeon-de-la-liga-de-concacaf/",
+      "consultado": "2026-12-16"
+    },
+    "lateja23": {
+      "medio": "La Teja",
+      "titulo": "Centroamérica se tiñó de rojinegro",
+      "url": "https://www.lateja.cr/deportes/centroamerica-se-tino-de-rojinegro-de-lado-a-lado/R43CG26LGNFDZEJYRIICEYRBOU/story/",
+      "consultado": "2026-12-16"
+    },
+    "concacaf24": {
+      "medio": "Concacaf",
+      "titulo": "Alajuelense repite en la Copa Centroamericana 2024",
+      "url": "https://concacaf.com/central-american-cup/news/angulo-toril-lift-alajuelense-over-real-esteli-for-second-consecutive-central-american-cup",
+      "consultado": "2026-12-16"
+    },
+    "unafut": {
+      "medio": "Unafut",
+      "titulo": "Saprissa levantó un nuevo título de Copa",
+      "url": "https://unafut.com/2026/04/16/saprissa-impuso-su-jerarquia-y-levanto-un-nuevo-titulo-de-copa/",
+      "consultado": "2026-12-16"
+    },
+    "rfef": {
+      "medio": "RFEF",
+      "titulo": "Descubre el estadio Alejandro Morera Soto",
+      "url": "https://rfef.es/es/node/83539",
+      "consultado": "2026-12-16"
+    },
+    "mago": {
+      "medio": "La Nación",
+      "titulo": "Alejandro Morera Soto, el Mago del Balón",
+      "url": "https://www.nacion.com/puro-deporte/30-anos-de-su-partida-y-alajuelense-lo-recuerda-a/BNCVZQQKVRA7LPRXON3IRISJJM/story/",
+      "consultado": "2026-12-16"
+    },
+    "goleadores": {
+      "medio": "La Nación",
+      "titulo": "El goleador histórico de cada equipo, según Unafut",
+      "url": "https://www.nacion.com/puro-deporte/sabe-quien-es-el-goleador-historico-de-su-equipo/JTBBFT3WAJCHPLSOIR4ML3X2OY/story/",
+      "consultado": "2026-12-16"
+    },
+    "machillo": {
+      "medio": "Diario Extra",
+      "titulo": "«Machillo» amplía su legado de títulos",
+      "url": "https://www.diarioextra.com/noticia/machillo-amplia-su-legado-de-titulos-con-alajuelense/",
+      "consultado": "2026-12-16"
+    },
+    "wiki-tecnicos": {
+      "medio": "Wikipedia",
+      "titulo": "Entrenadores de Liga Deportiva Alajuelense",
+      "url": "https://es.wikipedia.org/wiki/Anexo:Entrenadores_de_Liga_Deportiva_Alajuelense",
       "consultado": "2026-12-16"
     }
   }

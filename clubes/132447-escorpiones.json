@@ -1,22 +1,121 @@
 {
   "id": "132447",
   "apodo": {
-    "es": "Belemitas",
-    "en": "Belemitas"
+    "es": "Ferreteros",
+    "en": "Ferreteros"
   },
   "ciudad": "Belén",
   "provincia": "Heredia",
   "fundacion": {
     "fecha": "2021",
     "fuentes": [
-      "f1"
+      "estreno"
     ]
   },
+  "historia": {
+    "es": [
+      "Escorpiones se fundó en julio de 2021, con Juan España como presidente. Entró directo a la Liga de Ascenso porque compró la franquicia de Cartagena, que entonces jugaba como San Ramón, y le devolvió a Belén un equipo en el fútbol nacional.",
+      "Los llaman «ferreteros» por EPA, la cadena de ferreterías que patrocina al club. No tiene relación con el Belén F. C. que jugó en Primera hasta 2017: es otra institución.",
+      "Estuvo cerca en mayo de 2023, cuando perdió la final con Liberia por 2-1 en el global. El ascenso llegó en julio de 2026 sin jugar: Liberia perdió la licencia, había que disputar un repechaje con Guadalupe y este no pudo presentarse por sus deudas con la Caja."
+    ],
+    "en": [
+      "Escorpiones was founded in July 2021, with Juan España as president. It went straight into the second tier because it bought Cartagena's franchise, which was then playing as San Ramón, and gave Belén a team in national football again.",
+      "They are called \"ferreteros\" (hardware men) after EPA, the hardware chain that sponsors the club. It is not related to the Belén F.C. that played in the top flight until 2017: it is a different institution.",
+      "It came close in May 2023, when it lost the final to Liberia 2-1 on aggregate. Promotion came in July 2026 without playing: Liberia lost its licence, a play-off against Guadalupe was needed, and Guadalupe could not take part because of its debts to the public health service."
+    ],
+    "fuentes": [
+      "estreno",
+      "quienes",
+      "ascenso-esc",
+      "franquicias"
+    ]
+  },
+  "hitos": [
+    {
+      "anio": 2021,
+      "tipo": "fundacion",
+      "principal": true,
+      "es": "Fundación en Belén, en julio.",
+      "en": "Founded in Belén in July.",
+      "fuentes": [
+        "estreno"
+      ]
+    },
+    {
+      "anio": 2023,
+      "tipo": "final",
+      "principal": true,
+      "es": "Finalista del Clausura de Ascenso, ante Liberia.",
+      "en": "Second-tier Clausura finalist, against Liberia.",
+      "fuentes": [
+        "quienes"
+      ]
+    },
+    {
+      "anio": 2026,
+      "tipo": "ascenso",
+      "principal": true,
+      "es": "Asciende a Primera el 17 de julio.",
+      "en": "Promoted to the top flight on 17 July.",
+      "fuentes": [
+        "ascenso-esc"
+      ]
+    }
+  ],
+  "estadio": {
+    "nombre": "Polideportivo de Belén",
+    "es": "Es la casa del club, pero el equipo empezó su primer torneo en Primera en otro lado: el Rafael Bolaños, mientras en Belén se cambiaba la gramilla sintética.",
+    "en": "It is the club's home, but the team began its first top-flight tournament elsewhere: at the Rafael Bolaños, while the artificial pitch in Belén was being replaced.",
+    "fuentes": [
+      "sede-esc",
+      "estreno"
+    ]
+  },
+  "idolos": [
+    {
+      "nombre": "Danilo Pimpinati",
+      "es": "Máximo goleador del club en Primera: 5 goles en el Apertura 2026, a inicios de diciembre.",
+      "en": "The club's top scorer in the top flight: 5 goals in the 2026 Apertura, as of early December.",
+      "fuentes": [
+        "goleadores"
+      ]
+    }
+  ],
   "fuentes": {
-    "f1": {
+    "estreno": {
       "medio": "La Teja",
       "titulo": "Escorpiones de Belén apunta alto en su estreno",
       "url": "https://www.lateja.cr/deportes/escorpiones-de-belen-apunta-alto-en-su-estreno-en/PJO3Y5736ZABXLDRG6UXJKZYGQ/story/",
+      "consultado": "2026-12-16"
+    },
+    "quienes": {
+      "medio": "CRHoy",
+      "titulo": "¿Quiénes son los Escorpiones?",
+      "url": "https://crhoy.com/deportes/exmundialistas-lideraran-escorpiones-busca-boleto-primera/",
+      "consultado": "2026-12-16"
+    },
+    "ascenso-esc": {
+      "medio": "Teletica",
+      "titulo": "Escorpiones, nuevo integrante de la Primera",
+      "url": "https://www.teletica.com/futbol/no-hay-repechaje-escorpiones-es-el-nuevo-integrante-de-la-primera-division_413692",
+      "consultado": "2026-12-16"
+    },
+    "franquicias": {
+      "medio": "Teletica",
+      "titulo": "Las franquicias que cambiaron de nombre",
+      "url": "https://www.teletica.com/amp/nacional/marineros-otro-equipo-que-jugara-sin-ganar-el-derecho-en-cancha_261133",
+      "consultado": "2026-12-16"
+    },
+    "sede-esc": {
+      "medio": "Teletica",
+      "titulo": "El estadio en el que jugará Escorpiones",
+      "url": "https://www.teletica.com/escorpiones-fc/este-sera-el-estadio-en-el-que-jugara-escorpiones_414357",
+      "consultado": "2026-12-16"
+    },
+    "goleadores": {
+      "medio": "La Nación",
+      "titulo": "El goleador histórico de cada equipo, según Unafut",
+      "url": "https://www.nacion.com/puro-deporte/sabe-quien-es-el-goleador-historico-de-su-equipo/JTBBFT3WAJCHPLSOIR4ML3X2OY/story/",
       "consultado": "2026-12-16"
     }
   }

@@ -467,6 +467,13 @@
     "862",
     "7239"
   ],
+  "notaRivales": {
+    "es": "Con Alajuelense juega el clásico nacional; el primero fue el 12 de octubre de 1949 y lo ganaron los manudos, 6-5.",
+    "en": "Against Alajuelense it plays the clásico nacional; the first was on 12 October 1949 and Alajuelense won it 6-5.",
+    "fuentes": [
+      "cien"
+    ]
+  },
   "fuentes": {
     "rsssf": {
       "medio": "RSSSF",
@@ -604,6 +611,12 @@
       "medio": "Teletica",
       "titulo": "Campeones como jugadores y entrenadores",
       "url": "https://www.teletica.com/deportivo-saprissa/centeno-a-las-puertas-de-ingresar-a-un-selecto-grupo_260554",
+      "consultado": "2026-12-16"
+    },
+    "cien": {
+      "medio": "La Nación",
+      "titulo": "100 datos alrededor de Alajuelense",
+      "url": "https://www.nacion.com/puro-deporte/futbol-nacional/un-vistazo-a-100-datos-alrededor-de-alajuelense/MKIWSCZHSZARRON4L4IHBAPYIQ/story/",
       "consultado": "2026-12-16"
     }
   }

@@ -135,7 +135,7 @@ Orden de **Actualizar datos**: `actualizar.py` → `estadisticas_partidos.py` �
 | `plantilla.html` | Cabecera, menú y pie de todas las páginas |
 | `js/app.js` | Navegación, portada, tabla, partidos |
 | `js/equipos.js` | Galería de clubes y página de cada club |
-| `clubes/*.json` | La ficha de cada club: apodo, ciudad, historia, copas, estadio e ídolos, en español e inglés y con sus fuentes |
+| `clubes/*.json` | La ficha de cada club: apodo, ciudad, historia, copas, estadio, ídolos, técnicos campeones y rivalidades, en español e inglés y con sus fuentes |
 | `clubes/PENDIENTES.md` | Lo que no se pudo confirmar, y por eso no sale en el sitio |
 | `js/estadisticas.js` | Goleo, estadísticas y ficha del jugador |
 | `js/vistas-historia.js` | Campeones, récords, torneos y cara a cara |

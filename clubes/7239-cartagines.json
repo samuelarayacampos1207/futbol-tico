@@ -9,14 +9,352 @@
   "fundacion": {
     "fecha": "1906-07-01",
     "fuentes": [
-      "f1"
+      "rsssf",
+      "decano"
+    ]
+  },
+  "historia": {
+    "es": [
+      "Cartaginés es el decano del fútbol costarricense. Nació el 1 de julio de 1906 por iniciativa de William Pirie, un canadiense recién llegado al país, que lo fundó con vecinos de Cartago y otros extranjeros. Pirie fue jugador y primer presidente.",
+      "Al principio eran dos equipos en uno: el Cartaginés Rojo y el Cartaginés Azul. El terremoto de 1910 frenó todo: la plaza donde jugaban se convirtió en enfermería y el club no volvió a entrenar hasta 1914.",
+      "El azul y blanco salió de un apuro. En 1915 lo invitaron a jugar en La Sabana ante el presidente Alfredo González Flores, hubo que coser uniformes a la carrera y la única tela disponible tenía franjas azules y blancas. Los estatutos hicieron oficiales esos colores en 1940.",
+      "Los «brumosos» deben el apodo a la neblina de Cartago, y los «paperos» a las papas que se cultivan alrededor de la ciudad.",
+      "Ganó los campeonatos de 1923, 1936 y 1940. En los sesenta, su buen juego le valió el nombre de Ballet Azul, pero el título no volvía. En febrero de 1995 venció 3-2 al Atlante de México y fue campeón de la Concacaf. La espera en casa terminó el 6 de julio de 2022, 81 años después, con un gol en tiempo extra en el estadio de Alajuelense."
+    ],
+    "en": [
+      "Cartaginés is the oldest club in Costa Rican football. It was born on 1 July 1906 on the initiative of William Pirie, a Canadian newly arrived in the country, who founded it with people from Cartago and other foreigners. Pirie was a player and its first president.",
+      "At first it was two teams in one: Red Cartaginés and Blue Cartaginés. The 1910 earthquake brought everything to a halt: the square where they played became a field hospital and the club did not train again until 1914.",
+      "Blue and white came out of a rush. In 1915 the club was invited to play at La Sabana in front of president Alfredo González Flores; kits had to be sewn in a hurry and the only cloth available had blue and white stripes. The statutes made those colours official in 1940.",
+      "The \"brumosos\" (misty ones) owe their nickname to Cartago's fog, and the \"paperos\" to the potatoes grown around the city.",
+      "It won the league in 1923, 1936 and 1940. In the sixties its fine football earned it the name Ballet Azul (Blue Ballet), but the title would not come back. In February 1995 it beat Mexico's Atlante 3-2 to become Concacaf champion. The wait at home ended on 6 July 2022, 81 years on, with an extra-time goal at Alajuelense's ground."
+    ],
+    "fuentes": [
+      "decano",
+      "wiki-csc",
+      "explicador",
+      "monarcas",
+      "titulo22"
+    ]
+  },
+  "hitos": [
+    {
+      "anio": 1906,
+      "tipo": "fundacion",
+      "principal": true,
+      "es": "Fundación en Cartago, el 1 de julio.",
+      "en": "Founded in Cartago on 1 July.",
+      "fuentes": [
+        "decano"
+      ]
+    },
+    {
+      "anio": 1923,
+      "tipo": "titulo",
+      "principal": true,
+      "es": "Primer campeonato nacional.",
+      "en": "First league title.",
+      "fuentes": [
+        "decano"
+      ]
+    },
+    {
+      "anio": 1936,
+      "tipo": "titulo",
+      "principal": false,
+      "es": "Segundo campeonato, definido ante La Libertad en enero de 1937.",
+      "en": "Second league title, decided against La Libertad in January 1937.",
+      "fuentes": [
+        "wiki-csc"
+      ]
+    },
+    {
+      "anio": 1940,
+      "tipo": "titulo",
+      "principal": true,
+      "es": "Tercer campeonato: 4-3 a Herediano, el 12 de enero de 1941.",
+      "en": "Third league title: 4-3 over Herediano on 12 January 1941.",
+      "fuentes": [
+        "wiki-csc"
+      ]
+    },
+    {
+      "anio": 1949,
+      "tipo": "estadio",
+      "principal": false,
+      "es": "Termina la construcción de su estadio.",
+      "en": "Completes its stadium.",
+      "fuentes": [
+        "wiki-csc"
+      ]
+    },
+    {
+      "anio": 1982,
+      "tipo": "descenso",
+      "principal": false,
+      "es": "Desciende; vuelve a Primera tras ganar la segunda división de 1983.",
+      "en": "Relegated; returns to the top flight after winning the 1983 second division.",
+      "fuentes": [
+        "wiki-csc"
+      ]
+    },
+    {
+      "anio": 1995,
+      "tipo": "titulo",
+      "principal": true,
+      "es": "Campeón de la Concacaf ante Atlante, en San José, California.",
+      "en": "Concacaf champion against Atlante, in San José, California.",
+      "fuentes": [
+        "monarcas",
+        "wiki-csc"
+      ]
+    },
+    {
+      "anio": 2022,
+      "tipo": "titulo",
+      "principal": true,
+      "es": "Campeón del Clausura, después de 81 años, ante Alajuelense.",
+      "en": "Clausura champion after 81 years, against Alajuelense.",
+      "fuentes": [
+        "titulo22",
+        "segura"
+      ]
+    },
+    {
+      "anio": 2026,
+      "tipo": "final",
+      "principal": false,
+      "es": "Finalista de la Copa Centroamericana.",
+      "en": "Central American Cup finalist.",
+      "fuentes": [
+        "concacaf26"
+      ]
+    }
+  ],
+  "copas": [
+    {
+      "ambito": "nacional",
+      "torneo": "Copa Gastón Michaud",
+      "anio": 1963,
+      "rival": "Saprissa",
+      "marcador": null,
+      "fuentes": [
+        "rsssf-copa"
+      ]
+    },
+    {
+      "ambito": "nacional",
+      "torneo": "Copa Asamblea Legislativa",
+      "anio": 1984,
+      "rival": "Limón",
+      "marcador": "1-0",
+      "fuentes": [
+        "rsssf-copa"
+      ]
+    },
+    {
+      "ambito": "nacional",
+      "torneo": "Copa Banco Popular",
+      "anio": 2014,
+      "rival": "Saprissa",
+      "marcador": "3-2",
+      "fuentes": [
+        "rsssf-copa"
+      ]
+    },
+    {
+      "ambito": "nacional",
+      "torneo": "Copa Banco Popular",
+      "anio": 2015,
+      "rival": "Herediano",
+      "marcador": "1-1 (3-1 pen.)",
+      "fuentes": [
+        "rsssf-copa"
+      ]
+    },
+    {
+      "ambito": "nacional",
+      "torneo": "Torneo de Copa",
+      "anio": 2022,
+      "rival": "Herediano",
+      "marcador": "1-2, 2-0",
+      "fuentes": [
+        "rsssf-copa"
+      ]
+    },
+    {
+      "ambito": "nacional",
+      "torneo": "Campeón de Campeones",
+      "anio": 1979,
+      "rival": null,
+      "marcador": null,
+      "fuentes": [
+        "rsssf-super",
+        "wiki-csc"
+      ]
+    },
+    {
+      "ambito": "internacional",
+      "torneo": "Copa de Campeones de la Concacaf",
+      "anio": 1994,
+      "rival": "Atlante",
+      "marcador": "3-2",
+      "fuentes": [
+        "monarcas",
+        "wiki-csc"
+      ]
+    }
+  ],
+  "notaCopas": {
+    "es": "Las copas nacionales son cinco torneos de Copa y el Campeón de Campeones de 1979, una cuadrangular sin final. La final de la Concacaf de 1994 se jugó en febrero de 1995.",
+    "en": "The national cups are five cup tournaments and the 1979 Campeón de Campeones, a four-team event with no final. The final of the 1994 Concacaf edition was played in February 1995.",
+    "fuentes": [
+      "unafut",
+      "rsssf-copa",
+      "rsssf-super",
+      "monarcas"
+    ]
+  },
+  "estadio": {
+    "nombre": "Estadio José Rafael «Fello» Meza",
+    "es": "El club compró el terreno en mayo de 1946, por 32 000 colones, y terminó la obra en 1949. Los directivos dieron el ejemplo donando un saco de cemento cada uno. Lleva el nombre de «Fello» Meza, jugador y técnico del club. En 2024 hubo que rehacer el techo de sombra, que se cayó por una ráfaga de viento.",
+    "en": "The club bought the land in May 1946 for 32,000 colones and finished the works in 1949. The directors led by example, donating a sack of cement each. It is named after \"Fello\" Meza, a player and coach of the club. In 2024 the roof of the covered stand had to be rebuilt after a gust of wind brought it down.",
+    "fuentes": [
+      "wiki-csc",
+      "fello"
+    ]
+  },
+  "idolos": [
+    {
+      "nombre": "José Rafael «Fello» Meza",
+      "es": "El Maestro. Hizo dos goles en el partido que dio el título de 1940 y después dirigió al equipo.",
+      "en": "Known as the Master. He scored twice in the match that won the 1940 title and later coached the team.",
+      "fuentes": [
+        "wiki-csc",
+        "fello"
+      ]
+    },
+    {
+      "nombre": "Leonel Hernández",
+      "es": "Máximo goleador del club: 164 goles entre los años sesenta y setenta.",
+      "en": "The club's top scorer: 164 goals in the sixties and seventies.",
+      "fuentes": [
+        "goleadores"
+      ]
+    },
+    {
+      "nombre": "Heriberto «Chimmy» Quirós",
+      "es": "Autor de dos goles en la final de la Concacaf ante Atlante.",
+      "en": "He scored two goals in the Concacaf final against Atlante.",
+      "fuentes": [
+        "monarcas"
+      ]
+    }
+  ],
+  "entrenadores": [
+    {
+      "nombre": "Géiner Segura",
+      "titulos": [
+        "C. 2022"
+      ],
+      "fuentes": [
+        "segura"
+      ]
+    }
+  ],
+  "rivales": [
+    "862"
+  ],
+  "notaRivales": {
+    "es": "Con Herediano juega el clásico provincial, una de las rivalidades históricas del país. A los rojiamarillos les ganó el partido decisivo del campeonato de 1940.",
+    "en": "Against Herediano it plays the clásico provincial, one of the country's historic rivalries. It beat them in the deciding match of the 1940 league.",
+    "fuentes": [
+      "clasico-prov",
+      "wiki-csc"
     ]
   },
   "fuentes": {
-    "f1": {
+    "rsssf": {
       "medio": "RSSSF",
       "titulo": "Fechas de fundación de los clubes",
       "url": "https://rsssf.org/tablesc/cosfound.html",
+      "consultado": "2026-12-16"
+    },
+    "decano": {
+      "medio": "Teletica",
+      "titulo": "Cartaginés, el decano del fútbol tico",
+      "url": "https://www.teletica.com/entretenimiento/club-sport-cartagines-el-decano-del-futbol-tico_387601",
+      "consultado": "2026-12-16"
+    },
+    "wiki-csc": {
+      "medio": "Wikipedia",
+      "titulo": "Club Sport Cartaginés",
+      "url": "https://es.wikipedia.org/wiki/Club_Sport_Cartagin%C3%A9s",
+      "consultado": "2026-12-16"
+    },
+    "explicador": {
+      "medio": "La Nación",
+      "titulo": "El porqué de los colores, las mascotas y los apodos",
+      "url": "https://www.nacion.com/blogs/el-explicador/el-por-que-del-color-la-mascota-los-apodos-y-las/P3EKRWUVHNEZNH6SIJQ6TKRFKU/story/",
+      "consultado": "2026-12-16"
+    },
+    "monarcas": {
+      "medio": "La Nación",
+      "titulo": "Monarcas de la Concacaf",
+      "url": "https://www.nacion.com/revista-dominical/monarcas-de-la-concacaf/IBSQEWWAURF5RHHMLHAG2ZCBEA/story/",
+      "consultado": "2026-12-16"
+    },
+    "titulo22": {
+      "medio": "El Mundo CR",
+      "titulo": "Cartaginés campeón después de 81 años",
+      "url": "https://elmundo.cr/deportes/vive-vive-cartago-vive-despues-de-81-anos-cartagines-se-corona-campeon/",
+      "consultado": "2026-12-16"
+    },
+    "segura": {
+      "medio": "Teletica",
+      "titulo": "Las marcas del título de 2022",
+      "url": "https://www.teletica.com/club-sport-cartagines/estas-son-las-estadisticas-que-rompio-cartagines-al-coronarse-campeon_315072",
+      "consultado": "2026-12-16"
+    },
+    "concacaf26": {
+      "medio": "Concacaf",
+      "titulo": "Alajuelense gana la Copa Centroamericana 2026",
+      "url": "https://www.concacaf.com/competitions/central-american-cup/news/ld-alajuelense-secures-2026-central-american-cup-title",
+      "consultado": "2026-12-16"
+    },
+    "rsssf-copa": {
+      "medio": "RSSSF",
+      "titulo": "Historia de la Copa de Costa Rica",
+      "url": "https://www.rsssf.org/tablesc/coscuphist.html",
+      "consultado": "2026-12-16"
+    },
+    "rsssf-super": {
+      "medio": "RSSSF",
+      "titulo": "Historia de la Supercopa",
+      "url": "https://rsssf.org/tablesc/cossupcuphist.html",
+      "consultado": "2026-12-16"
+    },
+    "unafut": {
+      "medio": "Unafut",
+      "titulo": "Saprissa levantó un nuevo título de Copa",
+      "url": "https://unafut.com/2026/04/16/saprissa-impuso-su-jerarquia-y-levanto-un-nuevo-titulo-de-copa/",
+      "consultado": "2026-12-16"
+    },
+    "fello": {
+      "medio": "La Nación",
+      "titulo": "Los orígenes croatas de «Fello» Meza",
+      "url": "https://www.nacion.com/puro-deporte/futbol-internacional/los-origenes-croatas-de-jose-rafael-fello-meza/LHWV475DQRHTHLARFCZDWWSHL4/story/",
+      "consultado": "2026-12-16"
+    },
+    "goleadores": {
+      "medio": "La Nación",
+      "titulo": "El goleador histórico de cada equipo, según Unafut",
+      "url": "https://www.nacion.com/puro-deporte/sabe-quien-es-el-goleador-historico-de-su-equipo/JTBBFT3WAJCHPLSOIR4ML3X2OY/story/",
+      "consultado": "2026-12-16"
+    },
+    "clasico-prov": {
+      "medio": "CRHoy",
+      "titulo": "Así llegan Herediano y Cartaginés al clásico provincial",
+      "url": "https://crhoy.com/deportes/cara-a-cara-asi-llegan-herediano-y-cartagines-al-clasico-provincial/",
       "consultado": "2026-12-16"
     }
   }

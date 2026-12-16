@@ -9,14 +9,216 @@
   "fundacion": {
     "fecha": "1965-05-09",
     "fuentes": [
-      "f1"
+      "rsssf",
+      "wiki-adsc"
+    ]
+  },
+  "historia": {
+    "es": [
+      "Antes del club hubo una selección. El Refugio y El Maravilla, dos equipos de la zona, se unieron en 1960 como Selección de San Carlos. Ganaron la tercera división en 1964 y el 9 de mayo de 1965 se constituyó la Asociación Deportiva San Carlos.",
+      "Ese mismo año ganó la segunda división. En 1966 debutó en Primera con un 2-2 ante Saprissa en el Estadio Nacional. Bajó en 1971, volvió en 1978 y no se fue hasta 2004.",
+      "Lo de Toros del Norte viene de la tradición ganadera de la zona. Los toros fueron subcampeones en los veranos de 2010 y 2011 con el uruguayo Daniel Casas, y después subieron y bajaron varias veces.",
+      "La gran noche llegó en mayo de 2019. Un año después de ascender, empataron 1-1 en Tibás y 0-0 en casa con Saprissa, y el gol de visita de Marcos Julián Mena les dio el primer título de su historia."
+    ],
+    "en": [
+      "Before the club there was a representative side. El Refugio and El Maravilla, two local teams, merged in 1960 as Selección de San Carlos. They won the third division in 1964, and on 9 May 1965 the Asociación Deportiva San Carlos was formed.",
+      "That same year it won the second division. In 1966 it made its top-flight debut with a 2-2 draw against Saprissa at the Estadio Nacional. It went down in 1971, came back in 1978 and did not leave until 2004.",
+      "The nickname Northern Bulls comes from the area's cattle-farming tradition. The bulls were runners-up in the 2010 and 2011 Verano tournaments under Uruguayan coach Daniel Casas, and then went up and down several times.",
+      "The great night came in May 2019. A year after winning promotion, they drew 1-1 in Tibás and 0-0 at home with Saprissa, and Marcos Julián Mena's away goal gave them the first title in their history."
+    ],
+    "fuentes": [
+      "wiki-adsc",
+      "campeon19",
+      "numeros19"
+    ]
+  },
+  "hitos": [
+    {
+      "anio": 1965,
+      "tipo": "fundacion",
+      "principal": true,
+      "es": "Fundación el 9 de mayo y título de segunda división.",
+      "en": "Founded on 9 May and second division champion.",
+      "fuentes": [
+        "rsssf",
+        "wiki-adsc"
+      ]
+    },
+    {
+      "anio": 1966,
+      "tipo": "ascenso",
+      "principal": true,
+      "es": "Debut en Primera: 2-2 con Saprissa.",
+      "en": "Top-flight debut: 2-2 with Saprissa.",
+      "fuentes": [
+        "wiki-adsc"
+      ]
+    },
+    {
+      "anio": 1978,
+      "tipo": "ascenso",
+      "principal": true,
+      "es": "Vuelve a Primera, donde estará hasta 2004.",
+      "en": "Returns to the top flight, where it stays until 2004.",
+      "fuentes": [
+        "wiki-adsc"
+      ]
+    },
+    {
+      "anio": 2010,
+      "tipo": "final",
+      "principal": true,
+      "es": "Primer subcampeonato nacional, en el Verano.",
+      "en": "First runner-up finish, in the Verano.",
+      "fuentes": [
+        "wiki-adsc"
+      ]
+    },
+    {
+      "anio": 2011,
+      "tipo": "final",
+      "principal": false,
+      "es": "Segundo subcampeonato seguido en el Verano.",
+      "en": "Second straight runner-up finish in the Verano.",
+      "fuentes": [
+        "wiki-adsc"
+      ]
+    },
+    {
+      "anio": 2018,
+      "tipo": "ascenso",
+      "principal": false,
+      "es": "Asciende ante Jicaral.",
+      "en": "Wins promotion against Jicaral.",
+      "fuentes": [
+        "wiki-adsc"
+      ]
+    },
+    {
+      "anio": 2019,
+      "tipo": "titulo",
+      "principal": true,
+      "es": "Campeón del Clausura ante Saprissa, en su propio estadio.",
+      "en": "Clausura champion against Saprissa, in its own stadium.",
+      "fuentes": [
+        "campeon19",
+        "numeros19"
+      ]
+    }
+  ],
+  "estadio": {
+    "nombre": "Estadio Carlos Ugalde Álvarez",
+    "apodo": "El Coloso de San Martín",
+    "capacidad": 4500,
+    "es": "Es municipal y recuerda a un dirigente deportivo y político de Ciudad Quesada. Recibió su primer partido de Primera el 24 de abril de 1966, con triunfo de Cartaginés por 1-0. Tiene cancha sintética desde 2010. La capacidad es la autorizada; las graderías dan para más.",
+    "en": "It belongs to the municipality and is named after a sports and political leader from Ciudad Quesada. It hosted its first top-flight match on 24 April 1966, a 1-0 win for Cartaginés. It has had an artificial pitch since 2010. The capacity shown is the authorised one; the stands could hold more.",
+    "fuentes": [
+      "ugalde",
+      "ugalde-en",
+      "wiki-adsc"
+    ]
+  },
+  "idolos": [
+    {
+      "nombre": "Juan Pablo Chacón",
+      "es": "Máximo goleador del club, con 65 goles en los años ochenta.",
+      "en": "The club's top scorer, with 65 goals in the eighties.",
+      "fuentes": [
+        "goleadores"
+      ]
+    },
+    {
+      "nombre": "Marcos Julián Mena",
+      "es": "Su gol en Tibás valió el título de 2019.",
+      "en": "His goal in Tibás won the 2019 title.",
+      "fuentes": [
+        "campeon19"
+      ]
+    },
+    {
+      "nombre": "Álvaro Saborío",
+      "es": "Campeón en 2019, el tercer título de liga de su carrera.",
+      "en": "Champion in 2019, the third league title of his career.",
+      "fuentes": [
+        "numeros19"
+      ]
+    }
+  ],
+  "entrenadores": [
+    {
+      "nombre": "Luis Marín",
+      "titulos": [
+        "C. 2019"
+      ],
+      "fuentes": [
+        "numeros19"
+      ]
+    }
+  ],
+  "rivales": [
+    "131790"
+  ],
+  "notaRivales": {
+    "es": "El derbi norteño se juega en Primera desde 2026, cuando ascendió el Inter. Los dos equipos son del mismo cantón y usan el mismo estadio.",
+    "en": "The northern derby has been a top-flight fixture since 2026, when Inter won promotion. The two teams are from the same canton and use the same ground.",
+    "fuentes": [
+      "derbi",
+      "ascenso-inter"
     ]
   },
   "fuentes": {
-    "f1": {
+    "rsssf": {
       "medio": "RSSSF",
       "titulo": "Fechas de fundación de los clubes",
       "url": "https://rsssf.org/tablesc/cosfound.html",
+      "consultado": "2026-12-16"
+    },
+    "wiki-adsc": {
+      "medio": "Wikipedia",
+      "titulo": "Asociación Deportiva San Carlos",
+      "url": "https://es.wikipedia.org/wiki/Asociaci%C3%B3n_Deportiva_San_Carlos",
+      "consultado": "2026-12-16"
+    },
+    "campeon19": {
+      "medio": "El Observador",
+      "titulo": "San Carlos es campeón nacional",
+      "url": "https://observador.cr/san-carlos-es-campeon-nacional/",
+      "consultado": "2026-12-16"
+    },
+    "numeros19": {
+      "medio": "El Observador",
+      "titulo": "Los números históricos de San Carlos campeón",
+      "url": "https://observador.cr/los-numeros-historicos-de-san-carlos-campeon/",
+      "consultado": "2026-12-16"
+    },
+    "ugalde": {
+      "medio": "Wikipedia",
+      "titulo": "Estadio Carlos Ugalde Álvarez",
+      "url": "https://es.wikipedia.org/wiki/Estadio_Carlos_Ugalde_%C3%81lvarez",
+      "consultado": "2026-12-16"
+    },
+    "ugalde-en": {
+      "medio": "Wikipedia",
+      "titulo": "Estadio Carlos Ugalde Álvarez (en inglés)",
+      "url": "https://en.wikipedia.org/wiki/Estadio_Carlos_Ugalde_%C3%81lvarez",
+      "consultado": "2026-12-16"
+    },
+    "goleadores": {
+      "medio": "La Nación",
+      "titulo": "El goleador histórico de cada equipo, según Unafut",
+      "url": "https://www.nacion.com/puro-deporte/sabe-quien-es-el-goleador-historico-de-su-equipo/JTBBFT3WAJCHPLSOIR4ML3X2OY/story/",
+      "consultado": "2026-12-16"
+    },
+    "derbi": {
+      "medio": "Teletica",
+      "titulo": "Inter San Carlos se deja el derbi norteño",
+      "url": "https://www.teletica.com/inter-san-carlos/inter-san-carlos-triunfa-y-se-deja-el-derbi-norteno_419148",
+      "consultado": "2026-12-16"
+    },
+    "ascenso-inter": {
+      "medio": "Teletica",
+      "titulo": "Inter San Carlos, nuevo inquilino de la Primera",
+      "url": "https://www.teletica.com/liga-de-ascenso/inter-san-carlos-lo-consigue-y-es-el-nuevo-inquilino-de-la-primera-division_409330",
       "consultado": "2026-12-16"
     }
   }

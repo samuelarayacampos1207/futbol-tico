@@ -6,11 +6,163 @@
   },
   "ciudad": "Grecia",
   "provincia": "Alajuela",
+  "fundacion": {
+    "fecha": "2016",
+    "fuentes": [
+      "alarcon",
+      "pavas"
+    ],
+    "nota": {
+      "es": "Wikipedia en español da como fecha de inscripción el 24 de junio de 2019; la prensa y el propio equipo lo cuentan desde 2016.",
+      "en": "Spanish Wikipedia gives 24 June 2019 as the registration date; the press and the team itself count from 2016."
+    }
+  },
+  "historia": {
+    "es": [
+      "Sporting nació en junio de 2016, cuando Saprissa dejó de tener filial en la segunda división. El mexicano Jorge Alarcón, que había sido gerente morado, se puso de acuerdo con el dueño de la franquicia, Andrés Calderón, y armó un equipo nuevo en Pavas: el Sporting San José.",
+      "En 2019 compraron el club los empresarios Osael y José Maroto. Ese setiembre pasó a llamarse Sporting Football Club y cambió el azul y dorado por el blanco y negro, en homenaje a La Libertad, el viejo equipo josefino. De ahí viene lo de albinegros.",
+      "El 23 de junio de 2020 un tiro libre de Miguel Marín, que acababa de entrar, decidió la final con Juventud Escazuceña y le dio el ascenso.",
+      "En 2026 se mudó a Grecia. En marzo ganó por primera vez en el estadio de Saprissa y en abril jugó la final de Copa, que perdió 3-1 con el mismo rival."
+    ],
+    "en": [
+      "Sporting was born in June 2016, when Saprissa stopped having a reserve side in the second division. Mexican Jorge Alarcón, a former Saprissa manager, came to an agreement with the owner of the franchise, Andrés Calderón, and put together a new team in Pavas: Sporting San José.",
+      "In 2019 businessmen Osael and José Maroto bought the club. That September it was renamed Sporting Football Club and swapped blue and gold for black and white, as a tribute to La Libertad, the old San José team. That is where the nickname \"albinegros\" (black and whites) comes from.",
+      "On 23 June 2020 a free kick from Miguel Marín, who had just come on, settled the final against Juventud Escazuceña and won promotion.",
+      "In 2026 it moved to Grecia. In March it won at Saprissa's ground for the first time, and in April it played the cup final, losing 3-1 to the same opponent."
+    ],
+    "fuentes": [
+      "alarcon",
+      "wiki-sfc",
+      "pavas",
+      "golazo",
+      "tibas26",
+      "unafut"
+    ]
+  },
+  "hitos": [
+    {
+      "anio": 2016,
+      "tipo": "fundacion",
+      "principal": true,
+      "es": "Nace en Pavas como Sporting San José.",
+      "en": "Born in Pavas as Sporting San José.",
+      "fuentes": [
+        "alarcon"
+      ]
+    },
+    {
+      "anio": 2019,
+      "tipo": "colores",
+      "principal": true,
+      "es": "Cambia de nombre y adopta el blanco y negro.",
+      "en": "Changes its name and adopts black and white.",
+      "fuentes": [
+        "wiki-sfc"
+      ]
+    },
+    {
+      "anio": 2020,
+      "tipo": "ascenso",
+      "principal": true,
+      "es": "Asciende a Primera ante Juventud Escazuceña.",
+      "en": "Wins promotion against Juventud Escazuceña.",
+      "fuentes": [
+        "golazo"
+      ]
+    },
+    {
+      "anio": 2026,
+      "tipo": "final",
+      "principal": true,
+      "es": "Finalista del Torneo de Copa ante Saprissa.",
+      "en": "Cup finalist against Saprissa.",
+      "fuentes": [
+        "unafut",
+        "rsssf-copa"
+      ]
+    }
+  ],
+  "estadio": {
+    "nombre": "Estadio Puente de Piedra",
+    "es": "Está en Puente de Piedra de Grecia, tiene cancha sintética y es la casa del equipo desde el Clausura 2026. En los últimos meses el club levantó una gradería en el sector sur y puso una pantalla gigante. Antes jugaba en el Ernesto Rohrmoser, en Pavas.",
+    "en": "It is in Puente de Piedra, Grecia, has an artificial pitch and has been the team's home since the 2026 Clausura. In recent months the club built a stand at the south end and installed a giant screen. It used to play at the Ernesto Rohrmoser, in Pavas.",
+    "fuentes": [
+      "wiki-sfc",
+      "pantalla",
+      "pavas"
+    ]
+  },
+  "idolos": [
+    {
+      "nombre": "Steven Cárdenas",
+      "es": "Máximo goleador del club, con 38 goles.",
+      "en": "The club's top scorer, with 38 goals.",
+      "fuentes": [
+        "goleadores"
+      ]
+    },
+    {
+      "nombre": "Miguel Marín",
+      "es": "Autor del gol del ascenso, en la primera pelota que tocó.",
+      "en": "He scored the promotion goal with his first touch.",
+      "fuentes": [
+        "golazo"
+      ]
+    }
+  ],
   "fuentes": {
-    "f1": {
+    "alarcon": {
+      "medio": "La Nación",
+      "titulo": "Jorge Alarcón y el nuevo Sporting San José",
+      "url": "https://www.nacion.com/deportes/futbol-costa-rica/Jorge_Alarcon-Sporting_San_Jose_0_1568843170.html",
+      "consultado": "2026-12-16"
+    },
+    "pavas": {
+      "medio": "La Teja",
+      "titulo": "En Pavas nació el favorito para llegar a Primera",
+      "url": "https://www.lateja.cr/deportes/en-pavas-nacio-el-gran-favorito-para-llegar-a-la/7EEQX25RJVGQTKOPWBOXOLE6MY/story/",
+      "consultado": "2026-12-16"
+    },
+    "wiki-sfc": {
       "medio": "Wikipedia",
-      "titulo": "Sporting F.C.",
-      "url": "https://en.wikipedia.org/wiki/Sporting_F.C.",
+      "titulo": "Sporting F. C.",
+      "url": "https://es.wikipedia.org/wiki/Sporting_Football_Club",
+      "consultado": "2026-12-16"
+    },
+    "golazo": {
+      "medio": "Teletica",
+      "titulo": "Miguel Marín le dio el ascenso a Sporting",
+      "url": "https://www.teletica.com/260127_miguel-marin-le-dio-el-ascenso-a-sporting-con-un-tremendo-golazo",
+      "consultado": "2026-12-16"
+    },
+    "tibas26": {
+      "medio": "El Mundo CR",
+      "titulo": "El triunfo histórico de Sporting ante Saprissa",
+      "url": "https://elmundo.cr/deportes/por-que-sporting-logra-un-triunfo-historico-ante-saprissa/",
+      "consultado": "2026-12-16"
+    },
+    "unafut": {
+      "medio": "Unafut",
+      "titulo": "Saprissa levantó un nuevo título de Copa",
+      "url": "https://unafut.com/2026/04/16/saprissa-impuso-su-jerarquia-y-levanto-un-nuevo-titulo-de-copa/",
+      "consultado": "2026-12-16"
+    },
+    "rsssf-copa": {
+      "medio": "RSSSF",
+      "titulo": "Historia de la Copa de Costa Rica",
+      "url": "https://www.rsssf.org/tablesc/coscuphist.html",
+      "consultado": "2026-12-16"
+    },
+    "pantalla": {
+      "medio": "Diario Extra",
+      "titulo": "Sporting mejora el estadio Puente de Piedra",
+      "url": "https://www.diarioextra.com/noticia/sporting-coloca-pantalla-gigante-en-el-estadio-puente-piedra/",
+      "consultado": "2026-12-16"
+    },
+    "goleadores": {
+      "medio": "La Nación",
+      "titulo": "El goleador histórico de cada equipo, según Unafut",
+      "url": "https://www.nacion.com/puro-deporte/sabe-quien-es-el-goleador-historico-de-su-equipo/JTBBFT3WAJCHPLSOIR4ML3X2OY/story/",
       "consultado": "2026-12-16"
     }
   }

@@ -413,8 +413,8 @@ def ficha_club(i):
     sub = lambda titulo, html: f"<h3>{titulo}</h3>{html}" if html else ""
     historia = ""
     if f.get("historia"):
-        historia = ("".join(f"<p>{e(p)}</p>" for p in f["historia"]["es"]) + (f'<p>{e(f["fundacion"]["nota"]["es"])}</p>' if f["fundacion"].get("nota") else "")
-                    + sub("Momentos clave", ul([f'<b>{h["anio"]}</b>: {e(h["es"])}' for h in f.get("hitos", [])])) + fuentes_club(f, f["fundacion"], f["historia"], f.get("hitos", [])))
+        historia = ("".join(f"<p>{e(p)}</p>" for p in f["historia"]["es"]) + (f'<p>{e(f["fundacion"]["nota"]["es"])}</p>' if f.get("fundacion", {}).get("nota") else "")
+                    + sub("Momentos clave", ul([f'<b>{h["anio"]}</b>: {e(h["es"])}' for h in f.get("hitos", [])])) + fuentes_club(f, f.get("fundacion"), f["historia"], f.get("hitos", [])))
     liga = lambda cs, rol, otro: ul([f'{e(torneo_largo(c["torneo"]))}. {rol}: {e(c[otro])}{" (" + e(c["final"]) + ")" if c["final"] else ""}' for c in cs])
     ganados, segundos = campeonatos(i), campeonatos(i, "sub")
     copas = lambda a: sorted((c for c in f.get("copas", []) if c["ambito"] == a), key=lambda c: -c["anio"])

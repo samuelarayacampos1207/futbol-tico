@@ -142,7 +142,7 @@ function rivalesClub(e, f) {
       <span class="duelo-barra" aria-hidden="true">${[["a", s.ga], ["e", s.e], ["b", s.gb]].filter(([, n]) => n).map(([c, n]) => `<i class="${c}" style="flex:${n}"></i>`).join("")}</span>
       <span class="riv-n"><span><b>${s.ga}</b> <span>ganados</span></span><span><b>${s.e}</b> <span>empatados</span></span><span><b>${s.gb}</b> <span>perdidos</span></span></span></a></li>`;
   }).join("");
-  return `<h2 class="seccion">Rivalidades <span>cara a cara desde 2010</span></h2><ul class="rivales-club">${filas}</ul>`;
+  return `<h2 class="seccion">Rivalidades <span>cara a cara desde 2010</span></h2>${f.notaRivales ? `<p class="texto-club">${esc(enIdioma(f.notaRivales))}</p>` : ""}<ul class="rivales-club">${filas}</ul>${fuentesClub(f, f.notaRivales)}`;
 }
 
 function plantelClub(e) {

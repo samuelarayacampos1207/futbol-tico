@@ -62,13 +62,16 @@ Cuando empiece el Clausura, abre `actualizar.py`, cambia `TORNEO = "Apertura"` p
 
 ## Editar la ficha de un club
 
-Abre su archivo en `clubes/` (por ejemplo, `clubes/858-saprissa.json`, que está completo y sirve de modelo) y después ejecuta `py generar_paginas.py`.
+Abre su archivo en `clubes/` (por ejemplo, `clubes/858-saprissa.json`, que sirve de modelo) y después ejecuta `py generar_paginas.py`.
 
 - Todo es opcional: lo que no está no sale, y una sección vacía tampoco.
 - Los textos van en español (`es`) e inglés (`en`).
 - Cada dato lleva en `fuentes` una o más claves, y cada clave se explica al final del archivo con su medio, título y enlace.
 - En `hitos`, los que tienen `"principal": true` salen de entrada; los demás, con «Ver más momentos».
 - **No escribas aquí** los títulos de liga, los subcampeonatos, los goleadores del campeonato ni el cara a cara: salen solos de `js/historia.js`.
+- En `copas` van las nacionales y las internacionales; `notaCopas` explica qué se cuenta y dónde difieren las fuentes.
+- `notaRivales` es el texto corto que sale sobre el cara a cara con los clubes de `rivales`.
+- Escribe con tus palabras: nada de párrafos copiados de la fuente.
 - Lo que no se pueda confirmar va a `clubes/PENDIENTES.md`, no a la ficha.
 - Si dos jugadores de un club tienen el mismo número en la fuente, no se muestra el de ninguno.
 

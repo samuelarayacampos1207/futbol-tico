@@ -9,14 +9,511 @@
   "fundacion": {
     "fecha": "1921-06-12",
     "fuentes": [
-      "f1"
+      "rsssf",
+      "csh104"
+    ]
+  },
+  "historia": {
+    "es": [
+      "Desde 1918 se juntaban en Heredia jugadores de varios equipos para formar uno que representara a la provincia. La idea tomó forma el 12 de junio de 1921, cuando los heredianos que militaban en La Libertad y en la Gimnástica Española volvieron a casa y firmaron el acta del Club Sport Herediano. Entre ellos estaba Eladio Rosabal Cordero.",
+      "El estreno fue inmejorable: ese mismo año ganó el primer campeonato nacional, y en 1922 el segundo. En sus dos primeras décadas sumó diez títulos, con cuatro seguidos entre 1930 y 1933.",
+      "Los colores son los de la bandera de la provincia, sin el blanco. El rojo y amarillo se estrenó en 1926, en la primera gira internacional. El periodista Javier Rojas recordaba que antes hubo un uniforme morado, con una V de victoria, y otro gris.",
+      "«Florenses» viene de la Ciudad de las Flores, como se conoce a Heredia. «El Team» se hizo popular hacia el año 2000, cuando el club presentó a su mascota, el Tigre Tim.",
+      "Después del título de 1993 vino la espera más larga: 19 años, hasta el Verano 2012. Desde entonces volvió a ganar con frecuencia. En 2018 levantó la Liga Concacaf, su primer título internacional oficial, y en 2026 llegó al campeonato 32."
+    ],
+    "en": [
+      "From 1918, players from several teams used to come together in Heredia to form a side that would represent the province. The idea took shape on 12 June 1921, when the men from Heredia who played for La Libertad and Gimnástica Española came home and signed the founding act of Club Sport Herediano. Eladio Rosabal Cordero was among them.",
+      "It could not have started better: that same year it won the first national championship, and in 1922 the second. It collected ten titles in its first two decades, with four in a row from 1930 to 1933.",
+      "The colours are those of the provincial flag, without the white. Red and yellow first appeared in 1926, on the club's first international tour. Journalist Javier Rojas recalled that there had been a purple kit before that, with a V for victory, and a grey one.",
+      "\"Florenses\" comes from the City of Flowers, as Heredia is known. \"El Team\" caught on around the year 2000, when the club introduced its mascot, Tim the Tiger.",
+      "After the 1993 title came the longest wait: 19 years, until Verano 2012. Since then it has won regularly again. In 2018 it lifted the Concacaf League, its first official international title, and in 2026 it reached 32 league titles."
+    ],
+    "fuentes": [
+      "wiki-csh",
+      "csh104",
+      "explicador",
+      "odir",
+      "motagua",
+      "giacone"
+    ]
+  },
+  "hitos": [
+    {
+      "anio": 1921,
+      "tipo": "fundacion",
+      "principal": true,
+      "es": "Fundación el 12 de junio y primer campeón nacional.",
+      "en": "Founded on 12 June and first national champion.",
+      "fuentes": [
+        "csh104",
+        "wiki-csh"
+      ]
+    },
+    {
+      "anio": 1926,
+      "tipo": "colores",
+      "principal": false,
+      "es": "Estrena el uniforme rojo y amarillo.",
+      "en": "First wears red and yellow.",
+      "fuentes": [
+        "explicador"
+      ]
+    },
+    {
+      "anio": 1933,
+      "tipo": "titulo",
+      "principal": true,
+      "es": "Cuarto campeonato seguido, de 1930 a 1933.",
+      "en": "Fourth straight league title, from 1930 to 1933.",
+      "fuentes": [
+        "csh104",
+        "wiki-csh"
+      ]
+    },
+    {
+      "anio": 1949,
+      "tipo": "estadio",
+      "principal": true,
+      "es": "Abre su estadio el 21 de agosto.",
+      "en": "Opens its stadium on 21 August.",
+      "fuentes": [
+        "stadiumdb",
+        "wiki-csh"
+      ]
+    },
+    {
+      "anio": 2012,
+      "tipo": "titulo",
+      "principal": true,
+      "es": "Campeón del Verano, tras 19 años de espera.",
+      "en": "Verano champion after a 19-year wait.",
+      "fuentes": [
+        "odir"
+      ]
+    },
+    {
+      "anio": 2018,
+      "tipo": "titulo",
+      "principal": true,
+      "es": "Campeón de la Liga Concacaf ante Motagua, 3-2 en el global.",
+      "en": "Concacaf League champion against Motagua, 3-2 on aggregate.",
+      "fuentes": [
+        "motagua"
+      ]
+    },
+    {
+      "anio": 2020,
+      "tipo": "estadio",
+      "principal": false,
+      "es": "Cierra el Rosabal Cordero para levantar uno nuevo.",
+      "en": "Closes the Rosabal Cordero to build a new one.",
+      "fuentes": [
+        "rosabal"
+      ]
+    },
+    {
+      "anio": 2026,
+      "tipo": "titulo",
+      "principal": false,
+      "es": "Título 32, ante Saprissa.",
+      "en": "32nd league title, against Saprissa.",
+      "fuentes": [
+        "giacone"
+      ]
+    }
+  ],
+  "copas": [
+    {
+      "ambito": "nacional",
+      "torneo": "Torneo de Copa",
+      "anio": 1924,
+      "rival": null,
+      "marcador": null,
+      "fuentes": [
+        "wiki-csh"
+      ]
+    },
+    {
+      "ambito": "nacional",
+      "torneo": "Copa Estadio Nacional",
+      "anio": 1935,
+      "rival": "Orión",
+      "marcador": "4-3",
+      "fuentes": [
+        "rsssf-copa"
+      ]
+    },
+    {
+      "ambito": "nacional",
+      "torneo": "Copa Chevrolet",
+      "anio": 1939,
+      "rival": "Los Ángeles",
+      "marcador": "4-0, 3-2",
+      "fuentes": [
+        "rsssf-copa"
+      ]
+    },
+    {
+      "ambito": "nacional",
+      "torneo": "Copa Gran Bretaña",
+      "anio": 1945,
+      "rival": "La Libertad",
+      "marcador": "3-2",
+      "fuentes": [
+        "rsssf-copa"
+      ]
+    },
+    {
+      "ambito": "nacional",
+      "torneo": "Copa Guatemala",
+      "anio": 1945,
+      "rival": "Gimnástica Española",
+      "marcador": "4-3",
+      "fuentes": [
+        "rsssf-copa"
+      ]
+    },
+    {
+      "ambito": "nacional",
+      "torneo": "Copa Gran Bretaña",
+      "anio": 1947,
+      "rival": "Alajuelense",
+      "marcador": "2-1",
+      "fuentes": [
+        "rsssf-copa"
+      ]
+    },
+    {
+      "ambito": "nacional",
+      "torneo": "Copa Costa Rica",
+      "anio": 1954,
+      "rival": "Saprissa",
+      "marcador": null,
+      "fuentes": [
+        "rsssf-copa"
+      ]
+    },
+    {
+      "ambito": "nacional",
+      "torneo": "Copa Reina del Canadá",
+      "anio": 1955,
+      "rival": "Alajuelense",
+      "marcador": "1-0",
+      "fuentes": [
+        "rsssf-copa"
+      ]
+    },
+    {
+      "ambito": "nacional",
+      "torneo": "Copa Interprovincial",
+      "anio": 1956,
+      "rival": "La Libertad",
+      "marcador": null,
+      "fuentes": [
+        "rsssf-copa"
+      ]
+    },
+    {
+      "ambito": "nacional",
+      "torneo": "Copa Costa Rica",
+      "anio": 1959,
+      "rival": "Cartaginés",
+      "marcador": "2-1",
+      "fuentes": [
+        "rsssf-copa"
+      ]
+    },
+    {
+      "ambito": "nacional",
+      "torneo": "Copa Asofutbol",
+      "anio": 1961,
+      "rival": "Saprissa",
+      "marcador": null,
+      "fuentes": [
+        "rsssf-copa"
+      ]
+    },
+    {
+      "ambito": "nacional",
+      "torneo": "Supercopa",
+      "anio": 2020,
+      "rival": "Saprissa",
+      "marcador": "2-0",
+      "fuentes": [
+        "rsssf-super"
+      ]
+    },
+    {
+      "ambito": "nacional",
+      "torneo": "Supercopa",
+      "anio": 2022,
+      "rival": "Cartaginés",
+      "marcador": "2-0",
+      "fuentes": [
+        "rsssf-super"
+      ]
+    },
+    {
+      "ambito": "nacional",
+      "torneo": "Supercopa",
+      "anio": 2024,
+      "rival": "Saprissa",
+      "marcador": "1-1 (5-4 pen.)",
+      "fuentes": [
+        "rsssf-super"
+      ]
+    },
+    {
+      "ambito": "nacional",
+      "torneo": "Supercopa",
+      "anio": 2026,
+      "rival": "Alajuelense",
+      "marcador": "1-0",
+      "fuentes": [
+        "super26"
+      ]
+    },
+    {
+      "ambito": "nacional",
+      "torneo": "Recopa",
+      "anio": 2026,
+      "rival": "Saprissa",
+      "marcador": "1-0",
+      "fuentes": [
+        "recopa26"
+      ]
+    },
+    {
+      "ambito": "internacional",
+      "torneo": "Liga Concacaf",
+      "anio": 2018,
+      "rival": "Motagua",
+      "marcador": "2-0, 1-2",
+      "fuentes": [
+        "motagua"
+      ]
+    }
+  ],
+  "notaCopas": {
+    "es": "Las copas nacionales son once torneos de Copa, cuatro Supercopas y una Recopa. Unafut cuenta once de Copa; RSSSF, diez, porque no incluye el de 1924.",
+    "en": "The national cups are eleven cup tournaments, four Supercopas and one Recopa. Unafut counts eleven cups; RSSSF counts ten, as it leaves out the one from 1924.",
+    "fuentes": [
+      "unafut",
+      "rsssf-copa",
+      "wiki-csh"
+    ]
+  },
+  "estadio": {
+    "nombre": "Estadio Eladio Rosabal Cordero",
+    "apodo": "El Rosabal",
+    "inaugurado": "1949-08-21",
+    "es": "El original abrió el 21 de agosto de 1949 con un 3-1 sobre la Gimnástica Española y cerró en agosto de 2020. En su lugar se construye uno nuevo, para 12 000 personas. En agosto de 2026 la obra seguía sin fecha de apertura y el equipo jugaba como local en el Carlos Alvarado, en Santa Bárbara.",
+    "en": "The original opened on 21 August 1949 with a 3-1 win over Gimnástica Española and closed in August 2020. A new one for 12,000 people is being built in its place. In August 2026 the works still had no opening date and the team was playing its home matches at the Carlos Alvarado, in Santa Bárbara.",
+    "fuentes": [
+      "stadiumdb",
+      "wiki-csh",
+      "rosabal",
+      "nuevo-rosabal"
+    ]
+  },
+  "idolos": [
+    {
+      "nombre": "Eladio Rosabal Cordero",
+      "es": "Fundador, jugador y técnico campeón. El estadio lleva su nombre.",
+      "en": "Founder, player and title-winning coach. The stadium bears his name.",
+      "fuentes": [
+        "wiki-csh"
+      ]
+    },
+    {
+      "nombre": "Yendrick Ruiz",
+      "es": "Máximo goleador del club, con 123 goles.",
+      "en": "The club's top scorer, with 123 goals.",
+      "fuentes": [
+        "goleadores"
+      ]
+    },
+    {
+      "nombre": "Claudio Jara",
+      "es": "Tuvo la marca de goles hasta 2020: 98 en 375 partidos. Jugó el Mundial de Italia 90.",
+      "en": "He held the scoring record until 2020: 98 goals in 375 matches. He played at the 1990 World Cup in Italy.",
+      "fuentes": [
+        "yendrick"
+      ]
+    }
+  ],
+  "entrenadores": [
+    {
+      "nombre": "Odir Jacques",
+      "titulos": [
+        "1978",
+        "1981",
+        "1985",
+        "V. 2012",
+        "V. 2015"
+      ],
+      "fuentes": [
+        "odir"
+      ]
+    },
+    {
+      "nombre": "Eladio Rosabal Cordero",
+      "titulos": [
+        "1924",
+        "1927",
+        "1931"
+      ],
+      "fuentes": [
+        "wiki-csh"
+      ]
+    },
+    {
+      "nombre": "Jafet Soto",
+      "titulos": [
+        "A. 2018",
+        "A. 2024",
+        "C. 2025"
+      ],
+      "fuentes": [
+        "wiki-csh"
+      ]
+    },
+    {
+      "nombre": "José Giacone",
+      "titulos": [
+        "A. 2019",
+        "C. 2026"
+      ],
+      "fuentes": [
+        "giacone"
+      ]
+    }
+  ],
+  "rivales": [
+    "2057",
+    "7239"
+  ],
+  "notaRivales": {
+    "es": "Con Cartaginés juega el clásico provincial, una de las rivalidades históricas del país. Con Alajuelense se enfrenta desde el primer campeonato, en 1921.",
+    "en": "Against Cartaginés it plays the clásico provincial, one of the country's historic rivalries. It has faced Alajuelense since the first league season, in 1921.",
+    "fuentes": [
+      "clasico-prov",
+      "cien"
     ]
   },
   "fuentes": {
-    "f1": {
+    "rsssf": {
       "medio": "RSSSF",
       "titulo": "Fechas de fundación de los clubes",
       "url": "https://rsssf.org/tablesc/cosfound.html",
+      "consultado": "2026-12-16"
+    },
+    "csh104": {
+      "medio": "Teletica",
+      "titulo": "Herediano festeja sus 104 años",
+      "url": "https://www.teletica.com/club-sport-herediano/herediano-festeja-por-todo-lo-alto-sus-104-anos-de-historia_386489",
+      "consultado": "2026-12-16"
+    },
+    "wiki-csh": {
+      "medio": "Wikipedia",
+      "titulo": "Club Sport Herediano",
+      "url": "https://es.wikipedia.org/wiki/Club_Sport_Herediano",
+      "consultado": "2026-12-16"
+    },
+    "explicador": {
+      "medio": "La Nación",
+      "titulo": "El porqué de los colores, las mascotas y los apodos",
+      "url": "https://www.nacion.com/blogs/el-explicador/el-por-que-del-color-la-mascota-los-apodos-y-las/P3EKRWUVHNEZNH6SIJQ6TKRFKU/story/",
+      "consultado": "2026-12-16"
+    },
+    "odir": {
+      "medio": "Diario Extra",
+      "titulo": "El mago Odir revela virtudes del Team",
+      "url": "https://www.diarioextra.com/noticia/el-mago-odir-revela-virtudes-del-team/",
+      "consultado": "2026-12-16"
+    },
+    "motagua": {
+      "medio": "Teletica",
+      "titulo": "Herediano logra su primer cetro internacional",
+      "url": "https://teletica.com/208820_herediano-hace-historia-en-honduras-y-logra-su-primer-cetro-internacional",
+      "consultado": "2026-12-16"
+    },
+    "giacone": {
+      "medio": "Teletica",
+      "titulo": "José Giacone vuelve a levantar una copa",
+      "url": "https://www.teletica.com/club-sport-herediano/jose-giacone-vuelve-a-levantar-una-copa_408784",
+      "consultado": "2026-12-16"
+    },
+    "stadiumdb": {
+      "medio": "StadiumDB",
+      "titulo": "Estadio Eladio Rosabal Cordero (1949-2020)",
+      "url": "https://stadiumdb.com/historical/crc/estadio_eladio_rosabal_cordero",
+      "consultado": "2026-12-16"
+    },
+    "rosabal": {
+      "medio": "CRHoy",
+      "titulo": "Herediano sigue esperando el regreso al Rosabal",
+      "url": "https://crhoy.com/deportes/seis-anos-fuera-de-casa-herediano-sigue-esperando-el-regreso-al-rosabal/",
+      "consultado": "2026-12-16"
+    },
+    "rsssf-copa": {
+      "medio": "RSSSF",
+      "titulo": "Historia de la Copa de Costa Rica",
+      "url": "https://www.rsssf.org/tablesc/coscuphist.html",
+      "consultado": "2026-12-16"
+    },
+    "rsssf-super": {
+      "medio": "RSSSF",
+      "titulo": "Historia de la Supercopa",
+      "url": "https://rsssf.org/tablesc/cossupcuphist.html",
+      "consultado": "2026-12-16"
+    },
+    "super26": {
+      "medio": "Claro Sports",
+      "titulo": "Herediano se queda con la Supercopa 2026",
+      "url": "https://www.clarosports.com/centroamerica/futbol-cenam/herediano-vence-a-alajualense-con-un-golazo-de-elias-aguilar-y-se-queda-con-la-supercopa-de-costa-rica/",
+      "consultado": "2026-12-16"
+    },
+    "recopa26": {
+      "medio": "Diario Extra",
+      "titulo": "Herediano estrena Recopa en sus vitrinas",
+      "url": "https://www.diarioextra.com/noticia/herediano-estrena-recopa-en-sus-vitrinas-con-triunfo-ante-saprissa/",
+      "consultado": "2026-12-16"
+    },
+    "unafut": {
+      "medio": "Unafut",
+      "titulo": "Saprissa levantó un nuevo título de Copa",
+      "url": "https://unafut.com/2026/04/16/saprissa-impuso-su-jerarquia-y-levanto-un-nuevo-titulo-de-copa/",
+      "consultado": "2026-12-16"
+    },
+    "nuevo-rosabal": {
+      "medio": "La Nación",
+      "titulo": "El nuevo estadio de Herediano",
+      "url": "https://www.nacion.com/puro-deporte/estas-son-las-razones-por-las-que-herediano/JPFGUVLM7NE25BA7M4YHELTWMM/story/",
+      "consultado": "2026-12-16"
+    },
+    "goleadores": {
+      "medio": "La Nación",
+      "titulo": "El goleador histórico de cada equipo, según Unafut",
+      "url": "https://www.nacion.com/puro-deporte/sabe-quien-es-el-goleador-historico-de-su-equipo/JTBBFT3WAJCHPLSOIR4ML3X2OY/story/",
+      "consultado": "2026-12-16"
+    },
+    "yendrick": {
+      "medio": "ESPN",
+      "titulo": "Yendrick Ruiz, máximo anotador de Herediano",
+      "url": "https://espndeportes.espn.com/futbol/costa-rica/nota/_/id/7677013/yendrick-ruiz-maximo-anotador-en-la-historia-herediano",
+      "consultado": "2026-12-16"
+    },
+    "clasico-prov": {
+      "medio": "CRHoy",
+      "titulo": "Así llegan Herediano y Cartaginés al clásico provincial",
+      "url": "https://crhoy.com/deportes/cara-a-cara-asi-llegan-herediano-y-cartagines-al-clasico-provincial/",
+      "consultado": "2026-12-16"
+    },
+    "cien": {
+      "medio": "La Nación",
+      "titulo": "100 datos alrededor de Alajuelense",
+      "url": "https://www.nacion.com/puro-deporte/futbol-nacional/un-vistazo-a-100-datos-alrededor-de-alajuelense/MKIWSCZHSZARRON4L4IHBAPYIQ/story/",
       "consultado": "2026-12-16"
     }
   }

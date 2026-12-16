@@ -1,18 +1,124 @@
 {
   "id": "131790",
+  "apodo": {
+    "es": "Los Tafas",
+    "en": "Los Tafas"
+  },
   "ciudad": "Ciudad Quesada",
   "provincia": "Alajuela",
   "fundacion": {
     "fecha": "2016",
     "fuentes": [
-      "f1"
+      "inter"
+    ]
+  },
+  "historia": {
+    "es": [
+      "El club más nuevo de San Carlos empezó en Pital en 2016, con otro nombre: Nativet Fútbol Club. En la temporada 2021-22 entró a la Linafa como San Carlos F. C.",
+      "A finales de 2023 compró la franquicia de Marineros de Puntarenas y dio el salto a la Liga de Ascenso. Para la temporada 2024-25 cambió nombre, colores y escudo: desde entonces es Inter San Carlos.",
+      "Perdió la final del Clausura 2025, pero ganó los dos torneos siguientes. El 24 de mayo de 2026, con Douglas Sequeira como técnico, empató 0-0 en Jicaral y subió directo a Primera. Por primera vez, San Carlos tiene dos equipos en la máxima categoría."
+    ],
+    "en": [
+      "San Carlos's newest club started in Pital in 2016 under another name: Nativet Fútbol Club. In the 2021-22 season it joined the amateur league, Linafa, as San Carlos F.C.",
+      "At the end of 2023 it bought the franchise of Marineros de Puntarenas and made the leap to the second tier. For the 2024-25 season it changed its name, colours and crest: it has been Inter San Carlos ever since.",
+      "It lost the 2025 Clausura final but won the next two tournaments. On 24 May 2026, with Douglas Sequeira as coach, it drew 0-0 in Jicaral and went straight up to the top flight. For the first time, San Carlos has two teams in the highest division."
+    ],
+    "fuentes": [
+      "inter",
+      "ascenso-inter"
+    ]
+  },
+  "hitos": [
+    {
+      "anio": 2016,
+      "tipo": "fundacion",
+      "principal": true,
+      "es": "Nace en Pital como Nativet F. C.",
+      "en": "Born in Pital as Nativet F.C.",
+      "fuentes": [
+        "inter"
+      ]
+    },
+    {
+      "anio": 2023,
+      "tipo": "ascenso",
+      "principal": true,
+      "es": "Compra la franquicia de Marineros y llega al Ascenso.",
+      "en": "Buys Marineros' franchise and reaches the second tier.",
+      "fuentes": [
+        "inter"
+      ]
+    },
+    {
+      "anio": 2026,
+      "tipo": "ascenso",
+      "principal": true,
+      "es": "Asciende a Primera, el 24 de mayo.",
+      "en": "Promoted to the top flight on 24 May.",
+      "fuentes": [
+        "ascenso-inter"
+      ]
+    }
+  ],
+  "estadio": {
+    "nombre": "Estadio Carlos Ugalde Álvarez",
+    "es": "Juega en el estadio municipal de Ciudad Quesada, que comparte con la A. D. San Carlos. El club construye su propio complejo en Aguas Zarcas y, al ascender, esperaba tener estadio allí a mediados de 2027.",
+    "en": "It plays at the municipal stadium in Ciudad Quesada, which it shares with A.D. San Carlos. The club is building its own complex in Aguas Zarcas and, when it won promotion, hoped to have a stadium there by mid-2027.",
+    "fuentes": [
+      "inter",
+      "ugalde"
+    ]
+  },
+  "idolos": [
+    {
+      "nombre": "Joel Campbell",
+      "es": "Máximo goleador del club en Primera: 7 goles en el Apertura 2026, a inicios de diciembre.",
+      "en": "The club's top scorer in the top flight: 7 goals in the 2026 Apertura, as of early December.",
+      "fuentes": [
+        "goleadores"
+      ]
+    }
+  ],
+  "rivales": [
+    "859"
+  ],
+  "notaRivales": {
+    "es": "El derbi norteño se juega en Primera desde 2026, cuando ascendió el Inter. Los dos equipos son del mismo cantón y usan el mismo estadio.",
+    "en": "The northern derby has been a top-flight fixture since 2026, when Inter won promotion. The two teams are from the same canton and use the same ground.",
+    "fuentes": [
+      "derbi",
+      "ascenso-inter"
     ]
   },
   "fuentes": {
-    "f1": {
+    "inter": {
       "medio": "La Teja",
-      "titulo": "Inter San Carlos escribió la página más importante",
-      "url": "https://www.lateja.cr/deportes/inter-san-carlos-escribio-la-pagina-mas-importante/2DACIC2FJRGY7BLWH4O7J4WJZI/story/",
+      "titulo": "Así nació Inter San Carlos",
+      "url": "https://www.lateja.cr/deportes/inter-san-carlos-asi-nacio-el-nuevo-club-de/H6UEOKKCCBBSJJWETLQQQ3WHOM/story/",
+      "consultado": "2026-12-16"
+    },
+    "ascenso-inter": {
+      "medio": "Teletica",
+      "titulo": "Inter San Carlos, nuevo inquilino de la Primera",
+      "url": "https://www.teletica.com/liga-de-ascenso/inter-san-carlos-lo-consigue-y-es-el-nuevo-inquilino-de-la-primera-division_409330",
+      "consultado": "2026-12-16"
+    },
+    "ugalde": {
+      "medio": "Wikipedia",
+      "titulo": "Estadio Carlos Ugalde Álvarez",
+      "url": "https://es.wikipedia.org/wiki/Estadio_Carlos_Ugalde_%C3%81lvarez",
+      "consultado": "2026-12-16"
+    },
+    "goleadores": {
+      "medio": "La Nación",
+      "titulo": "El goleador histórico de cada equipo, según Unafut",
+      "url": "https://www.nacion.com/puro-deporte/sabe-quien-es-el-goleador-historico-de-su-equipo/JTBBFT3WAJCHPLSOIR4ML3X2OY/story/",
+      "consultado": "2026-12-16"
+    },
+    "derbi": {
+      "medio": "Teletica",
+      "titulo": "Inter San Carlos se deja el derbi norteño",
+      "url": "https://www.teletica.com/inter-san-carlos/inter-san-carlos-triunfa-y-se-deja-el-derbi-norteno_419148",
       "consultado": "2026-12-16"
     }
   }

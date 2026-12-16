@@ -9,14 +9,132 @@
   "fundacion": {
     "fecha": "1991-09-28",
     "fuentes": [
-      "f1"
+      "rsssf",
+      "pz31"
     ]
   },
+  "historia": {
+    "es": [
+      "Pérez Zeledón es el resultado de una unión. El 28 de setiembre de 1991 se fusionaron la A. D. Pérez Zeledón y la Municipal Generaleña, los dos equipos del cantón, para tener uno solo en Primera División.",
+      "El nombre es el del cantón, y el apodo, Guerreros del Sur, habla de su lugar en el mapa: la zona sur del país.",
+      "El primer gran golpe llegó en el Apertura 2004, que ganó 1-0 en el estadio de Saprissa con un gol de Pablo Nassar. Ese torneo daba un puesto en la final de la temporada, que perdió ante Alajuelense. La copa tuvo que esperar hasta diciembre de 2017: con José Giacone en el banquillo le ganó la final a Herediano, 1-0 con gol de Jeikel Venegas en la ida y 0-0 en la vuelta."
+    ],
+    "en": [
+      "Pérez Zeledón is the result of a merger. On 28 September 1991, A.D. Pérez Zeledón and Municipal Generaleña, the canton's two teams, joined forces to have a single side in the top flight.",
+      "The name is that of the canton, and the nickname, Southern Warriors, reflects its place on the map: the south of the country.",
+      "The first big result came in the 2004 Apertura, won 1-0 at Saprissa's ground with a goal from Pablo Nassar. That tournament earned a place in the season final, which it lost to Alajuelense. The trophy had to wait until December 2017: with José Giacone on the bench it beat Herediano in the final, 1-0 in the first leg with a goal from Jeikel Venegas and 0-0 in the second."
+    ],
+    "fuentes": [
+      "pz31",
+      "wiki-pz"
+    ]
+  },
+  "hitos": [
+    {
+      "anio": 1991,
+      "tipo": "fundacion",
+      "principal": true,
+      "es": "Fusión de los dos equipos del cantón, el 28 de setiembre.",
+      "en": "Merger of the canton's two teams on 28 September.",
+      "fuentes": [
+        "pz31",
+        "rsssf"
+      ]
+    },
+    {
+      "anio": 2005,
+      "tipo": "final",
+      "principal": true,
+      "es": "Subcampeón de la temporada 2004-05, ante Alajuelense.",
+      "en": "Runner-up of the 2004-05 season, against Alajuelense.",
+      "fuentes": [
+        "wiki-pz"
+      ]
+    },
+    {
+      "anio": 2017,
+      "tipo": "titulo",
+      "principal": true,
+      "es": "Campeón del Apertura ante Herediano, su único título de liga.",
+      "en": "Apertura champion against Herediano, its only league title.",
+      "fuentes": [
+        "pz31"
+      ]
+    }
+  ],
+  "estadio": {
+    "nombre": "Estadio Municipal de Pérez Zeledón",
+    "es": "Es propiedad de la Municipalidad y está frente al hospital Escalante Pradilla. En julio de 2026 el Concejo Municipal acordó preguntarle a la Caja si quiere comprar el terreno; con ese dinero se construiría un estadio nuevo en otro punto.",
+    "en": "It belongs to the municipality and stands opposite the Escalante Pradilla hospital. In July 2026 the municipal council agreed to ask the public health service whether it wants to buy the land; the money would pay for a new stadium elsewhere.",
+    "fuentes": [
+      "ccss"
+    ]
+  },
+  "idolos": [
+    {
+      "nombre": "Taylor Morales",
+      "es": "Máximo goleador del club: 85 goles entre los años noventa y los dos mil.",
+      "en": "The club's top scorer: 85 goals in the nineties and two thousands.",
+      "fuentes": [
+        "goleadores"
+      ]
+    },
+    {
+      "nombre": "Jeikel Venegas",
+      "es": "Autor del gol que decidió la final de 2017.",
+      "en": "He scored the goal that decided the 2017 final.",
+      "fuentes": [
+        "pz31"
+      ]
+    }
+  ],
+  "entrenadores": [
+    {
+      "nombre": "José Giacone",
+      "titulos": [
+        "A. 2017"
+      ],
+      "fuentes": [
+        "pz31",
+        "giacone"
+      ]
+    }
+  ],
   "fuentes": {
-    "f1": {
+    "rsssf": {
       "medio": "RSSSF",
       "titulo": "Fechas de fundación de los clubes",
       "url": "https://rsssf.org/tablesc/cosfound.html",
+      "consultado": "2026-12-16"
+    },
+    "pz31": {
+      "medio": "El Mundo CR",
+      "titulo": "Los Guerreros del Sur celebran 31 años",
+      "url": "https://elmundo.cr/deportes/equipo-municipal-de-perez-zeledon-celebra-31-anos-de-fundacion/",
+      "consultado": "2026-12-16"
+    },
+    "wiki-pz": {
+      "medio": "Wikipedia",
+      "titulo": "Municipal Pérez Zeledón",
+      "url": "https://es.wikipedia.org/wiki/Municipal_P%C3%A9rez_Zeled%C3%B3n",
+      "consultado": "2026-12-16"
+    },
+    "ccss": {
+      "medio": "Teletica",
+      "titulo": "El terreno del estadio de Pérez Zeledón",
+      "url": "https://www.teletica.com/amp/nacional/que-dice-la-ccss-sobre-comprar-el-terreno-donde-esta-el-estadio-de-perez-zeledon_414515",
+      "consultado": "2026-12-16"
+    },
+    "goleadores": {
+      "medio": "La Nación",
+      "titulo": "El goleador histórico de cada equipo, según Unafut",
+      "url": "https://www.nacion.com/puro-deporte/sabe-quien-es-el-goleador-historico-de-su-equipo/JTBBFT3WAJCHPLSOIR4ML3X2OY/story/",
+      "consultado": "2026-12-16"
+    },
+    "giacone": {
+      "medio": "Teletica",
+      "titulo": "José Giacone vuelve a levantar una copa",
+      "url": "https://www.teletica.com/club-sport-herediano/jose-giacone-vuelve-a-levantar-una-copa_408784",
       "consultado": "2026-12-16"
     }
   }

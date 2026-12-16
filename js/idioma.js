@@ -166,6 +166,7 @@ const REGLAS = [
   [/^Los (\d+) de Primera$/, "The $1 in the Primera"],
   [/^(\d+)\.º$/, (_, n) => ordinal(+n)],
   [/^(\d+)\.º en la fase regular$/, (_, n) => `${ordinal(+n)} in the regular season`],
+  [/^Torneo de Copa (\d+)$/, "Domestic Cup $1"], [/^último: Torneo de Copa (\d+)$/, "latest: Domestic Cup $1"],
   [/^Torneo de (.+)$/, "$1 tournament"],
   [/^Actualizado (.+)$/, "Updated $1"],
   [/^Datos actualizados el (\d+)\/(\d+)\/(\d+), (.+)$/, "Data updated $3-$2-$1, $4"],
