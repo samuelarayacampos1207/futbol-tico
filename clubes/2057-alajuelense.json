@@ -1,0 +1,23 @@
+{
+  "id": "2057",
+  "apodo": {
+    "es": "Manudos",
+    "en": "Manudos"
+  },
+  "ciudad": "Alajuela",
+  "provincia": "Alajuela",
+  "fundacion": {
+    "fecha": "1919-06-18",
+    "fuentes": [
+      "f1"
+    ]
+  },
+  "fuentes": {
+    "f1": {
+      "medio": "RSSSF",
+      "titulo": "Fechas de fundación de los clubes",
+      "url": "https://rsssf.org/tablesc/cosfound.html",
+      "consultado": "2026-12-16"
+    }
+  }
+}

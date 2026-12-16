@@ -1,0 +1,23 @@
+{
+  "id": "7234",
+  "apodo": {
+    "es": "Guerreros del Sur",
+    "en": "Southern Warriors"
+  },
+  "ciudad": "San Isidro de El General",
+  "provincia": "San José",
+  "fundacion": {
+    "fecha": "1991-09-28",
+    "fuentes": [
+      "f1"
+    ]
+  },
+  "fuentes": {
+    "f1": {
+      "medio": "RSSSF",
+      "titulo": "Fechas de fundación de los clubes",
+      "url": "https://rsssf.org/tablesc/cosfound.html",
+      "consultado": "2026-12-16"
+    }
+  }
+}

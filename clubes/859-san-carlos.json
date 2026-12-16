@@ -1,0 +1,23 @@
+{
+  "id": "859",
+  "apodo": {
+    "es": "Toros del Norte",
+    "en": "Northern Bulls"
+  },
+  "ciudad": "Ciudad Quesada",
+  "provincia": "Alajuela",
+  "fundacion": {
+    "fecha": "1965-05-09",
+    "fuentes": [
+      "f1"
+    ]
+  },
+  "fuentes": {
+    "f1": {
+      "medio": "RSSSF",
+      "titulo": "Fechas de fundación de los clubes",
+      "url": "https://rsssf.org/tablesc/cosfound.html",
+      "consultado": "2026-12-16"
+    }
+  }
+}

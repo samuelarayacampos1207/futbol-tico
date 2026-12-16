@@ -1,0 +1,23 @@
+{
+  "id": "132447",
+  "apodo": {
+    "es": "Belemitas",
+    "en": "Belemitas"
+  },
+  "ciudad": "Belén",
+  "provincia": "Heredia",
+  "fundacion": {
+    "fecha": "2021",
+    "fuentes": [
+      "f1"
+    ]
+  },
+  "fuentes": {
+    "f1": {
+      "medio": "La Teja",
+      "titulo": "Entrevista con el presidente del club",
+      "url": "https://www.lateja.cr/",
+      "consultado": "2026-12-16"
+    }
+  }
+}

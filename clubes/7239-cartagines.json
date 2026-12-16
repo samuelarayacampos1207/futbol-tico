@@ -1,0 +1,23 @@
+{
+  "id": "7239",
+  "apodo": {
+    "es": "Brumosos",
+    "en": "Brumosos"
+  },
+  "ciudad": "Cartago",
+  "provincia": "Cartago",
+  "fundacion": {
+    "fecha": "1906-07-01",
+    "fuentes": [
+      "f1"
+    ]
+  },
+  "fuentes": {
+    "f1": {
+      "medio": "RSSSF",
+      "titulo": "Fechas de fundación de los clubes",
+      "url": "https://rsssf.org/tablesc/cosfound.html",
+      "consultado": "2026-12-16"
+    }
+  }
+}

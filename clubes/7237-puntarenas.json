@@ -1,0 +1,23 @@
+{
+  "id": "7237",
+  "apodo": {
+    "es": "Porteños",
+    "en": "Porteños"
+  },
+  "ciudad": "Puntarenas",
+  "provincia": "Puntarenas",
+  "fundacion": {
+    "fecha": "2004",
+    "fuentes": [
+      "f1"
+    ]
+  },
+  "fuentes": {
+    "f1": {
+      "medio": "Wikipedia",
+      "titulo": "Puntarenas F.C.",
+      "url": "https://en.wikipedia.org/wiki/Puntarenas_F.C.",
+      "consultado": "2026-12-16"
+    }
+  }
+}

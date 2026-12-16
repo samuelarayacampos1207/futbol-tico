@@ -1,0 +1,610 @@
+{
+  "id": "858",
+  "apodo": {
+    "es": "Monstruo Morado",
+    "en": "Purple Monster"
+  },
+  "ciudad": "San Juan de Tibás",
+  "provincia": "San José",
+  "fundacion": {
+    "fecha": "1935-07-16",
+    "fuentes": [
+      "rsssf",
+      "teletica",
+      "republica"
+    ],
+    "nota": {
+      "es": "No se conserva un acta de 1935. La asociación legal se formó en 1948.",
+      "en": "No founding document from 1935 survives. The legal association was formed in 1948."
+    }
+  },
+  "historia": {
+    "es": [
+      "Saprissa nació en una zapatería. En 1935, en el barrio Los Ángeles de San José, Roberto «Beto» Fernández reunía a un grupo de muchachos en el taller de Fausto Leiva y con ellos armó un equipo infantil. La fecha que el club celebra es el 16 de julio de ese año, aunque no hay un acta que la respalde: la asociación legal llegó en 1948.",
+      "El nombre es un homenaje en vida a Ricardo Saprissa Aymá, deportista y empresario que ayudó al equipo con uniformes y después lo presidió hasta 1981.",
+      "Los primeros uniformes fueron rojos y blancos. El morado apareció por accidente: en la fábrica de telas se mezclaron hilos rojos y azules, y el resultado gustó tanto que se quedó, con la S en el pecho.",
+      "El equipo subió desde abajo: ganó la tercera división en 1947 y la segunda en 1948. Debutó en Primera el 21 de agosto de 1949 con un 3-1 sobre La Libertad y tres años después ya era campeón, sin perder un partido.",
+      "En 1959 dio la vuelta al mundo: 22 partidos en una sola gira. En los setenta ganó seis campeonatos seguidos, una marca que nadie ha igualado en el país, y estrenó su propia casa en Tibás. En 2005 fue campeón de la Concacaf y terminó tercero en el Mundial de Clubes."
+    ],
+    "en": [
+      "Saprissa was born in a shoemaker's shop. In 1935, in San José's Los Ángeles neighbourhood, Roberto \"Beto\" Fernández used to gather a group of boys at Fausto Leiva's workshop, and with them he put together a children's team. The club celebrates 16 July of that year, although no document backs the date: the legal association came in 1948.",
+      "The name honours Ricardo Saprissa Aymá, a sportsman and businessman who helped the team with kits and later served as its president until 1981.",
+      "The first kits were red and white. Purple came about by accident: red and blue threads were mixed at the textile factory, and the result was so well liked that it stayed, with the S on the chest.",
+      "The team climbed from the bottom, winning the third division in 1947 and the second in 1948. It made its top-flight debut on 21 August 1949, beating La Libertad 3-1, and three years later it was champion without losing a match.",
+      "In 1959 it went around the world, playing 22 matches on a single tour. In the seventies it won six straight league titles, a run nobody in the country has matched, and opened its own ground in Tibás. In 2005 it won the Concacaf title and finished third at the Club World Cup."
+    ],
+    "fuentes": [
+      "teletica",
+      "republica",
+      "extra",
+      "nacion-color",
+      "gira",
+      "buzon",
+      "crhoy",
+      "nacion-concacaf"
+    ]
+  },
+  "hitos": [
+    {
+      "anio": 1935,
+      "tipo": "fundacion",
+      "principal": true,
+      "es": "Fundación en el barrio Los Ángeles, San José.",
+      "en": "Founded in the Los Ángeles neighbourhood of San José.",
+      "fuentes": [
+        "teletica",
+        "republica"
+      ]
+    },
+    {
+      "anio": 1949,
+      "tipo": "ascenso",
+      "principal": false,
+      "es": "Debut en Primera: 3-1 a La Libertad, el 21 de agosto.",
+      "en": "Top-flight debut: 3-1 over La Libertad on 21 August.",
+      "fuentes": [
+        "republica"
+      ]
+    },
+    {
+      "anio": 1952,
+      "tipo": "titulo",
+      "principal": true,
+      "es": "Primer campeonato nacional, invicto.",
+      "en": "First league title, unbeaten.",
+      "fuentes": [
+        "republica",
+        "buzon"
+      ]
+    },
+    {
+      "anio": 1959,
+      "tipo": "gira",
+      "principal": false,
+      "es": "Gira mundial de 22 partidos: 14 triunfos, un empate y 7 derrotas.",
+      "en": "World tour of 22 matches: 14 wins, one draw and 7 defeats.",
+      "fuentes": [
+        "gira"
+      ]
+    },
+    {
+      "anio": 1972,
+      "tipo": "estadio",
+      "principal": true,
+      "es": "Abre su estadio en Tibás: 1-1 con Comunicaciones de Guatemala, el 27 de agosto.",
+      "en": "Opens its stadium in Tibás: 1-1 with Comunicaciones of Guatemala on 27 August.",
+      "fuentes": [
+        "crhoy",
+        "buzon"
+      ]
+    },
+    {
+      "anio": 1977,
+      "tipo": "titulo",
+      "principal": true,
+      "es": "Sexto campeonato seguido, de 1972 a 1977.",
+      "en": "Sixth straight league title, from 1972 to 1977.",
+      "fuentes": [
+        "buzon"
+      ]
+    },
+    {
+      "anio": 1993,
+      "tipo": "titulo",
+      "principal": false,
+      "es": "Primer título de la Concacaf, en Guatemala.",
+      "en": "First Concacaf title, in Guatemala.",
+      "fuentes": [
+        "nacion-concacaf"
+      ]
+    },
+    {
+      "anio": 1995,
+      "tipo": "titulo",
+      "principal": false,
+      "es": "Segundo título de la Concacaf, por delante de Alajuelense.",
+      "en": "Second Concacaf title, ahead of Alajuelense.",
+      "fuentes": [
+        "nacion-concacaf"
+      ]
+    },
+    {
+      "anio": 2005,
+      "tipo": "titulo",
+      "principal": true,
+      "es": "Tercer título de la Concacaf, ante Pumas, y tercer lugar en el Mundial de Clubes.",
+      "en": "Third Concacaf title, against Pumas, and third place at the Club World Cup.",
+      "fuentes": [
+        "nacion-concacaf",
+        "espn-mundial"
+      ]
+    },
+    {
+      "anio": 2019,
+      "tipo": "titulo",
+      "principal": false,
+      "es": "Campeón de la Liga Concacaf ante Motagua.",
+      "en": "Concacaf League champion against Motagua.",
+      "fuentes": [
+        "observador-2019"
+      ]
+    },
+    {
+      "anio": 2024,
+      "tipo": "titulo",
+      "principal": false,
+      "es": "Título 40 y cuarto consecutivo, ante Alajuelense.",
+      "en": "40th league title and fourth in a row, against Alajuelense.",
+      "fuentes": [
+        "observador-2024"
+      ]
+    }
+  ],
+  "copas": [
+    {
+      "ambito": "nacional",
+      "torneo": "Copa Gran Bretaña",
+      "anio": 1950,
+      "rival": "Herediano",
+      "marcador": "3-1",
+      "fuentes": [
+        "unafut",
+        "rsssf-copa"
+      ]
+    },
+    {
+      "ambito": "nacional",
+      "torneo": "Copa Cuadrangular",
+      "anio": 1956,
+      "rival": null,
+      "marcador": null,
+      "fuentes": [
+        "unafut"
+      ]
+    },
+    {
+      "ambito": "nacional",
+      "torneo": "Copa Presidente",
+      "anio": 1960,
+      "rival": "Herediano",
+      "marcador": "1-0",
+      "fuentes": [
+        "unafut",
+        "rsssf-copa"
+      ]
+    },
+    {
+      "ambito": "nacional",
+      "torneo": "Copa Presidente",
+      "anio": 1963,
+      "rival": "Uruguay de Coronado",
+      "marcador": "0-0 (9-8 pen.)",
+      "fuentes": [
+        "unafut",
+        "rsssf-copa"
+      ]
+    },
+    {
+      "ambito": "nacional",
+      "torneo": "Copa Costa Rica",
+      "anio": 1970,
+      "rival": "Rohrmoser",
+      "marcador": null,
+      "fuentes": [
+        "unafut",
+        "rsssf-copa"
+      ]
+    },
+    {
+      "ambito": "nacional",
+      "torneo": "Copa Juan Santamaría",
+      "anio": 1972,
+      "rival": "Herediano",
+      "marcador": "4-3",
+      "fuentes": [
+        "unafut",
+        "rsssf-copa"
+      ]
+    },
+    {
+      "ambito": "nacional",
+      "torneo": "Copa Banco Nacional",
+      "anio": 2013,
+      "rival": "Carmelita",
+      "marcador": "0-0 (4-2 pen.)",
+      "fuentes": [
+        "unafut",
+        "rsssf-copa"
+      ]
+    },
+    {
+      "ambito": "nacional",
+      "torneo": "Torneo de Copa",
+      "anio": 2026,
+      "rival": "Sporting",
+      "marcador": "3-1",
+      "fuentes": [
+        "unafut",
+        "rsssf-copa"
+      ]
+    },
+    {
+      "ambito": "nacional",
+      "torneo": "Supercopa",
+      "anio": 2021,
+      "rival": "Alajuelense",
+      "marcador": "4-1",
+      "fuentes": [
+        "elmundo-super"
+      ]
+    },
+    {
+      "ambito": "nacional",
+      "torneo": "Supercopa",
+      "anio": 2023,
+      "rival": "Herediano",
+      "marcador": "1-0",
+      "fuentes": [
+        "teletica-super"
+      ]
+    },
+    {
+      "ambito": "nacional",
+      "torneo": "Recopa",
+      "anio": 2023,
+      "rival": "Cartaginés",
+      "marcador": "0-0 (3-2 pen.)",
+      "fuentes": [
+        "wf-recopa"
+      ]
+    },
+    {
+      "ambito": "internacional",
+      "torneo": "Torneo Fraternidad",
+      "anio": 1972,
+      "rival": "Aurora",
+      "marcador": null,
+      "fuentes": [
+        "rsssf-uncaf"
+      ]
+    },
+    {
+      "ambito": "internacional",
+      "torneo": "Torneo Fraternidad",
+      "anio": 1973,
+      "rival": "Águila",
+      "marcador": null,
+      "fuentes": [
+        "rsssf-uncaf"
+      ]
+    },
+    {
+      "ambito": "internacional",
+      "torneo": "Torneo Fraternidad",
+      "anio": 1978,
+      "rival": "Cartaginés",
+      "marcador": null,
+      "fuentes": [
+        "rsssf-uncaf"
+      ]
+    },
+    {
+      "ambito": "internacional",
+      "torneo": "Copa de Campeones de la Concacaf",
+      "anio": 1993,
+      "rival": null,
+      "marcador": null,
+      "fuentes": [
+        "nacion-concacaf"
+      ]
+    },
+    {
+      "ambito": "internacional",
+      "torneo": "Copa de Campeones de la Concacaf",
+      "anio": 1995,
+      "rival": null,
+      "marcador": null,
+      "fuentes": [
+        "nacion-concacaf"
+      ]
+    },
+    {
+      "ambito": "internacional",
+      "torneo": "Grandes de Centroamérica",
+      "anio": 1998,
+      "rival": null,
+      "marcador": null,
+      "fuentes": [
+        "rsssf-uncaf"
+      ]
+    },
+    {
+      "ambito": "internacional",
+      "torneo": "Copa Uncaf",
+      "anio": 2003,
+      "rival": "Comunicaciones",
+      "marcador": null,
+      "fuentes": [
+        "rsssf-uncaf"
+      ]
+    },
+    {
+      "ambito": "internacional",
+      "torneo": "Copa de Campeones de la Concacaf",
+      "anio": 2005,
+      "rival": "Pumas",
+      "marcador": null,
+      "fuentes": [
+        "nacion-concacaf"
+      ]
+    },
+    {
+      "ambito": "internacional",
+      "torneo": "Liga Concacaf",
+      "anio": 2019,
+      "rival": "Motagua",
+      "marcador": "1-0, 0-0",
+      "fuentes": [
+        "observador-2019"
+      ]
+    }
+  ],
+  "notaCopas": {
+    "es": "Unafut cuenta ocho torneos de Copa; RSSSF no incluye el de 1956.",
+    "en": "Unafut counts eight national cups; RSSSF leaves out the one from 1956.",
+    "fuentes": [
+      "unafut",
+      "rsssf-copa"
+    ]
+  },
+  "estadio": {
+    "nombre": "Estadio Ricardo Saprissa Aymá",
+    "apodo": "La Cueva",
+    "inaugurado": "1972-08-27",
+    "capacidad": 20588,
+    "es": "Antes de tener casa propia, Saprissa jugaba en el Estadio Nacional. El suyo abrió el 27 de agosto de 1972 con un 1-1 ante Comunicaciones de Guatemala. La capacidad varía según la fuente: entre 20 500 y poco más de 23 000 personas.",
+    "en": "Before it had a home of its own, Saprissa played at the Estadio Nacional. Its ground opened on 27 August 1972 with a 1-1 draw against Comunicaciones of Guatemala. Capacity varies by source, from 20,500 to just over 23,000.",
+    "fuentes": [
+      "crhoy",
+      "buzon",
+      "republica"
+    ]
+  },
+  "idolos": [
+    {
+      "nombre": "Evaristo Coronado",
+      "es": "Máximo goleador del club: 164 goles, 148 de ellos en el campeonato.",
+      "en": "The club's top scorer: 164 goals, 148 of them in the league.",
+      "fuentes": [
+        "coronado"
+      ]
+    },
+    {
+      "nombre": "Ariel Rodríguez",
+      "es": "Segundo en la lista histórica, con 151 goles a setiembre de 2026.",
+      "en": "Second on the all-time list, with 151 goals as of September 2026.",
+      "fuentes": [
+        "ariel"
+      ]
+    }
+  ],
+  "entrenadores": [
+    {
+      "nombre": "Jeaustin Campos",
+      "titulos": [
+        "2006-07",
+        "I. 2007",
+        "V. 2008",
+        "I. 2008",
+        "I. 2014",
+        "A. 2022"
+      ],
+      "fuentes": [
+        "buzon",
+        "campos"
+      ]
+    },
+    {
+      "nombre": "Mario «Catato» Cordero",
+      "titulos": [
+        "1964",
+        "1965",
+        "1968",
+        "1969"
+      ],
+      "fuentes": [
+        "campos"
+      ]
+    },
+    {
+      "nombre": "Marvin Rodríguez",
+      "titulos": [
+        "1972",
+        "1973",
+        "1974",
+        "1975"
+      ],
+      "fuentes": [
+        "campos"
+      ]
+    },
+    {
+      "nombre": "Vladimir Quesada",
+      "titulos": [
+        "C. 2018",
+        "C. 2023",
+        "A. 2023",
+        "C. 2024"
+      ],
+      "fuentes": [
+        "tetra",
+        "selecto"
+      ]
+    }
+  ],
+  "rivales": [
+    "2057",
+    "862",
+    "7239"
+  ],
+  "fuentes": {
+    "rsssf": {
+      "medio": "RSSSF",
+      "titulo": "Fechas de fundación de los clubes",
+      "url": "https://rsssf.org/tablesc/cosfound.html",
+      "consultado": "2026-12-16"
+    },
+    "teletica": {
+      "medio": "Teletica",
+      "titulo": "Deportivo Saprissa, la institución",
+      "url": "https://www.teletica.com/entretenimiento/deportivo-saprissa-la-institucion-de-futbol-mas-grande-de-centroamerica_388901",
+      "consultado": "2026-12-16"
+    },
+    "republica": {
+      "medio": "La República",
+      "titulo": "Historia del nacimiento del Deportivo Saprissa",
+      "url": "https://www.larepublica.net/noticia/conozca-la-historia-del-nacimiento-del-deportivo-saprissa-hace-84-anos",
+      "consultado": "2026-12-16"
+    },
+    "extra": {
+      "medio": "Diario Extra",
+      "titulo": "Saprissa es fundado en 1935",
+      "url": "https://www.diarioextra.com/noticia/saprissa-es-fundado-en-1935/",
+      "consultado": "2026-12-16"
+    },
+    "nacion-color": {
+      "medio": "La Nación",
+      "titulo": "Una historia entre morado, violeta y lila",
+      "url": "https://www.nacion.com/archivo/una-historia-entre-morado-violeta-y-lila/V3QGWZ3OEJFYLNOEYPY5AVWEDA/story/",
+      "consultado": "2026-12-16"
+    },
+    "gira": {
+      "medio": "Historias del Fútbol Tico",
+      "titulo": "Saprissa, primer equipo en darle una vuelta al mundo",
+      "url": "https://historiasdelfutboltico.wordpress.com/2016/04/04/saprissa-primer-equipo-en-darle-una-vuelta-al-mundo/",
+      "consultado": "2026-12-16"
+    },
+    "buzon": {
+      "medio": "Buzón de Rodrigo",
+      "titulo": "Los históricos títulos del Deportivo Saprissa",
+      "url": "https://buzonderodrigo.com/los-historicos-32-titulos-del-deportivo-saprissa/",
+      "consultado": "2026-12-16"
+    },
+    "crhoy": {
+      "medio": "CRHoy",
+      "titulo": "50 años del estadio Ricardo Saprissa",
+      "url": "https://www.crhoy.com/",
+      "consultado": "2026-12-16"
+    },
+    "nacion-concacaf": {
+      "medio": "La Nación",
+      "titulo": "Monarcas de la Concacaf",
+      "url": "https://www.nacion.com/revista-dominical/monarcas-de-la-concacaf/IBSQEWWAURF5RHHMLHAG2ZCBEA/story/",
+      "consultado": "2026-12-16"
+    },
+    "espn-mundial": {
+      "medio": "ESPN",
+      "titulo": "Tercer lugar del Mundial de Clubes 2005",
+      "url": "https://espndeportes.espn.com/futbol/partido/_/juegoId/192097",
+      "consultado": "2026-12-16"
+    },
+    "observador-2019": {
+      "medio": "El Observador",
+      "titulo": "Saprissa, campeón de la Liga Concacaf",
+      "url": "https://observador.cr/saprissa-se-proclama-campeon-de-la-liga-de-concacaf/",
+      "consultado": "2026-12-16"
+    },
+    "observador-2024": {
+      "medio": "El Observador",
+      "titulo": "Título 40 de Saprissa (27 de mayo de 2024)",
+      "url": "https://observador.cr/",
+      "consultado": "2026-12-16"
+    },
+    "unafut": {
+      "medio": "Unafut",
+      "titulo": "Saprissa levantó un nuevo título de Copa",
+      "url": "https://unafut.com/2026/04/16/saprissa-impuso-su-jerarquia-y-levanto-un-nuevo-titulo-de-copa/",
+      "consultado": "2026-12-16"
+    },
+    "rsssf-copa": {
+      "medio": "RSSSF",
+      "titulo": "Historia de la Copa de Costa Rica",
+      "url": "https://www.rsssf.org/tablesc/coscuphist.html",
+      "consultado": "2026-12-16"
+    },
+    "rsssf-uncaf": {
+      "medio": "RSSSF",
+      "titulo": "Torneos de clubes de la Uncaf",
+      "url": "https://www.rsssf.org/tablesu/uncaf-club.html",
+      "consultado": "2026-12-16"
+    },
+    "elmundo-super": {
+      "medio": "El Mundo CR",
+      "titulo": "Saprissa se deja la Supercopa ante Alajuelense",
+      "url": "https://www.elmundo.cr/deportes/monstruosa-goleada-y-saprissa-se-deja-la-supercopa-ante-alajuelense/",
+      "consultado": "2026-12-16"
+    },
+    "teletica-super": {
+      "medio": "Teletica",
+      "titulo": "Saprissa se deja la Supercopa 2023",
+      "url": "https://www.teletica.com/deportivo-saprissa/saprissa-no-se-cansa-de-sumar-titulos-y-se-deja-la-supercopa_338978",
+      "consultado": "2026-12-16"
+    },
+    "wf-recopa": {
+      "medio": "Weltfussball",
+      "titulo": "Final de la Recopa 2023",
+      "url": "https://www.weltfussball.de/spieler_profil/warren-madrigal/crc-recopa-2023/deportivo-saprissa/3",
+      "consultado": "2026-12-16"
+    },
+    "coronado": {
+      "medio": "Teletica",
+      "titulo": "Goles de Evaristo Coronado (nota 380438)",
+      "url": "https://www.teletica.com/",
+      "consultado": "2026-12-16"
+    },
+    "ariel": {
+      "medio": "Teletica",
+      "titulo": "Goles de Ariel Rodríguez (nota 417317)",
+      "url": "https://www.teletica.com/",
+      "consultado": "2026-12-16"
+    },
+    "campos": {
+      "medio": "La Nación",
+      "titulo": "El técnico que le dio más alegrías al Saprissa",
+      "url": "https://www.nacion.com/puro-deporte/futbol-nacional/el-tecnico-que-le-dio-mas-alegrias-al-saprissa-hoy/JUO6C7HZRVAJVAFS3YEPGE4LQY/story/",
+      "consultado": "2026-12-16"
+    },
+    "tetra": {
+      "medio": "Teletica",
+      "titulo": "Homenaje al artífice del tetracampeonato",
+      "url": "https://www.teletica.com/deportivo-saprissa/saprissa-le-rinde-homenaje-al-artifice-del-tetracampeonato_360986",
+      "consultado": "2026-12-16"
+    },
+    "selecto": {
+      "medio": "Teletica",
+      "titulo": "Campeones como jugadores y entrenadores",
+      "url": "https://www.teletica.com/deportivo-saprissa/centeno-a-las-puertas-de-ingresar-a-un-selecto-grupo_260554",
+      "consultado": "2026-12-16"
+    }
+  }
+}

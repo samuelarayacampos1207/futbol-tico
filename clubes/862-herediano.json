@@ -1,0 +1,23 @@
+{
+  "id": "862",
+  "apodo": {
+    "es": "El Team",
+    "en": "El Team"
+  },
+  "ciudad": "Heredia",
+  "provincia": "Heredia",
+  "fundacion": {
+    "fecha": "1921-06-12",
+    "fuentes": [
+      "f1"
+    ]
+  },
+  "fuentes": {
+    "f1": {
+      "medio": "RSSSF",
+      "titulo": "Fechas de fundación de los clubes",
+      "url": "https://rsssf.org/tablesc/cosfound.html",
+      "consultado": "2026-12-16"
+    }
+  }
+}
