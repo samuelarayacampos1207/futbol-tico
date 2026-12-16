@@ -3,7 +3,7 @@
    se usa la copia que acompaña al sitio. La página lo vuelve a consultar sola. */
 const NOT = { datos: null, nuevas: null, fallo: false, medio: "", visibles: 30 };
 const NOT_VIVO = "https://raw.githubusercontent.com/samuelarayacampos1207/futbol-tico/noticias-datos/noticias.json";
-const NOT_COPIA = "js/noticias.json";
+const NOT_COPIA = BASE + "js/noticias.json";
 const NOT_CADA = 2 * 60 * 1000;
 const enLocal = ["localhost", "127.0.0.1"].includes(location.hostname);
 
@@ -57,8 +57,8 @@ function vistaNoticias(m) {
     <h1>${club ? `Noticias de ${esc(club.corto)}` : "Noticias"}</h1>
     <p class="bajada" data-noticias="estado">Buscando las últimas noticias…</p></header>
   <nav class="filtro-clubes" aria-label="Filtrar por club">
-    <a href="#/noticias" ${club ? "" : 'class="activa" aria-current="true"'}>Todas</a>
-    ${clubes().map((e) => `<a href="#/noticias/${e.id}" ${club === e ? 'class="activa" aria-current="true"' : ""} title="${esc(e.nombre)}">${escudo(e, "s")}<span>${esc(e.corto)}</span></a>`).join("")}
+    <a href="${BASE}noticias/" ${club ? "" : 'class="activa" aria-current="true"'}>Todas</a>
+    ${clubes().map((e) => `<a href="${BASE}noticias/${e.id}/" ${club === e ? 'class="activa" aria-current="true"' : ""} title="${esc(e.nombre)}">${escudo(e, "s")}<span>${esc(e.corto)}</span></a>`).join("")}
   </nav>
   <div data-noticias="lista" data-club="${club ? club.id : ""}"></div>`;
 }
@@ -92,7 +92,7 @@ function bloqueLleno(club) {
   const arriba = club ? [] : destacadas();
   const ns = NOT.datos.noticias.filter((n) => (club ? n.e.includes(club) : !arriba.includes(n))).slice(0, 5);
   if (!ns.length) return "";
-  return `${club ? `<h2 class="seccion">Noticias <a href="#/noticias/${club}">Ver todas</a></h2>` : ""}<ol class="notas breves">${ns.map((n) => filaNota(n, true)).join("")}</ol>`;
+  return `${club ? `<h2 class="seccion">Noticias <a href="${BASE}noticias/${club}/">Ver todas</a></h2>` : ""}<ol class="notas breves">${ns.map((n) => filaNota(n, true)).join("")}</ol>`;
 }
 
 /* ---------- carrusel de la portada ---------- */

@@ -6,7 +6,7 @@ let cargaHist = null;
 function cargarHistoria() {
   return (cargaHist ||= new Promise((ok, mal) => {
     const s = document.createElement("script");
-    s.src = "js/historia.js";
+    s.src = BASE + "js/historia.js";
     s.onload = ok;
     s.onerror = () => { cargaHist = null; s.remove(); mal(new Error("historia")); };
     document.head.append(s);
@@ -20,7 +20,7 @@ const TORNEO_ES = [["Central American Cup", "Copa Centroamericana"], ["Concacaf 
 const torneoES = (t) => { if (IDIOMA === "en") return t; for (const [a, b] of TORNEO_ES) if (t.endsWith(a)) return `${b} ${t.slice(0, -a.length).trim()}`; return t; };
 const num = (n, d = 1) => n.toLocaleString(region(), { minimumFractionDigits: d, maximumFractionDigits: d });
 const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
-const enlaceJ = (id, texto) => (JUG[id] ? `<a class="jl" href="#/jugador/${id}">${esc(texto ?? nombreJ(id))}</a>` : esc(texto ?? nombreJ(id)));
+const enlaceJ = (id, texto) => (JUG[id] ? `<a class="jl" href="${BASE}jugador/${id}/">${esc(texto ?? nombreJ(id))}</a>` : esc(texto ?? nombreJ(id)));
 const conDetalle = (p) => !!p.alineaciones;
 
 /* ---------- cálculos del torneo ---------- */
@@ -113,7 +113,7 @@ document.addEventListener("click", (ev) => {
   if (b.dataset.k) caja.querySelector(`[data-k="${b.dataset.k}"]`).focus({ preventScroll: true });
 });
 
-const subnav = (base, items, activa) => `<nav class="subnav" aria-label="Vistas">${items.map(([k, t]) => `<a href="#/${base}${k ? "/" + k : ""}" ${k === activa ? 'class="activa" aria-current="page"' : ""}>${t}</a>`).join("")}</nav>`;
+const subnav = (base, items, activa) => `<nav class="subnav" aria-label="Vistas">${items.map(([k, t]) => `<a href="${BASE}${base}/${k ? k + "/" : ""}" ${k === activa ? 'class="activa" aria-current="page"' : ""}>${t}</a>`).join("")}</nav>`;
 const navStats = (a) => subnav("estadisticas", [["", "Goleo"], ["jugadores", "Jugadores"], ["equipos", "Equipos"]], a);
 
 /* ---------- goleo ---------- */
@@ -123,13 +123,13 @@ function vistaGoleo() {
   const fuera = g1 ? lista.filter((g) => g.goles === top[top.length - 1].goles).length - top.filter((g) => g.goles === top[top.length - 1].goles).length : 0;
   const f1 = g1 && foto(g1.id);
   const bloques = g1 ? `<div class="top5">
-    <a class="top5-lider" href="#/jugador/${g1.id}" style="${varsEquipo(EQ[g1.equipo])}">
+    <a class="top5-lider" href="${BASE}jugador/${g1.id}/" style="${varsEquipo(EQ[g1.equipo])}">
       ${f1 ? `<img class="foto ${f1.recorte ? "" : "entera"}" src="${esc(urlSegura(f1.url))}" alt="" data-jugador="${g1.id}">` : camiseta(JUG[g1.id])}
       <span class="n">${g1.goles}<small>goles${g1.penales ? `, ${g1.penales} de penal` : ""}</small></span>
       <div class="pie-lider"><h2>${esc(nombreJ(g1.id))}</h2><p>${escudo(EQ[g1.equipo], "s")} ${esc(EQ[g1.equipo].nombre)}</p></div></a>
-    <ol class="top5-lista" start="2">${resto.map((g) => `<li><a href="#/jugador/${g.id}"><span class="p">${g.puesto}</span>${cara(g.id)}<span><strong>${esc(nombreJ(g.id))}</strong><span class="eq">${escudo(EQ[g.equipo], "s")}${esc(EQ[g.equipo].corto)}</span>${marcas(g)}</span><span class="g">${g.goles}</span></a></li>`).join("")}</ol>
+    <ol class="top5-lista" start="2">${resto.map((g) => `<li><a href="${BASE}jugador/${g.id}/"><span class="p">${g.puesto}</span>${cara(g.id)}<span><strong>${esc(nombreJ(g.id))}</strong><span class="eq">${escudo(EQ[g.equipo], "s")}${esc(EQ[g.equipo].corto)}</span>${marcas(g)}</span><span class="g">${g.goles}</span></a></li>`).join("")}</ol>
   </div>
-  <div class="goleo-mas"><a class="boton" href="#/estadisticas/jugadores">Ver a todos los jugadores</a>
+  <div class="goleo-mas"><a class="boton" href="${BASE}estadisticas/jugadores/">Ver a todos los jugadores</a>
     <p class="leyenda" style="margin:0"><i></i> gol de jugada <i class="p"></i> gol de penal</p>
     ${fuera ? `<p class="nota">${plural(fuera, "jugador más tiene", "jugadores más tienen")} los mismos goles que el quinto.</p>` : ""}</div>` : `<p class="nota">Todavía no hay goles en el torneo.</p>`;
   const tr = [0, 0, 0, 0, 0, 0];
@@ -173,7 +173,7 @@ function vistaStatsJugadores() {
   const filas = () => s.filter((x) => (!filtro.equipo || x.equipo === filtro.equipo) && (!filtro.pos || x.pos === filtro.pos) && (!filtro.q || llano(x.nombre).includes(llano(filtro.q))));
   const cols = [
     { k: "nombre", t: "Jugador", cls: "eqc fija", f: (x) => `<span class="con-cara">${cara(x.id)}${enlaceJ(x.id)}</span>` },
-    { k: "equipoN", t: "Equipo", cls: "eqc", f: (x) => (EQ[x.equipo] ? `<a href="#/equipo/${x.equipo}">${escudo(EQ[x.equipo], "s")}<span>${esc(x.equipoN)}</span></a>` : "") },
+    { k: "equipoN", t: "Equipo", cls: "eqc", f: (x) => (EQ[x.equipo] ? `<a href="${BASE}equipo/${x.equipo}/">${escudo(EQ[x.equipo], "s")}<span>${esc(x.equipoN)}</span></a>` : "") },
     { k: "goles", t: "Goles" },
     { k: "penales", t: "Penal", titulo: "Goles de penal" },
     { k: "dobletes", t: "2+", titulo: "Partidos con dos goles o más" },
@@ -215,7 +215,7 @@ function vistaStatsEquipos() {
   const raros = s.filter((x) => x.ptsL + x.ptsV !== x.pts).map((x) => esc(x.nombre));
   const maxT = Math.max(...s.flatMap((x) => x.tramos), 1), dets = s.map((x) => x.det);
   const cols = [
-    { k: "nombre", t: "Equipo", cls: "eqc fija", f: (x) => `<a href="#/equipo/${x.equipo}">${escudo(x.eq, "s")}<span>${esc(x.nombre)}</span></a>` },
+    { k: "nombre", t: "Equipo", cls: "eqc fija", f: (x) => `<a href="${BASE}equipo/${x.equipo}/">${escudo(x.eq, "s")}<span>${esc(x.nombre)}</span></a>` },
     { k: "pts", t: "Pts", titulo: "Puntos" },
     { k: "gf", t: "GF", titulo: "Goles a favor" },
     { k: "gc", t: "GC", titulo: "Goles en contra" },
@@ -230,7 +230,7 @@ function vistaStatsEquipos() {
     { k: "penales", t: "Penal", titulo: "Goles de penal" },
     { k: "amp", t: "TA/PJ*", titulo: "Amarillas por partido con detalle", f: (x) => (x.amp == null ? "–" : num(x.amp, 1)) },
   ];
-  const calor = s.map((x) => `<tr><td class="eqc fija"><a href="#/equipo/${x.equipo}">${escudo(x.eq, "s")}<span>${esc(x.nombre)}</span></a></td>${x.tramos.map((n, i) => `<td title="${esc(x.nombre)}, minutos ${TRAMOS[i]}: ${plural(n, "gol", "goles")}"><span class="celda ${n / maxT > 0.65 ? "osc" : ""}" style="--v:${Math.round((n / maxT) * 85)}%">${n}</span></td>`).join("")}</tr>`).join("");
+  const calor = s.map((x) => `<tr><td class="eqc fija"><a href="${BASE}equipo/${x.equipo}/">${escudo(x.eq, "s")}<span>${esc(x.nombre)}</span></a></td>${x.tramos.map((n, i) => `<td title="${esc(x.nombre)}, minutos ${TRAMOS[i]}: ${plural(n, "gol", "goles")}"><span class="celda ${n / maxT > 0.65 ? "osc" : ""}" style="--v:${Math.round((n / maxT) * 85)}%">${n}</span></td>`).join("")}</tr>`).join("");
   return `${cabeza}
   <dl class="marcas-eq">${dato("Mejor ataque", "gf", "goles")}${dato("Mejor defensa", "gc", "recibidos", true)}${dato("Más vallas invictas", "cero", "partidos")}${dato("Más fuerte en casa", "ptsL", "puntos")}${dato("Mejor visitante", "ptsV", "puntos")}${dato("Racha sin perder", "invicto", "partidos")}</dl>
   ${tablaOrdenable("eq", cols, () => s, { orden: "pts" })}
@@ -249,7 +249,7 @@ function partidosDeJugador(id) {
     const rol = titular ? "Titular" : entra ? `Entró al ${esc(entra.min)}` : p.alineaciones ? "" : "Sin alineación publicada";
     const goles = ev.filter((x) => x.tipo === "gol").map((x) => esc(x.min) + (x.autogol ? " (AG)" : x.penal ? " (p)" : "")).join(", ");
     const marcas = marcasJugador({ ...p, eventos: p.eventos.filter((x) => x.tipo !== "cambio") }, id);
-    return `<li><a href="#/partido/${p.id}"><span class="pj-f">${fechaCorta(p.fecha)}</span><span class="pj-r">${esc(EQ[p.local].corto)} <b>${p.golesLocal}-${p.golesVisita}</b> ${esc(EQ[p.visita].corto)}<small>${[rol, goles && "Gol: " + goles].filter(Boolean).join(" · ")}</small></span><span class="marcas">${marcas}</span></a></li>`;
+    return `<li><a href="${BASE}partido/${p.id}/"><span class="pj-f">${fechaCorta(p.fecha)}</span><span class="pj-r">${esc(EQ[p.local].corto)} <b>${p.golesLocal}-${p.golesVisita}</b> ${esc(EQ[p.visita].corto)}<small>${[rol, goles && "Gol: " + goles].filter(Boolean).join(" · ")}</small></span><span class="marcas">${marcas}</span></a></li>`;
   }).join("");
 }
 
@@ -269,7 +269,7 @@ function vistaJugador(m) {
     <div class="desliza"><table class="tabla"><thead><tr><th class="eqc fija">Torneo</th>${cols.map(([, t]) => `<th>${t}</th>`).join("")}</tr></thead><tbody>${f.torneos.map((t) => `<tr><td class="eqc fija">${esc(torneoES(t.torneo))}</td>${cols.map(([k]) => `<td>${t[k] ?? "–"}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
   return `<header class="cab-equipo cab-jugador banda" style="${varsEquipo(e)}">
     ${ft ? `<img class="retrato ${ft.recorte ? "" : "entera"}" src="${esc(urlSegura(ft.url))}" alt="Foto de ${esc(j.nombre)}" data-jugador="${id}">` : camiseta(j)}
-    <div><p class="antetitulo"><a href="#/equipo/${e.id}">${escudo(e, "s")}${esc(e.nombre)}</a></p><h1>${esc(j.nombre)}</h1><p class="bajada">${datos.map(esc).join(" · ")}</p></div></header>
+    <div><p class="antetitulo"><a href="${BASE}equipo/${e.id}/">${escudo(e, "s")}${esc(e.nombre)}</a></p><h1>${esc(j.nombre)}</h1><p class="bajada">${datos.map(esc).join(" · ")}</p></div></header>
   <dl class="cifras">
     <div><dt>Goles</dt><dd>${s.goles}${s.penales ? ` <small>${s.penales} de penal</small>` : ""}</dd></div>
     <div><dt>Partidos*</dt><dd>${s.partidos}${s.partidos ? ` <small>${s.titular} de titular</small>` : ""}</dd></div>

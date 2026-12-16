@@ -147,7 +147,7 @@ const siglaHTML = (e, tam) => `<span class="escudo ${tam}" style="${varsEquipo(e
 function escudo(e, tam = "") {
   if (e.sinEscudo) return siglaHTML(e, tam);
   const px = { s: 60, l: 120, xl: 340, xxl: 340 }[tam] || 80;
-  return `<img class="escudo ${tam}" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/${e.id}.png&w=${px}&h=${px}" alt="" title="${esc(e.nombre)}" data-club="${e.id}" data-tam="${tam}" loading="lazy">`;
+  return `<img class="escudo ${tam}" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/${e.id}.png&w=${px}&h=${px}" alt="" title="${esc(e.nombre)}" data-club="${e.id}" data-tam="${tam}" ${tam === "xl" ? "" : 'loading="lazy"'}>`;
 }
 
 /* Camiseta con los colores del club, para quien no tiene foto */
@@ -181,7 +181,7 @@ function filaPartido(p, opciones = {}) {
     : p.estado === "en_vivo" ? `<span class="res vivo">${p.golesLocal ?? 0}<b>:</b>${p.golesVisita ?? 0}</span>`
     : `<span class="res prog" data-hora="${p.id}">${p.hora}</span>`;
   const pen = p.estado === "en_vivo" ? relojHTML(p) : p.penalesLocal != null ? `<span class="pen">${p.penalesLocal}-${p.penalesVisita} pen.</span>` : fin(p) ? "" : `<span data-falta="${p.id}"></span>`;
-  return `<a class="fila-partido" href="#/partido/${p.id}">
+  return `<a class="fila-partido" href="${BASE}partido/${p.id}/">
     <span class="fp-fecha">${opciones.ronda ? `<em>${esc(nombreRonda(claveRonda(p)))}</em>` : ""}${fechaCorta(p.fecha)}</span>
     <span class="fp-eq l ${g === "l" ? "gana" : ""}"><span class="fp-nom">${esc(L.corto)}</span> ${escudo(L, "s")}</span>
     ${centro}
@@ -202,7 +202,7 @@ function tablaHTML(filas, compacta, portada) {
       : `<td>${r.pj}</td><td class="gep">${r.pg}</td><td class="gep">${r.pe}</td><td class="gep">${r.pp}</td><td class="m">${r.gf}</td><td class="m">${r.gc}</td><td>${dg}</td><td class="pts">${r.pts}</td><td class="m forma-col">${formaHTML(forma(r.equipo))}</td>`;
     return `<tr class="${r.pos <= D.torneo.clasifican ? "clasifica" : ""} ${r.pos === D.torneo.clasifican ? "corte" : ""}">
       <td class="n">${r.pos}</td>
-      <td class="eqc"><a href="#/equipo/${r.equipo}">${escudo(r.eq, "s")}<span>${esc(compacta || portada ? r.eq.corto : r.eq.nombre)}</span></a></td>${resto}</tr>`;
+      <td class="eqc"><a href="${BASE}equipo/${r.equipo}/">${escudo(r.eq, "s")}<span>${esc(compacta || portada ? r.eq.corto : r.eq.nombre)}</span></a></td>${resto}</tr>`;
   }).join("");
   return `<div class="desliza"><table class="tabla ${compacta ? "compacta" : ""} ${portada ? "corta" : ""}"><thead>${cab}</thead><tbody>${cuerpo}</tbody></table></div>`;
 }
@@ -211,15 +211,15 @@ function tablaHTML(filas, compacta, portada) {
 function bloqueSerie(s, titulo) {
   const A = EQ[s.a], B = EQ[s.b];
   const partidos = s.partidos.map((p, i) => `<li><span>${i === 0 ? "Ida" : "Vuelta"} · ${fechaCorta(p.fecha)}${p.estado === "en_vivo" ? " · En vivo" : fin(p) ? "" : ` · <span data-hora="${p.id}">${p.hora}</span>`}</span>
-      <a href="#/partido/${p.id}">${esc(EQ[p.local].corto)} ${conMarcador(p) ? `<b>${p.golesLocal}-${p.golesVisita}</b>` : "vs"} ${esc(EQ[p.visita].corto)}</a>
+      <a href="${BASE}partido/${p.id}/">${esc(EQ[p.local].corto)} ${conMarcador(p) ? `<b>${p.golesLocal}-${p.golesVisita}</b>` : "vs"} ${esc(EQ[p.visita].corto)}</a>
       <span class="sede">${esc(p.estadio)}</span></li>`).join("");
   const jugada = s.partidos.some(conMarcador);
   return `<article class="serie">
     <p class="antetitulo">${titulo}</p>
     <div class="serie-duelo">
-      <a href="#/equipo/${A.id}" class="${s.ganador && s.ganador !== A.id ? "fuera" : ""}">${escudo(A, "xl")}<span>${esc(A.corto)}</span></a>
+      <a href="${BASE}equipo/${A.id}/" class="${s.ganador && s.ganador !== A.id ? "fuera" : ""}">${escudo(A, "xl")}<span>${esc(A.corto)}</span></a>
       <span class="serie-global"><span>${jugada ? `${s.global[s.a]}<i>–</i>${s.global[s.b]}` : "vs"}</span><small>${jugada ? "global" : ""}</small></span>
-      <a href="#/equipo/${B.id}" class="${s.ganador && s.ganador !== B.id ? "fuera" : ""}">${escudo(B, "xl")}<span>${esc(B.corto)}</span></a>
+      <a href="${BASE}equipo/${B.id}/" class="${s.ganador && s.ganador !== B.id ? "fuera" : ""}">${escudo(B, "xl")}<span>${esc(B.corto)}</span></a>
     </div>
     ${s.ganador ? `<p class="serie-nota">Avanza <strong>${esc(EQ[s.ganador].corto)}</strong>${s.nota ? ` (${s.nota})` : ""}</p>` : ""}
     <ul class="serie-partidos">${partidos}</ul>
@@ -252,20 +252,20 @@ function vistaInicio() {
   const detalle = duelo || (tarjetas.length && !vivos.length ? esc(nombreRonda(claveRonda(tarjetas[0]))) : "");
   const conSemis = f && semis.length, verUltima = ultima && !(conSemis && ultima.clave === "semifinal") && !(empezada && /final$/.test(ultima.clave) && ultima.clave !== "semifinal");
   return `<h1 class="oculto">Fútbol Tico</h1>
-  ${titulo ? `<section class="proximos"><h2 class="seccion">${titulo} <span>${detalle}</span><a href="#/partidos">Ver todos</a></h2>
+  ${titulo ? `<section class="proximos"><h2 class="seccion">${titulo} <span>${detalle}</span><a href="${BASE}partidos/">Ver todos</a></h2>
     <div class="proximos-fila">${tarjetas.map((p) => (conMarcador(p) ? tarjetaVivo(p) : tarjetaProximo(p))).join("")}${empezada ? `<div class="proximo">${bloqueSerie(f, gran ? "Gran final" : "Final")}</div>` : ""}</div>
-    ${haySimulador() ? `<p class="a-simular"><a href="#/simulador">¿Y si…? Simula los resultados</a></p>` : ""}
+    ${haySimulador() ? `<p class="a-simular"><a href="${BASE}simulador/">¿Y si…? Simula los resultados</a></p>` : ""}
     ${resto.length ? `<div class="lista">${resto.map((p) => filaPartido(p)).join("")}</div>` : ""}</section>` : actual ? "" : `<section class="proximos"><h2 class="seccion">Partidos</h2>${sinPartidos()}</section>`}
   <div class="portada">
-    <section class="p-tabla"><h2 class="seccion">${tituloTabla()} <span>Fase regular</span><a href="#/tabla">Tabla completa</a></h2>
+    <section class="p-tabla"><h2 class="seccion">${tituloTabla()} <span>Fase regular</span><a href="${BASE}tabla/">Tabla completa</a></h2>
       ${tablaHTML(tabla(), false, true)}
       ${D.tabla.length ? `<p class="nota">Los primeros ${D.torneo.clasifican} clasifican a semifinales.</p>` : ""}</section>
-    <section class="p-noticias"><h2 class="seccion">Lo que se está hablando <a href="#/noticias">Ver todas</a></h2>${huecoCarrusel()}${bloqueNoticias()}</section>
+    <section class="p-noticias"><h2 class="seccion">Lo que se está hablando <a href="${BASE}noticias/">Ver todas</a></h2>${huecoCarrusel()}${bloqueNoticias()}</section>
     <div class="p-lado">
       ${conSemis ? `<section><h2 class="seccion">El camino a la final <span>Semifinales</span></h2><div class="semis">${semis.map((x) => bloqueSerie(x, "Semifinal")).join("")}</div></section>` : ""}
-      ${verUltima ? `<section><h2 class="seccion">Cómo quedaron <span>${esc(ultima.nombre)}</span><a href="#/partidos/${ultima.clave}">Ver ronda</a></h2>
+      ${verUltima ? `<section><h2 class="seccion">Cómo quedaron <span>${esc(ultima.nombre)}</span><a href="${BASE}partidos/${ultima.clave}/">Ver ronda</a></h2>
         <div class="lista">${ultima.partidos.filter(fin).map((p) => filaPartido(p)).join("")}</div></section>` : ""}
-      ${lider ? `<section><h2 class="seccion">Los romperredes <a href="#/estadisticas">Goleo completo</a></h2>
+      ${lider ? `<section><h2 class="seccion">Los romperredes <a href="${BASE}estadisticas/">Goleo completo</a></h2>
         <div class="lider-goleo">${cara(lider.id)}
           <div><span class="cifra">${lider.goles}</span><strong>${enlaceJ(lider.id)}</strong><span>${esc(EQ[lider.equipo].corto)}</span></div>
         </div>
@@ -278,7 +278,7 @@ function vistaInicio() {
 function vistaTabla() {
   return `<header class="titulo-pagina banda"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>${tituloTabla()}</h1>
     ${D.torneo.jornadas ? `<p class="bajada">Fase regular: ${D.torneo.jornadas} jornadas. Los primeros ${D.torneo.clasifican} pasan a semifinales.</p>` : ""}</header>
-  ${haySimulador() ? `<p class="a-simular izq"><a href="#/simulador">¿Y si…? Simula los resultados</a></p>` : ""}
+  ${haySimulador() ? `<p class="a-simular izq"><a href="${BASE}simulador/">¿Y si…? Simula los resultados</a></p>` : ""}
   ${tablaHTML(tabla(), false)}
   ${D.tabla.length ? `<p class="nota">Racha: últimos cinco partidos (incluye eliminatorias). G ganó · E empató · P perdió.</p>` : ""}`;
 }
@@ -288,14 +288,14 @@ function vistaPartidos(m) {
   const todas = rondas();
   const sel = todas.find((r) => r.clave === m[1]) || rondaActual();
   if (!sel) return `<header class="titulo-pagina banda"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>Partidos</h1></header>${sinPartidos()}`;
-  const nav = todas.map((r) => `<a href="#/partidos/${r.clave}" class="${r.clave === sel.clave ? "activa" : ""} ${r.partidos.every(fin) ? "" : "pendiente"}" ${r.clave === sel.clave ? 'aria-current="true"' : ""}>${corto(r.clave)}</a>`).join("");
+  const nav = todas.map((r) => `<a href="${BASE}partidos/${r.clave}/" class="${r.clave === sel.clave ? "activa" : ""} ${r.partidos.every(fin) ? "" : "pendiente"}" ${r.clave === sel.clave ? 'aria-current="true"' : ""}>${corto(r.clave)}</a>`).join("");
   const i = todas.findIndex((r) => r.clave === sel.clave);
   const porDia = {};
   sel.partidos.forEach((p) => (porDia[p.fecha] ||= []).push(p));
   return `<header class="titulo-pagina banda"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>${esc(sel.nombre)}</h1></header>
   <nav class="rondas" aria-label="Rondas">${nav}</nav>
   ${Object.entries(porDia).map(([f, ps]) => `<h2 class="dia">${fechaLarga(f)}</h2><div class="lista">${ps.map((p) => filaPartido(p)).join("")}</div>`).join("")}
-  <div class="paginar">${i > 0 ? `<a href="#/partidos/${todas[i - 1].clave}">← ${esc(todas[i - 1].nombre)}</a>` : "<span></span>"}${i < todas.length - 1 ? `<a href="#/partidos/${todas[i + 1].clave}">${esc(todas[i + 1].nombre)} →</a>` : ""}</div>`;
+  <div class="paginar">${i > 0 ? `<a href="${BASE}partidos/${todas[i - 1].clave}/">← ${esc(todas[i - 1].nombre)}</a>` : "<span></span>"}${i < todas.length - 1 ? `<a href="${BASE}partidos/${todas[i + 1].clave}/">${esc(todas[i + 1].nombre)} →</a>` : ""}</div>`;
 }
 
 /* ---------- PARTIDO ---------- */
@@ -326,7 +326,7 @@ function cancha(p) {
         const y = ((i + 1) / (linea.length + 1)) * 100;
         const x = lado === "local" ? X[pos] : 100 - X[pos];
         const gol = p.eventos.some((e) => e.tipo === "gol" && e.jugador === id && !e.autogol);
-        fichas += `<a href="#/jugador/${id}" class="ficha" style="left:${x}%;top:${y}%;${varsEquipo(eq)}">
+        fichas += `<a href="${BASE}jugador/${id}/" class="ficha" style="left:${x}%;top:${y}%;${varsEquipo(eq)}">
           <span class="camiseta">${esc(j.dorsal ?? "")}${gol ? '<i class="ic gol"></i>' : ""}</span>
           <span class="ficha-nombre">${esc(apellido(j))}</span></a>`;
       });
@@ -400,7 +400,7 @@ function varsPartido(p) {
 
 /* ---------- pestañas del partido ---------- */
 const PESTANAS = [["resumen", "Resumen"], ["estadisticas", "Estadísticas"], ["alineaciones", "Alineaciones"]];
-const pestanaActual = () => { const t = (location.hash || "").match(/^#\/partido\/\w+\/(\w+)$/)?.[1]; return PESTANAS.some(([k]) => k === t) ? t : "resumen"; };
+const pestanaActual = () => { const t = location.hash.slice(1); return PESTANAS.some(([k]) => k === t) ? t : "resumen"; };
 /* Cambia de pestaña sin volver a dibujar la página. La dirección queda lista para compartir */
 function abrirPestana(k, foco) {
   document.querySelectorAll('[role="tab"]').forEach((b) => {
@@ -410,7 +410,7 @@ function abrirPestana(k, foco) {
     document.getElementById(b.getAttribute("aria-controls")).hidden = !si;
     if (si && foco) b.focus({ preventScroll: true });
   });
-  history.replaceState(null, "", rutaActual() + (k === "resumen" ? "" : "/" + k));
+  history.replaceState(history.state, "", location.pathname + (k === "resumen" ? "" : "#" + k));
 }
 document.addEventListener("click", (ev) => {
   const b = ev.target.closest("[data-pestana]");
@@ -447,7 +447,7 @@ function faltantes(p) {
 }
 /* Frente a frente: los partidos anteriores entre los dos, desde 2010 */
 function historialPartido(p) {
-  const A = EQ[p.local], B = EQ[p.visita], cab = `<h2 class="seccion">Frente a frente <span>desde 2010</span><a href="#/historia/duelos/${A.id}/${B.id}">Ver todo</a></h2>`;
+  const A = EQ[p.local], B = EQ[p.visita], cab = `<h2 class="seccion">Frente a frente <span>desde 2010</span><a href="${rutaDuelo(A.id, B.id)}">Ver todo</a></h2>`;
   if (!hist()) return `<section class="bloque">${cab}<p class="nota" id="carga-hist">Abriendo el archivo…</p></section>`;
   const d = partidosHist().filter((x) => x.fecha < p.fecha && ((x.local === A.id && x.visita === B.id) || (x.local === B.id && x.visita === A.id)));
   if (!d.length) return `<section class="bloque">${cab}<p class="nota">No hay partidos anteriores entre estos equipos en el archivo.</p></section>`;
@@ -465,7 +465,7 @@ function serieDe(p) {
   if (!s || s.partidos.length < 2 || !s.partidos.some(conMarcador)) return "";
   return `<p class="dato-serie"><span>Marcador global</span> <b>${esc(EQ[s.a].corto)} ${s.global[s.a]}-${s.global[s.b]} ${esc(EQ[s.b].corto)}</b>${s.ganador ? `<span>${esGranFinal(p) ? "Campeón:" : p.fase === "final" ? "Gana la final" : "Avanza"} <strong>${esc(EQ[s.ganador].corto)}</strong>${s.nota ? ` (${s.nota})` : ""}</span>` : ""}</p>`;
 }
-const marcoSim = (p) => (haySimulador() && !CORTES.includes(p.motivo) ? `<p class="a-simular izq"><a href="#/simulador">¿Y si…? Simula los resultados</a></p>` : "");
+const marcoSim = (p) => (haySimulador() && !CORTES.includes(p.motivo) ? `<p class="a-simular izq"><a href="${BASE}simulador/">¿Y si…? Simula los resultados</a></p>` : "");
 function resumenPartido(p) {
   if (!conMarcador(p)) {
     const t = tabla(), info = (e) => { const r = t.find((x) => x.equipo === e.id);
@@ -493,7 +493,7 @@ function vistaPartido(m) {
   const p = PARTIDOS.find((x) => x.id === m[1]);
   if (!p) return noEncontrado();
   const L = EQ[p.local], V = EQ[p.visita], f = conMarcador(p);
-  const lado = (e, cual) => `<div class="m-lado"><a href="#/equipo/${e.id}" class="m-eq">${escudo(e, "xl")}<span>${esc(e.corto)}</span></a>${f ? `<ul class="m-goles">${listaGoles(p, cual)}</ul>` : ""}</div>`;
+  const lado = (e, cual) => `<div class="m-lado"><a href="${BASE}equipo/${e.id}/" class="m-eq">${escudo(e, "xl")}<span>${esc(e.corto)}</span></a>${f ? `<ul class="m-goles">${listaGoles(p, cual)}</ul>` : ""}</div>`;
   // Los paneles van sueltos en la página, no dentro de otra caja: así ponerPagina puede conservar el recuadro de Sofascore
   return `
   <header class="marcador pp" data-partido="${p.id}">
@@ -516,7 +516,7 @@ function vistaPartido(m) {
 /* ---------- EQUIPOS ---------- */
 function vistaEquipos() {
   const t = tabla();
-  const filas = (t.length ? t : clubes().map((eq) => ({ equipo: eq.id, eq, pos: "" }))).map((r) => `<a class="fila-equipo" href="#/equipo/${r.equipo}" style="${varsEquipo(r.eq)}">
+  const filas = (t.length ? t : clubes().map((eq) => ({ equipo: eq.id, eq, pos: "" }))).map((r) => `<a class="fila-equipo" href="${BASE}equipo/${r.equipo}/" style="${varsEquipo(r.eq)}">
     <span class="fe-pos">${r.pos}</span>${escudo(r.eq, "l")}
     <span class="fe-nombre"><strong>${esc(r.eq.nombre)}</strong><span>${esc(r.eq.estadio)}</span></span>
     <span class="fe-dato">${r.pts == null ? "" : `${r.pts}<small>pts</small>`}</span>
@@ -561,39 +561,78 @@ function vistaEquipo(m) {
 }
 
 function noEncontrado() {
-  return `<header class="titulo-pagina banda"><h1>Ese balón se fue afuera</h1><p class="bajada">No encontramos esa página. <a href="#/">Volver a la portada</a></p></header>`;
+  return `<header class="titulo-pagina banda"><h1>Ese balón se fue afuera</h1><p class="bajada">No encontramos esa página. <a href="${BASE}">Volver a la portada</a></p></header>`;
 }
 
 /* Si una vista falla al dibujarse, queda registrado y se muestra un aviso en lugar de una página en blanco */
 function dibujar(vista, m) {
   try { return vista(m); } catch (e) {
     console.error(e);
-    return `<header class="titulo-pagina banda"><h1>No se pudo mostrar esta página</h1><p class="bajada">Es un error del sitio. <a href="#/">Volver a la portada</a></p></header>`;
+    return `<header class="titulo-pagina banda"><h1>No se pudo mostrar esta página</h1><p class="bajada">Es un error del sitio. <a href="${BASE}">Volver a la portada</a></p></header>`;
   }
 }
 
 /* ---------- navegación ---------- */
 /* El cuarto valor indica que la página usa js/historia.js: se pinta de una vez y se completa al llegar. */
+const SITIO = "https://futboltico.pages.dev/";
 const RUTAS = [
-  [/^#\/?$/, vistaInicio, "inicio"],
-  [/^#\/noticias(?:\/(\w+))?$/, vistaNoticias, "noticias"],
-  [/^#\/tabla$/, vistaTabla, "tabla"],
-  [/^#\/partidos(?:\/([\w]+))?$/, vistaPartidos, "partidos"],
-  [/^#\/partido\/(\w+)$/, vistaPartido, "partidos", true],
-  [/^#\/simulador$/, vistaSimulador, "tabla"],
-  [/^#\/(?:estadisticas|goleadores)$/, vistaGoleo, "estadisticas"],
-  [/^#\/estadisticas\/jugadores$/, vistaStatsJugadores, "estadisticas", true],
-  [/^#\/estadisticas\/equipos$/, vistaStatsEquipos, "estadisticas"],
-  [/^#\/jugador\/(\w+)$/, vistaJugador, "estadisticas", true],
-  [/^#\/historia(?:\/([\w\/-]+))?$/, vistaHistoria, "historia", true],
-  [/^#\/equipos$/, vistaEquipos, "equipos"],
-  [/^#\/equipo\/(\w+)$/, vistaEquipo, "equipos", true],
+  [/^\/$/, vistaInicio, "inicio"],
+  [/^\/noticias(?:\/(\w+))?$/, vistaNoticias, "noticias"],
+  [/^\/tabla$/, vistaTabla, "tabla"],
+  [/^\/partidos(?:\/([\w]+))?$/, vistaPartidos, "partidos"],
+  [/^\/partido\/(\w+)$/, vistaPartido, "partidos", true],
+  [/^\/simulador$/, vistaSimulador, "tabla"],
+  [/^\/(?:estadisticas|goleadores)$/, vistaGoleo, "estadisticas"],
+  [/^\/estadisticas\/jugadores$/, vistaStatsJugadores, "estadisticas", true],
+  [/^\/estadisticas\/equipos$/, vistaStatsEquipos, "estadisticas"],
+  [/^\/jugador\/(\w+)$/, vistaJugador, "estadisticas", true],
+  [/^\/historia(?:\/([\w\/-]+))?$/, vistaHistoria, "historia", true],
+  [/^\/equipos$/, vistaEquipos, "equipos"],
+  [/^\/equipo\/(\w+)$/, vistaEquipo, "equipos", true],
 ];
 
 let primera = true, repintar = () => {};
-/* La pestaña de un partido no cuenta como otra página */
-const rutaActual = () => (location.hash || "#/").replace(/^(#\/partido\/\w+)\/\w*$/, "$1");
-function router() {
+/* Página abierta, sin la carpeta del sitio ni la barra final: "/", "/tabla", "/partido/123"… */
+function rutaActual() {
+  const r = "/" + location.pathname.slice(BASE.length).replace(/(^|\/)index\.html$/, "").replace(/\/+$/, "");
+  const q = new URLSearchParams(location.search), a = q.get("a"), b = q.get("b");
+  return r === "/historia/duelos" && a && b ? `${r}/${a}/${b}` : r;
+}
+/* Los enlaces viejos (#/tabla, #/partido/123/estadisticas…) siguen funcionando: se cambian por la dirección nueva */
+function pasarEnlaceViejo() {
+  if (!location.hash.startsWith("#/")) return;
+  const v = location.hash.slice(2).replace(/\/+$/, "").replace(/^goleadores$/, "estadisticas");
+  const p = v.match(/^partido\/(\w+)\/(\w+)$/), d = v.match(/^historia\/duelos\/(\w+)\/(\w+)$/);
+  history.replaceState(null, "", p ? `${BASE}partido/${p[1]}/#${p[2]}` : d ? rutaDuelo(d[1], d[2]) : BASE + (v ? v + "/" : ""));
+}
+function ir(url) {
+  clearTimeout(esperaY);
+  history.replaceState({ y: scrollY }, "");
+  history.pushState(null, "", url);
+  router();
+}
+/* Cambia de página sin recargar. Con Ctrl, rueda del mouse o «abrir en otra pestaña», el navegador hace lo suyo */
+document.addEventListener("click", (ev) => {
+  const a = ev.target.closest("a[href]");
+  if (!a || ev.defaultPrevented || ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey || a.target || a.origin !== location.origin || !a.pathname.startsWith(BASE)) return;
+  ev.preventDefault();
+  ir(a.href);
+});
+/* Atrás y Adelante vuelven al mismo punto de la página */
+history.scrollRestoration = "manual";
+let esperaY;
+addEventListener("scroll", () => { clearTimeout(esperaY); esperaY = setTimeout(() => history.replaceState({ y: scrollY }, ""), 200); }, { passive: true });
+addEventListener("popstate", (ev) => { clearTimeout(esperaY); pasarEnlaceViejo(); router(ev.state?.y || 0); });
+
+/* Título de la pestaña: el mismo que escribe generar_paginas.py */
+function tituloPagina(r, h1) {
+  const clave = r.slice(1), fija = PAGINAS[clave], tipo = DETALLE[clave.split("/")[0]];
+  if (!clave) return T(fija[0]);
+  if (IDIOMA === "en") return `${T(h1)} · Fútbol Tico`;
+  return `${fija ? fija[0] : h1 + (tipo ? ": " + tipo : "")} · Fútbol Tico`;
+}
+
+function router(y = 0) {
   const h = rutaActual();
   let html = noEncontrado(), seccion = "";
   for (const [re, vista, nombre, usaHistoria] of RUTAS) {
@@ -627,8 +666,9 @@ function router() {
     pintarNoticias();
     pintarVivo();
     const h1 = $app.querySelector("h1");
-    document.title = seccion === "inicio" ? T("Fútbol Tico: tabla, partidos y noticias de Costa Rica") : (h1 ? T(h1.textContent.trim()) + " · " : "") + "Fútbol Tico";
-    if (navega) window.scrollTo(0, 0);
+    document.title = tituloPagina(seccion ? h : "/?", h1?.textContent.replace(/\s+/g, " ").trim() || "Fútbol Tico");
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", SITIO + (h === "/" ? "" : h.slice(1).replace(/^(historia\/duelos)\/.*/, "$1") + "/"));
+    if (navega) { window.scrollTo(0, y); window.dispatchEvent(new Event("cambio-pagina")); }
     if (h1) h1.tabIndex = -1;
     if ((navega && !primera) || enTitulo) h1?.focus({ preventScroll: true });
     else if (pieza && pieza !== "app") document.getElementById(pieza)?.focus({ preventScroll: true });
@@ -656,7 +696,7 @@ pintarEdicion();
 pintarPie();
 const cabecera = document.querySelector(".cabecera");
 new ResizeObserver(() => document.documentElement.style.setProperty("--alto-cabecera", cabecera.offsetHeight + "px")).observe(cabecera);
-window.addEventListener("hashchange", router);
-router();
+pasarEnlaceViejo();
+router(history.state?.y || 0);
 revisarNoticias();
 seguirPartidos();

@@ -47,6 +47,6 @@ new MutationObserver(() => document.querySelectorAll("[data-sofa-partido]").forE
 
 /* Con la página abierta, el recuadro aparece solo al acercarse la hora */
 setInterval(() => {
-  const p = PARTIDOS.find((x) => rutaActual() === "#/partido/" + x.id);
+  const p = PARTIDOS.find((x) => rutaActual() === "/partido/" + x.id);
   if (p && conSofa(p) !== !!document.querySelector("[data-sofa]")) repintar();
 }, 30 * 1000);

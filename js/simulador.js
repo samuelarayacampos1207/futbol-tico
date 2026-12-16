@@ -39,7 +39,7 @@ function serieSim(s, fase, gran) {
   const jugados = s.partidos.filter(fin);
   return `<section class="sim-serie"><h2 class="seccion">${fase === "semifinal" ? "Semifinal" : gran ? "Gran final" : "Final"}</h2>
     <div class="sim-cols"><div>
-      ${jugados.length ? `<ul class="serie-partidos">${jugados.map((p) => `<li><span>${vueltaDe(p)}</span><a href="#/partido/${p.id}">${esc(EQ[p.local].corto)} <b>${p.golesLocal}-${p.golesVisita}</b> ${esc(EQ[p.visita].corto)}</a></li>`).join("")}</ul>` : ""}
+      ${jugados.length ? `<ul class="serie-partidos">${jugados.map((p) => `<li><span>${vueltaDe(p)}</span><a href="${BASE}partido/${p.id}/">${esc(EQ[p.local].corto)} <b>${p.golesLocal}-${p.golesVisita}</b> ${esc(EQ[p.visita].corto)}</a></li>`).join("")}</ul>` : ""}
       <ul class="sim-lista">${s.partidos.filter((p) => !fin(p)).map(partidoSim).join("")}</ul></div>
     <div class="sim-res" aria-live="polite"><p class="antetitulo">Marcador global</p>
       <div class="serie-duelo"><span class="sim-club">${escudo(A, "l")}<span>${esc(A.corto)}</span></span><span class="serie-global">${alguno ? `<span>${g[s.a]}<i>–</i>${g[s.b]}</span>` : `<span><i>–</i></span>`}</span><span class="sim-club">${escudo(B, "l")}<span>${esc(B.corto)}</span></span></div>
@@ -63,7 +63,7 @@ function tablaSim() {
 function tablaSimHTML() {
   return `<div class="desliza"><table class="tabla"><thead><tr><th class="n">#</th><th class="eqc">Equipo</th><th>PJ</th><th>DG</th><th class="pts">Pts</th><th><span class="oculto">Cambio</span></th></tr></thead><tbody>${tablaSim().map((r) => {
     const d = r.antes - r.pos;
-    return `<tr class="${r.pos <= D.torneo.clasifican ? "clasifica" : ""} ${r.pos === D.torneo.clasifican ? "corte" : ""}"><td class="n">${r.pos}</td><td class="eqc"><a href="#/equipo/${r.equipo}">${escudo(r.eq, "s")}<span>${esc(r.eq.corto)}</span></a></td><td>${r.pj}</td><td>${r.dg > 0 ? "+" : ""}${r.dg}</td><td class="pts">${r.pts}</td>
+    return `<tr class="${r.pos <= D.torneo.clasifican ? "clasifica" : ""} ${r.pos === D.torneo.clasifican ? "corte" : ""}"><td class="n">${r.pos}</td><td class="eqc"><a href="${BASE}equipo/${r.equipo}/">${escudo(r.eq, "s")}<span>${esc(r.eq.corto)}</span></a></td><td>${r.pj}</td><td>${r.dg > 0 ? "+" : ""}${r.dg}</td><td class="pts">${r.pts}</td>
       <td class="sim-cambio ${d > 0 ? "sube" : d < 0 ? "baja" : ""}">${d ? `<span aria-hidden="true">${d > 0 ? "↑" : "↓"}${Math.abs(d)}</span><span class="oculto">${d > 0 ? "sube" : "baja"} ${Math.abs(d)}</span>` : ""}</td></tr>`; }).join("")}</tbody></table></div>`;
 }
 function bloqueTablaSim() {

@@ -8,7 +8,10 @@ Todo es gratis: los datos vienen de la API pública de ESPN y de Wikipedia en es
 
 | Archivo | Para qué sirve |
 |---|---|
-| `index.html` | Estructura de la página: mancheta, menú y pie. |
+| `index.html` | La portada. La escribe `generar_paginas.py`: no la edites a mano. |
+| `plantilla.html` | Molde de todas las páginas: cabecera, menú y pie. **Para cambiar algo de eso, edita este archivo** y ejecuta `py generar_paginas.py`. |
+| `generar_paginas.py` | Escribe `index.html`, la página de cada dirección, `404.html`, `robots.txt` y `sitemap.xml`. El robot lo ejecuta cada 2 horas. Necesita Python 3.12. |
+| `js/paginas.js` | Título y descripción de cada sección para Google. |
 | `css/estilos.css` | Sistema visual: colores, tipografías, tamaños y movimiento. |
 | `css/cancha.css` | Cabecera, panel de partido, escudos, caras, camisetas y top 5. |
 | `css/estadisticas.css` | Estilos de estadísticas, fichas e historia. |
@@ -31,7 +34,7 @@ Todo es gratis: los datos vienen de la API pública de ESPN y de Wikipedia en es
 | `js/sofascore-enlaces.js` | Qué partido de Sofascore corresponde a cada partido del sitio. **Lo genera `enlazar_sofascore.py`.** |
 | `enlazar_sofascore.py` | Se usa a mano una vez por torneo, y al definirse la fase final, para enlazar los partidos nuevos. Las instrucciones están al inicio del archivo. |
 | `img/logo.svg`, `img/icono.svg`, `img/icono-180.png` | Logo, ícono de la pestaña e ícono para la pantalla de inicio del celular. |
-| `js/entrada.js`, `css/entrada.css` | Animación al abrir el sitio. Para quitarla, borra de `index.html` la línea que carga `js/entrada.js`. |
+| `js/entrada.js`, `css/entrada.css` | Animación al abrir el sitio. Para quitarla, borra de `plantilla.html` la línea que carga `js/entrada.js`. |
 | `noticias.py` | Junta los titulares de fútbol tico de 13 medios en `js/noticias.json` y une cada partido con su resumen del canal de YouTube de FUTV. Para agregar un medio, añade una línea en `FUENTES`. |
 | `.github/workflows/noticias.yml` | Ejecuta `noticias.py` cada 5 minutos (GitHub puede atrasarlo) y guarda el resultado en la rama `noticias-datos`. |
 | `.github/workflows/actualizar.yml` | Ejecuta `actualizar.py` cada 2 horas y `historia.py` los domingos, gratis. |
@@ -83,10 +86,10 @@ Luego abre http://localhost:8000.
 - **Tipografías:** Bodoni Moda solo en el logo y los títulos grandes. Todo lo demás, en Instrument Sans; las cifras, en su versión condensada (`font: 600 condensed …`).
 - **Tamaños:** de `--t-1` (14 px: fechas, unidades y encabezados de tabla) a `--t-6`. El texto normal es `--t-2`, 16 px.
 - **Línea del partido:** el sello del sitio. Muestra los goles en su minuto, de 0 a 90. Solo sale si la fuente dio el minuto de todos los goles.
-- **Página de partido:** una columna de 800 px con tres pestañas (Resumen, Estadísticas y Alineaciones). Cada pestaña tiene su enlace: `#/partido/ID/estadisticas`. Si los colores de los dos clubes se parecen, `coloresPartido` le da a la visita su segundo color, gris o tinta.
+- **Página de partido:** una columna de 800 px con tres pestañas (Resumen, Estadísticas y Alineaciones). Cada pestaña tiene su enlace: `/partido/ID/#estadisticas`. Si los colores de los dos clubes se parecen, `coloresPartido` le da a la visita su segundo color, gris o tinta.
 - **Portada:** primero lo que se juega o lo que viene, después la tabla, las noticias y lo demás. El orden está en `vistaInicio` (`js/app.js`).
 - **Voz:** los títulos de sección hablan como la afición («Lo que se viene», «Los romperredes»). El menú y los datos usan nombres directos, para que nadie se pierda.
-- **Simulador:** `js/simulador.js`, en `#/simulador`. Simula el global de las series pendientes y, si faltan jornadas, la tabla. No guarda nada.
+- **Simulador:** `js/simulador.js`, en `/simulador/`. Simula el global de las series pendientes y, si faltan jornadas, la tabla. No guarda nada.
 - **Final y gran final:** ESPN usa el mismo nombre para las dos. La segunda serie entre finalistas se muestra como gran final (`esGranFinal` en `js/app.js`). Si la final la gana el líder de la fase regular, es campeón de una vez.
 - **Resultados cambiados por Unafut:** se anotan a mano en `RESUELTOS` (`js/app.js`), siempre con el enlace a la fuente.
 - **Movimiento:** subrayado del menú, resaltado de filas al pasar el mouse y transición suave entre páginas. Todo se desactiva si el sistema pide reducir el movimiento.

@@ -121,12 +121,12 @@ async function seguirPartidos() {
     const dias = [...new Set(lista.map((p) => p.fecha.replace(/-/g, "")))];
     const tandas = await Promise.all(dias.map((d) => pedirESPN(`scoreboard?dates=${d}`)));
     tandas.flatMap((t) => t.events || []).forEach((e) => { const p = lista.find((x) => x.id === e.id); if (p) aplicarMarcador(p, e); });
-    const abierto = lista.find((p) => rutaActual() === "#/partido/" + p.id);
+    const abierto = lista.find((p) => rutaActual() === "/partido/" + p.id);
     if (abierto) aplicarResumen(abierto, await pedirESPN(`summary?event=${abierto.id}&lang=es&region=cr`));
     VIVO.fallo = false;
   } catch { VIVO.fallo = true; }
   VIVO.ocupado = false;
-  if (lista.map(firma).join() !== antes && /^$|^#\/?$|^#\/(partidos|partido|equipo|simulador|tabla)\b/.test(location.hash)) repintar();
+  if (lista.map(firma).join() !== antes && /^\/($|(partidos|partido|equipo|simulador|tabla)\b)/.test(rutaActual())) repintar();
   pintarVivo();
   programarVivo();
 }
@@ -201,7 +201,7 @@ function pintarVivo() {
   const nota = document.getElementById("nota-vivo");
   if (nota) nota.textContent = VIVO.fallo ? "Sin conexión con la fuente. Se vuelve a intentar sola." : "Se actualiza sola cada 20 segundos.";
   const h = rutaActual();
-  const ps = enJuego().filter((p) => h !== "#/partido/" + p.id);
+  const ps = enJuego().filter((p) => h !== "/partido/" + p.id);
   let barra = document.getElementById("barra-vivo");
   if (!ps.length) return barra?.remove();
   if (!barra) {
@@ -209,7 +209,7 @@ function pintarVivo() {
     barra.id = "barra-vivo";
     document.querySelector(".cabecera").append(barra);
   }
-  const html = `<div class="contenedor">${ps.map((p) => `<a href="#/partido/${p.id}">${relojHTML(p)} ${esc(EQ[p.local].corto)} <b>${p.golesLocal}-${p.golesVisita}</b> ${esc(EQ[p.visita].corto)}</a>`).join("")}</div>`;
+  const html = `<div class="contenedor">${ps.map((p) => `<a href="${BASE}partido/${p.id}/">${relojHTML(p)} ${esc(EQ[p.local].corto)} <b>${p.golesLocal}-${p.golesVisita}</b> ${esc(EQ[p.visita].corto)}</a>`).join("")}</div>`;
   if (barra.dibujo !== html + IDIOMA) { barra.innerHTML = html; barra.dibujo = html + IDIOMA; }
 }
 
@@ -226,10 +226,10 @@ function avisarGol(p, antes) {
     caja.setAttribute("role", "status");
     document.body.append(caja);
   }
-  caja.innerHTML = `<a href="#/partido/${p.id}"><strong>${anulado ? "Marcador corregido" : `¡Gol de ${esc(EQ[p[lado]].corto)}!`}</strong><span>${esc(autor)}${esc(EQ[p.local].corto)} ${p.golesLocal}-${p.golesVisita} ${esc(EQ[p.visita].corto)}</span></a>`;
+  caja.innerHTML = `<a href="${BASE}partido/${p.id}/"><strong>${anulado ? "Marcador corregido" : `¡Gol de ${esc(EQ[p[lado]].corto)}!`}</strong><span>${esc(autor)}${esc(EQ[p.local].corto)} ${p.golesLocal}-${p.golesVisita} ${esc(EQ[p.visita].corto)}</span></a>`;
   clearTimeout(caja.espera);
   caja.espera = setTimeout(() => caja.remove(), 12000);
 }
 
 document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && seguirPartidos());
-window.addEventListener("hashchange", () => porSeguir().length && location.hash.startsWith("#/partido/") && seguirPartidos());
+window.addEventListener("cambio-pagina", () => porSeguir().length && rutaActual().startsWith("/partido/") && seguirPartidos());

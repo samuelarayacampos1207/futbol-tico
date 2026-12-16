@@ -4,7 +4,7 @@
 const navHist = (a) => subnav("historia", [["", "Campeones"], ["records", "Récords"], ["torneos", "Torneos desde 2010"], ["duelos", "Cara a cara"]], a);
 const ID_CLUB = { Saprissa: "858", Alajuelense: "2057", Herediano: "862", "Cartaginés": "7239", "Pérez Zeledón": "7234", "San Carlos": "859", Liberia: "9361", Carmelita: "7238", "Universidad de Costa Rica": "7244" };
 const eqH = (id) => EQ[id] || { id, nombre: hist().equipos[id], corto: hist().equipos[id], sigla: hist().equipos[id].slice(0, 3).toUpperCase(), color: "#5d6b60", color2: "#e4eada" };
-const enlaceEq = (id) => { const e = eqH(id), c = `${escudo(e, "s")}<span>${esc(e.corto)}</span>`; return EQ[id] ? `<a href="#/equipo/${id}">${c}</a>` : `<span class="sin-enlace">${c}</span>`; };
+const enlaceEq = (id) => { const e = eqH(id), c = `${escudo(e, "s")}<span>${esc(e.corto)}</span>`; return EQ[id] ? `<a href="${BASE}equipo/${id}/">${c}</a>` : `<span class="sin-enlace">${c}</span>`; };
 const clubWiki = (n) => (ID_CLUB[n] ? enlaceEq(ID_CLUB[n]) : `<span class="sin-enlace"><span>${esc(n)}</span></span>`);
 const nombreTorneo = (t) => t.replace(/^([AICV])\. /, (_, l) => ({ A: "Apertura ", C: "Clausura ", I: "Invierno ", V: "Verano " }[l]));
 const slug = (t) => t.toLowerCase().replace(" ", "-");
@@ -100,10 +100,11 @@ function histTorneos(sel) {
     <div class="desliza"><table class="tabla"><thead><tr><th class="n">#</th><th class="eqc">Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th class="m">GF</th><th class="m">GC</th><th>DG</th><th class="pts">Pts</th></tr></thead><tbody>${filas}</tbody></table></div>
     <p class="nota">Calculada con los ${reg.length} resultados disponibles en ESPN. ${completo ? "El orden entre equipos empatados puede variar del oficial." : "No es la tabla oficial: faltan partidos en la fuente o el torneo se jugó por grupos."}</p></div>
   <aside class="col-lateral"><h2 class="seccion">Eliminatorias</h2>${elim.length ? `<ul class="lista-h angosta">${elim.slice().reverse().map((p) => filaH(p, false)).join("")}</ul>` : `<p class="nota">Sin partidos de eliminatoria registrados.</p>`}</aside></div>
-  <div class="paginar">${todos[i + 1] ? `<a href="#/historia/torneos/${slug(todos[i + 1])}">← ${esc(todos[i + 1])}</a>` : "<span></span>"}${todos[i - 1] ? `<a href="#/historia/torneos/${slug(todos[i - 1])}">${esc(todos[i - 1])} →</a>` : ""}</div>`;
+  <div class="paginar">${todos[i + 1] ? `<a href="${BASE}historia/torneos/${slug(todos[i + 1])}/">← ${esc(todos[i + 1])}</a>` : "<span></span>"}${todos[i - 1] ? `<a href="${BASE}historia/torneos/${slug(todos[i - 1])}/">${esc(todos[i - 1])} →</a>` : ""}</div>`;
 }
 
 /* ---------- cara a cara ---------- */
+const rutaDuelo = (a, b) => `${BASE}historia/duelos/?a=${a}&b=${b}`;
 /* Victorias, empates y goles entre dos equipos, vistos desde el equipo a */
 function cuentaDuelo(d, a) {
   const s = { ga: 0, gb: 0, e: 0, fa: 0, fb: 0 };
@@ -136,8 +137,8 @@ function histDuelos(a, b) {
 document.addEventListener("change", (ev) => {
   const id = ev.target.id, v = (x) => document.getElementById(x).value;
   if (id === "f-campeon") { clubCampeon = ev.target.value; document.getElementById("filas-campeones").innerHTML = filasCampeones(); }
-  if (id === "f-torneo") location.hash = "#/historia/torneos/" + ev.target.value;
-  if (id === "f-a" || id === "f-b") location.hash = `#/historia/duelos/${v("f-a")}/${v("f-b")}`;
+  if (id === "f-torneo") ir(`${BASE}historia/torneos/${ev.target.value}/`);
+  if (id === "f-a" || id === "f-b") ir(rutaDuelo(v("f-a"), v("f-b")));
 });
 
 /* Resumen histórico en la página de cada equipo */
@@ -147,6 +148,6 @@ function historiaEquipo(id) {
   const ps = partidosHist().filter((p) => p.local === id || p.visita === id), g = { G: 0, E: 0, P: 0 };
   if (!ps.length) return "";
   ps.forEach((p) => { const d = (p.gl - p.gv) * (p.local === id ? 1 : -1); g[d > 0 ? "G" : d < 0 ? "P" : "E"]++; });
-  return `<h2 class="seccion">Historia <a href="#/historia/duelos/${id}/${id === "858" ? "2057" : "858"}">Cara a cara</a></h2>
+  return `<h2 class="seccion">Historia <a href="${rutaDuelo(id, id === "858" ? "2057" : "858")}">Cara a cara</a></h2>
     <p class="resumen-h">${tit.length ? `<strong>${plural(tit.length, "título", "títulos")}</strong> de liga, el último en ${esc(nombreTorneo(tit[tit.length - 1].torneo))}. ` : ""}Desde ${ps[0].fecha.slice(0, 4)} suma ${g.G} victorias, ${g.E} empates y ${g.P} derrotas en ${ps.length} partidos registrados.</p>`;
 }

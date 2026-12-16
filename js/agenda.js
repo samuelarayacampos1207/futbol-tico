@@ -78,7 +78,7 @@ function vueltaDe(p) {
   const s = p.fase !== "regular" && series(p.fase).find((x) => x.partidos.includes(p));
   return s && s.partidos.length > 1 ? (s.partidos[0] === p ? "Ida" : "Vuelta") : "";
 }
-const clubTarjeta = (id) => `<a href="#/equipo/${id}">${escudo(EQ[id], "l")}<strong>${esc(EQ[id].corto)}</strong></a>`;
+const clubTarjeta = (id) => `<a href="${BASE}equipo/${id}/">${escudo(EQ[id], "l")}<strong>${esc(EQ[id].corto)}</strong></a>`;
 const cabTarjeta = (p) => `<p class="proximo-cab">${[nombreRonda(claveRonda(p)), vueltaDe(p)].filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join(" · ")}</p>`;
 function tarjetaVivo(p) {
   const goles = (lado) => `<ul class="m-goles">${listaGoles(p, lado)}</ul>`;
@@ -86,7 +86,7 @@ function tarjetaVivo(p) {
     ${cabTarjeta(p)}
     <div class="proximo-duelo">${clubTarjeta(p.local)}<span class="proximo-res"><b>${p.golesLocal}<i>:</i>${p.golesVisita}</b>${relojHTML(p)}</span>${clubTarjeta(p.visita)}</div>
     <div class="proximo-goles">${goles("local")}${goles("visita")}</div>
-    <a class="proximo-ver" href="#/partido/${p.id}">Ver el partido</a>
+    <a class="proximo-ver" href="${BASE}partido/${p.id}/">Ver el partido</a>
   </article>`;
 }
 function tarjetaProximo(p) {
@@ -95,7 +95,7 @@ function tarjetaProximo(p) {
     <div class="proximo-duelo">${clubTarjeta(p.local)}<span class="proximo-vs">vs</span>${clubTarjeta(p.visita)}</div>
     <p class="proximo-fecha"><span class="cuando"><span>${fechaLarga(p.fecha)}</span>, ${p.hora}</span><span>${esc(p.estadio)}</span></p>
     <div class="cuenta" data-cuenta="${p.id}"></div>
-    <a class="proximo-ver" href="#/partido/${p.id}">Ver la previa</a>
+    <a class="proximo-ver" href="${BASE}partido/${p.id}/">Ver la previa</a>
   </article>`;
 }
 
@@ -104,7 +104,7 @@ function cerrarMenu() {
   const m = document.getElementById("menu-mas");
   if (m.matches(":popover-open")) m.hidePopover();
 }
-window.addEventListener("hashchange", cerrarMenu);
+window.addEventListener("cambio-pagina", cerrarMenu);
 document.addEventListener("click", (ev) => {
   if (ev.target.closest("#menu-mas a")) cerrarMenu();
   if (ev.target.closest("#subir")) {
@@ -115,6 +115,6 @@ document.addEventListener("click", (ev) => {
 /* D.actualizado ya viene en hora de Costa Rica */
 function pintarPie() {
   const [f, h] = D.actualizado.split(" ");
-  document.getElementById("pie-clubes").innerHTML = clubes().map((e) => `<li><a href="#/equipo/${e.id}">${esc(e.corto)}</a></li>`).join("");
+  document.getElementById("pie-clubes").innerHTML = clubes().map((e) => `<li><a href="${BASE}equipo/${e.id}/">${esc(e.corto)}</a></li>`).join("");
   document.getElementById("pie-fuente").textContent = `Datos actualizados el ${f.split("-").reverse().join("/")}, ${h}`;
 }

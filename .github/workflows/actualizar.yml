@@ -45,9 +45,13 @@ jobs:
         if: inputs.completo || github.event.schedule == '40 9 * * 0'
         continue-on-error: true
         run: python fotos.py 100
+      - name: Escribir la página de cada dirección
+        continue-on-error: true
+        run: python generar_paginas.py
       - name: Guardar cambios
         run: |
           git config user.name "actualizador"
           git config user.email "actions@users.noreply.github.com"
           git add js/datos.js js/estadisticas-partidos.js js/historia.js js/fotos.js js/noticias.json
+          git add -A index.html 404.html sitemap.xml robots.txt noticias tabla partidos partido estadisticas jugador equipos equipo historia simulador
           git diff --cached --quiet || (git commit -m "Datos actualizados" && git push)

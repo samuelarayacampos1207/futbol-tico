@@ -3,6 +3,8 @@
    primero en FRASES (texto exacto) y después en REGLAS (textos con números o nombres).
    Lo que no está en ninguna lista se queda en español: nombres propios y titulares de prensa.
    Si cambias un texto del sitio, cambia también su clave en este archivo. */
+/* Carpeta del sitio: "/" en Cloudflare, "/futbol-tico/" en GitHub. Todos los enlaces parten de aquí */
+const BASE = new URL("..", document.currentScript.src).pathname;
 const guardado = { leer: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, poner: (k, v) => { try { localStorage.setItem(k, v); } catch { /* sin almacenamiento */ } } };
 let IDIOMA = guardado.leer("idioma") === "en" ? "en" : "es";
 const region = () => (IDIOMA === "en" ? "en-US" : "es-CR");
