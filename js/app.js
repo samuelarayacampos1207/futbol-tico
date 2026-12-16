@@ -36,7 +36,7 @@ const delEquipo = (id) => PARTIDOS.filter((p) => p.local === id || p.visita === 
 
 function textoSobre(hex) {
   const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
-  return 0.299 * r + 0.587 * g + 0.114 * b > 150 ? "#211a17" : "#fff";
+  return 0.299 * r + 0.587 * g + 0.114 * b > 150 ? "var(--tinta-claro)" : "#fff";
 }
 /* Contraste WCAG entre dos colores "#rrggbb" */
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
@@ -44,7 +44,10 @@ const luz = (hex) => rgb(hex).map((v) => v / 255).map((v) => (v <= .03928 ? v / 
 const contraste = (a, b) => { const [x, y] = [luz(a), luz(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
 /* El color del club, aclarado u oscurecido lo justo para distinguirse del fondo (3 a 1).
    Si el principal es casi igual al fondo, se usa el segundo. */
-const FONDO = { claro: "#fcfbf7", oscuro: "#111613" }; // --papel en css/estilos.css
+/* Los colores viven en css/estilos.css; aquí solo se leen */
+const colorCSS = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const parejaCSS = (n) => ({ claro: colorCSS(`--${n}-claro`), oscuro: colorCSS(`--${n}-oscuro`) });
+const FONDO = parejaCSS("papel");
 const _tonos = {};
 function tonoDe(color, tema) {
   return (_tonos[color + tema] ||= (() => {
@@ -152,7 +155,7 @@ function escudo(e, tam = "") {
 
 /* Camiseta con los colores del club, para quien no tiene foto */
 function camiseta(j) {
-  const e = EQ[j?.equipo] || { color: "#5d6b60", color2: "#e4eada" };
+  const e = EQ[j?.equipo] || { color: GRIS.claro, color2: colorCSS("--filete-claro") };
   return `<span class="cara camisa" aria-hidden="true"><svg viewBox="0 0 100 96"><path d="M31 6 8 18 0 42l17 7 4-8v51h58V41l4 8 17-7-8-24L69 6c-4 8-11 11-19 11S35 14 31 6z" fill="${e.color}"/><path d="M8 18 0 42l17 7 4-8V11zM92 18l8 24-17 7-4-8V11z" fill="${e.color2}" stroke="${e.color}" stroke-width="1.5"/><text x="50" y="64" text-anchor="middle" font-family="Instrument Sans, Segoe UI, sans-serif" font-weight="700" font-size="32" fill="${textoSobre(e.color)}">${esc(j?.dorsal ?? "")}</text></svg></span>`;
 }
 const foto = (id) => FOTOS.fotos[id];
@@ -387,7 +390,7 @@ const oklab = (hex) => {
   return [.2105 * l + .7936 * m - .0041 * s, 1.978 * l - 2.4286 * m + .4506 * s, .0259 * l + .7828 * m - .8087 * s];
 };
 const distancia = (a, b) => Math.hypot(...oklab(a).map((v, i) => v - oklab(b)[i])) * 100;
-const GRIS = { claro: "#7d857f", oscuro: "#9aa39c" }, TINTA = { claro: "#16211b", oscuro: "#ebeee6" };
+const GRIS = parejaCSS("tinta-2"), TINTA = parejaCSS("tinta");
 function coloresPartido(p, tema) {
   const L = EQ[p.local], V = EQ[p.visita], l = tonoClub(L, tema);
   const otros = [tonoClub(V, tema), tonoDe(V.color2, tema), GRIS[tema]];

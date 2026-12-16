@@ -6,7 +6,7 @@
 .idiomas button, .tema { appearance: none; border: 0; background: none; color: var(--tinta-2); font: 500 var(--t-2)/1 var(--f-texto); min-width: 40px; min-height: 44px; cursor: pointer; transition: color .18s; }
 .idiomas button:hover, .tema:hover { color: var(--acento); }
 .idiomas button + button { border-left: 0; }
-.idiomas button[aria-pressed="true"] { color: var(--tinta); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.idiomas button[aria-pressed="true"] { color: var(--acento); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 .tema { display: grid; place-items: center; padding: 0; color: var(--tinta); }
 .tema svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .tema .sol, [data-tema="oscuro"] .tema .luna { display: none; }
@@ -27,7 +27,7 @@ img.escudo.l { --tam: 52px; }
 img.escudo.xl { --tam: 92px; }
 img.escudo.xxl { --tam: 150px; }
 /* Borde de calcomanía: en modo oscuro hay escudos que se pierden contra el fondo */
-[data-tema="oscuro"] img.escudo { --b: 1.6px; filter: drop-shadow(var(--b) 0 0 #fff) drop-shadow(calc(var(--b) * -1) 0 0 #fff) drop-shadow(0 var(--b) 0 #fff) drop-shadow(0 calc(var(--b) * -1) 0 #fff); }
+[data-tema="oscuro"] img.escudo { --b: 1.6px; filter: drop-shadow(var(--b) 0 0 var(--halo)) drop-shadow(calc(var(--b) * -1) 0 0 var(--halo)) drop-shadow(0 var(--b) 0 var(--halo)) drop-shadow(0 calc(var(--b) * -1) 0 var(--halo)); }
 [data-tema="oscuro"] img.escudo.s { --b: .8px; }
 .marcador img.escudo { --tam: clamp(52px, 7vw, 76px); }
 
@@ -42,8 +42,8 @@ img.escudo.xxl { --tam: 150px; }
 /* ---------- top 5 de goleo ---------- */
 .top5 { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 52px); align-items: stretch; }
 .top5-lider { position: relative; overflow: hidden; min-height: 400px; display: grid; align-content: space-between; row-gap: 24px; padding: 20px 0 24px; border-top: 4px solid var(--club); border-bottom: 1px solid var(--filete); }
-.top5-lider .n { font: 600 condensed clamp(120px, 13vw, 180px)/.9 var(--f-texto); letter-spacing: -.04em; }
-.top5-lider .n small { display: block; letter-spacing: 0; font: 600 var(--t-2)/1 var(--f-texto); margin-top: 18px; }
+.top5-lider .n { font: 600 condensed clamp(120px, 13vw, 180px)/.9 var(--f-texto); letter-spacing: -.04em; color: var(--dorado); }
+.top5-lider .n small { display: block; letter-spacing: 0; font: 600 var(--t-2)/1 var(--f-texto); margin-top: 18px; color: var(--tinta); }
 .top5-lider .foto { position: absolute; right: 0; bottom: 0; height: 94%; width: 62%; object-fit: contain; object-position: 100% 100%; }
 .top5-lider .foto.entera { right: 0; top: 0; height: 100%; width: 52%; object-fit: cover; object-position: 50% 15%; }
 .top5-lider .cara.camisa { position: absolute; right: 4%; top: 12%; width: 48%; height: auto; }
@@ -53,7 +53,7 @@ img.escudo.xxl { --tam: 150px; }
 .top5-lider .foto.entera ~ .pie-lider { max-width: 45%; }
 .top5-lista { list-style: none; margin: 0; padding: 0; display: grid; align-content: stretch; }
 .top5-lista li { border-bottom: 1px solid var(--filete); display: grid; }
-.top5-lista li:first-child { border-top: 1px solid var(--tinta); }
+.top5-lista li:first-child { border-top: 1px solid var(--filete); }
 .top5-lista a { display: grid; grid-template-columns: 28px 76px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 12px 8px; border-radius: var(--r-s); transition: background-color .18s; }
 .top5-lista a:hover { background: var(--superficie); }
 .top5-lista .p { font: 600 var(--t-3)/1.15 var(--f-texto); color: var(--tinta-2); }
@@ -61,8 +61,8 @@ img.escudo.xxl { --tam: 150px; }
 .top5-lista strong { display: block; font: 600 var(--t-3)/1.2 var(--f-texto); margin-bottom: 4px; }
 .top5-lista .eq { display: flex; align-items: center; gap: 7px; font-size: var(--t-2); color: var(--tinta-2); margin-bottom: 7px; }
 .top5-lista .g { font: 600 condensed var(--t-6)/1.06 var(--f-texto); }
-.boton { display: inline-block; font-weight: 600; background: var(--acento); color: var(--papel); border-radius: var(--r-s); padding: 13px 18px; transition: background-color .18s; }
-.boton:hover { background: var(--tinta); }
+.boton { display: inline-block; font-weight: 600; background: var(--acento); color: var(--sobre-color); border-radius: var(--r-s); padding: 13px 18px; transition: background-color .18s; }
+.boton:hover { background: var(--tinta); color: var(--papel); }
 .goleo-mas { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; margin-top: 26px; }
 .goleo-mas .nota { margin: 0; }
 .cuando { max-width: 620px; }

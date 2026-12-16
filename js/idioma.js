@@ -241,7 +241,7 @@ function ponerIdioma(i) {
 /* ---------- modo claro u oscuro ---------- */
 function ponerTema(t) {
   document.documentElement.dataset.tema = t;
-  document.querySelector('meta[name="theme-color"]').content = t === "oscuro" ? "#111613" : "#fcfbf7";
+  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue("--papel").trim();
   document.getElementById("tema").setAttribute("aria-label", T(t === "oscuro" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"));
 }
 /* El claro es el diseño por defecto; el oscuro, solo si la persona lo elige */

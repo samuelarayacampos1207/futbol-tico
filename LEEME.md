@@ -80,8 +80,9 @@ Luego abre http://localhost:8000.
 
 ## Sistema visual
 
-- **Tono:** papel marfil, tinta y líneas finas. Nada de cajas repetidas, sombras ni fondos de color.
-- **Paleta:** fondo `#fcfbf7`, superficie `#f2f1e9`, texto `#16211b` y verde `#17603c` (único acento); en oscuro, `#111613`, `#1b221e`, `#ebeee6` y `#8ecba5`. Rojo y amarillo solo para tarjetas, derrotas, avisos y partidos en vivo.
+- **Tono:** fondo claro, tinta y líneas finas. Nada de cajas repetidas, sombras ni fondos de color.
+- **Paleta:** está completa al inicio de `css/estilos.css`, con la versión clara y la oscura de cada color. Verde para navegación, enlaces y selección; dorado para el líder y los destacados; rojo solo para partidos en vivo (la tarjeta roja tiene su propia variable).
+- **Cancha del marcador:** la línea media y el círculo central van solo detrás del marcador, en la página de cada partido (`.marcador[data-partido]` en `css/estilos.css`).
 - **Colores de los clubes:** solo en detalles, con `var(--club)`. `tonoClub` (en `js/app.js`) aclara u oscurece el color lo justo para que contraste 3 a 1 con cada fondo, o usa el segundo color del club.
 - **Tipografías:** Bodoni Moda solo en el logo y los títulos grandes. Todo lo demás, en Instrument Sans; las cifras, en su versión condensada (`font: 600 condensed …`).
 - **Tamaños:** de `--t-1` (14 px: fechas, unidades y encabezados de tabla) a `--t-6`. El texto normal es `--t-2`, 16 px.
@@ -103,7 +104,7 @@ Luego abre http://localhost:8000.
 - Los botones **ES / EN** y el sol o la luna están arriba a la derecha. La página recuerda la elección en cada navegador. Sin elección previa, abre en español y en modo claro.
 - El sitio se escribe en español. Las traducciones están en `js/idioma.js`: `FRASES` para textos fijos y `REGLAS` para textos con números o nombres. **Si cambias un texto del sitio, cambia también su clave allí**; si no, ese texto saldrá en español en la versión en inglés.
 - Los titulares de noticias no se traducen: se muestran como los publicó cada medio.
-- Los colores de los dos modos están al inicio de `css/estilos.css` (`:root` y `:root[data-tema="oscuro"]`).
+- Los colores de los dos modos están al inicio de `css/estilos.css` (`--papel-claro`, `--papel-oscuro`…). `js/app.js` los lee de ahí.
 
 ## Carrusel de la portada
 

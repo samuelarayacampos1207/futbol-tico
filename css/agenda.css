@@ -5,7 +5,7 @@
 .proximo .aviso li + li { display: none; }
 .proximo-res { display: grid; justify-items: center; gap: 10px; }
 .proximo-res b { font: 600 condensed clamp(48px, 6vw, 72px)/1 var(--f-texto); }
-.proximo-res i { font-style: normal; color: var(--tinta-3); margin: 0 .06em; }
+.proximo-res i { font-style: normal; color: var(--tinta-2); margin: 0 .06em; }
 .proximo-goles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; text-align: center; }
 .proximos-fila { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
 .proximo { display: flex; flex-direction: column; gap: 18px; padding: 8px 0; }
@@ -23,12 +23,12 @@
 .proximo-duelo strong { font: 600 var(--t-4)/1.2 var(--f-texto); transition: color .18s; }
 .proximo-duelo .escudo.l { --tam: 68px; }
 @media (max-width: 370px) { .proximo-duelo strong { font-size: var(--t-2); } }
-.proximo-vs { font: 600 condensed var(--t-4)/1 var(--f-texto); color: var(--tinta-3); }
+.proximo-vs { font: 600 condensed var(--t-4)/1 var(--f-texto); color: var(--tinta-2); }
 .proximo-fecha { display: grid; gap: 2px; text-align: center; font-size: var(--t-2); color: var(--tinta-2); }
 .proximo-fecha .cuando { font-weight: 600; color: var(--tinta); }
 .sin-fecha .cuando { text-decoration: line-through; color: var(--tinta-2); }
-.proximo-ver { align-self: center; margin-top: auto; font-weight: 600; font-size: var(--t-2); padding: 10px 4px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
-.proximo-ver:hover { color: var(--acento); }
+.proximo-ver { color: var(--acento); align-self: center; margin-top: auto; font-weight: 600; font-size: var(--t-2); padding: 10px 4px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.proximo-ver:hover { text-decoration-thickness: 2px; }
 
 .cuenta { display: grid; gap: 16px; }
 .cuenta:empty { display: none; }
@@ -39,10 +39,10 @@
 .cuenta-reloj small { font-size: var(--t-1); color: var(--tinta-2); }
 .cuenta-ya { text-align: center; font: 600 condensed var(--t-4)/1.2 var(--f-texto); }
 
-.aviso { border: 1px solid var(--tinta-3); border-radius: var(--r-m); padding: 14px 16px; font-size: var(--t-2); text-align: left; }
-.aviso.corte { border-color: var(--rojo-texto); }
+.aviso { border: 1px solid var(--filete); border-radius: var(--r-m); padding: 14px 16px; font-size: var(--t-2); text-align: left; }
+.aviso.corte { border-color: var(--dorado); }
 .aviso strong { font-weight: 700; }
-.aviso.corte strong { color: var(--rojo-texto); }
+.aviso.corte strong { color: var(--dorado); }
 .aviso p > span { color: var(--tinta-2); }
 .aviso ul { list-style: none; margin: 10px 0 0; padding: 0; }
 .aviso li { border-top: 1px solid var(--filete); }
@@ -54,10 +54,10 @@
 /* En el encabezado del partido */
 .marcador.sin-fecha .m-res .hora { text-decoration: line-through; text-decoration-thickness: 2px; opacity: .75; }
 .marcador .cuenta { max-width: 520px; margin: 26px auto 0; }
-.fp-extra .con-aviso, .serie-partidos .con-aviso { color: var(--rojo-texto); font-weight: 600; }
+.fp-extra .con-aviso, .serie-partidos .con-aviso { color: var(--dorado); font-weight: 600; }
 
 /* ---------- pie ---------- */
-.pie { padding: clamp(32px, 4vw, 52px) 0 28px; background: var(--superficie); border-top: 1px solid var(--tinta); font-size: var(--t-2); }
+.pie { padding: clamp(32px, 4vw, 52px) 0 28px; background: var(--superficie); border-top: 1px solid var(--filete); font-size: var(--t-2); }
 .pie a { display: inline-block; padding: 5px 0; }
 .pie a:hover { color: var(--acento); text-decoration: underline; text-underline-offset: 4px; }
 .pie-columnas { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1.1fr); gap: 36px clamp(24px, 4vw, 56px); }
@@ -89,10 +89,10 @@
   .barra-movil svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   .barra-movil .activo { color: var(--acento); font-weight: 700; }
   #menu-mas:popover-open { display: block; }
-  #menu-mas { position: fixed; inset: auto 12px calc(78px + env(safe-area-inset-bottom)); width: auto; margin: 0; padding: 8px; border: 1px solid var(--tinta); border-radius: var(--r-l); background: var(--papel); color: var(--tinta); }
+  #menu-mas { position: fixed; inset: auto 12px calc(78px + env(safe-area-inset-bottom)); width: auto; margin: 0; padding: 8px; border: 1px solid var(--filete); border-radius: var(--r-l); background: var(--papel); color: var(--tinta); }
   #menu-mas a { display: flex; align-items: center; min-height: 52px; padding: 0 16px; border-radius: var(--r-m); font-weight: 600; }
   #menu-mas a.activo { background: var(--superficie); color: var(--acento); }
-  #menu-mas::backdrop { background: rgb(10 20 14 / .4); }
+  #menu-mas::backdrop { background: var(--velo); }
   #aviso-gol { bottom: calc(82px + env(safe-area-inset-bottom)); }
   .pie-columnas { gap: 30px 24px; }
   .pie-marca, .pie-columnas > :nth-child(3) { grid-column: 1 / -1; }

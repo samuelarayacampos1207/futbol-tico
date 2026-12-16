@@ -2,8 +2,8 @@
 .filtro-clubes { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 clamp(28px, 4vw, 44px); }
 .filtro-clubes a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 12px; border-radius: var(--r-s); font-size: var(--t-2); font-weight: 500; transition: background-color .18s; }
 .filtro-clubes a:hover { background: var(--superficie); }
-.filtro-clubes a.activa { background: var(--tinta); color: var(--papel); }
-.filtro-clubes a.activa img.escudo { --b: .8px; filter: drop-shadow(var(--b) 0 0 #fff) drop-shadow(calc(var(--b) * -1) 0 0 #fff) drop-shadow(0 var(--b) 0 #fff) drop-shadow(0 calc(var(--b) * -1) 0 #fff); }
+.filtro-clubes a.activa { background: var(--acento); color: var(--sobre-color); }
+.filtro-clubes a.activa img.escudo { --b: .8px; filter: drop-shadow(var(--b) 0 0 var(--halo)) drop-shadow(calc(var(--b) * -1) 0 0 var(--halo)) drop-shadow(0 var(--b) 0 var(--halo)) drop-shadow(0 calc(var(--b) * -1) 0 var(--halo)); }
 
 .nota-clubes { display: inline-flex; gap: 5px; }
 .nota-clubes:empty { display: none; }
@@ -12,7 +12,7 @@
 /* Imagen de la nota */
 .nota-img { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 10; border-radius: var(--r-m); background: var(--superficie); }
 .nota-img img:not(.escudo) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; display: block; }
-.nota-img.sin { display: flex; align-items: center; justify-content: center; gap: 10%; background: var(--superficie); color: var(--tinta-3); }
+.nota-img.sin { display: flex; align-items: center; justify-content: center; gap: 10%; background: var(--superficie); color: var(--tinta-2); }
 .nota-img.sin img.escudo { width: auto; height: 46%; }
 .nota-img.sin svg { width: 34%; max-width: 64px; fill: none; stroke: currentColor; stroke-width: 1.2; opacity: .8; }
 
@@ -33,7 +33,7 @@
 .nota-tarjeta.lado { grid-column: 2; grid-template-columns: 148px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-top: 1px solid var(--filete); border-radius: 0; }
 .nota-tarjeta.grande + .lado { border-top: 0; padding-top: 0; }
 .nota-tarjeta.lado strong { font-size: var(--t-3); }
-.nota-dia { border-top: 1px solid var(--tinta); margin-top: 36px; }
+.nota-dia { border-top: 1px solid var(--filete); margin-top: 36px; }
 .nota-dia h2 { font: 600 condensed var(--t-5)/1.1 var(--f-texto); margin: 16px 0 20px; }
 .notas-rejilla { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 28px; }
 
@@ -55,7 +55,7 @@
 [data-noticias="bloque"]:empty { display: none; }
 [data-noticias="bloque"]:first-child .seccion, [data-noticias="bloque"]:first-child:empty + .seccion { margin-top: 0; }
 #nota-mas { border: 0; font-family: inherit; font-size: var(--t-2); cursor: pointer; margin-top: 28px; }
-#nota-nuevas { position: sticky; top: 124px; z-index: 5; display: block; margin: 0 auto 24px; border: 0; cursor: pointer; font: 600 var(--t-2)/1 var(--f-texto); padding: 14px 20px; border-radius: var(--r-s); color: var(--papel); background: var(--acento); }
+#nota-nuevas { position: sticky; top: 124px; z-index: 5; display: block; margin: 0 auto 24px; border: 0; cursor: pointer; font: 600 var(--t-2)/1 var(--f-texto); padding: 14px 20px; border-radius: var(--r-s); color: var(--sobre-color); background: var(--acento); }
 
 @media (max-width: 720px) {
   .filtro-clubes { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding-inline: 16px; scrollbar-width: none; }
@@ -104,7 +104,7 @@
 .car-pista .nota-img img:not(.escudo) { position: absolute; inset: 0; }
 .car-datos { align-items: center; }
 .car-marcas { display: flex; margin-right: auto; }
-.car-marcas i { display: block; width: 34px; height: 2px; background: currentColor; opacity: .38; transition: opacity .2s; }
+.car-marcas i { display: block; width: 34px; height: 2px; background: currentColor; opacity: .55; transition: opacity .2s; }
 .car-marcas button[aria-current] i { opacity: 1; height: 3px; }
 @media (max-width: 720px) {
   .car-pista a { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 20px; }
