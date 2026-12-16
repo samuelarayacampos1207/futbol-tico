@@ -24,6 +24,8 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
+import nombres
+
 AQUI = pathlib.Path(__file__).parent
 DATOS, SALIDA = AQUI / "js" / "datos.js", AQUI / "js" / "estadisticas-partidos.js"
 JUG_PARTIDOS, JUG_SUMA = AQUI / "js" / "jugadores-partidos.json", AQUI / "js" / "estadisticas-jugadores.js"
@@ -187,7 +189,7 @@ def buscar_jugador(x, candidatos, dorsales):
 
 def resumir_jugadores(respuesta, p, plantilla):
     """Pasa la respuesta a {"número de ESPN": {...}}. Quien no aparece en ESPN queda con su nombre."""
-    r = {}
+    r, completos = {}, nombres.completos(plantilla)
     for e in respuesta if isinstance(respuesta, list) else respuesta.get("data", []):
         equipo = club(e["team"]["name"])
         if equipo not in (p["local"], p["visita"]):
@@ -195,7 +197,7 @@ def resumir_jugadores(respuesta, p, plantilla):
         lado = "local" if equipo == p["local"] else "visita"
         al = (p.get("alineaciones") or {}).get(lado) or {}
         ids = set(al.get("titulares", []) + al.get("suplentes", [])) | {i for i, j in plantilla.items() if j["equipo"] == equipo}
-        candidatos = {i: {t for t in re.split(r"[^a-z]+", llano(plantilla[i]["nombre"])) if t} for i in ids if i in plantilla}
+        candidatos = {i: {t for t in re.split(r"[^a-z]+", llano(completos[i])) if t} for i in ids if i in plantilla}
         dorsales = {i: str(plantilla[i].get("dorsal")) for i in candidatos}
         for x in e.get("players", []):
             s = (x.get("statistics") or [{}])[0]

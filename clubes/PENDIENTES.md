@@ -48,3 +48,7 @@ Nada de esta lista se muestra en el sitio hasta tener una fuente que lo confirme
 
 ## Imágenes históricas
 - No se encontraron fotos con licencia libre y autor claro. Las fichas van sin imágenes de archivo.
+
+## Planteles
+- 60 jugadores salen con su nombre y primer apellido, tomados del nombre legal que da ESPN (en `jugadores.json` dicen `"segun": "resumen"`). Falta una fuente de cómo se les conoce.
+- Cartaginés: ESPN da el número 31 a Gian Mauro Morera y a José Mora. No se muestra en ninguno.

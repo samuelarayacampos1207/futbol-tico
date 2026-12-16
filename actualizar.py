@@ -15,6 +15,8 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import nombres
+
 LIGA = "crc.1"
 TEMPORADA = 2026
 TORNEO = "Apertura"  # cambia a "Clausura" cuando empiece el siguiente torneo
@@ -282,6 +284,8 @@ def main():
         "estadio": estadios[t["id"]].most_common(1)[0][0] if estadios[t["id"]] else "",
         "color": COLORES.get(t["id"], ("#333333", "#ffffff"))[0], "color2": COLORES.get(t["id"], ("#333333", "#ffffff"))[1],
     } for t in equipos_raw]
+
+    nombres.corregir(jugadores)  # tildes y nombre deportivo: clubes/jugadores.json
 
     fases = {p["fase"] for p in partidos}
     pendientes = [p for p in partidos if p["estado"] != "finalizado"]

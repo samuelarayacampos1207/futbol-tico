@@ -136,6 +136,7 @@ Orden de **Actualizar datos**: `actualizar.py` → `estadisticas_partidos.py` �
 | `js/app.js` | Navegación, portada, tabla, partidos |
 | `js/equipos.js` | Galería de clubes y página de cada club |
 | `clubes/*.json` | La ficha de cada club: apodo, ciudad, historia, copas, estadio, ídolos, técnicos campeones y rivalidades, en español e inglés y con sus fuentes |
+| `clubes/jugadores.json` | Nombre deportivo de cada jugador, con sus tildes, y aparte el nombre legal que da la fuente |
 | `clubes/PENDIENTES.md` | Lo que no se pudo confirmar, y por eso no sale en el sitio |
 | `js/estadisticas.js` | Goleo, estadísticas y ficha del jugador |
 | `js/vistas-historia.js` | Campeones, récords, torneos y cara a cara |
@@ -168,7 +169,9 @@ Orden de **Actualizar datos**: `actualizar.py` → `estadisticas_partidos.py` �
 | `noticias.py` | `js/noticias.json` |
 | `generar_paginas.py` | Además de las páginas, `js/clubes.js` (lo básico de cada club, para la galería) |
 | `enlazar_sofascore.py` (a mano) | `js/sofascore-enlaces.js` |
-| `generar_imagenes.py` | `img/compartir/`: la imagen que sale al compartir cada partido, equipo y jugador |
+| `nombres.py` (lo usa `actualizar.py`) | Aplica `clubes/jugadores.json` a los planteles |
+| `revisar_clubes.py` | Revisa fichas y planteles: datos sin fuente, textos sin inglés, campos vacíos, títulos que no cuadran, números repetidos y nombres sin tilde. No cambia nada |
+| `generar_imagenes.py` | `img/compartir/`: la imagen que sale al compartir cada partido, equipo y jugador. La de los clubes lleva escudo, apodo y títulos |
 | `calendario.py` (lo usa `generar_paginas.py`) | `calendario/*.ics`. Cada partido conserva su identificador, así que al cambiar de fecha se mueve en el calendario de la gente y no se duplica |
 | `_headers` (a mano) | Le dice a Cloudflare que los `.ics` son calendarios |
 | `generar_paginas.py` | `index.html`, las carpetas de páginas, `404.html`, `sitemap.xml` y `robots.txt` |
@@ -386,4 +389,5 @@ py -X utf8 estadisticas_partidos.py --copiada
 - Rediseño completo: partido con pestañas, portada, simulador y direcciones reales.
 - Paleta nueva y cancha detrás del marcador.
 - Imagen propia al compartir cada partido, equipo y jugador, y contenido completo para buscadores.
+- Equipos rehecho: historia, palmarés, estadio, ídolos y rivalidades de los diez clubes, con fuentes y en dos idiomas; nombres de jugadores con sus tildes y revisión automática de los datos.
 - «Escorpiones» como nombre corto y tabla «Cómo juega cada uno».

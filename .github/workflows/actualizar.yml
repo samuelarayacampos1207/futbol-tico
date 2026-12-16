@@ -29,6 +29,9 @@ jobs:
           python-version: "3.12"
       - name: Descargar datos
         run: python actualizar.py
+      - name: Revisar las fichas de los clubes y los planteles
+        continue-on-error: true
+        run: python revisar_clubes.py
       - name: Estadísticas de los partidos terminados
         continue-on-error: true
         env:

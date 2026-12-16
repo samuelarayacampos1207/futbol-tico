@@ -18,6 +18,7 @@ import urllib.parse
 from datetime import datetime, timedelta
 from pathlib import Path
 
+import nombres
 from actualizar import HORA_CR, SALIDA as DATOS_JS, bajar
 
 SALIDA = Path(__file__).parent / "js" / "fotos.js"
@@ -106,7 +107,8 @@ def main():
     datos, fichas, previo = leer(DATOS_JS), leer(HISTORIA_JS).get("fichas", {}), leer(SALIDA)
     fotos, revisado = previo.get("fotos", {}), previo.get("revisado", {})
     hoy = datetime.now(HORA_CR)
-    jug = {i: {"nombre": j["nombre"], "nacio": fichas.get(i, {}).get("nacio")} for i, j in datos["jugadores"].items()}
+    completos = nombres.completos(datos["jugadores"])
+    jug = {i: {"nombre": completos[i], "nacio": fichas.get(i, {}).get("nacio")} for i, j in datos["jugadores"].items()}
     goles = {}
     for p in datos["partidos"]:
         for e in p["eventos"]:

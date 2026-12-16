@@ -27,6 +27,8 @@ Todo es gratis: los datos vienen de la API pública de ESPN y de Wikipedia en es
 | `actualizar.py` | Descarga de ESPN los equipos, el calendario, los resultados, las alineaciones, los eventos, la tabla y las plantillas. |
 | `js/historia.js` | Archivo histórico y fichas. **Lo genera `historia.py`.** |
 | `historia.py` | Descarga resultados desde 2010 y fichas (ESPN), y campeones y récords desde 1921 (Wikipedia). |
+| `nombres.py` | Pone a cada jugador su nombre deportivo, según `clubes/jugadores.json`. |
+| `revisar_clubes.py` | Revisa las fichas de los clubes y los planteles. No cambia nada; termina con error si falta una fuente o un texto. |
 | `revisar_historia.py` | Un solo nombre por club y jugador, un solo formato de marcador y finales completas. `py revisar_historia.py` revisa el archivo y avisa de nombres repetidos o campos vacíos; las equivalencias están al inicio. |
 | `js/fotos.js` | Enlaces a las fotos. **Lo genera `fotos.py`.** |
 | `fotos.py` | Busca la foto de cada jugador en TheSportsDB, Wikimedia Commons y ESPN. Solo acepta la que coincide en nombre y fecha de nacimiento. |
@@ -74,6 +76,12 @@ Abre su archivo en `clubes/` (por ejemplo, `clubes/858-saprissa.json`, que sirve
 - Escribe con tus palabras: nada de párrafos copiados de la fuente.
 - Lo que no se pueda confirmar va a `clubes/PENDIENTES.md`, no a la ficha.
 - Si dos jugadores de un club tienen el mismo número en la fuente, no se muestra el de ninguno.
+- Al terminar, ejecuta `py revisar_clubes.py`: avisa si falta una fuente, un texto en inglés o un dato, y si un técnico tiene un título que el club no ganó.
+- La imagen para compartir y el título para Google de cada club salen solos de su ficha.
+
+## Corregir el nombre de un jugador
+
+ESPN da algunos nombres sin tildes o con los dos apellidos. `clubes/jugadores.json` dice cómo se muestran: agrega el número del jugador (está en la dirección de su página) con su `nombre`, su nombre completo en `legal` si lo conoces, y `segun` (`wikipedia`, `tildes` o `resumen`). Después ejecuta `py nombres.py` y `py generar_paginas.py`. El robot lo aplica solo en cada actualización.
 
 ## Verlo en tu computadora
 
