@@ -347,17 +347,18 @@ function vistaPartido(m) {
     const info = (e) => { const r = t.find((x) => x.equipo === e.id);
       return `<div class="previa-eq">${escudo(e, "l")}<div><strong>${esc(e.nombre)}</strong><span>${r ? `${r.pos}.º en la fase regular · ${r.pts} pts` : ""}</span>${formaHTML(forma(e.id))}</div></div>`; };
     cuerpo = `<section class="bloque"><h2 class="seccion">Previa</h2><div class="previa">${info(L)}${info(V)}</div>
-      <p class="nota">Las alineaciones se publican cerca de la hora del partido.</p></section>`;
+      ${conSofa(p) ? "" : `<p class="nota">Las alineaciones se publican cerca de la hora del partido.</p>`}</section>${conSofa(p) ? sofaHTML(p) : ""}`;
   } else {
     const minutos = `<section class="bloque"><h2 class="seccion">Minuto a minuto</h2>${cronologia(p)}</section>`, vivo = p.estado === "en_vivo";
+    const listas = al ? `<div class="dos">${listaAlineacion(p, "local")}${listaAlineacion(p, "visita")}</div>` : "";
     cuerpo = `
     ${statsHTML(p)}${vivo ? minutos : ""}
-    <section class="bloque">
+    ${conSofa(p) ? `${sofaHTML(p)}${al ? `<details class="alineacion-espn"><summary>Ver la lista de ESPN, con la ficha de cada jugador</summary>${listas}</details>` : ""}` : `<section class="bloque">
       <h2 class="seccion">Alineaciones</h2>
       ${completa ? `${cancha(p)}<p class="nota nota-cancha">Ubicación aproximada según la posición habitual de cada jugador; la fuente no publica el esquema táctico.</p>`
         : `<p class="nota">${!al ? "La fuente no publicó la alineación de este partido." : al.local.completa && al.visita.completa ? "No se dibuja la cancha porque la fuente no indica en qué puesto jugó cada titular." : "La fuente publicó la alineación incompleta, por eso no se dibuja la cancha."}</p>`}
-      ${al ? `<div class="dos">${listaAlineacion(p, "local")}${listaAlineacion(p, "visita")}</div>` : ""}
-    </section>
+      ${listas}
+    </section>`}
     ${vivo ? "" : minutos}`;
   }
   return `
@@ -477,7 +478,7 @@ function router() {
   const pintar = (navega = true) => {
     const foco = $app.contains(document.activeElement) ? document.activeElement : null;
     const enTitulo = foco?.tagName === "H1", enlace = foco?.getAttribute("href");
-    $app.innerHTML = html;
+    ponerPagina($app, html);
     document.querySelectorAll(".nav a, .barra-movil a, #menu-mas a").forEach((a) => {
       const activo = a.dataset.seccion === seccion;
       a.classList.toggle("activo", activo);

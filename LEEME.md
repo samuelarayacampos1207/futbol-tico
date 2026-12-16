@@ -24,6 +24,9 @@ Todo es gratis: los datos vienen de la API pública de ESPN y de Wikipedia en es
 | `js/noticias.js`, `css/noticias.css` | Portal de noticias. Vuelve a consultar cada 2 minutos mientras la página está abierta. |
 | `js/vivo.js`, `css/vivo.css` | Partidos en vivo. La página consulta a ESPN cada 20 segundos mientras hay un partido en juego. Las estadísticas solo salen si ESPN las publica. |
 | `js/agenda.js`, `css/agenda.css` | Cuenta regresiva, avisos de partidos (suspendido, aplazado, cancelado, retrasado, en duda), pie de página y menú del celular. Un partido sale como suspendido, aplazado o cancelado si lo dice ESPN o si lo informan al menos dos medios. |
+| `js/sofascore.js`, `css/sofascore.css` | Recuadro oficial de Sofascore con las alineaciones y las notas de cada partido. Sale desde 30 minutos antes del inicio. |
+| `js/sofascore-enlaces.js` | Qué partido de Sofascore corresponde a cada partido del sitio. **Lo genera `enlazar_sofascore.py`.** |
+| `enlazar_sofascore.py` | Se usa a mano una vez por torneo, y al definirse la fase final, para enlazar los partidos nuevos. Las instrucciones están al inicio del archivo. |
 | `noticias.py` | Junta los titulares de fútbol tico de 13 medios en `js/noticias.json` y une cada partido con su resumen del canal de YouTube de FUTV. Para agregar un medio, añade una línea en `FUENTES`. |
 | `.github/workflows/noticias.yml` | Ejecuta `noticias.py` cada 5 minutos (GitHub puede atrasarlo) y guarda el resultado en la rama `noticias-datos`. |
 | `.github/workflows/actualizar.yml` | Ejecuta `actualizar.py` cada 2 horas y `historia.py` los domingos, gratis. |
@@ -57,7 +60,8 @@ Luego abre http://localhost:8000.
 
 ## Límites de la fuente (importante)
 
-- ESPN publica alineaciones solo de algunos partidos de la liga tica. Cuando no hay alineación o viene incompleta, el sitio lo dice.
+- ESPN publica alineaciones solo de algunos partidos de la liga tica. Por eso las alineaciones y las notas se muestran con el recuadro de Sofascore. Si un partido no está enlazado, sale la alineación de ESPN, y si no hay o viene incompleta, el sitio lo dice.
+- Sofascore no comparte sus datos, solo sus recuadros: sus notas no se pueden usar en las estadísticas del sitio.
 - ESPN no publica el esquema táctico. La cancha ubica a cada titular según su posición habitual (portero, defensa, medio, delantero) y solo se dibuja si el resultado es verosímil.
 - Tarjetas y cambios vienen solo en los partidos con alineación, así que esas cifras son mínimas. Los goles están casi completos.
 - De la liga local, ESPN no publica asistencias, remates ni atajadas. Sí los da para copas de Concacaf y selección, y se muestran aparte.
