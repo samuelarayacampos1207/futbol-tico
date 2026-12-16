@@ -401,6 +401,18 @@ def titulos_liga(n):
     return f"{n} {'título' if n == 1 else 'títulos'} de liga" if n else "Sin títulos de liga"
 
 
+def temporada_club(i):
+    """Las mismas cifras de temporadaClub() en js/equipos.js: así salen desde el primer dibujo"""
+    r, g = next((r for r in TABLA if r["equipo"] == i), None), next((g for g in GOLES if g[2] == i), None)
+    if not r:
+        return ""
+    letras = "".join(f'<i class="f-{x}">{x}</i>' for x in racha(i).split())
+    cifras = [("Posición", f"{r['pos']}.º"), ("Puntos", r["pts"]), ("G · E · P", f"{r['pg']}·{r['pe']}·{r['pp']}"),
+              ("Goles", f"<span>{r['gf']}<small>a favor</small></span> <span>{r['gc']}<small>en contra</small></span>"), ("Racha", f'<span class="forma">{letras}</span>')]
+    gol = f"""<div class="ancho"><dt>Máximo goleador</dt><dd>{enlace("jugador/" + g[1], e(nombre_jugador(g[1])))} <small>{g[0]} {"gol" if g[0] == 1 else "goles"}</small></dd></div>""" if g else ""
+    return seccion("Temporada actual", f'<dl class="cifras club-cifras">{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in cifras)}{gol}</dl>')
+
+
 def fuentes_club(f, *trozos):
     claves = dict.fromkeys(k for t in trozos for x in (t if isinstance(t, list) else [t]) if x for k in x.get("fuentes", []))
     xs = [f["fuentes"][k] for k in claves if k in f.get("fuentes", {})]
@@ -515,7 +527,17 @@ def hacer_calendarios():
     print(f"{n} calendarios")
 
 
+# Una sola hoja de estilo: en el celular, cada archivo aparte retrasa el primer dibujo. El orden importa
+ESTILOS = ["estilos", "estadisticas", "cancha", "noticias", "vivo", "agenda", "sofascore", "equipos", "entrada"]
+
+
+def unir_estilos():
+    escribir("css/todo.css", "/* Generado por generar_paginas.py con las demás hojas de css/: no editar a mano */\n"
+             + "".join((RAIZ / "css" / f"{n}.css").read_text(encoding="utf-8").strip() + "\n" for n in ESTILOS))
+
+
 def main():
+    unir_estilos()
     clubes = [r["equipo"] for r in TABLA] or list(EQ)
     proximos = [p for p in PARTIDOS if not fin(p) and p["estado"] != "en_vivo"]
     ultimos = [p for p in PARTIDOS if fin(p)][-5:][::-1]
@@ -582,7 +604,7 @@ def main():
         plantel = [k for k, j in JUG.items() if j.get("equipo") == i]
         pagina(f"equipo/{i}", f"{corto(i)}: {DETALLE['equipo'] if basicos[i]['trofeos'] else 'historia, plantel y partidos'}", descripcion_club(i, basicos[i]),
                cabecera(n, donde, ", ".join(t for t in (lugar(FICHAS.get(i) or {}), basicos[i]["estadio"], "fundado en " + basicos[i]["anio"] if basicos[i].get("anio") else "") if t))
-               + seccion("Partidos", lista_partidos([p for p in PARTIDOS if i in (p["local"], p["visita"])])) + ficha_club(i)
+               + temporada_club(i) + seccion("Partidos", lista_partidos([p for p in PARTIDOS if i in (p["local"], p["visita"])])) + ficha_club(i)
                + seccion("Plantel", f'<ul>{"".join("<li>" + enlace("jugador/" + k, e(JUG[k]["nombre"])) + "</li>" for k in plantel)}</ul>' if plantel else "") + seccion("Noticias", titulares(i, 6)), datos_equipo(i))
         c = EQ[i]["corto"]
         pagina(f"noticias/{i}", f"Noticias de {c}", f"Los titulares más recientes de {n}, reunidos de los medios de Costa Rica.", cabecera(f"Noticias de {c}", "", "Fútbol de Costa Rica") + titulares(i))

@@ -14,6 +14,7 @@ Todo es gratis: los datos vienen de la API pública de ESPN y de Wikipedia en es
 | `generar_imagenes.py`, `fuentes/` | Dibuja la imagen de 1200×630 que sale al compartir cada partido, equipo y jugador, en `img/compartir/`. Se ejecuta antes de `generar_paginas.py` y necesita Pillow (`py -m pip install pillow`). Solo rehace las que cambiaron. |
 | `js/paginas.js` | Título y descripción de cada sección para Google. |
 | `css/estilos.css` | Sistema visual: colores, tipografías, tamaños y movimiento. |
+| `css/todo.css` | Todas las hojas de `css/` en una sola, para que cargue más rápido. La escribe `generar_paginas.py`: no la edites, ejecútalo después de cambiar cualquier otra. |
 | `css/cancha.css` | Cabecera, panel de partido, escudos, caras, camisetas y top 5. |
 | `css/estadisticas.css` | Estilos de estadísticas, fichas e historia. |
 | `js/app.js` | Dibuja portada, tabla, partidos y partido, y maneja la navegación. |

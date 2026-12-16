@@ -152,7 +152,7 @@ Orden de **Actualizar datos**: `actualizar.py` → `estadisticas_partidos.py` �
 | `js/idioma.js` | Traducciones y modo claro u oscuro |
 | `js/paginas.js` | Títulos y descripciones para Google |
 | `css/estilos.css` | Colores, letras, tamaños y base del diseño |
-| `css/*.css` (los demás) | Estilos de cada parte, con el nombre de su sección |
+| `css/*.css` (los demás) | Estilos de cada parte, con el nombre de su sección. Después de cambiar uno hay que ejecutar `py generar_paginas.py`, que los une en `css/todo.css`, el único que carga el sitio |
 | `img/` | Logo e íconos. `img/compartir/` la escribe un programa |
 | `fuentes/` | Letras de las imágenes para compartir, con su licencia libre (OFL) |
 | `LEEME.md` | Guía corta |
@@ -287,7 +287,7 @@ Si cambió el diseño de las imágenes para compartir, sube `DISENO` en `generar
 
 | Quiero… | Dónde |
 |---|---|
-| Cambiar un color | Inicio de `css/estilos.css` |
+| Cambiar un color | Inicio de `css/estilos.css`, y después `py generar_paginas.py` |
 | Cambiar el menú o el pie | `plantilla.html`; los clubes del pie, en `js/agenda.js` |
 | Cambiar el nombre corto de un club | `NOMBRE_CORTO` en `actualizar.py` |
 | El canal de un partido | Sale solo: `noticias.py` lo lee en las notas de prensa; si los medios no coinciden no sale nada, y si nadie lo publicó sale el habitual del equipo de casa, «por confirmar». Para corregir uno, o si un club cambia de televisora: `js/canales.js` |
