@@ -3,7 +3,7 @@
    se usa la copia que acompaña al sitio. La página lo vuelve a consultar sola. */
 const NOT = { datos: null, nuevas: null, fallo: false, medio: "", visibles: 30 };
 const NOT_VIVO = "https://raw.githubusercontent.com/samuelarayacampos1207/futbol-tico/noticias-datos/noticias.json";
-const NOT_COPIA = BASE + "js/noticias.json";
+const NOT_COPIA = RAIZ + "js/noticias.json";
 const NOT_CADA = 2 * 60 * 1000;
 const enLocal = ["localhost", "127.0.0.1"].includes(location.hostname);
 
@@ -49,6 +49,35 @@ function filaNota(n, relativa) {
   return `<li><a ${enlaceNota(n)}>${tiempoNota(n, relativa ? hace(n.d) : horaCR(n.d))}<span class="nota-t"><strong lang="es">${esc(n.t)}</strong><small>${esc(medioDe(n))}</small></span>${imagenNota(n)}</a></li>`;
 }
 
+/* ---------- la misma noticia en varios medios ----------
+   Dos titulares van juntos si se publicaron con menos de 36 horas de diferencia y comparten al menos tres palabras
+   importantes y la mitad de las del más corto. Los nombres de los clubes y las palabras de siempre no cuentan. */
+const COMUNES = new Set("costa rica rican liga futbol primera division apertura clausura torneo final finales partido partidos equipo equipos jugador jugadores tecnico campeonato nacional unafut contra sobre despues antes tras ante desde hasta entre para como cuando donde porque esta este estos estas seria sera tiene tienen hace horas video fotos asi dice ahora nuevo nueva gran todo todos puede pueden alajuelense saprissa herediano cartagines carlos puntarenas sporting escorpiones belen inter perez zeledon manudos morados brumosos".split(" "));
+const palabrasDe = (n) => (n.palabras ||= new Set(llano(n.t).split(/[^a-z0-9]+/).filter((w) => w.length > 3 && !COMUNES.has(w))));
+function mismaHistoria(a, b) {
+  if (Math.abs(new Date(a.d) - new Date(b.d)) > 36 * 36e5) return false;
+  const A = palabrasDe(a), B = palabrasDe(b), n = [...A].filter((w) => B.has(w)).length;
+  return n >= 3 && n / Math.min(A.size, B.size) >= .5;
+}
+/* Cada grupo lleva de primero la nota más reciente */
+function agrupar(ns) {
+  const grupos = [];
+  ns.forEach((n) => { const g = grupos.find((x) => mismaHistoria(x[0], n)); g ? g.push(n) : grupos.push([n]); });
+  return grupos;
+}
+function otrosMedios(g) {
+  const otras = g.slice(1).filter((n, i, xs) => n.f !== g[0].f && xs.findIndex((x) => x.f === n.f) === i);
+  return otras.length ? `<details class="nota-grupo"><summary>Lo cuentan ${otras.length + 1} medios</summary><ul>${otras.map((n) => `<li><a ${enlaceNota(n)}><b>${esc(medioDe(n))}</b> <span lang="es">${esc(n.t)}</span></a></li>`).join("")}</ul></details>` : "";
+}
+
+/* Notas que nombran a los dos equipos en los días del partido */
+const prensaPartido = (p) => `<div data-noticias="partido" data-partido="${p.id}"></div>`;
+function prensaLlena(id) {
+  const p = PARTIDOS.find((x) => x.id === id), dia = inicioDe(p);
+  const ns = agrupar(NOT.datos.noticias.filter((n) => n.e.includes(p.local) && n.e.includes(p.visita) && new Date(n.d) > dia - 4 * 864e5 && new Date(n.d) < dia + 4 * 864e5)).slice(0, 5);
+  return ns.length ? `<section class="bloque"><h2 class="seccion">En la prensa</h2><ol class="notas breves">${ns.map((g) => filaNota(g[0], true)).join("")}</ol></section>` : "";
+}
+
 /* ---------- vista ---------- */
 function vistaNoticias(m) {
   const club = EQ[m[1]];
@@ -58,7 +87,7 @@ function vistaNoticias(m) {
     <p class="bajada" data-noticias="estado">Buscando las últimas noticias…</p></header>
   <nav class="filtro-clubes" aria-label="Filtrar por club">
     <a href="${BASE}noticias/" ${club ? "" : 'class="activa" aria-current="true"'}>Todas</a>
-    ${clubes().map((e) => `<a href="${BASE}noticias/${e.id}/" ${club === e ? 'class="activa" aria-current="true"' : ""} title="${esc(e.nombre)}">${escudo(e, "s")}<span>${esc(e.corto)}</span></a>`).join("")}
+    ${clubes().slice().sort((a, b) => esMio(b.id) - esMio(a.id)).map((e) => `<a href="${BASE}noticias/${e.id}/" ${club === e ? 'class="activa" aria-current="true"' : ""} title="${esc(e.nombre)}">${escudo(e, "s")}<span>${esc(e.corto)}</span></a>`).join("")}
   </nav>
   <div data-noticias="lista" data-club="${club ? club.id : ""}"></div>`;
 }
@@ -68,21 +97,23 @@ function listaNoticias(club) {
   const cuenta = {};
   todas.forEach((n) => (cuenta[n.f] = (cuenta[n.f] || 0) + 1));
   const medio = cuenta[NOT.medio] ? NOT.medio : "";
-  const filas = todas.filter((n) => !medio || n.f === medio);
+  const filas = medio ? todas.filter((n) => n.f === medio).map((n) => [n]) : agrupar(todas);
+  const mio = !club && !medio && miEquipo(), mias = mio ? filas.filter(([n]) => n.e.includes(mio)).slice(0, 3) : [];
   const arriba = filas.slice(0, 5), resto = filas.slice(5);
   const medios = Object.entries(cuenta).sort((a, b) => b[1] - a[1]);
   const selector = `<div class="filtros nota-medio"><label>Medio <select id="nota-medio"><option value="">Todos</option>${medios.map(([id, n]) => `<option value="${esc(id)}" ${id === medio ? "selected" : ""}>${esc(NOT.datos.fuentes[id]?.nombre)} (${n})</option>`).join("")}</select></label></div>`;
   if (!arriba.length) return `<p class="nota">No hay noticias de este club en las últimas dos semanas.</p>`;
   const dias = [];
-  resto.slice(0, NOT.visibles).forEach((n) => {
-    const d = diaCR(n.d);
+  resto.slice(0, NOT.visibles).forEach((g) => {
+    const d = diaCR(g[0].d);
     if (dias[dias.length - 1]?.d !== d) dias.push({ d, ns: [] });
-    dias[dias.length - 1].ns.push(n);
+    dias[dias.length - 1].ns.push(g);
   });
   return `
   ${selector}
-  <section class="nota-arriba n${arriba.length}" aria-label="Lo más reciente">${arriba.map((n, i) => tarjetaNota(n, i ? "lado" : "grande")).join("")}</section>
-  ${dias.map((g) => `<section class="nota-dia"><h2>${esc(nombreDia(g.d))}</h2><ol class="notas-rejilla">${g.ns.map((n) => `<li>${tarjetaNota(n, "", false)}</li>`).join("")}</ol></section>`).join("")}
+  ${mias.length ? `<section class="nota-dia"><h2>De tu equipo</h2><ol class="notas-rejilla">${mias.map((g) => `<li>${tarjetaNota(g[0])}${otrosMedios(g)}</li>`).join("")}</ol></section>` : ""}
+  <section class="nota-arriba n${arriba.length}" aria-label="Lo más reciente">${arriba.map((g, i) => `<div class="${i ? "lado" : "grande"}">${tarjetaNota(g[0], i ? "lado" : "grande")}${otrosMedios(g)}</div>`).join("")}</section>
+  ${dias.map((g) => `<section class="nota-dia"><h2>${esc(nombreDia(g.d))}</h2><ol class="notas-rejilla">${g.ns.map((x) => `<li>${tarjetaNota(x[0], "", false)}${otrosMedios(x)}</li>`).join("")}</ol></section>`).join("")}
   ${resto.length > NOT.visibles ? `<button class="boton" id="nota-mas" type="button">Ver más noticias</button>` : ""}`;
 }
 
@@ -90,7 +121,10 @@ function listaNoticias(club) {
 const bloqueNoticias = (club = "") => `<div data-noticias="bloque" data-club="${club}"></div>`;
 function bloqueLleno(club) {
   const arriba = club ? [] : destacadas();
-  const ns = NOT.datos.noticias.filter((n) => (club ? n.e.includes(club) : !arriba.includes(n))).slice(0, 5);
+  const quedan = agrupar(NOT.datos.noticias.filter((n) => !club || n.e.includes(club))).filter((g) => !g.some((n) => arriba.includes(n))).map((g) => g[0]);
+  // en la portada, primero las de mi equipo de los últimos tres días
+  const mio = !club && miEquipo(), suya = (n) => (mio && n.e.includes(mio) && Date.now() - new Date(n.d) < 3 * 864e5 ? 1 : 0);
+  const ns = quedan.map((n, i) => [n, i]).sort((a, b) => suya(b[0]) - suya(a[0]) || a[1] - b[1]).map((x) => x[0]).slice(0, 5);
   if (!ns.length) return "";
   return `${club ? `<h2 class="seccion">Noticias <a href="${BASE}noticias/${club}/">Ver todas</a></h2>` : ""}<ol class="notas breves">${ns.map((n) => filaNota(n, true)).join("")}</ol>`;
 }
@@ -196,7 +230,7 @@ function pintarNoticias() {
     else if (h.dataset.noticias === "carrusel") {
       h.innerHTML = NOT.datos ? carruselHTML() : `<p class="contenido-vacio">${estadoNoticias()}</p>`;
       activarCarrusel();
-    } else if (NOT.datos) h.innerHTML = h.dataset.noticias === "lista" ? listaNoticias(club) : bloqueLleno(club);
+    } else if (NOT.datos) h.innerHTML = h.dataset.noticias === "lista" ? listaNoticias(club) : h.dataset.noticias === "partido" ? prensaLlena(h.dataset.partido) : bloqueLleno(club);
   });
   const activa = document.querySelector(".filtro-clubes .activa");
   if (activa) activa.parentElement.scrollLeft = activa.offsetLeft - activa.parentElement.offsetLeft - 16;
