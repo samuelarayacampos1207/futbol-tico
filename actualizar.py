@@ -218,6 +218,10 @@ def main():
                     v["formacion"] = f"{cuenta['DEF']}-{cuenta['MED']}-{cuenta['DEL']}"
             p["alineaciones"] = al
 
+        arbitro = next((o.get("displayName") for o in (s.get("gameInfo") or {}).get("officials") or [] if (o.get("position") or {}).get("name") == "Referee"), None)
+        if arbitro:
+            p["arbitro"] = arbitro
+
         for k in s.get("keyEvents", []):
             if k.get("shootout"):
                 continue
