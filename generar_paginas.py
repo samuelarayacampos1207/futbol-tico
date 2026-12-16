@@ -382,6 +382,7 @@ def hacer_clubes():
             x["anio"] = f["fundacion"]["fecha"][:4]
         x["estadio"] = re.sub(r"^Estadio ", "", (f.get("estadio") or {}).get("nombre") or EQ[i]["estadio"] or "")
         x["titulos"] = len(campeonatos(i))
+        x["trofeos"] = x["titulos"] + len(f.get("copas", []))
         d[i] = x
     filas = ",\n".join(f"  {json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}" for k, v in d.items())
     escribir("js/clubes.js", "/* Generado por generar_paginas.py con clubes/*.json y js/historia.js: no editar a mano */\nconst CLUBES = {\n" + filas + "\n};\n")
@@ -431,14 +432,34 @@ def ficha_club(i):
 
 
 def datos_equipo(i):
-    x = EQ[i]
+    x, f = EQ[i], FICHAS.get(i) or {}
     d = {"@context": "https://schema.org", "@type": "SportsTeam", "name": x["nombre"], "sport": "Fútbol", "url": f"{SITIO}equipo/{i}/", "logo": LOGO.format(i),
          "memberOf": {"@type": "SportsOrganization", "name": "Primera División de Costa Rica"}}
-    if x["corto"] != x["nombre"]:
-        d["alternateName"] = x["corto"]
-    if x["estadio"]:
-        d["location"] = {"@type": "StadiumOrArena", "name": x["estadio"], "address": {"@type": "PostalAddress", "addressCountry": "CR"}}
+    otros = [t for t in (x["corto"], (f.get("apodo") or {}).get("es")) if t and t != x["nombre"]]
+    if otros:
+        d["alternateName"] = otros
+    if f.get("fundacion"):
+        d["foundingDate"] = f["fundacion"]["fecha"]
+    if f.get("ciudad"):
+        d["address"] = {"@type": "PostalAddress", "addressLocality": f["ciudad"], "addressRegion": f.get("provincia"), "addressCountry": "CR"}
+    s = f.get("estadio") or {}
+    if s.get("nombre") or x["estadio"]:
+        d["location"] = {"@type": "StadiumOrArena", "name": s.get("nombre") or x["estadio"], "address": {"@type": "PostalAddress", "addressCountry": "CR"}}
+        if s.get("capacidad"):
+            d["location"]["maximumAttendeeCapacity"] = s["capacidad"]
+    n = len(campeonatos(i))
+    if n:
+        d["award"] = f"{titulos_liga(n)} de Costa Rica"
+    if f.get("wikipedia"):
+        d["sameAs"] = f["wikipedia"]
     return d
+
+
+def descripcion_club(i, basico):
+    """Para el buscador: lo que distingue a cada club, sin pasar de unos 160 caracteres"""
+    n = basico["titulos"]
+    partes = [f"fundado en {basico['anio']}" if basico.get("anio") else "", titulos_liga(n) if n else "", basico["estadio"] and f"estadio {basico['estadio']}"]
+    return f"{EQ[i]['nombre']}: {', '.join(t for t in partes if t)}. Historia, {'palmarés, ' if basico['trofeos'] else ''}ídolos, plantel y partidos del {TORNEO.replace('Torneo de ', '')}."
 
 
 def datos_partido(p):
@@ -559,7 +580,7 @@ def main():
         r, n = puestos.get(i), EQ[i]["nombre"]
         donde = f"{r['pos']}.º en la fase regular con {r['pts']} puntos" if r else "Primera División de Costa Rica"
         plantel = [k for k, j in JUG.items() if j.get("equipo") == i]
-        pagina(f"equipo/{i}", f"{n}: {DETALLE['equipo']}", f"{n}: {donde}. Resultados del {TORNEO}, plantel, noticias e historia.",
+        pagina(f"equipo/{i}", f"{corto(i)}: {DETALLE['equipo'] if basicos[i]['trofeos'] else 'historia, plantel y partidos'}", descripcion_club(i, basicos[i]),
                cabecera(n, donde, ", ".join(t for t in (lugar(FICHAS.get(i) or {}), basicos[i]["estadio"], "fundado en " + basicos[i]["anio"] if basicos[i].get("anio") else "") if t))
                + seccion("Partidos", lista_partidos([p for p in PARTIDOS if i in (p["local"], p["visita"])])) + ficha_club(i)
                + seccion("Plantel", f'<ul>{"".join("<li>" + enlace("jugador/" + k, e(JUG[k]["nombre"])) + "</li>" for k in plantel)}</ul>' if plantel else "") + seccion("Noticias", titulares(i, 6)), datos_equipo(i))

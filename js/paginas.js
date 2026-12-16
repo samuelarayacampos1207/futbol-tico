@@ -20,4 +20,4 @@ const PAGINAS = {
   "historia/duelos": ["Cara a cara entre equipos de Costa Rica", "Elige dos equipos y mira cómo les ha ido entre ellos en la Primera División desde 2010."]
 };
 /* Lo que se agrega al título en las páginas de cada partido, equipo… */
-const DETALLE = { "partido": "goles, alineaciones y estadísticas", "equipo": "partidos, plantel y noticias", "jugador": "goles y estadísticas", "partidos": "partidos y resultados" };
+const DETALLE = { "partido": "goles, alineaciones y estadísticas", "equipo": "historia, palmarés, plantel y partidos", "jugador": "goles y estadísticas", "partidos": "partidos y resultados" };

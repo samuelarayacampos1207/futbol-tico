@@ -16,7 +16,7 @@ import urllib.request
 
 from PIL import Image, ImageDraw, ImageFont
 
-from generar_paginas import (CORTES, D, EQ, GOLES, JUG, PARTIDOS, RAIZ, TABLA, TORNEO, aviso, clave_ronda, corto, fecha_larga, fin, nombre_ronda)
+from generar_paginas import (CORTES, D, EQ, FICHAS, GOLES, JUG, PARTIDOS, RAIZ, TORNEO, aviso, campeonatos, clave_ronda, corto, fecha_larga, fin, lugar, nombre_ronda)
 
 CARPETA = RAIZ / "img" / "compartir"
 INDICE = CARPETA / "indice.json"
@@ -114,9 +114,9 @@ def partido(p):
     return im
 
 
-def ficha(i, antes, titulo, datos, al_pie):
+def ficha(i, antes, titulo, datos, al_pie, arriba=TORNEO):
     """Equipo o jugador: escudo a la izquierda, texto a la derecha"""
-    im, d = lienzo(TORNEO)
+    im, d = lienzo(arriba)
     x = AIRE
     if i:
         poner(im, i, 224, 330, 290)
@@ -143,10 +143,26 @@ def ficha(i, antes, titulo, datos, al_pie):
     return im
 
 
+def datos_club(i):
+    """Lo que dice la imagen de un club. No lleva puestos ni puntos: así solo cambia cuando gana algo"""
+    f = FICHAS.get(i) or {}
+    copas = lambda a: sum(c["ambito"] == a for c in f.get("copas", []))
+    n, c, s = len(campeonatos(i)), copas("nacional"), copas("internacional")
+    datos = [(str(n), "título de liga" if n == 1 else "títulos de liga")] if n else []
+    datos += [(str(c), "copa" if c == 1 else "copas")] if c else []
+    datos += [(str(s), "internacional" if s == 1 else "internacionales")] if s else []
+    anio = (f.get("fundacion") or {}).get("fecha", "")[:4]
+    if anio and not datos:
+        datos = [(anio, "fundación")]
+    elif anio:
+        anio = f"Desde {anio}"
+    estadio = (f.get("estadio") or {}).get("nombre") or EQ[i]["estadio"] or "Primera División de Costa Rica"
+    return [" · ".join(t for t in ((f.get("apodo") or {}).get("es"), lugar(f)) if t) or "Primera División de Costa Rica", corto(i), datos, estadio, anio if anio.startswith("Desde") else "Primera División"]
+
+
 def equipo(i):
-    r = next((r for r in TABLA if r["equipo"] == i), None)
-    return ficha(i, "Primera División de Costa Rica", EQ[i]["nombre"],
-                 [(f"{r['pos']}.º", "en la tabla"), (str(r["pts"]), "puntos"), (str(r["gf"]), "goles")] if r else [], EQ[i]["estadio"] or "Partidos, plantel y noticias")
+    antes, nombre, datos, al_pie, arriba = datos_club(i)
+    return ficha(i, antes, nombre, datos, al_pie, arriba)
 
 
 def jugador(i):
@@ -182,7 +198,7 @@ def main():
     for p in PARTIDOS:
         tareas[f"partido-{p['id']}"] = (partido, p, [p.get(k) for k in ("fecha", "hora", "sinHora", "estadio", "estado", "golesLocal", "golesVisita", "penalesLocal", "penalesVisita")] + [aviso(p), clave_ronda(p), nombres[p["local"]], nombres[p["visita"]]])
     for i in EQ:
-        tareas[f"equipo-{i}"] = (equipo, i, [nombres[i], next(([r["pos"], r["pts"], r["gf"]] for r in TABLA if r["equipo"] == i), None)])
+        tareas[f"equipo-{i}"] = (equipo, i, datos_club(i))
     for i, j in JUG.items():
         tareas[f"jugador-{i}"] = (jugador, i, [j["nombre"], nombres.get(j.get("equipo")), j.get("posicion"), j.get("dorsal"), goles.get(i)])
     colores, ahora, hechas, fallas = [PAPEL, TINTA, TINTA2, ACENTO, DORADO, FILETE], {}, 0, 0

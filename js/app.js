@@ -633,7 +633,8 @@ addEventListener("popstate", (ev) => { clearTimeout(esperaY); pasarEnlaceViejo()
 
 /* Título de la pestaña: el mismo que escribe generar_paginas.py */
 function tituloPagina(r, h1) {
-  const clave = r.slice(1), fija = PAGINAS[clave], tipo = DETALLE[clave.split("/")[0]];
+  const clave = r.slice(1), fija = PAGINAS[clave], [que, id] = clave.split("/");
+  const tipo = que === "equipo" && !CLUBES[id]?.trofeos ? "historia, plantel y partidos" : DETALLE[que];  // sin trofeos no hay palmarés
   if (!clave) return T(fija[0]);
   if (IDIOMA === "en") return `${T(h1)} · Fútbol Tico`;
   return `${fija ? fija[0] : h1 + (tipo ? ": " + tipo : "")} · Fútbol Tico`;
