@@ -113,6 +113,8 @@ const FRASES = {
   "Los primeros en cada rubro": "Leaders by category", "Vallas invictas": "Clean sheets", "Partidos sin marcar": "Matches without scoring", "Amarillas por partido*": "Yellow cards per match*", "Rojas por partido*": "Red cards per match*",
   "En números": "In numbers", "Comparar equipos": "Compare teams", "Jugadores que marcaron": "Different scorers", "Tarjetas amarillas*": "Yellow cards*", "Tarjetas rojas*": "Red cards*", "Fase regular.": "Regular season.", "Goles y asistencias": "Goals and assists",
   "G+A": "G+A", "Min.": "Min.",
+  "Final: ida y vuelta, con los goles del campeón primero. Desde 2010, si no hubo gran final se muestra la última serie entre campeón y subcampeón, según ESPN.": "Final: first and second legs, champion's goals first. Since 2010, when there was no grand final, the last series between champion and runner-up is shown, according to ESPN.",
+  "Un guion (–) indica que la fuente no da marcadores de una final.": "A dash (–) means the source gives no final scores.", "Cuadrangular": "Four-team group",
   "Agregar al calendario": "Add to calendar", "Apple u otro (.ics)": "Apple or other (.ics)", "iPhone, Mac u Outlook": "iPhone, Mac or Outlook", "Copiar enlace": "Copy link", "Copiado": "Copied", "Copia este enlace:": "Copy this link:",
   "Los partidos en tu calendario": "Matches in your calendar", "Elige todos los partidos o solo los de tu equipo. Si uno cambia de fecha, se mueve solo en tu calendario.": "Pick every match or just your team's. If one is rescheduled, it moves in your calendar by itself.",
   "Todos los partidos": "All matches", "Incluye estadio, ronda y canal de televisión si se conoce.": "Includes stadium, round and TV channel when known.",
@@ -133,7 +135,7 @@ const FRASES = {
   // historia
   "Desde 1921": "Since 1921", "Desde 2010": "Since 2010", "desde 2010": "since 2010", "Los campeones": "The champions", "Campeones": "Champions", "Récords": "Records", "Torneos desde 2010": "Tournaments since 2010", "Cara a cara": "Head to head",
   "Campeonato por campeonato": "Season by season", "Campeón": "Champion", "Subcampeón": "Runner-up", "Goleador": "Top scorer", "Torneo": "Tournament", "Torneos": "Tournaments", "Todos los clubes": "All clubs",
-  "Marcadores de la gran final (ida, vuelta), cuando la fuente los indica. Fuente:": "Grand final scores (first leg, second leg) where the source gives them. Source:", "Wikipedia en español": "Spanish Wikipedia", ", licencia": ", licensed under",
+  "Fuente:": "Source:", "Wikipedia en español": "Spanish Wikipedia", ", licencia": ", licensed under",
   "Toda la historia": "All time", "Más goles": "Most goals", "Más partidos": "Most matches", "Más veces goleador": "Most times top scorer", "Más campeonatos": "Most championships", "Tabla de todos los tiempos": "All-time table",
   "Títulos": "Titles", "Desde": "Since", "Torneos jugados": "Tournaments played", "Primera participación": "First season", "Puntos calculados a 3 por victoria en todas las épocas. Fuente:": "Points calculated at 3 per win for every era. Source:",
   "Goleadas para el recuerdo": "Thrashings to remember", "Entre los partidos disponibles en ESPN.": "Among the matches available on ESPN.", "Eliminatorias": "Playoffs", "Sin partidos de eliminatoria registrados.": "No playoff matches recorded.", "Torneo en curso.": "Tournament in progress.",

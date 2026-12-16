@@ -17,6 +17,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
 
+import revisar_historia
 from actualizar import BASE, HORA_CR, SALIDA as DATOS_JS, TEMPORADA, bajar, estado_de, numero
 
 PRIMERA = 2010
@@ -240,6 +241,9 @@ def main():
 
     salida = {"actualizado": datetime.now(HORA_CR).strftime("%Y-%m-%d"), "equipos": {**nombres, **{k: v for k, v in NOMBRES.items() if k in nombres}}, "torneos": torneos,
               "fases": fases, "partidos": partidos, "palmares": wiki, "fichas": {j: f for j, f in resultados if f}}
+    revisar_historia.unificar(salida)
+    for problema in revisar_historia.revisar(salida):  # no frena: se corrige en revisar_historia.py
+        print(f"::warning::{problema}")
     SALIDA.write_text("/* Generado por historia.py: no editar a mano. Palmares: Wikipedia en espanol, CC BY-SA 4.0. */\nconst HISTORIA = "
                       + json.dumps(salida, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
     print(f"Listo: {len(partidos)} partidos, {len(salida['fichas'])} fichas -> {SALIDA}")

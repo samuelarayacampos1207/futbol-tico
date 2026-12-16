@@ -37,7 +37,7 @@ function vistaHistoria(m) {
 /* ---------- campeones ---------- */
 let clubCampeon = "";
 const filasCampeones = () => hist().palmares.campeones.slice().reverse().filter((c) => !clubCampeon || c.campeon === clubCampeon)
-  .map((c) => `<tr><td class="eqc fija t-torneo">${esc(nombreTorneo(c.torneo))}</td><td class="eqc">${clubWiki(c.campeon)}</td><td class="eqc">${esc(c.sub)}</td><td class="t-torneo">${esc(c.final)}</td><td class="eqc m">${esc(c.goleador)}</td><td class="pts m">${c.goles ?? ""}</td></tr>`).join("");
+  .map((c) => `<tr><td class="eqc fija t-torneo">${esc(nombreTorneo(c.torneo))}</td><td class="eqc">${clubWiki(c.campeon)}</td><td class="eqc">${esc(c.sub)}</td><td class="t-torneo">${c.final ? `<span>${esc(c.final)}</span>` : "–"}</td><td class="eqc m">${esc(c.goleador)}</td><td class="pts m">${c.goles ?? ""}</td></tr>`).join("");
 
 function histCampeones() {
   const cs = hist().palmares.campeones, t = {};
@@ -50,7 +50,7 @@ function histCampeones() {
   <h2 class="seccion">Campeonato por campeonato</h2>
   <div class="filtros"><label>Campeón<select id="f-campeon"><option value="">Todos los clubes</option>${orden.map((x) => `<option ${x.club === clubCampeon ? "selected" : ""}>${esc(x.club)}</option>`).join("")}</select></label></div>
   ${cajaTabla(`<div class="desliza"><table class="tabla campeones"><thead><tr><th class="eqc fija">Torneo</th><th class="eqc">Campeón</th><th class="eqc">Subcampeón</th><th>Final</th><th class="eqc m">Goleador</th><th class="m">Goles</th></tr></thead><tbody id="filas-campeones">${filasCampeones()}</tbody></table></div>`)}
-  <p class="nota">Marcadores de la gran final (ida, vuelta), cuando la fuente los indica. ${WIKI_NOTA}</p>`;
+  <p class="nota"><span>Final: ida y vuelta, con los goles del campeón primero. Desde 2010, si no hubo gran final se muestra la última serie entre campeón y subcampeón, según ESPN.</span> <span>Un guion (–) indica que la fuente no da marcadores de una final.</span> ${WIKI_NOTA}</p>`;
 }
 
 /* ---------- récords ---------- */

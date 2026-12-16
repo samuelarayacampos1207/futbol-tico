@@ -159,6 +159,7 @@ Orden de **Actualizar datos**: `actualizar.py` → `estadisticas_partidos.py` �
 | `actualizar.py` | `js/datos.js` |
 | `estadisticas_partidos.py` | `js/estadisticas-partidos.js`, `js/estadisticas-jugadores.js` y `js/jugadores-partidos.json` |
 | `historia.py` | `js/historia.js` |
+| `revisar_historia.py` (lo usa `historia.py`) | Unifica nombres y marcadores en `js/historia.js`, completa las finales que faltan y avisa de nombres repetidos o campos vacíos |
 | `fotos.py` | `js/fotos.js` |
 | `noticias.py` | `js/noticias.json` |
 | `enlazar_sofascore.py` (a mano) | `js/sofascore-enlaces.js` |

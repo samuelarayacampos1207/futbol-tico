@@ -24,6 +24,7 @@ Todo es gratis: los datos vienen de la API pública de ESPN y de Wikipedia en es
 | `actualizar.py` | Descarga de ESPN los equipos, el calendario, los resultados, las alineaciones, los eventos, la tabla y las plantillas. |
 | `js/historia.js` | Archivo histórico y fichas. **Lo genera `historia.py`.** |
 | `historia.py` | Descarga resultados desde 2010 y fichas (ESPN), y campeones y récords desde 1921 (Wikipedia). |
+| `revisar_historia.py` | Un solo nombre por club y jugador, un solo formato de marcador y finales completas. `py revisar_historia.py` revisa el archivo y avisa de nombres repetidos o campos vacíos; las equivalencias están al inicio. |
 | `js/fotos.js` | Enlaces a las fotos. **Lo genera `fotos.py`.** |
 | `fotos.py` | Busca la foto de cada jugador en TheSportsDB, Wikimedia Commons y ESPN. Solo acepta la que coincide en nombre y fecha de nacimiento. |
 | `js/noticias.js`, `css/noticias.css` | Portal de noticias. Vuelve a consultar cada 2 minutos mientras la página está abierta. |
