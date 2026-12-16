@@ -28,6 +28,7 @@ Todo es gratis: los datos vienen de la API pública de ESPN y de Wikipedia en es
 | `js/noticias.js`, `css/noticias.css` | Portal de noticias. Vuelve a consultar cada 2 minutos mientras la página está abierta. |
 | `js/vivo.js`, `css/vivo.css` | Partidos en vivo. La página consulta a ESPN cada 20 segundos mientras hay un partido en juego. Durante el partido, las estadísticas solo salen si ESPN las publica. |
 | `js/estadisticas-partidos.js` | Posesión, tiros, esquinas y demás de cada partido terminado. **Lo genera `estadisticas_partidos.py`.** |
+| `js/estadisticas-jugadores.js`, `js/jugadores-partidos.json` | Asistencias, paradas, pases clave… de cada jugador: la suma del torneo (lo que lee el sitio) y el detalle por partido. También los escribe `estadisticas_partidos.py`. Si la fuente no tiene un dato, esa lista no aparece. |
 | `estadisticas_partidos.py` | Descarga esas estadísticas de Highlightly. Necesita una clave gratuita guardada en GitHub: Settings → Secrets and variables → Actions → `HIGHLIGHTLY_API_KEY`. La clave nunca se escribe en un archivo. |
 | `js/agenda.js`, `css/agenda.css` | Cuenta regresiva, avisos de partidos (suspendido, aplazado, cancelado, retrasado, en duda), pie de página y menú del celular. Un partido sale como suspendido, aplazado o cancelado si lo dice ESPN o si lo informan al menos dos medios. |
 | `js/sofascore.js`, `css/sofascore.css` | Recuadro oficial de Sofascore con las alineaciones y las notas de cada partido. Sale desde 30 minutos antes del inicio. |

@@ -144,7 +144,7 @@ const relojHTML = (p) => `<span class="en-vivo"><i></i><span data-reloj="${p.id}
 /* Partido terminado: js/estadisticas-partidos.js (Highlightly). En vivo: ESPN, si las publica. */
 const GRUPOS = [
   ["Posesión", [["pos", "Posesión", "%"]]],
-  ["Ataque", [["tiros", "Tiros"], ["arco", "Tiros al arco"], ["fuera", "Tiros desviados"], ["bloq", "Tiros bloqueados"], ["esq", "Tiros de esquina"], ["ata", "Ataques"], ["tl", "Tiros libres"], ["fj", "Fueras de juego"], ["ataj", "Atajadas"]]],
+  ["Ataque", [["tiros", "Tiros"], ["arco", "Tiros al arco"], ["fuera", "Tiros desviados"], ["bloq", "Tiros bloqueados"], ["esq", "Tiros de esquina"], ["ata", "Ataques"], ["tl", "Tiros libres"], ["fj", "Fueras de juego"], ["ataj", "Paradas"]]],
   ["Disciplina", [["fal", "Faltas"], ["am", "Tarjetas amarillas"], ["ro", "Tarjetas rojas"]]],
 ];
 function statsFinal(p) {

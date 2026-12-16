@@ -79,6 +79,52 @@ function statsEquipos() {
   }));
 }
 
+/* ---------- lo que hace cada jugador (Highlightly) ----------
+   El robot suma los partidos en js/estadisticas-jugadores.js. Solo se enseña lo que la fuente trae. */
+const DJ = typeof ESTADISTICAS_JUG === "undefined" ? { partidos: 0, equipos: {}, con: {}, jugadores: [] } : ESTADISTICAS_JUG;
+const DJ_ID = Object.fromEntries(DJ.jugadores.filter((x) => x.id).map((x) => [x.id, x]));
+const hayDJ = (k) => DJ.partidos > 0 && (DJ.con[k] || 0) > 0;
+const LIDERES = [["as", "Asistencias"], ["pa", "Paradas"], ["ta", "Tiros al arco"], ["pc", "Pases clave"], ["re", "Regates"], ["en", "Entradas"], ["in", "Intercepciones"], ["dg", "Duelos ganados"]];
+const notaDJ = () => `Datos de Highlightly en ${DJ.partidos} de los ${jugados().length} partidos, con eliminatorias. Son cifras mínimas: de los demás partidos la fuente no tiene el detalle.`;
+function lideresHTML() {
+  const listas = LIDERES.filter(([k]) => hayDJ(k)).map(([k, t]) => {
+    const top = conPuesto(DJ.jugadores.filter((x) => x[k]).sort((a, b) => b[k] - a[k] || a.pj - b.pj), k).slice(0, 5);
+    return `<div><h3>${t}</h3><ol class="goleo-lista">${top.map((x) => `<li><span class="p">${x.puesto}</span><span class="nom con-cara">${JUG[x.id] ? cara(x.id) : ""}<span>${x.id ? enlaceJ(x.id) : esc(x.nombre)} <small>${esc(EQ[x.e]?.corto)}</small></span></span><b>${x[k]}</b></li>`).join("")}</ol></div>`;
+  });
+  return listas.length ? `<section class="lideres"><h2 class="seccion">Más allá del gol</h2><div class="tops">${listas.join("")}</div><p class="nota">${notaDJ()}</p></section>` : "";
+}
+
+/* ---------- juego de cada equipo, por partido (Highlightly) ---------- */
+const JUEGO = [["pos", "Posesión", "Posesión promedio", 0], ["tiros", "Tiros", "Tiros por partido", 1], ["arco", "Al arco", "Tiros al arco por partido", 1], ["recibe", "Al arco en contra", "Tiros al arco que recibe por partido", 1], ["esq", "Esquinas", "Tiros de esquina por partido", 1], ["ata", "Ataques", "Ataques por partido", 0], ["fj", "F. de juego", "Fueras de juego por partido", 1]];
+function juegoEquipos() {
+  const e = Object.fromEntries(tabla().map((r) => [r.equipo, { equipo: r.equipo, eq: r.eq, nombre: r.eq.corto, pts: r.pts, n: 0, _: {} }]));
+  jugados().filter((p) => p.fase === "regular" && ESTADISTICAS[p.id]?.l).forEach((p) => {
+    const s = ESTADISTICAS[p.id];
+    [[p.local, s.l, s.v], [p.visita, s.v, s.l]].forEach(([id, yo, otro]) => {
+      const x = e[id];
+      if (!x) return;
+      x.n++;
+      const suma = (k, v) => { if (v != null) { const c = (x._[k] ||= [0, 0]); c[0] += v; c[1]++; } };
+      ["pos", "arco", "esq", "ata", "fj"].forEach((k) => suma(k, yo[k]));
+      suma("recibe", otro.arco);
+      if (yo.arco != null && yo.fuera != null) suma("tiros", yo.arco + yo.fuera + (yo.bloq || 0));
+    });
+  });
+  return Object.values(e).map((x) => ({ ...x, ...Object.fromEntries(JUEGO.map(([k]) => [k, x._[k] ? x._[k][0] / x._[k][1] : null])) }));
+}
+function juegoHTML() {
+  if (typeof ESTADISTICAS === "undefined") return "";
+  const s = juegoEquipos(), con = jugados().filter((p) => p.fase === "regular" && ESTADISTICAS[p.id]?.l).length, total = jugados().filter((p) => p.fase === "regular").length;
+  if (!con) return "";
+  const sin = s.filter((x) => !x.n).map((x) => esc(x.nombre));
+  const cols = [{ k: "nombre", t: "Equipo", cls: "eqc fija", f: (x) => `<a href="${BASE}equipo/${x.equipo}/">${escudo(x.eq, "s")}<span>${esc(x.nombre)}</span></a>` },
+    ...JUEGO.map(([k, t, titulo, d]) => ({ k, t, titulo, f: (x) => (x[k] == null ? "–" : num(x[k], d) + (k === "pos" ? "%" : "")) })),
+    { k: "n", t: "Con datos", titulo: "Partidos con estadísticas" }];
+  return `<h2 class="seccion">Cómo juega cada uno</h2>
+  ${tablaOrdenable("juego", cols, () => s, { orden: "pos" })}
+  <p class="nota">Promedios por partido, con datos de Highlightly en ${con} de los ${total} partidos de la fase regular.${sin.length ? ` La fuente no tiene los de ${sin.join(" y ")}.` : ""}</p>`;
+}
+
 /* ---------- tablas que se ordenan ---------- */
 const TABLAS = {};
 function tablaOrdenable(clave, cols, filas, opc = {}) {
@@ -164,12 +210,12 @@ function topsConcacaf() {
   if (!suma.length) return "";
   const top = (k, t) => `<div><h3>${t}</h3><ol class="goleo-lista">${conPuesto(suma.filter((x) => x[k]).sort((a, b) => b[k] - a[k]).slice(0, 5), k).map((x) => `<li><span class="p">${x.puesto}</span><span class="nom con-cara">${cara(x.id)}<span>${enlaceJ(x.id)} <small>${esc(EQ[JUG[x.id].equipo]?.corto)}</small></span></span><b>${x[k]}</b></li>`).join("")}</ol></div>`;
   return `<section><h2 class="seccion">En copas de Concacaf <span>2026</span></h2>
-    <p class="nota">Copa Centroamericana y Copa de Campeones sumadas. En la liga local la fuente no publica asistencias, remates ni atajadas.</p>
-    <div class="tops">${top("goles", "Goles")}${top("asist", "Asistencias")}${top("remates", "Remates")}${top("atajadas", "Atajadas")}</div></section>`;
+    <p class="nota">Copa Centroamericana y Copa de Campeones sumadas, según ESPN. Aparte de las cifras de la liga.</p>
+    <div class="tops">${top("goles", "Goles")}${top("asist", "Asistencias")}${top("remates", "Remates")}${top("atajadas", "Paradas")}</div></section>`;
 }
 
 function vistaStatsJugadores() {
-  const s = Object.values(statsJugadores()).map((x) => ({ ...x, nombre: nombreJ(x.id), equipoN: EQ[x.equipo]?.corto || "", pos: JUG[x.id]?.posicion, edad: JUG[x.id]?.edad ?? null }));
+  const s = Object.values(statsJugadores()).map((x) => ({ ...x, ...Object.fromEntries(["as", "ta", "pa"].map((k) => [k, DJ_ID[x.id] && (k !== "pa" || JUG[x.id]?.posicion === "POR") ? DJ_ID[x.id][k] || 0 : null])), nombre: nombreJ(x.id), equipoN: EQ[x.equipo]?.corto || "", pos: JUG[x.id]?.posicion, edad: JUG[x.id]?.edad ?? null }));
   const filas = () => s.filter((x) => (!filtro.equipo || x.equipo === filtro.equipo) && (!filtro.pos || x.pos === filtro.pos) && (!filtro.q || llano(x.nombre).includes(llano(filtro.q))));
   const cols = [
     { k: "nombre", t: "Jugador", cls: "eqc fija", f: (x) => `<span class="con-cara">${cara(x.id)}${enlaceJ(x.id)}</span>` },
@@ -177,6 +223,7 @@ function vistaStatsJugadores() {
     { k: "goles", t: "Goles" },
     { k: "penales", t: "Penal", titulo: "Goles de penal" },
     { k: "dobletes", t: "2+", titulo: "Partidos con dos goles o más" },
+    ...[["as", "Asist.", "Asistencias"], ["ta", "Al arco", "Tiros al arco"], ["pa", "Paradas", "Paradas"]].filter(([k]) => hayDJ(k)).map(([k, t, titulo]) => ({ k, t, titulo, f: (x) => x[k] ?? "–" })),
     { k: "partidos", t: "PJ*", titulo: "Partidos en los que consta que jugó" },
     { k: "titular", t: "Titular*", titulo: "Partidos como titular" },
     { k: "entro", t: "Cambio*", titulo: "Veces que entró de cambio" },
@@ -187,6 +234,7 @@ function vistaStatsJugadores() {
   return `<header class="titulo-pagina banda"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>Jugador por jugador</h1>
     <p class="bajada">Toca el título de una columna para ordenar, o un nombre para abrir su ficha.</p></header>
   ${navStats("jugadores")}
+  ${lideresHTML()}${lideresHTML() ? `<h2 class="seccion">Todos los jugadores</h2>` : ""}
   <div class="filtros"><label>Buscar<input type="search" id="f-q" value="${esc(filtro.q)}" placeholder="Nombre del jugador" autocomplete="off"></label>
     <label>Equipo<select id="f-equipo"><option value="">Todos</option>${D.equipos.map((e) => `<option value="${e.id}" ${filtro.equipo === e.id ? "selected" : ""}>${esc(e.corto)}</option>`).join("")}</select></label>
     <label>Posición<select id="f-pos"><option value="">Todas</option>${Object.entries(POS_NOMBRE).map(([k, t]) => `<option value="${k}" ${filtro.pos === k ? "selected" : ""}>${t}</option>`).join("")}</select></label></div>
@@ -235,6 +283,7 @@ function vistaStatsEquipos() {
   <dl class="marcas-eq">${dato("Mejor ataque", "gf", "goles")}${dato("Mejor defensa", "gc", "recibidos", true)}${dato("Más vallas invictas", "cero", "partidos")}${dato("Más fuerte en casa", "ptsL", "puntos")}${dato("Mejor visitante", "ptsV", "puntos")}${dato("Racha sin perder", "invicto", "partidos")}</dl>
   ${tablaOrdenable("eq", cols, () => s, { orden: "pts" })}
   <p class="nota">* Amarillas por partido, solo en los partidos con detalle publicado (entre ${Math.min(...dets)} y ${Math.max(...dets)} por equipo).${raros.length ? ` En ${raros.join(" y ")}, casa y visita no suman los puntos de la tabla: ESPN contó allí un partido con un resultado distinto al de la cancha.` : ""}</p>
+  ${juegoHTML()}
   <h2 class="seccion">En qué momento marca cada uno</h2>
   <div class="desliza"><table class="tabla calor"><thead><tr><th class="eqc fija">Equipo</th>${TRAMOS.map((t) => `<th>${t}'</th>`).join("")}</tr></thead><tbody>${calor}</tbody></table></div>
   <p class="nota">Goles a favor por tramo de 15 minutos. Color más intenso, más goles.</p>`;
@@ -254,7 +303,19 @@ function partidosDeJugador(id) {
 }
 
 const COLS_CAMPO = [["starts", "Titular"], ["totalGoals", "Goles"], ["goalAssists", "Asist."], ["totalShots", "Remates"], ["shotsOnTarget", "Al arco"], ["foulsCommitted", "Faltas"], ["foulsSuffered", "Recibidas"], ["yellowCards", "TA"], ["redCards", "TR"]];
-const COLS_PORTERO = [["starts", "Titular"], ["saves", "Atajadas"], ["goalsConceded", "Goles rec."], ["cleanSheet", "Valla 0"], ["yellowCards", "TA"], ["redCards", "TR"]];
+const COLS_PORTERO = [["starts", "Titular"], ["saves", "Paradas"], ["goalsConceded", "Goles rec."], ["cleanSheet", "Valla 0"], ["yellowCards", "TA"], ["redCards", "TR"]];
+
+/* Su torneo en números: solo lo que la fuente trae y tiene sentido para su puesto */
+function torneoJugador(id, pos) {
+  const x = DJ_ID[id];
+  if (!x) return "";
+  const ver = [["mi", "Minutos"], ...(pos === "POR" ? [["pa", "Paradas"], ["gr", "Goles recibidos"]] : []), ["as", "Asistencias"], ["pc", "Pases clave"],
+    ...(pos === "POR" ? [] : [["ti", "Tiros"], ["ta", "Tiros al arco"], ["re", "Regates"]]), ["en", "Entradas"], ["in", "Intercepciones"], ["dg", "Duelos ganados"], ["fc", "Faltas cometidas"], ["fr", "Faltas recibidas"]];
+  const filas = ver.filter(([k]) => hayDJ(k)).map(([k, t]) => `<div><dt>${t}</dt><dd>${x[k] || 0}</dd></div>`);
+  if (hayDJ("pt") && x.pt) filas.push(`<div><dt>Pases acertados</dt><dd>${Math.round(((x.pb || 0) / x.pt) * 100)}%</dd></div>`);
+  if (x.np) filas.push(`<div><dt>Nota media</dt><dd>${num(x.no / x.np, 1)}</dd></div>`);
+  return `<h2 class="seccion">Su torneo en números</h2><dl class="datos-jug">${filas.join("")}</dl><p class="nota">Datos de Highlightly en ${plural(x.pj, "partido suyo", "partidos suyos")}. Son cifras mínimas.</p>`;
+}
 
 function vistaJugador(m) {
   const id = m[1], j = JUG[id];
@@ -277,7 +338,7 @@ function vistaJugador(m) {
     ${tope ? `<div><dt>En el goleo</dt><dd>${tope.puesto}.º</dd></div>` : ""}
   </dl>
   <p class="nota">${suyos.length ? `* La fuente publicó el detalle de ${suyos.filter(conDetalle).length} de los ${suyos.length} partidos de ${esc(e.corto)}, así que partidos y tarjetas son cifras mínimas.` : ""}${ft ? ` Foto: <a href="${esc(urlSegura(ft.enlace))}" rel="noopener">${esc(ft.credito)}</a>.` : ""}</p>
-  <div class="columnas ficha-jug"><div class="col-principal">${otros}
+  <div class="columnas ficha-jug"><div class="col-principal">${torneoJugador(id, j.posicion)}${otros}
     <h2 class="seccion">Partidos en el torneo</h2>${filas ? `<ul class="partidos-jug">${filas}</ul>` : `<p class="nota">No aparece en las alineaciones ni en las incidencias publicadas.</p>`}
   </div><aside class="col-lateral"><h2 class="seccion">Trayectoria</h2>
     ${f.clubes ? `<ol class="trayecto">${f.clubes.map(([c, t]) => `<li><span>${esc(anos(t))}</span><strong>${esc(c)}</strong></li>`).join("")}</ol><p class="nota">Según ESPN; puede faltar algún equipo.</p>` : `<p class="nota">${h ? "La fuente no tiene su trayectoria." : "Cargando…"}</p>`}

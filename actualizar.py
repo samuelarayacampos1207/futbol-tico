@@ -35,7 +35,8 @@ COLORES = {
     "131790": ("#17150f", "#c9a56a"),  # Inter de San Carlos
     "132447": ("#0b4f97", "#f2d21b"),  # Escorpiones Belén
 }
-NOMBRE_CORTO = {"131790": "Inter SC", "859": "San Carlos", "20705": "Sporting"}
+NOMBRE_CORTO = {"131790": "Inter SC", "859": "San Carlos", "20705": "Sporting", "132447": "Escorpiones"}
+SIGLA = {"132447": "ESC"}
 POSICION = {"G": "POR", "D": "DEF", "M": "MED", "F": "DEL"}
 
 
@@ -271,7 +272,7 @@ def main():
             estadios[p["local"]][p["estadio"]] += 1
     equipos = [{
         "id": t["id"], "nombre": t["displayName"], "corto": NOMBRE_CORTO.get(t["id"]) or t.get("shortDisplayName") or t["displayName"],
-        "sigla": t.get("abbreviation", t["displayName"][:3].upper()),
+        "sigla": SIGLA.get(t["id"]) or t.get("abbreviation", t["displayName"][:3].upper()),
         "estadio": estadios[t["id"]].most_common(1)[0][0] if estadios[t["id"]] else "",
         "color": COLORES.get(t["id"], ("#333333", "#ffffff"))[0], "color2": COLORES.get(t["id"], ("#333333", "#ffffff"))[1],
     } for t in equipos_raw]

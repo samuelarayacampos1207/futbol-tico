@@ -44,6 +44,12 @@
 .tops { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin-top: 20px; }
 .tops h3 { font: 600 var(--t-2)/1.15 var(--f-texto); padding-bottom: 8px; border-bottom: 1px solid var(--filete); }
 .tops .nom small { display: block; }
+.lideres { margin-bottom: 8px; }
+.lideres .tops { row-gap: 36px; }
+.datos-jug { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0 24px; margin: 0; }
+.datos-jug div { display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-bottom: 1px solid var(--filete); }
+.datos-jug dt { color: var(--tinta-2); }
+.datos-jug dd { margin: 0; font: 600 condensed var(--t-5)/1.06 var(--f-texto); }
 
 /* ---------- equipos en cifras ---------- */
 .marcas-eq { display: grid; grid-template-columns: 1.5fr 1.5fr 1fr 1fr 1fr 1fr; gap: 24px; margin: 0 0 40px; }

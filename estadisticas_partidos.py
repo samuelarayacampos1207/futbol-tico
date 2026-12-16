@@ -1,5 +1,7 @@
-"""Descarga las estadísticas de cada partido terminado (posesión, tiros, esquinas...) desde Highlightly
-y las guarda en js/estadisticas-partidos.js.
+"""Descarga de Highlightly las estadísticas de cada partido terminado:
+  - por equipo (posesión, tiros, esquinas...) -> js/estadisticas-partidos.js
+  - por jugador (asistencias, paradas, pases clave...) -> js/jugadores-partidos.json, partido por partido,
+    y la suma del torneo -> js/estadisticas-jugadores.js, que es lo que lee el sitio
 
 Necesita una clave gratuita de https://highlightly.net (plan Basic: 100 consultas al día).
 En GitHub la toma del secreto HIGHLIGHTLY_API_KEY. En la computadora:
@@ -24,6 +26,7 @@ from datetime import datetime, timedelta, timezone
 
 AQUI = pathlib.Path(__file__).parent
 DATOS, SALIDA = AQUI / "js" / "datos.js", AQUI / "js" / "estadisticas-partidos.js"
+JUG_PARTIDOS, JUG_SUMA = AQUI / "js" / "jugadores-partidos.json", AQUI / "js" / "estadisticas-jugadores.js"
 BASE = "https://soccer.highlightly.net"
 LIGA = 138646  # Primera División de Costa Rica
 TOPE = 85      # consultas por ejecución; el plan gratis da 100 al día
@@ -36,6 +39,11 @@ CAMPOS = {  # nombre en la fuente -> nombre corto en el archivo
     "Attacks": "ata", "Offsides": "fj", "Free Kicks": "tl", "Fouls": "fal", "Yellow cards": "am", "Red cards": "ro",
     "Throw-Ins": "sb", "Goal Kicks": "sm", "Goalkeeper saves": "ataj",
 }
+CAMPOS_JUG = {  # lo mismo, por jugador
+    "goalsScored": "go", "assists": "as", "goalsSaved": "pa", "goalsConceded": "gr", "shotsTotal": "ti", "shotsOnTarget": "ta",
+    "passesKey": "pc", "passesSuccessful": "pb", "passesTotal": "pt", "dribblesSuccessful": "re", "tacklesTotal": "en",
+    "interceptionsTotal": "in", "duelsWon": "dg", "duelsTotal": "dt", "fouledOthers": "fc", "fouledByOthers": "fr",
+}
 CLUBES = [  # parte del nombre -> número de ESPN. "inter" va antes que "san carlos"
     ("inter", "131790"), ("saprissa", "858"), ("alajuel", "2057"), ("cartagin", "7239"), ("heredia", "862"), ("san carlos", "859"),
     ("puntarenas", "7237"), ("zeledon", "7234"), ("sporting", "20705"), ("belen", "132447"), ("escorpion", "132447"),
@@ -46,8 +54,12 @@ class SinCupo(Exception):
     pass
 
 
+def llano(texto):
+    return "".join(c for c in unicodedata.normalize("NFD", texto.lower()) if not unicodedata.combining(c))
+
+
 def club(nombre):
-    n = "".join(c for c in unicodedata.normalize("NFD", nombre.lower()) if not unicodedata.combining(c))
+    n = llano(nombre)
     return next((i for parte, i in CLUBES if parte in n), None)
 
 
@@ -130,8 +142,148 @@ def calendario(fuente, partidos):
     return indice
 
 
+def del_partido(indice, p):
+    """El mismo partido en la fuente, o None. Tienen que coincidir los equipos, la fecha y el marcador."""
+    cerca = [(abs(f - inicio(p)), m) for f, m in indice.get((p["local"], p["visita"]), []) if abs(f - inicio(p)) < timedelta(days=2)]
+    if not cerca:
+        return print("Sin pareja en la fuente:", p["fecha"], p["local"], p["visita"])
+    m = min(cerca, key=lambda c: c[0])[1]
+    marcador = re.findall(r"\d+", (m["state"].get("score") or {}).get("current") or "")
+    if marcador[:2] != [str(p["golesLocal"]), str(p["golesVisita"])]:
+        return print("Marcador distinto, no se usa:", p["fecha"], p["local"], p["visita"], marcador)
+    return m
+
+
+# ---------- por jugador ----------
+def buscar_jugador(x, candidatos, dorsales):
+    """El número de ESPN de un jugador de la fuente, o None si no hay uno claro."""
+    for nombre in filter(None, (x.get("fullName"), x.get("name"))):
+        partes = [t for t in re.split(r"[^a-z]+", llano(nombre)) if t]
+        if not partes:
+            continue
+        iguales = [i for i, n in candidatos.items() if n == set(partes)]
+        # "Keyshwen Arboine" y "Keyshwen Kermey Arboine Peterkin"
+        if not iguales:
+            iguales = [i for i, n in candidatos.items() if min(len(n), len(partes)) > 1 and (n <= set(partes) or set(partes) <= n)]
+        # "K. Arboine": la inicial y el apellido; el dorsal desempata
+        if not iguales and len(partes[0]) == 1 and len(partes) > 1:
+            iguales = [i for i, n in candidatos.items() if set(partes[1:]) <= n and any(t[0] == partes[0] for t in n - set(partes[1:]))]
+        if len(iguales) > 1 and x.get("shirtNumber") is not None:
+            iguales = [i for i in iguales if dorsales.get(i) == str(x["shirtNumber"])]
+        if len(iguales) == 1:
+            return iguales[0]
+    return None
+
+
+def resumir_jugadores(respuesta, p, plantilla):
+    """Pasa la respuesta a {"número de ESPN": {...}}. Quien no aparece en ESPN queda con su nombre."""
+    r = {}
+    for e in respuesta if isinstance(respuesta, list) else respuesta.get("data", []):
+        equipo = club(e["team"]["name"])
+        if equipo not in (p["local"], p["visita"]):
+            continue
+        lado = "local" if equipo == p["local"] else "visita"
+        al = (p.get("alineaciones") or {}).get(lado) or {}
+        ids = set(al.get("titulares", []) + al.get("suplentes", [])) | {i for i, j in plantilla.items() if j["equipo"] == equipo}
+        candidatos = {i: {t for t in re.split(r"[^a-z]+", llano(plantilla[i]["nombre"])) if t} for i in ids if i in plantilla}
+        dorsales = {i: str(plantilla[i].get("dorsal")) for i in candidatos}
+        for x in e.get("players", []):
+            s = (x.get("statistics") or [{}])[0]
+            d = {corto: int(s[largo]) for largo, corto in CAMPOS_JUG.items() if s.get(largo)}
+            if x.get("minutesPlayed"):
+                d["mi"] = int(x["minutesPlayed"])
+            if not d:
+                continue
+            try:
+                d["no"] = float(x.get("matchRating") or 0) or None
+            except ValueError:
+                d["no"] = None
+            i = buscar_jugador(x, candidatos, dorsales)
+            r[i or f"{equipo}:{x['name']}"] = {"e": equipo} | {k: v for k, v in d.items() if v is not None}
+    # Sin un solo tiro, pase o parada, la fuente solo tiene la lista de quienes jugaron
+    return r if any(k in d for d in r.values() for k in ("ti", "pt", "pa", "as")) else None
+
+
+def sumar_jugadores(guardados, plantilla):
+    """La suma del torneo. "con" dice en cuántos partidos trae la fuente cada dato."""
+    total, con, por_equipo, partidos = {}, {}, {}, 0
+    for d in guardados.values():
+        if "j" not in d:
+            continue
+        partidos += 1
+        for e in {x["e"] for x in d["j"].values()}:
+            por_equipo[e] = por_equipo.get(e, 0) + 1
+        for k in {k for x in d["j"].values() for k in x if k != "e"}:
+            con[k] = con.get(k, 0) + 1
+        for i, x in d["j"].items():
+            t = total.setdefault(i, {"id": i, "e": x["e"], "pj": 0, "np": 0} | ({} if i in plantilla else {"id": "", "nombre": i.split(":", 1)[-1]}))
+            t["pj"] += 1
+            t["np"] += "no" in x
+            for k, v in x.items():
+                if k != "e":
+                    t[k] = round(t.get(k, 0) + v, 2)
+    JUG_SUMA.write_text("/* Generado por estadisticas_partidos.py con datos de Highlightly: no hay que editarlo a mano */\nconst ESTADISTICAS_JUG = "
+                        + json.dumps({"partidos": partidos, "equipos": por_equipo, "con": con, "jugadores": list(total.values())}, ensure_ascii=False, separators=(",", ":"))
+                        .replace('{"id"', '\n{"id"') + ";\n", encoding="utf-8", newline="\n")
+    return partidos, con
+
+
+def actualizar_jugadores(fuente, indice, partidos, plantilla, ahora):
+    guardados = json.loads(JUG_PARTIDOS.read_text(encoding="utf-8")) if JUG_PARTIDOS.exists() else {}
+    revisado = guardados.pop("sin_cobertura", None)
+    guardados = {k: v for k, v in guardados.items() if k in {p["id"] for p in partidos}}
+    # Si la fuente no lleva esta liga por jugador, se vuelve a probar una vez por semana
+    esperar = revisado and ahora - datetime.fromisoformat(revisado) < timedelta(days=7)
+    # Unas horas después del partido, para bajar la versión ya corregida
+    faltan = [] if esperar else sorted((p for p in partidos if p["estado"] == "finalizado" and ahora - inicio(p) > timedelta(hours=5)
+                     and "j" not in guardados.get(p["id"], {}) and guardados.get(p["id"], {}).get("x", 0) < INTENTOS), key=inicio, reverse=True)
+    nuevos = vacios = 0
+    try:
+        for p in faltan:
+            indice = indice or calendario(fuente, partidos)
+            m = del_partido(indice, p)
+            if not m:
+                continue
+            try:
+                r = resumir_jugadores(fuente.pedir(f"/box-score/{m['id']}"), p, plantilla)
+            except urllib.error.HTTPError as e:
+                if e.code != 404:
+                    raise
+                r = None
+            if r:
+                guardados[p["id"]], nuevos = {"j": r}, nuevos + 1
+                suma = {lado: sum(x.get("go", 0) for x in r.values() if x["e"] == p[lado]) for lado in ("local", "visita")}
+                if suma["local"] > p["golesLocal"] or suma["visita"] > p["golesVisita"]:
+                    print("Ojo, más goles por jugador que en el marcador:", p["fecha"], p["id"], suma)
+            else:
+                guardados[p["id"]], vacios = {"x": guardados.get(p["id"], {}).get("x", 0) + 1}, vacios + 1
+                if vacios >= 10 and not any("j" in d for d in guardados.values()):
+                    guardados = {"sin_cobertura": ahora.isoformat(timespec="seconds")}
+                    print("La fuente no tiene datos por jugador de esta liga. Se prueba de nuevo en una semana.")
+                    break
+        else:
+            if esperar:
+                guardados["sin_cobertura"] = revisado
+    except SinCupo:
+        print("Jugadores: se acabaron las consultas de hoy, el resto se descarga en la próxima pasada.")
+    finally:
+        JUG_PARTIDOS.write_text("{\n" + ",\n".join(f"{json.dumps(k)}:{json.dumps(v, ensure_ascii=False, separators=(',', ':'))}" for k, v in sorted(guardados.items())) + "\n}\n", encoding="utf-8", newline="\n")
+        total, con = sumar_jugadores({k: v for k, v in guardados.items() if isinstance(v, dict)}, plantilla)
+    sueltos = {i for v in guardados.values() if isinstance(v, dict) for i in v.get("j", {}) if ":" in i}
+    print(f"Jugadores: {nuevos} partidos descargados, {vacios} sin datos. En total hay {total}. Partidos con cada dato: {con}."
+          + (f" Sin pareja en ESPN: {len(sueltos)} ({', '.join(sorted(sueltos)[:12])})." if sueltos else ""))
+
+
 def actualizar(fuente):
-    partidos, datos, ahora = leer_js(DATOS, "DATOS")["partidos"], leer_js(SALIDA, "ESTADISTICAS"), datetime.now(CR)
+    todo = leer_js(DATOS, "DATOS")
+    partidos, ahora = todo["partidos"], datetime.now(CR)
+    indice = actualizar_equipos(fuente, partidos, ahora)
+    actualizar_jugadores(fuente, indice, partidos, todo["jugadores"], ahora)
+    print(f"Consultas usadas: {fuente.usadas}; quedan hoy: {fuente.quedan}.")
+
+
+def actualizar_equipos(fuente, partidos, ahora):
+    datos = leer_js(SALIDA, "ESTADISTICAS")
     datos = {k: v for k, v in datos.items() if k in {p["id"] for p in partidos}}
 
     def falta(p):
@@ -147,18 +299,12 @@ def actualizar(fuente):
     pendientes = sorted(filter(falta, partidos), key=inicio, reverse=True)
     if not pendientes:
         return print("Estadísticas al día: no hay partidos pendientes.")
-    nuevos = sin = 0
+    nuevos, sin, indice = 0, 0, None
     try:
         indice = calendario(fuente, partidos)
         for p in pendientes:
-            cerca = [(abs(f - inicio(p)), m) for f, m in indice.get((p["local"], p["visita"]), []) if abs(f - inicio(p)) < timedelta(days=2)]
-            if not cerca:
-                print("Sin pareja en la fuente:", p["fecha"], p["local"], p["visita"])
-                continue
-            m = min(cerca, key=lambda c: c[0])[1]
-            marcador = re.findall(r"\d+", (m["state"].get("score") or {}).get("current") or "")
-            if marcador[:2] != [str(p["golesLocal"]), str(p["golesVisita"])]:
-                print("Marcador distinto, no se usa:", p["fecha"], p["local"], p["visita"], marcador)
+            m = del_partido(indice, p)
+            if not m:
                 continue
             motivo = "la respuesta vino vacía o con un solo equipo"
             try:
@@ -179,8 +325,8 @@ def actualizar(fuente):
     finally:
         guardar(datos)
     completos = sum("l" in d for d in datos.values())
-    print(f"{nuevos} partidos descargados, {sin} sin estadísticas. En total hay {completos} de {sum(p['estado'] == 'finalizado' for p in partidos)}. "
-          f"Consultas usadas: {fuente.usadas}; quedan hoy: {fuente.quedan}.")
+    print(f"{nuevos} partidos descargados, {sin} sin estadísticas. En total hay {completos} de {sum(p['estado'] == 'finalizado' for p in partidos)}.")
+    return indice
 
 
 def copiada():
