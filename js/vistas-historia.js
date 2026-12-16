@@ -73,7 +73,7 @@ function histRecords() {
   <h2 class="seccion">Tabla de todos los tiempos</h2>
   ${tablaOrdenable("acum", cols, () => w.acumulada.map((x) => ({ ...x, nombre: x.equipo })), { orden: "pts", limite: 15 })}
   <p class="nota">Puntos calculados a 3 por victoria en todas las épocas. ${WIKI_NOTA}</p>
-  <h2 class="seccion">Mayores goleadas <span>desde 2010</span></h2><ul class="lista-h">${palizas.map((p) => filaH(p)).join("")}</ul>
+  <h2 class="seccion">Goleadas para el recuerdo <span>desde 2010</span></h2><ul class="lista-h">${palizas.map((p) => filaH(p)).join("")}</ul>
   <p class="nota">Entre los partidos disponibles en ESPN.</p>`;
 }
 

@@ -92,12 +92,12 @@ function bloqueLleno(club) {
   const arriba = club ? [] : destacadas();
   const ns = NOT.datos.noticias.filter((n) => (club ? n.e.includes(club) : !arriba.includes(n))).slice(0, 5);
   if (!ns.length) return "";
-  return `<h2 class="seccion">Noticias <a href="#/noticias${club ? "/" + club : ""}">Ver todas</a></h2><ol class="notas breves">${ns.map((n) => filaNota(n, true)).join("")}</ol>`;
+  return `${club ? `<h2 class="seccion">Noticias <a href="#/noticias/${club}">Ver todas</a></h2>` : ""}<ol class="notas breves">${ns.map((n) => filaNota(n, true)).join("")}</ol>`;
 }
 
 /* ---------- carrusel de la portada ---------- */
 const CAR = { i: 0, pausa: false, cada: 7000, espera: null };
-const huecoCarrusel = () => `<section class="carrusel banda" data-noticias="carrusel" role="region" aria-roledescription="carousel" aria-label="Noticias destacadas"><p class="contenido-vacio">${estadoNoticias()}</p></section>`;
+const huecoCarrusel = () => `<section class="carrusel" data-noticias="carrusel" role="region" aria-roledescription="carousel" aria-label="Noticias destacadas"><p class="contenido-vacio">${estadoNoticias()}</p></section>`;
 
 /* Las cinco más recientes, una por medio y sin repetir la misma historia */
 function destacadas() {
@@ -118,7 +118,7 @@ function carruselHTML() {
   return `<ol class="car-pista">${ns.map((n, i) => {
     return `<li><a ${enlaceNota(n)}>
       <span class="car-texto"><span class="car-datos">${escudosDe(n)}<span>${esc(medioDe(n))}</span>${tiempoNota(n, hace(n.d))}</span>
-        <h2 lang="es">${esc(n.t)}</h2><span class="car-leer">Leer la nota</span></span>
+        <h3 lang="es">${esc(n.t)}</h3><span class="car-leer">Leer la nota</span></span>
       ${imagenNota(n, !i)}</a></li>`;
   }).join("")}</ol>
   <div class="car-mandos">

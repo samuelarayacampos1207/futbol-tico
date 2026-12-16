@@ -147,12 +147,20 @@ main.contenedor { padding-top: var(--aire); padding-bottom: 96px; min-height: 70
 .serie-partidos a:hover { color: var(--acento); }
 .serie-partidos .sede { grid-column: 1 / -1; font-size: var(--t-1); color: var(--tinta-3); }
 
-.semis-fila { display: grid; grid-template-columns: 1fr 1fr; }
-.semis .serie { padding-right: clamp(20px, 3vw, 40px); }
-.semis .serie + .serie { padding: 0 0 0 clamp(20px, 3vw, 40px); border-left: 1px solid var(--filete); }
+.semis .serie + .serie { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--filete); }
 .semis .escudo.xl { --tam: 54px; }
 .semis .serie-global { font-size: var(--t-6); }
 
+/* En el celular: tabla, noticias y lo demás. En la computadora, lo demás va al lado */
+.portada { display: grid; grid-template: "tabla lado" auto "noticias lado" 1fr / minmax(0, 1fr) 360px; gap: 0 clamp(28px, 5vw, 64px); align-items: start; }
+.p-tabla { grid-area: tabla; min-width: 0; }
+.p-noticias { grid-area: noticias; min-width: 0; }
+.p-lado { grid-area: lado; min-width: 0; }
+.p-lado .fila-partido { grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr); row-gap: 4px; }
+.p-lado .fp-fecha, .p-lado .fp-extra { grid-column: 1 / -1; flex-direction: row; }
+.p-lado .fp-extra { text-align: center; }
+.p-lado .fp-eq { white-space: normal; line-height: 1.2; }
+.p-lado .fp-extra:empty { display: none; }
 .columnas { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: clamp(28px, 5vw, 64px); align-items: start; }
 .col-lateral { position: sticky; top: calc(var(--alto-cabecera) + 19px); }
 
@@ -203,10 +211,10 @@ main.contenedor { padding-top: var(--aire); padding-bottom: 96px; min-height: 70
 .tabla.goleo tr.top .pts { color: var(--acento); font-size: var(--t-5); }
 
 /* ---------- goleo en portada ---------- */
-.goleo-portada { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: 28px; align-items: start; }
 .lider-goleo { display: flex; gap: 16px; align-items: center; }
 .lider-goleo .cifra { font: 600 condensed 80px/1 var(--f-texto); color: var(--acento); letter-spacing: -.03em; }
-.lider-goleo div { display: flex; flex-direction: column; gap: 4px; padding-top: 6px; }
+.lider-goleo { margin-bottom: 12px; }
+.lider-goleo div { display: flex; flex-direction: column; gap: 4px; }
 .lider-goleo strong { font: 600 condensed var(--t-4)/1.06 var(--f-texto); }
 .lider-goleo span { color: var(--tinta-2); }
 .lider-goleo small { font: 400 var(--t-2)/1.3 var(--f-texto); color: var(--tinta-3); }
@@ -350,6 +358,7 @@ main.contenedor { padding-top: var(--aire); padding-bottom: 96px; min-height: 70
 
 /* ---------- responsive ---------- */
 @media (max-width: 1000px) {
+  .portada { grid-template: "tabla" "noticias" "lado" / minmax(0, 1fr); }
   .columnas { grid-template-columns: minmax(0, 1fr); }
   .col-lateral { position: static; }
   .cifras { grid-template-columns: repeat(2, 1fr); }
@@ -364,15 +373,15 @@ main.contenedor { padding-top: var(--aire); padding-bottom: 96px; min-height: 70
   .rondas a { min-width: 44px; height: 44px; }
   .fp-eq { white-space: normal; font-size: var(--t-2); line-height: 1.2; }
   .cabecera { position: static; }
-  .semis .serie { padding-right: 0; }
-  .semis .serie + .serie { padding: 28px 0 0; margin-top: 24px; border-left: 0; border-top: 1px solid var(--filete); }
-  .semis-fila, .dos, .previa, .goleo-portada { grid-template-columns: 1fr; }
+  .dos, .previa { grid-template-columns: 1fr; }
   .fila-partido { grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr); row-gap: 4px; }
   .fp-fecha { grid-column: 1 / -1; flex-direction: row; gap: 8px; }
   .fp-extra { grid-column: 1 / -1; text-align: center; }
   .fp-extra:empty { display: none; }
   .res { min-width: 60px; }
-  .tabla .m { display: none; }
+  .tabla .m, .tabla.corta .gep { display: none; }
+  .proximos > .seccion a, .portada .seccion a { order: 1; }
+  .proximos > .seccion span, .portada .seccion span { order: 2; flex-basis: 100%; }
   .tabla { font-size: var(--t-2); }
   .fila-equipo { grid-template-columns: 30px 44px minmax(0, 1fr) 56px; }
   .fe-forma { display: none; }

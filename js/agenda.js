@@ -78,11 +78,21 @@ function vueltaDe(p) {
   const s = p.fase !== "regular" && series(p.fase).find((x) => x.partidos.includes(p));
   return s && s.partidos.length > 1 ? (s.partidos[0] === p ? "Ida" : "Vuelta") : "";
 }
+const clubTarjeta = (id) => `<a href="#/equipo/${id}">${escudo(EQ[id], "l")}<strong>${esc(EQ[id].corto)}</strong></a>`;
+const cabTarjeta = (p) => `<p class="proximo-cab">${[nombreRonda(claveRonda(p)), vueltaDe(p)].filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join(" · ")}</p>`;
+function tarjetaVivo(p) {
+  const goles = (lado) => `<ul class="m-goles">${listaGoles(p, lado)}</ul>`;
+  return `<article class="proximo vivo" data-partido="${p.id}">
+    ${cabTarjeta(p)}
+    <div class="proximo-duelo">${clubTarjeta(p.local)}<span class="proximo-res"><b>${p.golesLocal}<i>:</i>${p.golesVisita}</b>${relojHTML(p)}</span>${clubTarjeta(p.visita)}</div>
+    <div class="proximo-goles">${goles("local")}${goles("visita")}</div>
+    <a class="proximo-ver" href="#/partido/${p.id}">Ver el partido</a>
+  </article>`;
+}
 function tarjetaProximo(p) {
-  const club = (id) => `<a href="#/equipo/${id}">${escudo(EQ[id], "l")}<strong>${esc(EQ[id].corto)}</strong></a>`;
   return `<article class="proximo" data-partido="${p.id}">
-    <p class="proximo-cab">${[nombreRonda(claveRonda(p)), vueltaDe(p)].filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join(" · ")}</p>
-    <div class="proximo-duelo">${club(p.local)}<span class="proximo-vs">vs</span>${club(p.visita)}</div>
+    ${cabTarjeta(p)}
+    <div class="proximo-duelo">${clubTarjeta(p.local)}<span class="proximo-vs">vs</span>${clubTarjeta(p.visita)}</div>
     <p class="proximo-fecha"><span class="cuando"><span>${fechaLarga(p.fecha)}</span>, ${p.hora}</span><span>${esc(p.estadio)}</span></p>
     <div class="cuenta" data-cuenta="${p.id}"></div>
     <a class="proximo-ver" href="#/partido/${p.id}">Ver la previa</a>

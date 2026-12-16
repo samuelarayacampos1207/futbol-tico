@@ -83,6 +83,8 @@ Luego abre http://localhost:8000.
 - **Tamaños:** de `--t-1` (14 px: fechas, unidades y encabezados de tabla) a `--t-6`. El texto normal es `--t-2`, 16 px.
 - **Línea del partido:** el sello del sitio. Muestra los goles en su minuto, de 0 a 90. Solo sale si la fuente dio el minuto de todos los goles.
 - **Página de partido:** una columna de 800 px con tres pestañas (Resumen, Estadísticas y Alineaciones). Cada pestaña tiene su enlace: `#/partido/ID/estadisticas`. Si los colores de los dos clubes se parecen, `coloresPartido` le da a la visita su segundo color, gris o tinta.
+- **Portada:** primero lo que se juega o lo que viene, después la tabla, las noticias y lo demás. El orden está en `vistaInicio` (`js/app.js`).
+- **Voz:** los títulos de sección hablan como la afición («Lo que se viene», «Los romperredes»). El menú y los datos usan nombres directos, para que nadie se pierda.
 - **Movimiento:** subrayado del menú, resaltado de filas al pasar el mouse y transición suave entre páginas. Todo se desactiva si el sistema pide reducir el movimiento.
 
 > Las noticias muestran solo el titular, el medio y la hora, con enlace a la nota original. La imagen es la vista previa que cada medio ofrece para compartir su nota (`og:image`): se carga desde su servidor, sin guardar copia. No se copian textos.

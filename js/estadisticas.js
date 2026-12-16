@@ -139,8 +139,8 @@ function vistaGoleo() {
     p.eventos.filter((e) => e.tipo === "gol").forEach((e) => { total++; tr[tramoDe(e)]++; if (e.penal) penales++; if (e.autogol) autog++; });
   });
   const max = Math.max(...tr, 1), pj = jugados().length;
-  return `<header class="titulo-pagina banda"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>Los cinco goleadores</h1>
-    <p class="bajada">Fase regular y eliminatorias, sin autogoles ni penales de tanda.</p></header>
+  return `<header class="titulo-pagina banda"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>Los romperredes</h1>
+    <p class="bajada">Los cinco goleadores del torneo. Cuenta la fase regular y las eliminatorias, sin autogoles ni penales de tanda.</p></header>
   ${navStats("")}
   ${bloques}
   ${total ? `<section class="cuando"><h2 class="seccion">Cuándo caen los goles</h2>
@@ -184,7 +184,7 @@ function vistaStatsJugadores() {
     { k: "rojas", t: "TR*", titulo: "Tarjetas rojas" },
     { k: "edad", t: "Edad", f: (x) => x.edad ?? "–" },
   ];
-  return `<header class="titulo-pagina banda"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>Jugadores</h1>
+  return `<header class="titulo-pagina banda"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>Jugador por jugador</h1>
     <p class="bajada">Toca el título de una columna para ordenar, o un nombre para abrir su ficha.</p></header>
   ${navStats("jugadores")}
   <div class="filtros"><label>Buscar<input type="search" id="f-q" value="${esc(filtro.q)}" placeholder="Nombre del jugador" autocomplete="off"></label>
@@ -203,7 +203,7 @@ document.addEventListener("input", (ev) => {
 
 /* ---------- equipos ---------- */
 function vistaStatsEquipos() {
-  const cabeza = `<header class="titulo-pagina banda"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>Equipos en cifras</h1>
+  const cabeza = `<header class="titulo-pagina banda"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>Los equipos, en números</h1>
     <p class="bajada">Solo fase regular, para comparar a todos con los mismos partidos.</p></header>
   ${navStats("equipos")}`;
   if (!D.tabla.length || !jugados().some((p) => p.fase === "regular")) return cabeza + sinPartidos();

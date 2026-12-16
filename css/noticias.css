@@ -53,7 +53,6 @@
 .notas.breves strong { font-size: var(--t-2); }
 .col-lateral .notas.breves a { grid-template-columns: minmax(0, 1fr) 88px; padding-inline: 0; }
 [data-noticias="bloque"]:empty { display: none; }
-[data-noticias="bloque"] { margin-bottom: 44px; }
 [data-noticias="bloque"]:first-child .seccion, [data-noticias="bloque"]:first-child:empty + .seccion { margin-top: 0; }
 #nota-mas { border: 0; font-family: inherit; font-size: var(--t-2); cursor: pointer; margin-top: 28px; }
 #nota-nuevas { position: sticky; top: 124px; z-index: 5; display: block; margin: 0 auto 24px; border: 0; cursor: pointer; font: 600 var(--t-2)/1 var(--f-texto); padding: 14px 20px; border-radius: var(--r-s); color: var(--papel); background: var(--acento); }
@@ -79,18 +78,18 @@
 }
 
 /* Carrusel de la portada */
-.carrusel { padding-bottom: 12px; display: grid; grid-template-rows: 1fr auto; gap: 16px; min-height: 380px; }
+.carrusel { display: grid; grid-template-rows: 1fr auto; gap: 16px; min-height: 320px; margin-bottom: 12px; }
 .contenido-vacio { align-self: center; font-size: var(--t-3); }
 .car-pista { list-style: none; margin: 0 -8px; padding: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
 .car-pista::-webkit-scrollbar { display: none; }
 .car-pista li { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; display: grid; padding-inline: 8px; }
-.car-pista a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
+.car-pista a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 36px); align-items: center; }
 .car-pista a:focus-visible { outline-offset: -3px; }
 .car-texto { display: grid; gap: 18px; justify-items: start; }
 .car-datos { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: var(--t-2); }
 .car-datos span { font-weight: 600; }
 .car-datos time { color: var(--tinta-2); }
-.car-texto h2 { font: 500 clamp(28px, 3.900vw, 50px)/1.12 var(--f-titular); letter-spacing: -.012em; text-wrap: balance; max-width: 20em; }
+.car-texto h3 { font: 500 clamp(26px, 2.6vw, 34px)/1.16 var(--f-titular); letter-spacing: -.012em; text-wrap: balance; max-width: 20em; }
 .car-leer { color: var(--acento); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 .car-pista a:hover .car-leer { text-decoration-thickness: 2px; }
 .car-mandos { display: flex; align-items: center; gap: 4px; border-top: 1px solid var(--filete); padding-top: 10px; }
@@ -100,7 +99,7 @@
 .car-mandos svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 [data-car="pausa"] svg:last-child, [data-car="pausa"].parado svg:first-child { display: none; }
 [data-car="pausa"].parado svg:last-child { display: block; }
-.car-pista .nota-img { border-radius: var(--r-l); align-self: stretch; aspect-ratio: auto; min-height: clamp(260px, 30vw, 380px); }
+.car-pista .nota-img { border-radius: var(--r-l); align-self: stretch; aspect-ratio: auto; min-height: clamp(220px, 22vw, 280px); }
 .car-pista .nota-img.sin { border: 1px solid var(--filete); }
 .car-pista .nota-img img:not(.escudo) { position: absolute; inset: 0; }
 .car-datos { align-items: center; }

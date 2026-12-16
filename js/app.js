@@ -186,21 +186,21 @@ function filaPartido(p, opciones = {}) {
   </a>`;
 }
 
-function tablaHTML(filas, compacta) {
+function tablaHTML(filas, compacta, portada) {
   if (!filas.length) return `<p class="nota">Aún no hay tabla de este torneo.</p>`;
   const cab = compacta
     ? `<tr><th class="n">#</th><th class="eqc">Equipo</th><th>PJ</th><th>DG</th><th class="pts">Pts</th></tr>`
-    : `<tr><th class="n">#</th><th class="eqc">Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th class="m">GF</th><th class="m">GC</th><th>DG</th><th class="pts">Pts</th><th class="m forma-col">Racha</th></tr>`;
+    : `<tr><th class="n">#</th><th class="eqc">Equipo</th><th>PJ</th><th class="gep">G</th><th class="gep">E</th><th class="gep">P</th><th class="m">GF</th><th class="m">GC</th><th>DG</th><th class="pts">Pts</th><th class="m forma-col">Racha</th></tr>`;
   const cuerpo = filas.map((r) => {
     const dg = r.dg > 0 ? "+" + r.dg : r.dg;
     const resto = compacta
       ? `<td>${r.pj}</td><td>${dg}</td><td class="pts">${r.pts}</td>`
-      : `<td>${r.pj}</td><td>${r.pg}</td><td>${r.pe}</td><td>${r.pp}</td><td class="m">${r.gf}</td><td class="m">${r.gc}</td><td>${dg}</td><td class="pts">${r.pts}</td><td class="m forma-col">${formaHTML(forma(r.equipo))}</td>`;
+      : `<td>${r.pj}</td><td class="gep">${r.pg}</td><td class="gep">${r.pe}</td><td class="gep">${r.pp}</td><td class="m">${r.gf}</td><td class="m">${r.gc}</td><td>${dg}</td><td class="pts">${r.pts}</td><td class="m forma-col">${formaHTML(forma(r.equipo))}</td>`;
     return `<tr class="${r.pos <= D.torneo.clasifican ? "clasifica" : ""} ${r.pos === D.torneo.clasifican ? "corte" : ""}">
       <td class="n">${r.pos}</td>
-      <td class="eqc"><a href="#/equipo/${r.equipo}">${escudo(r.eq, "s")}<span>${esc(compacta ? r.eq.corto : r.eq.nombre)}</span></a></td>${resto}</tr>`;
+      <td class="eqc"><a href="#/equipo/${r.equipo}">${escudo(r.eq, "s")}<span>${esc(compacta || portada ? r.eq.corto : r.eq.nombre)}</span></a></td>${resto}</tr>`;
   }).join("");
-  return `<div class="desliza"><table class="tabla ${compacta ? "compacta" : ""}"><thead>${cab}</thead><tbody>${cuerpo}</tbody></table></div>`;
+  return `<div class="desliza"><table class="tabla ${compacta ? "compacta" : ""} ${portada ? "corta" : ""}"><thead>${cab}</thead><tbody>${cuerpo}</tbody></table></div>`;
 }
 
 /* ---------- PORTADA ---------- */
@@ -222,50 +222,46 @@ function bloqueSerie(s, titulo) {
   </article>`;
 }
 
+/* La tabla ya no cambia cuando se jugó la última fecha de la fase regular */
+const tituloTabla = () => (PARTIDOS.some((p) => p.fase === "regular") && PARTIDOS.every((p) => p.fase !== "regular" || fin(p)) ? "Así quedó la tabla" : "Así va la tabla");
+
+/* Orden de la portada: 1) lo que se juega o lo que viene, 2) la tabla, 3) las noticias, 4) lo demás */
 function vistaInicio() {
-  const finales = series("final"), semis = series("semifinal");
+  const finales = series("final"), semis = series("semifinal"), f = finales[0];
   const actual = rondaActual(), ultima = ultimaRondaJugada();
-  const tope = conPuesto(goleadores(), "goles");
-  const lider = tope[0];
-  const f = finales[0];
-  const titular = !f ? "" : f.ganador
-    ? `${esc(EQ[f.ganador].corto)}, campeón del ${esc(D.torneo.nombre.replace("Torneo de ", ""))}`
-    : `${esc(EQ[f.a].corto)} y ${esc(EQ[f.b].corto)} se juegan el título`;
-  const tarjetas = proximosPartidos().slice(0, 2), empezada = f && f.partidos.some(conMarcador);
-  const portada = `<h1 class="oculto">Fútbol Tico</h1>${huecoCarrusel()}
-    ${tarjetas.length ? `<section class="proximos"><h2 class="seccion">${f && !empezada ? `Gran final <span>${titular}</span>` : "Próximos partidos"}<a href="#/partidos">Ver todos</a></h2><div class="proximos-fila">${tarjetas.map(tarjetaProximo).join("")}</div></section>` : ""}
-    ${empezada ? `<section class="semis gran-final"><h2 class="seccion">Gran final</h2>${bloqueSerie(f, titular)}</section>` : ""}
-    ${f && semis.length ? `<section class="semis"><h2 class="seccion">Así llegaron <span>Semifinales</span></h2><div class="semis-fila">${semis.map((x) => bloqueSerie(x, "Semifinal")).join("")}</div></section>` : ""}`;
-  const proximos = actual ? actual.partidos.filter((p) => !fin(p) && !tarjetas.includes(p)) : [];
-  return `
-  ${portada}
-  <div class="columnas">
-    <div class="col-principal">
-      ${bloqueNoticias()}
-      ${actual ? "" : `<h2 class="seccion">Partidos</h2>${sinPartidos()}`}
-      ${proximos.length && !finales.length ? `<h2 class="seccion">Próximos partidos <span>${esc(actual.nombre)}</span></h2><div class="lista">${proximos.map((p) => filaPartido(p)).join("")}</div>` : ""}
-      ${ultima ? `<h2 class="seccion">Últimos resultados <span>${esc(ultima.nombre)}</span><a href="#/partidos/${ultima.clave}">Ver ronda</a></h2>
-      <div class="lista">${ultima.partidos.filter(fin).map((p) => filaPartido(p)).join("")}</div>` : ""}
-      ${lider ? `<h2 class="seccion">Goleo <a href="#/estadisticas">Goleo completo</a></h2>
-      <div class="goleo-portada">
+  const tope = conPuesto(goleadores(), "goles"), lider = tope[0];
+  const vivos = enJuego(), tarjetas = [...vivos, ...proximosPartidos()].slice(0, 2);
+  const resto = actual && !f ? actual.partidos.filter((p) => !fin(p) && !tarjetas.includes(p)) : [];
+  const empezada = f && f.partidos.some(conMarcador);
+  const duelo = !f ? "" : f.ganador ? `${esc(EQ[f.ganador].corto)}, campeón del ${esc(D.torneo.nombre.replace("Torneo de ", ""))}` : `${esc(EQ[f.a].corto)} y ${esc(EQ[f.b].corto)} se juegan el título`;
+  const titulo = vivos.length ? "Se está jugando" : tarjetas.length ? "Lo que se viene" : f ? "Gran final" : "";
+  const detalle = duelo || (tarjetas.length && !vivos.length ? esc(nombreRonda(claveRonda(tarjetas[0]))) : "");
+  const conSemis = f && semis.length, verUltima = ultima && !(conSemis && ultima.clave === "semifinal") && !(empezada && ultima.clave === "final");
+  return `<h1 class="oculto">Fútbol Tico</h1>
+  ${titulo ? `<section class="proximos"><h2 class="seccion">${titulo} <span>${detalle}</span><a href="#/partidos">Ver todos</a></h2>
+    <div class="proximos-fila">${tarjetas.map((p) => (conMarcador(p) ? tarjetaVivo(p) : tarjetaProximo(p))).join("")}${empezada ? `<div class="proximo">${bloqueSerie(f, "Gran final")}</div>` : ""}</div>
+    ${resto.length ? `<div class="lista">${resto.map((p) => filaPartido(p)).join("")}</div>` : ""}</section>` : actual ? "" : `<section class="proximos"><h2 class="seccion">Partidos</h2>${sinPartidos()}</section>`}
+  <div class="portada">
+    <section class="p-tabla"><h2 class="seccion">${tituloTabla()} <span>Fase regular</span><a href="#/tabla">Tabla completa</a></h2>
+      ${tablaHTML(tabla(), false, true)}
+      ${D.tabla.length ? `<p class="nota">Los primeros ${D.torneo.clasifican} clasifican a semifinales.</p>` : ""}</section>
+    <section class="p-noticias"><h2 class="seccion">Lo que se está hablando <a href="#/noticias">Ver todas</a></h2>${huecoCarrusel()}${bloqueNoticias()}</section>
+    <div class="p-lado">
+      ${conSemis ? `<section><h2 class="seccion">El camino a la final <span>Semifinales</span></h2><div class="semis">${semis.map((x) => bloqueSerie(x, "Semifinal")).join("")}</div></section>` : ""}
+      ${verUltima ? `<section><h2 class="seccion">Cómo quedaron <span>${esc(ultima.nombre)}</span><a href="#/partidos/${ultima.clave}">Ver ronda</a></h2>
+        <div class="lista">${ultima.partidos.filter(fin).map((p) => filaPartido(p)).join("")}</div></section>` : ""}
+      ${lider ? `<section><h2 class="seccion">Los romperredes <a href="#/estadisticas">Goleo completo</a></h2>
         <div class="lider-goleo">${cara(lider.id)}
-          <span class="cifra">${lider.goles}</span>
-          <div><strong>${enlaceJ(lider.id)}</strong><span>${esc(EQ[lider.equipo].nombre)}</span><small>goles, máximo anotador</small></div>
+          <div><span class="cifra">${lider.goles}</span><strong>${enlaceJ(lider.id)}</strong><span>${esc(EQ[lider.equipo].corto)}</span></div>
         </div>
-        <ol class="goleo-lista">${tope.slice(1, 5).map((g) => `<li><span class="p">${g.puesto}</span><span class="nom">${enlaceJ(g.id)} <small>${esc(EQ[g.equipo].corto)}</small></span><b>${g.goles}</b></li>`).join("")}</ol>
-      </div>` : ""}
+        <ol class="goleo-lista">${tope.slice(1, 5).map((g) => `<li><span class="p">${g.puesto}</span><span class="nom">${enlaceJ(g.id)} <small>${esc(EQ[g.equipo].corto)}</small></span><b>${g.goles}</b></li>`).join("")}</ol></section>` : ""}
     </div>
-    <aside class="col-lateral">
-      <h2 class="seccion">Fase regular <a href="#/tabla">Tabla</a></h2>
-      ${tablaHTML(tabla(), true)}
-      ${D.tabla.length ? `<p class="nota">Los primeros ${D.torneo.clasifican} clasifican a semifinales.</p>` : ""}
-    </aside>
   </div>`;
 }
 
 /* ---------- TABLA ---------- */
 function vistaTabla() {
-  return `<header class="titulo-pagina banda"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>Tabla de posiciones</h1>
+  return `<header class="titulo-pagina banda"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>${tituloTabla()}</h1>
     ${D.torneo.jornadas ? `<p class="bajada">Fase regular: ${D.torneo.jornadas} jornadas. Los primeros ${D.torneo.clasifican} pasan a semifinales.</p>` : ""}</header>
   ${tablaHTML(tabla(), false)}
   ${D.tabla.length ? `<p class="nota">Racha: últimos cinco partidos (incluye eliminatorias). G ganó · E empató · P perdió.</p>` : ""}`;
@@ -437,7 +433,7 @@ function resumenPartido(p) {
   if (!conMarcador(p)) {
     const t = tabla(), info = (e) => { const r = t.find((x) => x.equipo === e.id);
       return `<div class="previa-eq">${escudo(e, "l")}<div><strong>${esc(e.nombre)}</strong><span>${r ? `${r.pos}.º en la fase regular · ${r.pts} pts` : ""}</span>${formaHTML(forma(e.id))}</div></div>`; };
-    return `<section class="bloque"><h2 class="seccion">Previa</h2><div class="previa">${info(EQ[p.local])}${info(EQ[p.visita])}</div>${serieDe(p)}</section>`;
+    return `<section class="bloque"><h2 class="seccion">Así llegan</h2><div class="previa">${info(EQ[p.local])}${info(EQ[p.visita])}</div>${serieDe(p)}</section>`;
   }
   const clave = (filasStats(p) || []).filter((x) => ["pos", "arco", "esq", "am"].includes(x.k));
   return `<section class="bloque"><h2 class="seccion">Minuto a minuto</h2>${lineaPartido(p)}${rivalesHTML(p)}${cronologia(p)}${faltantes(p)}</section>
@@ -488,7 +484,7 @@ function vistaEquipos() {
     <span class="fe-nombre"><strong>${esc(r.eq.nombre)}</strong><span>${esc(r.eq.estadio)}</span></span>
     <span class="fe-dato">${r.pts == null ? "" : `${r.pts}<small>pts</small>`}</span>
     <span class="fe-forma">${formaHTML(forma(r.equipo))}</span></a>`).join("");
-  return `<header class="titulo-pagina banda"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>Equipos</h1>
+  return `<header class="titulo-pagina banda"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>Los ${D.equipos.length} de Primera</h1>
     ${t.length ? `<p class="bajada">${D.equipos.length} clubes, ordenados por su posición en la fase regular.</p>` : ""}</header>
   <div class="lista-equipos">${filas}</div>`;
 }
@@ -523,12 +519,12 @@ function vistaEquipo(m) {
   <div class="columnas">
     <div class="col-principal"><h2 class="seccion">Partidos <span>${partidos.length}</span></h2>
       ${partidos.length ? `<div class="lista">${partidos.map((p) => filaPartido(p, { ronda: true })).join("")}</div>` : sinPartidos()}</div>
-    <aside class="col-lateral larga">${bloqueNoticias(e.id)}${historiaEquipo(e.id)}<h2 class="seccion">Plantilla</h2>${grupos}</aside>
+    <aside class="col-lateral larga">${bloqueNoticias(e.id)}${historiaEquipo(e.id)}<h2 class="seccion">El plantel</h2>${grupos}</aside>
   </div>`;
 }
 
 function noEncontrado() {
-  return `<header class="titulo-pagina banda"><h1>No encontramos esa página</h1><p class="bajada"><a href="#/">Volver a la portada</a></p></header>`;
+  return `<header class="titulo-pagina banda"><h1>Ese balón se fue afuera</h1><p class="bajada">No encontramos esa página. <a href="#/">Volver a la portada</a></p></header>`;
 }
 
 /* Si una vista falla al dibujarse, queda registrado y se muestra un aviso en lugar de una página en blanco */

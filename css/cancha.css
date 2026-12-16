@@ -19,8 +19,6 @@
 .titulo-pagina .bajada { order: 2; }
 .banda .bajada { max-width: 62ch; }
 
-/* ---------- portada ---------- */
-.semis { margin-bottom: 52px; }
 
 /* ---------- escudos, caras y camisetas ---------- */
 img.escudo.escudo { border-radius: 0; background: none; box-shadow: none; object-fit: contain; }
@@ -70,7 +68,7 @@ img.escudo.xxl { --tam: 150px; }
 .cuando { max-width: 620px; }
 
 /* Goleo en la portada */
-.lider-goleo .cara { --t-cara: 132px; }
+.lider-goleo .cara { --t-cara: 120px; }
 
 /* ---------- equipo, jugador y partido ---------- */
 .cab-equipo > div { display: grid; gap: 8px; }
