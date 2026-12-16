@@ -52,8 +52,8 @@ Reglas que guían el proyecto:
 | Partido | `/partido/NÚMERO/` | Marcador y tres pestañas: resumen, estadísticas y alineaciones |
 | Goleo | `/estadisticas/` | Goleadores y minutos en que caen los goles |
 | Jugadores | `/estadisticas/jugadores/` | Tabla con filtros y orden por columna |
-| Equipos (cifras) | `/estadisticas/equipos/` | Ataque, defensa, casa y visita, y «Cómo juega cada uno» |
-| Clubes | `/equipos/` y `/equipo/NÚMERO/` | Partidos, plantel, noticias e historia de cada club |
+| Equipos (cifras) | `/estadisticas/equipos/` | Ataque, defensa, casa y visita, los primeros en vallas invictas y tarjetas, y «Cómo juega cada uno» |
+| Clubes | `/equipos/` y `/equipo/NÚMERO/` | Partidos, cifras, plantel, noticias e historia de cada club |
 | Jugador | `/jugador/NÚMERO/` | Ficha, goles, trayectoria y selección |
 | Historia | `/historia/` | Campeones desde 1921 |
 | Récords | `/historia/records/` | Goleadores históricos, títulos y tabla acumulada |

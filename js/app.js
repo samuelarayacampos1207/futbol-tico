@@ -607,7 +607,7 @@ function vistaEquipo(m) {
   <div class="columnas">
     <div class="col-principal"><h2 class="seccion">Partidos <span>${partidos.length}</span></h2>
       ${partidos.length ? `<div class="lista">${partidos.map((p) => filaPartido(p, { ronda: true })).join("")}</div>` : sinPartidos()}${enlaceCalendario("Llevar sus partidos a mi calendario")}</div>
-    <aside class="col-lateral larga">${bloqueNoticias(e.id)}${historiaEquipo(e.id)}<h2 class="seccion">El plantel</h2>${grupos}</aside>
+    <aside class="col-lateral larga">${bloqueNoticias(e.id)}${numerosEquipo(e.id)}${historiaEquipo(e.id)}<h2 class="seccion">El plantel</h2>${grupos}</aside>
   </div>`;
 }
 

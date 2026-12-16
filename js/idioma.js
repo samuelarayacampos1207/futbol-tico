@@ -110,6 +110,9 @@ const FRASES = {
   "Según ESPN; puede faltar algún equipo.": "According to ESPN; some teams may be missing.", "La fuente no tiene su trayectoria.": "The source has no career data for this player.", "Cargando…": "Loading…",
   "No aparece en las alineaciones ni en las incidencias publicadas.": "Does not appear in the published line-ups or match events.", "Copas, selección y otras ligas": "Cups, national team and other leagues",
   "Paradas": "Saves", "Pases clave": "Key passes", "Regates": "Dribbles", "Entradas": "Tackles", "Intercepciones": "Interceptions", "Duelos ganados": "Duels won", "Más allá del gol": "Beyond the goals", "Todos los jugadores": "All players", "Cómo juega cada uno": "How each team plays", "Al arco en contra": "On target against", "Esquinas": "Corners", "F. de juego": "Offs.", "Con datos": "With data", "Posesión promedio": "Average possession", "Tiros por partido": "Shots per match", "Tiros al arco por partido": "Shots on target per match", "Tiros al arco que recibe por partido": "Shots on target faced per match", "Tiros de esquina por partido": "Corners per match", "Ataques por partido": "Attacks per match", "Fueras de juego por partido": "Offsides per match", "Partidos con estadísticas": "Matches with statistics", "Su torneo en números": "Their tournament in numbers", "Minutos": "Minutes", "Goles recibidos": "Goals conceded", "Faltas cometidas": "Fouls committed", "Faltas recibidas": "Fouls won", "Pases acertados": "Pass accuracy", "Nota media": "Average rating", "Copa Centroamericana y Copa de Campeones sumadas, según ESPN. Aparte de las cifras de la liga.": "Central American Cup and Champions Cup combined, from ESPN. Separate from the league figures.",
+  "Los primeros en cada rubro": "Leaders by category", "Vallas invictas": "Clean sheets", "Partidos sin marcar": "Matches without scoring", "Amarillas por partido*": "Yellow cards per match*", "Rojas por partido*": "Red cards per match*",
+  "En números": "In numbers", "Comparar equipos": "Compare teams", "Jugadores que marcaron": "Different scorers", "Tarjetas amarillas*": "Yellow cards*", "Tarjetas rojas*": "Red cards*", "Fase regular.": "Regular season.", "Goles y asistencias": "Goals and assists",
+  "G+A": "G+A", "Min.": "Min.",
   "Agregar al calendario": "Add to calendar", "Apple u otro (.ics)": "Apple or other (.ics)", "iPhone, Mac u Outlook": "iPhone, Mac or Outlook", "Copiar enlace": "Copy link", "Copiado": "Copied", "Copia este enlace:": "Copy this link:",
   "Los partidos en tu calendario": "Matches in your calendar", "Elige todos los partidos o solo los de tu equipo. Si uno cambia de fecha, se mueve solo en tu calendario.": "Pick every match or just your team's. If one is rescheduled, it moves in your calendar by itself.",
   "Todos los partidos": "All matches", "Incluye estadio, ronda y canal de televisión si se conoce.": "Includes stadium, round and TV channel when known.",
@@ -146,6 +149,8 @@ const FRASES = {
 const num1 = (n, uno, varios) => `${n} ${+n === 1 ? uno : varios}`;
 const ordinal = (n) => n + (n % 100 > 10 && n % 100 < 14 ? "th" : { 1: "st", 2: "nd", 3: "rd" }[n % 10] || "th");
 const REGLAS = [
+  [/^\* Las tarjetas salen de los partidos con detalle publicado: entre (\d+) y (\d+) por equipo\.$/, "* Cards come from matches with published detail: between $1 and $2 per team."],
+  [/^\* En (\d+) de sus (\d+) partidos: del resto la fuente no las publicó\.$/, "* In $1 of their $2 matches; the source did not publish them for the rest."],
   [/^Los (\d+) de Primera$/, "The $1 in the Primera"],
   [/^(\d+)\.º$/, (_, n) => ordinal(+n)],
   [/^(\d+)\.º en la fase regular$/, (_, n) => `${ordinal(+n)} in the regular season`],
