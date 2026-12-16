@@ -70,7 +70,8 @@ Luego abre http://localhost:8000.
 ## Límites de la fuente (importante)
 
 - ESPN publica alineaciones solo de algunos partidos de la liga tica. Por eso las alineaciones y las notas se muestran con el recuadro de Sofascore. Si un partido no está enlazado, sale la alineación de ESPN, y si no hay o viene incompleta, el sitio lo dice.
-- Highlightly permite 100 consultas al día en el plan gratis. Si un partido no trae estadísticas, se busca 4 veces y después no se muestra el bloque.
+- Highlightly permite 100 consultas al día en el plan gratis. Si un partido no trae estadísticas, se busca una vez por día, hasta 4 veces (una sola si pasaron más de 10 días).
+- Las listas de asistencias, paradas y demás solo se ven en la copia hasta revisar los datos. Para mostrarlas en el sitio: `MOSTRAR_JUGADORES = true` en `js/estadisticas.js`.
 - Sofascore no comparte sus datos, solo sus recuadros: sus notas no se pueden usar en las estadísticas del sitio.
 - ESPN no publica el esquema táctico. La cancha ubica a cada titular según su posición habitual (portero, defensa, medio, delantero) y solo se dibuja si el resultado es verosímil.
 - Tarjetas y cambios vienen solo en los partidos con alineación, así que esas cifras son mínimas. Los goles están casi completos.

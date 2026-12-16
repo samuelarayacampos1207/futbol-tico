@@ -83,7 +83,10 @@ function statsEquipos() {
    El robot suma los partidos en js/estadisticas-jugadores.js. Solo se enseña lo que la fuente trae. */
 const DJ = typeof ESTADISTICAS_JUG === "undefined" ? { partidos: 0, equipos: {}, con: {}, jugadores: [] } : ESTADISTICAS_JUG;
 const DJ_ID = Object.fromEntries(DJ.jugadores.filter((x) => x.id).map((x) => [x.id, x]));
-const hayDJ = (k) => DJ.partidos > 0 && (DJ.con[k] || 0) > 0;
+/* En el sitio real no se enseña hasta revisar los datos: para publicarlo, true */
+const MOSTRAR_JUGADORES = false;
+const verDJ = () => (MOSTRAR_JUGADORES || enLocal) && DJ.partidos > 0;
+const hayDJ = (k) => verDJ() && (DJ.con[k] || 0) > 0;
 const LIDERES = [["as", "Asistencias"], ["pa", "Paradas"], ["ta", "Tiros al arco"], ["pc", "Pases clave"], ["re", "Regates"], ["en", "Entradas"], ["in", "Intercepciones"], ["dg", "Duelos ganados"]];
 const notaDJ = () => `Datos de Highlightly en ${DJ.partidos} de los ${jugados().length} partidos, con eliminatorias. Son cifras mínimas: de los demás partidos la fuente no tiene el detalle.`;
 function lideresHTML() {
@@ -308,7 +311,7 @@ const COLS_PORTERO = [["starts", "Titular"], ["saves", "Paradas"], ["goalsConced
 /* Su torneo en números: solo lo que la fuente trae y tiene sentido para su puesto */
 function torneoJugador(id, pos) {
   const x = DJ_ID[id];
-  if (!x) return "";
+  if (!x || !verDJ()) return "";
   const ver = [["mi", "Minutos"], ...(pos === "POR" ? [["pa", "Paradas"], ["gr", "Goles recibidos"]] : []), ["as", "Asistencias"], ["pc", "Pases clave"],
     ...(pos === "POR" ? [] : [["ti", "Tiros"], ["ta", "Tiros al arco"], ["re", "Regates"]]), ["en", "Entradas"], ["in", "Intercepciones"], ["dg", "Duelos ganados"], ["fc", "Faltas cometidas"], ["fr", "Faltas recibidas"]];
   const filas = ver.filter(([k]) => hayDJ(k)).map(([k, t]) => `<div><dt>${t}</dt><dd>${x[k] || 0}</dd></div>`);

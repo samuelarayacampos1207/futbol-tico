@@ -31,7 +31,8 @@ BASE = "https://soccer.highlightly.net"
 LIGA = 138646  # Primera División de Costa Rica
 TOPE = 85      # consultas por ejecución; el plan gratis da 100 al día
 RESERVA = 5    # deja siempre algunas sin usar
-INTENTOS = 4   # veces que se busca un partido sin estadísticas antes de darlo por perdido
+INTENTOS = 4   # veces que se busca un partido sin estadísticas antes de darlo por perdido, una por día
+RECIENTE = timedelta(days=10)  # los más viejos se buscan una sola vez: la fuente ya no los va a completar
 CR = timezone(timedelta(hours=-6))
 FORMA = re.compile(r"[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}")
 CAMPOS = {  # nombre en la fuente -> nombre corto en el archivo
@@ -142,6 +143,15 @@ def calendario(fuente, partidos):
     return indice
 
 
+def otra_vez(d, p, ahora):
+    """Si vale la pena volver a buscar un partido que vino vacío."""
+    return d["x"] < INTENTOS and d.get("d") != f"{ahora:%Y-%m-%d}" and ahora - inicio(p) < RECIENTE
+
+
+def vacio(d, ahora):
+    return {"x": (d or {}).get("x", 0) + 1, "d": f"{ahora:%Y-%m-%d}"}
+
+
 def del_partido(indice, p):
     """El mismo partido en la fuente, o None. Tienen que coincidir los equipos, la fecha y el marcador."""
     cerca = [(abs(f - inicio(p)), m) for f, m in indice.get((p["local"], p["visita"]), []) if abs(f - inicio(p)) < timedelta(days=2)]
@@ -236,7 +246,7 @@ def actualizar_jugadores(fuente, indice, partidos, plantilla, ahora):
     esperar = revisado and ahora - datetime.fromisoformat(revisado) < timedelta(days=7)
     # Unas horas después del partido, para bajar la versión ya corregida
     faltan = [] if esperar else sorted((p for p in partidos if p["estado"] == "finalizado" and ahora - inicio(p) > timedelta(hours=5)
-                     and "j" not in guardados.get(p["id"], {}) and guardados.get(p["id"], {}).get("x", 0) < INTENTOS), key=inicio, reverse=True)
+                     and (p["id"] not in guardados or "x" in guardados[p["id"]] and otra_vez(guardados[p["id"]], p, ahora))), key=inicio, reverse=True)
     nuevos = vacios = 0
     try:
         for p in faltan:
@@ -256,7 +266,7 @@ def actualizar_jugadores(fuente, indice, partidos, plantilla, ahora):
                 if suma["local"] > p["golesLocal"] or suma["visita"] > p["golesVisita"]:
                     print("Ojo, más goles por jugador que en el marcador:", p["fecha"], p["id"], suma)
             else:
-                guardados[p["id"]], vacios = {"x": guardados.get(p["id"], {}).get("x", 0) + 1}, vacios + 1
+                guardados[p["id"]], vacios = vacio(guardados.get(p["id"]), ahora), vacios + 1
                 if vacios >= 10 and not any("j" in d for d in guardados.values()):
                     guardados = {"sin_cobertura": ahora.isoformat(timespec="seconds")}
                     print("La fuente no tiene datos por jugador de esta liga. Se prueba de nuevo en una semana.")
@@ -293,7 +303,7 @@ def actualizar_equipos(fuente, partidos, ahora):
         if not d:
             return True
         if "x" in d:
-            return d["x"] < INTENTOS
+            return otra_vez(d, p, ahora)
         return "ok" not in d and ahora - inicio(p) > timedelta(hours=12)
 
     pendientes = sorted(filter(falta, partidos), key=inicio, reverse=True)
@@ -316,8 +326,10 @@ def actualizar_equipos(fuente, partidos, ahora):
             if r:
                 datos[p["id"]] = r | ({"ok": 1} if ahora - inicio(p) > timedelta(hours=12) else {})
                 nuevos += 1
-            elif "l" not in datos.get(p["id"], {}):
-                datos[p["id"]] = {"x": datos.get(p["id"], {}).get("x", 0) + 1}
+            elif "l" in datos.get(p["id"], {}):
+                datos[p["id"]]["ok"] = 1  # la segunda revisión vino vacía: se queda la primera
+            else:
+                datos[p["id"]] = vacio(datos.get(p["id"]), ahora)
                 sin += 1
                 print("Sin estadísticas:", p["fecha"], m["homeTeam"]["name"], "-", m["awayTeam"]["name"], f"({motivo})")
     except SinCupo:
