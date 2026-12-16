@@ -555,7 +555,7 @@ function vistaPartido(m) {
     <p class="m-datos"><span>${esc(nombreRonda(claveRonda(p)))}</span><span>${fechaLarga(p.fecha)}${f ? "" : `, ${p.hora}`}</span><span>${esc(p.estadio)}</span></p>
     ${fin(p) ? "" : `<p class="canal" data-canal="${p.id}" data-modo="fuente"></p>`}
     ${f ? "" : `<div class="cuenta" data-cuenta="${p.id}"></div><div class="agendar-hueco" data-agendar="${p.id}"></div>`}${resueltoHTML(p)}
-    ${p.estado === "en_vivo" ? `<p id="nota-vivo"></p>` : ""}
+    ${p.estado === "en_vivo" ? `<p id="nota-vivo" data-ultima></p>` : ""}
     <div class="resumen-video" data-resumen="${p.id}"></div>
   </header>
   ${pestanasHTML()}

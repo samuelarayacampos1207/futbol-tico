@@ -4,6 +4,7 @@
 const ESPN = "https://site.api.espn.com/apis/site/v2/sports/soccer/crc.1";
 const VIVO = { cerrados: new Set(), visto: new Set(), espera: null, ocupado: false };
 const MIN = 60 * 1000;
+const CADA = 30; // segundos entre consultas con un partido en juego
 const inicioDe = (p) => new Date(`${p.fecha}T${p.hora}:00-06:00`).getTime();
 const enJuego = () => PARTIDOS.filter((p) => p.estado === "en_vivo");
 const porSeguir = () => PARTIDOS.filter((p) => {
@@ -124,6 +125,7 @@ async function seguirPartidos() {
     const abierto = lista.find((p) => rutaActual() === "/partido/" + p.id);
     if (abierto) aplicarResumen(abierto, await pedirESPN(`summary?event=${abierto.id}&lang=es&region=cr`));
     VIVO.fallo = false;
+    VIVO.ultima = Date.now();
   } catch { VIVO.fallo = true; }
   VIVO.ocupado = false;
   if (lista.map(firma).join() !== antes && /^\/($|(partidos|partido|equipo|simulador|tabla)\b)/.test(rutaActual())) repintar();
@@ -132,7 +134,7 @@ async function seguirPartidos() {
 }
 function programarVivo() {
   clearTimeout(VIVO.espera);
-  if (porSeguir().length) VIVO.espera = setTimeout(seguirPartidos, enJuego().length ? 20 * 1000 : MIN);
+  if (porSeguir().length) VIVO.espera = setTimeout(seguirPartidos, enJuego().length ? CADA * 1000 : MIN);
   else VIVO.espera = setTimeout(seguirPartidos, 5 * MIN);
 }
 
@@ -198,8 +200,9 @@ function pintarVivo() {
   pintarCuentas();
   PARTIDOS.forEach((p) => p.reloj && document.querySelectorAll(`[data-reloj="${p.id}"]`).forEach((h) => { if (h.textContent !== T(p.reloj)) h.textContent = p.reloj; }));
   document.querySelectorAll("[data-resumen]").forEach((h) => { h.innerHTML = resumenHTML(PARTIDOS.find((p) => p.id === h.dataset.resumen)); });
-  const nota = document.getElementById("nota-vivo");
-  if (nota) nota.textContent = VIVO.fallo ? "Sin conexión con la fuente. Se vuelve a intentar sola." : "Se actualiza sola cada 20 segundos.";
+  const hora = VIVO.ultima && new Date(VIVO.ultima).toLocaleTimeString(region(), { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+  const cuando = (hora ? `<span>Última actualización: ${hora}.</span> ` : "") + `<span>${VIVO.fallo ? "Sin conexión con la fuente. Se vuelve a intentar sola." : `Se actualiza sola cada ${CADA} segundos.`}</span>`;
+  document.querySelectorAll("[data-ultima]").forEach((h) => { if (h.clave !== cuando + IDIOMA) { h.clave = cuando + IDIOMA; h.innerHTML = cuando; } });
   const h = rutaActual();
   const ps = enJuego().filter((p) => h !== "/partido/" + p.id);
   let barra = document.getElementById("barra-vivo");

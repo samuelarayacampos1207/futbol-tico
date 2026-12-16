@@ -61,6 +61,8 @@ p.canal { text-align: center; color: var(--tinta-2); }
 .aviso li a:hover span { text-decoration: underline; text-underline-offset: 3px; }
 .aviso li small { display: block; font-size: var(--t-1); font-weight: 400; color: var(--tinta-2); margin-top: 2px; }
 
+.nota-ultima { text-align: center; font-size: var(--t-1); color: var(--tinta-2); }
+.nota-ultima:empty { display: none; }
 /* Calendarios */
 .agendar-hueco:empty { display: none; }
 .agendar-hueco { text-align: center; }

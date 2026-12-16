@@ -122,7 +122,7 @@ Orden de **Actualizar datos**: `actualizar.py` → `estadisticas_partidos.py` �
 
 **Mientras el sitio está abierto:**
 
-- Con un partido en juego, consulta a ESPN cada 20 segundos.
+- Con un partido en juego, consulta a ESPN cada 30 segundos y muestra la hora de la última actualización.
 - Busca noticias nuevas cada 2 minutos.
 
 ## 6. Archivos

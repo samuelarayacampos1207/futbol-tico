@@ -72,7 +72,7 @@ const FRASES = {
   // en vivo
   "En vivo": "Live", "En juego": "In play", "Descanso": "Half-time", "Penales": "Penalties", "Fin de los 90": "End of 90 minutes", "Fin del tiempo extra": "End of extra time",
   "Marcador corregido": "Score corrected", "Dato": "Stat",
-  "Sin conexión con la fuente. Se vuelve a intentar sola.": "Lost contact with the source. Retrying automatically.", "Se actualiza sola cada 20 segundos.": "Updates automatically every 20 seconds.",
+  "Sin conexión con la fuente. Se vuelve a intentar sola.": "Lost contact with the source. Retrying automatically.", "Se actualiza sola cada 30 segundos.": "Updates automatically every 30 seconds.",
   "Posesión": "Possession", "Tiros": "Shots", "Tiros al arco": "Shots on target", "Tiros de esquina": "Corners", "Faltas": "Fouls", "Fueras de juego": "Offsides", "Atajadas": "Saves",
   "Este partido no tiene estadísticas aquí por ahora.": "No statistics here for this match yet.", "Ver estadísticas en Sofascore": "See the stats on Sofascore",
   "Resumen": "Summary", "Partido": "Match", "Ataque": "Attack", "Disciplina": "Discipline", "Datos clave": "Key facts", "Ver todas las estadísticas": "See all the stats", "Marcador global": "Aggregate score", "Gana la final": "Winner:",
@@ -149,6 +149,7 @@ const FRASES = {
 const num1 = (n, uno, varios) => `${n} ${+n === 1 ? uno : varios}`;
 const ordinal = (n) => n + (n % 100 > 10 && n % 100 < 14 ? "th" : { 1: "st", 2: "nd", 3: "rd" }[n % 10] || "th");
 const REGLAS = [
+  [/^Última actualización: (.+)\.$/, "Last updated: $1."],
   [/^\* Las tarjetas salen de los partidos con detalle publicado: entre (\d+) y (\d+) por equipo\.$/, "* Cards come from matches with published detail: between $1 and $2 per team."],
   [/^\* En (\d+) de sus (\d+) partidos: del resto la fuente no las publicó\.$/, "* In $1 of their $2 matches; the source did not publish them for the rest."],
   [/^Los (\d+) de Primera$/, "The $1 in the Primera"],
