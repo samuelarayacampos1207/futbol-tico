@@ -1,0 +1,40 @@
+# Revisa el sitio cada vez que cambia el código: datos, enlaces, páginas en celular y computadora, accesibilidad y velocidad.
+# No publica nada. Los robots de datos no lo activan (sus cambios no tocan estos archivos).
+name: Pruebas
+
+on:
+  push:
+    branches: [main]
+    paths: ["**.py", "css/**", "plantilla.html", "sw.js", "pruebas/**", "cloudflare/**", ".github/workflows/pruebas.yml", "!css/todo.css"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: python generar_paginas.py
+      - run: python revisar_datos.py
+      - run: python revisar_enlaces.py
+      - run: node cloudflare/avisos.prueba.mjs
+      - name: Páginas y accesibilidad
+        working-directory: pruebas
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npx playwright test
+      - name: Velocidad
+        if: always()
+        working-directory: pruebas
+        run: npx lhci autorun
