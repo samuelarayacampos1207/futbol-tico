@@ -64,7 +64,7 @@ Luego abre http://localhost:8000.
 2. Sube todos los archivos de esta carpeta, incluida la carpeta `.github`.
 3. Settings → Pages → "Deploy from a branch", rama `main`, carpeta `/ (root)`.
 4. Settings → Actions → General → Workflow permissions → "Read and write permissions".
-5. Listo: el sitio queda en `https://TU-USUARIO.github.io/futbol-tico/` y los datos se actualizan solos cada 2 horas. Para actualizar al instante: pestaña Actions → "Actualizar datos" → "Run workflow".
+5. Listo: el sitio queda en `https://TU-USUARIO.github.io/futbol-tico/` y los datos se actualizan solos cada 2 horas. Para actualizar al instante: pestaña Actions → "Actualizar datos" → "Run workflow". La dirección de GitHub lleva a la oficial, https://futboltico.pages.dev; eso se cambia al principio de `plantilla.html`.
 
 ## Límites de la fuente (importante)
 

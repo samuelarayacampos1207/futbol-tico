@@ -296,10 +296,8 @@ def main():
         pagina(ruta_t(t), t, f"{t} de Costa Rica. {texto} Posiciones y resultados.", cabecera(t, texto, "Torneos desde 2010"))
     fija("historia/duelos", cabecera("Cara a cara", PAGINAS["historia/duelos"][1], "Desde 2010"))
 
-    # Dirección que no existe. Puede abrirse a cualquier profundidad, así que parte de la raíz del sitio.
-    # En GitHub el sitio está en una subcarpeta y eso no sirve: desde ahí se vuelve a la portada
-    vuelta = '  <script>if (location.hostname.endsWith("github.io")) location.replace("/futbol-tico/")</script>\n'
-    escribir("404.html", armar("/", "No encontramos esa página · Fútbol Tico", "Esta dirección no existe en Fútbol Tico.", vuelta + '  <meta name="robots" content="noindex">\n',
+    # Dirección que no existe. Puede abrirse a cualquier profundidad, así que parte de la raíz del sitio
+    escribir("404.html", armar("/", "No encontramos esa página · Fútbol Tico", "Esta dirección no existe en Fútbol Tico.", '  <meta name="robots" content="noindex">\n',
                                cabecera("Ese balón se fue afuera", "No encontramos esa página.", "")))
 
     escribir("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<!-- Generado por generar_paginas.py -->\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{u}</loc></url>\n" for u in SITEMAP) + "</urlset>\n")

@@ -3,6 +3,10 @@
 <html lang="es-CR">
 <head>
   <meta charset="UTF-8">
+  <script>
+    /* La dirección vieja de GitHub abre la misma página en la oficial */
+    if (location.hostname.endsWith(".github.io")) location.replace("https://futboltico.pages.dev" + location.pathname.replace(/^\/futbol-tico(?=\/|$)/, "") + location.search + location.hash);
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Celso Borges: goles y estadísticas · Fútbol Tico</title>
   <meta name="description" content="Celso Borges (Alajuelense): partidos, trayectoria y estadísticas en la Primera División de Costa Rica.">

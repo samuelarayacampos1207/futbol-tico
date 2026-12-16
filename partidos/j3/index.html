@@ -3,6 +3,10 @@
 <html lang="es-CR">
 <head>
   <meta charset="UTF-8">
+  <script>
+    /* La dirección vieja de GitHub abre la misma página en la oficial */
+    if (location.hostname.endsWith(".github.io")) location.replace("https://futboltico.pages.dev" + location.pathname.replace(/^\/futbol-tico(?=\/|$)/, "") + location.search + location.hash);
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Jornada 3: partidos y resultados · Fútbol Tico</title>
   <meta name="description" content="Jornada 3 del Torneo de Apertura 2026 de Costa Rica: Cartaginés 2-1 Sporting; Belén 0-0 Pérez Zeledón; Puntarenas 0-2 Saprissa; Inter SC 2-0 San Carlos; Herediano 0-3 Alajuelense.">

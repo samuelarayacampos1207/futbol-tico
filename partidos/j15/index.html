@@ -3,6 +3,10 @@
 <html lang="es-CR">
 <head>
   <meta charset="UTF-8">
+  <script>
+    /* La dirección vieja de GitHub abre la misma página en la oficial */
+    if (location.hostname.endsWith(".github.io")) location.replace("https://futboltico.pages.dev" + location.pathname.replace(/^\/futbol-tico(?=\/|$)/, "") + location.search + location.hash);
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Jornada 15: partidos y resultados · Fútbol Tico</title>
   <meta name="description" content="Jornada 15 del Torneo de Apertura 2026 de Costa Rica: Sporting 3-1 Pérez Zeledón; Puntarenas 0-1 San Carlos; Belén 1-4 Alajuelense; Inter SC 1-1 Cartaginés; Herediano 0-2 Saprissa.">
