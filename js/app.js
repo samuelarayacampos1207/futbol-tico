@@ -614,7 +614,7 @@ function ir(url) {
 /* Cambia de página sin recargar. Con Ctrl, rueda del mouse o «abrir en otra pestaña», el navegador hace lo suyo */
 document.addEventListener("click", (ev) => {
   const a = ev.target.closest("a[href]");
-  if (!a || ev.defaultPrevented || ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey || a.target || a.origin !== location.origin || !a.pathname.startsWith(BASE)) return;
+  if (!a || ev.defaultPrevented || ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey || a.target || a.getAttribute("href").startsWith("#") || a.origin !== location.origin || !a.pathname.startsWith(BASE)) return;
   ev.preventDefault();
   ir(a.href);
 });
@@ -696,6 +696,8 @@ pintarEdicion();
 pintarPie();
 const cabecera = document.querySelector(".cabecera");
 new ResizeObserver(() => document.documentElement.style.setProperty("--alto-cabecera", cabecera.offsetHeight + "px")).observe(cabecera);
+/* El menú y el pie vienen con enlaces relativos a la página que se abrió: se fijan antes de cambiar de dirección */
+document.querySelectorAll('a[href^="."]').forEach((a) => { a.href = a.href; });
 pasarEnlaceViejo();
 router(history.state?.y || 0);
 revisarNoticias();
