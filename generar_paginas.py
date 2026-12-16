@@ -11,6 +11,7 @@ import json
 import re
 import shutil
 from html import escape
+from unicodedata import normalize
 from pathlib import Path
 
 RAIZ = Path(__file__).parent
@@ -47,6 +48,23 @@ JUG = D["jugadores"]
 PARTIDOS = sorted(D["partidos"], key=lambda p: (p["fecha"], p["hora"], p["id"]))
 TABLA = D["tabla"]
 TORNEO = D["torneo"]["nombre"]
+
+
+def leer_fichas():
+    """clubes/NÚMERO-nombre.json: apodo, ciudad, historia, copas… Se editan a mano: un error en una no frena las demás"""
+    fichas = {}
+    for archivo in sorted((RAIZ / "clubes").glob("*-*.json")):
+        try:
+            f = json.loads(archivo.read_text(encoding="utf-8"))
+            fichas[f["id"]] = {**f, "archivo": archivo.name}
+        except (ValueError, KeyError) as error:
+            print(f"::warning::clubes/{archivo.name} está mal escrito y no sale en el sitio: {error}")
+    return fichas
+
+
+FICHAS = leer_fichas()
+# Nombre de cada club en la lista de campeones de js/historia.js; los demás usan su nombre corto
+EN_PALMARES = {"7237": "Puntarenas FC"}
 # Imagen para compartir de cada página (las dibuja generar_imagenes.py): nombre -> huella
 IMAGENES = RAIZ / "img" / "compartir" / "indice.json"
 IMAGENES = json.loads(IMAGENES.read_text(encoding="utf-8")) if IMAGENES.exists() else {}
@@ -345,6 +363,73 @@ def escribir(archivo, texto):
 LOGO = "https://a.espncdn.com/i/teamlogos/soccer/500/{}.png"
 
 
+def campeonatos(i, papel="campeon"):
+    """Torneos de liga que ganó (o en los que fue subcampeón, con papel="sub"), del más nuevo al más viejo"""
+    return [c for c in H["palmares"]["campeones"][::-1] if c[papel] == EN_PALMARES.get(i, corto(i))]
+
+
+def torneo_largo(t):
+    return re.sub(r"^([AICV])\. ", lambda m: {"A": "Apertura ", "C": "Clausura ", "I": "Invierno ", "V": "Verano "}[m[1]], t)
+
+
+def hacer_clubes():
+    """js/clubes.js: lo básico de cada club, para la galería y la cabecera. El resto lo baja la página de cada club"""
+    d = {}
+    for i in EQ:
+        f = FICHAS.get(i) or {}
+        x = {k: f[k] for k in ("archivo", "apodo", "ciudad", "provincia") if f.get(k)}
+        if f.get("fundacion"):
+            x["anio"] = f["fundacion"]["fecha"][:4]
+        x["estadio"] = re.sub(r"^Estadio ", "", (f.get("estadio") or {}).get("nombre") or EQ[i]["estadio"] or "")
+        x["titulos"] = len(campeonatos(i))
+        d[i] = x
+    filas = ",\n".join(f"  {json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}" for k, v in d.items())
+    escribir("js/clubes.js", "/* Generado por generar_paginas.py con clubes/*.json y js/historia.js: no editar a mano */\nconst CLUBES = {\n" + filas + "\n};\n")
+    return d
+
+
+def fecha_club(f):
+    return fecha_larga(f).split(", ")[1] if len(f) > 4 else f
+
+
+def lugar(c):
+    return ", ".join(dict.fromkeys(x for x in (c.get("ciudad"), c.get("provincia")) if x))
+
+
+def titulos_liga(n):
+    return f"{n} {'título' if n == 1 else 'títulos'} de liga" if n else "Sin títulos de liga"
+
+
+def fuentes_club(f, *trozos):
+    claves = dict.fromkeys(k for t in trozos for x in (t if isinstance(t, list) else [t]) if x for k in x.get("fuentes", []))
+    xs = [f["fuentes"][k] for k in claves if k in f.get("fuentes", {})]
+    return f'<p class="fuentes-club">Fuentes: {"; ".join(f"<a href={chr(34)}{e(x["url"])}{chr(34)} rel={chr(34)}noopener{chr(34)}>{e(x["medio"])}: {e(x["titulo"])}</a>" for x in xs)}.</p>' if xs else ""
+
+
+def ficha_club(i):
+    """Historia, palmarés, estadio e ídolos, con las mismas secciones que js/equipos.js"""
+    f = FICHAS.get(i) or {}
+    ul = lambda xs: f'<ul>{"".join(f"<li>{x}</li>" for x in xs)}</ul>' if xs else ""
+    sub = lambda titulo, html: f"<h3>{titulo}</h3>{html}" if html else ""
+    historia = ""
+    if f.get("historia"):
+        historia = ("".join(f"<p>{e(p)}</p>" for p in f["historia"]["es"]) + (f'<p>{e(f["fundacion"]["nota"]["es"])}</p>' if f["fundacion"].get("nota") else "")
+                    + sub("Momentos clave", ul([f'<b>{h["anio"]}</b>: {e(h["es"])}' for h in f.get("hitos", [])])) + fuentes_club(f, f["fundacion"], f["historia"], f.get("hitos", [])))
+    liga = lambda cs, rol, otro: ul([f'{e(torneo_largo(c["torneo"]))}. {rol}: {e(c[otro])}{" (" + e(c["final"]) + ")" if c["final"] else ""}' for c in cs])
+    ganados, segundos = campeonatos(i), campeonatos(i, "sub")
+    copas = lambda a: sorted((c for c in f.get("copas", []) if c["ambito"] == a), key=lambda c: -c["anio"])
+    lista_copas = lambda cs: ul([f'{e(c["torneo"])} {c["anio"]}{", final ante " + e(c["rival"]) if c.get("rival") else ""}{" (" + e(c["marcador"]) + ")" if c.get("marcador") else ""}' for c in cs])
+    palmares = (sub(titulos_liga(len(ganados)), liga(ganados, "Subcampeón", "sub")) + sub(f'{len(copas("nacional"))} copas nacionales', lista_copas(copas("nacional")))
+                + sub(f'{len(copas("internacional"))} títulos internacionales', lista_copas(copas("internacional")))
+                + sub(f'{len(segundos)} {"subcampeonato" if len(segundos) == 1 else "subcampeonatos"} de liga', liga(segundos, "Campeón", "campeon")))
+    s = f.get("estadio") or {}
+    estadio = f'<h3>{e(s["nombre"])}</h3><p>{e(s["es"])}</p>' + fuentes_club(f, s) if s.get("es") else ""
+    idolos = (ul([f'<strong>{e(x["nombre"])}</strong>. {e(x["es"])}' for x in f.get("idolos", [])])
+              + sub("Técnicos campeones de liga", ul([f'<strong>{e(x["nombre"])}</strong>: {", ".join(e(torneo_largo(t)) for t in x["titulos"])}' for x in f.get("entrenadores", [])])))
+    return "".join(f'<section class="bloque" id="{k}"><h2 class="seccion">{t}</h2>{html}</section>' for k, t, html in
+                   (("historia", "Historia", historia), ("palmares", "Palmarés", palmares), ("estadio", "El estadio", estadio), ("idolos", "Ídolos y récords", idolos)) if html)
+
+
 def datos_equipo(i):
     x = EQ[i]
     d = {"@context": "https://schema.org", "@type": "SportsTeam", "name": x["nombre"], "sport": "Fútbol", "url": f"{SITIO}equipo/{i}/", "logo": LOGO.format(i),
@@ -430,7 +515,10 @@ def main():
         print(f"::warning::No se pudieron escribir los calendarios: {error}")
     fija("simulador", cabecera("¿Y si…?", PAGINAS["simulador"][1], "Simulador") + seccion("Partidos que faltan", lista_partidos(proximos)))
     fija("noticias", cabecera("Noticias", "", "Fútbol de Costa Rica") + titulares(cuantos=30))
-    fija("equipos", cabecera(f"Los {len(EQ)} de Primera") + f'<ul>{"".join("<li>" + enlace("equipo/" + i, e(EQ[i]["nombre"])) + "</li>" for i in clubes)}</ul>')
+    basicos = hacer_clubes()
+    en_orden = sorted(EQ, key=lambda i: normalize("NFD", corto(i)))
+    fija("equipos", cabecera(f"Los {len(EQ)} de Primera", "Elige un club para conocer su temporada, su historia y su plantel.")
+         + f'<ul class="clubes">{"".join("<li>" + enlace("equipo/" + i, escudo(i, 340, "xl") + f"<strong>{e(corto(i))}</strong> " + "".join(f"<span>{e(t)}</span> " for t in ((b.get("apodo") or {}).get("es"), lugar(b), "Fundado en " + b["anio"] if b.get("anio") else "", b["estadio"], titulos_liga(b["titulos"])) if t), "club") + "</li>" for i in en_orden for b in [basicos[i]])}</ul>')
 
     # Partidos por ronda
     rondas = {}
@@ -472,8 +560,9 @@ def main():
         donde = f"{r['pos']}.º en la fase regular con {r['pts']} puntos" if r else "Primera División de Costa Rica"
         plantel = [k for k, j in JUG.items() if j.get("equipo") == i]
         pagina(f"equipo/{i}", f"{n}: {DETALLE['equipo']}", f"{n}: {donde}. Resultados del {TORNEO}, plantel, noticias e historia.",
-               cabecera(n, donde, EQ[i]["estadio"]) + seccion("Partidos", lista_partidos([p for p in PARTIDOS if i in (p["local"], p["visita"])]))
-               + seccion("El plantel", f'<ul>{"".join("<li>" + enlace("jugador/" + k, e(JUG[k]["nombre"])) + "</li>" for k in plantel)}</ul>' if plantel else "") + seccion("Noticias", titulares(i, 6)), datos_equipo(i))
+               cabecera(n, donde, ", ".join(t for t in (lugar(FICHAS.get(i) or {}), basicos[i]["estadio"], "fundado en " + basicos[i]["anio"] if basicos[i].get("anio") else "") if t))
+               + seccion("Partidos", lista_partidos([p for p in PARTIDOS if i in (p["local"], p["visita"])])) + ficha_club(i)
+               + seccion("Plantel", f'<ul>{"".join("<li>" + enlace("jugador/" + k, e(JUG[k]["nombre"])) + "</li>" for k in plantel)}</ul>' if plantel else "") + seccion("Noticias", titulares(i, 6)), datos_equipo(i))
         c = EQ[i]["corto"]
         pagina(f"noticias/{i}", f"Noticias de {c}", f"Los titulares más recientes de {n}, reunidos de los medios de Costa Rica.", cabecera(f"Noticias de {c}", "", "Fútbol de Costa Rica") + titulares(i))
 

@@ -53,7 +53,8 @@ Reglas que guían el proyecto:
 | Goleo | `/estadisticas/` | Goleadores y minutos en que caen los goles |
 | Jugadores | `/estadisticas/jugadores/` | Tabla con filtros y orden por columna |
 | Equipos (cifras) | `/estadisticas/equipos/` | Ataque, defensa, casa y visita, los primeros en vallas invictas y tarjetas, y «Cómo juega cada uno» |
-| Clubes | `/equipos/` y `/equipo/NÚMERO/` | Partidos, cifras, plantel, noticias e historia de cada club |
+| Clubes | `/equipos/` | Galería de los clubes en orden alfabético: apodo, ciudad, año, estadio y títulos de liga |
+| Club | `/equipo/NÚMERO/` | Todo sobre un club en una página: temporada, partidos, historia, palmarés, estadio, ídolos, rivalidades, plantel y noticias. Cada sección tiene su enlace (`/equipo/858/#historia`) y no sale si no hay datos |
 | Jugador | `/jugador/NÚMERO/` | Ficha, goles, trayectoria y selección |
 | Historia | `/historia/` | Campeones desde 1921 |
 | Récords | `/historia/records/` | Goleadores históricos, títulos y tabla acumulada |
@@ -132,7 +133,10 @@ Orden de **Actualizar datos**: `actualizar.py` → `estadisticas_partidos.py` �
 | Archivo | Para qué sirve |
 |---|---|
 | `plantilla.html` | Cabecera, menú y pie de todas las páginas |
-| `js/app.js` | Navegación, portada, tabla, partidos y clubes |
+| `js/app.js` | Navegación, portada, tabla, partidos |
+| `js/equipos.js` | Galería de clubes y página de cada club |
+| `clubes/*.json` | La ficha de cada club: apodo, ciudad, historia, copas, estadio e ídolos, en español e inglés y con sus fuentes |
+| `clubes/PENDIENTES.md` | Lo que no se pudo confirmar, y por eso no sale en el sitio |
 | `js/estadisticas.js` | Goleo, estadísticas y ficha del jugador |
 | `js/vistas-historia.js` | Campeones, récords, torneos y cara a cara |
 | `js/noticias.js` | Noticias y carrusel |
@@ -162,6 +166,7 @@ Orden de **Actualizar datos**: `actualizar.py` → `estadisticas_partidos.py` �
 | `revisar_historia.py` (lo usa `historia.py`) | Unifica nombres y marcadores en `js/historia.js`, completa las finales que faltan y avisa de nombres repetidos o campos vacíos |
 | `fotos.py` | `js/fotos.js` |
 | `noticias.py` | `js/noticias.json` |
+| `generar_paginas.py` | Además de las páginas, `js/clubes.js` (lo básico de cada club, para la galería) |
 | `enlazar_sofascore.py` (a mano) | `js/sofascore-enlaces.js` |
 | `generar_imagenes.py` | `img/compartir/`: la imagen que sale al compartir cada partido, equipo y jugador |
 | `calendario.py` (lo usa `generar_paginas.py`) | `calendario/*.ics`. Cada partido conserva su identificador, así que al cambiar de fecha se mueve en el calendario de la gente y no se duplica |

@@ -10,6 +10,14 @@ let IDIOMA = guardado.leer("idioma") === "en" ? "en" : "es";
 const region = () => (IDIOMA === "en" ? "en-US" : "es-CR");
 
 const FRASES = {
+  // equipos y ficha de cada club
+  "Elige un club para conocer su temporada, su historia y su plantel.": "Pick a club to explore its season, history and squad.", "Sin títulos de liga": "No league titles",
+  "Apodo": "Nickname", "Ciudad": "City", "Fundación": "Founded", "Títulos de liga": "League titles", "Secciones del club": "Club sections", "Temporada": "Season", "Temporada actual": "Current season",
+  "Próximo partido": "Next match", "los más recientes": "most recent", "Por jugar": "To be played", "Momentos clave": "Key moments", "Ver más momentos": "More moments", "Ver menos": "Show less", "Fuentes:": "Sources:",
+  "Palmarés": "Honours", "Todos los campeones": "All champions", "Copas nacionales": "National cups", "Títulos internacionales": "International titles", "Subcampeonatos de liga": "League runner-up finishes", "Ver la lista": "View list",
+  "Subcampeón:": "Runner-up:", "Plantel": "Squad", "Estadio": "Stadium", "Final ante": "Final v", "En la liga, los marcadores llevan primero los goles del campeón.": "In the league, scores list the champion's goals first.",
+  "El estadio": "The stadium", "Inauguración": "Opened", "Capacidad": "Capacity", "Ídolos y récords": "Legends and records", "Ídolos": "Legends", "Técnicos campeones de liga": "League-winning coaches", "Goleadores del campeonato": "League top scorers",
+  "Rivalidades": "Rivalries", "cara a cara desde 2010": "head to head since 2010", "ganados": "won", "empatados": "drawn", "perdidos": "lost",
   // navegación y pie
   "Portada": "Home", "Noticias": "News", "Tabla": "Table", "Partidos": "Matches", "Estadísticas": "Stats", "Equipos": "Teams", "Historia": "History",
   "Secciones": "Sections", "Vistas": "Views", "Rondas": "Rounds", "Fútbol Tico, portada": "Fútbol Tico, home",
@@ -151,6 +159,7 @@ const FRASES = {
 const num1 = (n, uno, varios) => `${n} ${+n === 1 ? uno : varios}`;
 const ordinal = (n) => n + (n % 100 > 10 && n % 100 < 14 ? "th" : { 1: "st", 2: "nd", 3: "rd" }[n % 10] || "th");
 const REGLAS = [
+  [/^Fundado en (\d{4})$/, "Founded in $1"], [/^(\d+) títulos? de liga$/, (_, n) => num1(n, "league title", "league titles")], [/^Ver todos \((\d+)\)$/, "View all ($1)"],
   [/^Última actualización: (.+)\.$/, "Last updated: $1."],
   [/^\* Las tarjetas salen de los partidos con detalle publicado: entre (\d+) y (\d+) por equipo\.$/, "* Cards come from matches with published detail: between $1 and $2 per team."],
   [/^\* En (\d+) de sus (\d+) partidos: del resto la fuente no las publicó\.$/, "* In $1 of their $2 matches; the source did not publish them for the rest."],

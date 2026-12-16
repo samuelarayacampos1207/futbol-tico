@@ -5,12 +5,13 @@
    2. datos.js            DATOS. vistas-historia.js lo lee al cargar.
    3. fotos.js            FOTOS; estadisticas-partidos.js  ESTADISTICAS
    4. estadisticas.js     hist, cargarHistoria, enlaceJ, pais, vistaGoleo, vistaStatsJugadores, vistaStatsEquipos, vistaJugador
-   5. vistas-historia.js  eqH, historiaEquipo, vistaHistoria
+   5. vistas-historia.js  eqH, cuentaDuelo, vistaHistoria
    6. noticias.js         bloqueNoticias, huecoCarrusel, pintarNoticias, revisarNoticias, vistaNoticias
    7. vivo.js             listaGoles, relojHTML, statsHTML, pintarVivo, seguirPartidos
    8. agenda.js           avisoDe, proximosPartidos, tarjetaProximo, pintarCuentas, pintarPie
-   9. app.js              siempre el último: RUTAS necesita todas las vistas y router() dibuja al cargar.
-   Del 4 al 8 usan funciones de app.js (esc, EQ, tabla…), pero solo después de cargar, así que entre ellos el orden es libre. */
+   9. clubes.js           CLUBES, lo genera generar_paginas.py; equipos.js: vistaEquipos, vistaEquipo, datosEquipo, irAncla
+   10. app.js             siempre el último: RUTAS necesita todas las vistas y router() dibuja al cargar.
+   Del 4 al 9 usan funciones de app.js (esc, EQ, tabla…), pero solo después de cargar, así que entre ellos el orden es libre. */
 
 const D = DATOS;
 const $app = document.getElementById("app");
@@ -564,53 +565,6 @@ function vistaPartido(m) {
   ${panel("alineaciones", alineacionesPartido(p), conSofa(p) ? `data-sofa="${p.id}${f ? "" : "-previa"}" data-sofa-partido="${p.id}"` : "")}`;
 }
 
-/* ---------- EQUIPOS ---------- */
-function vistaEquipos() {
-  const t = tabla();
-  const filas = (t.length ? t : clubes().map((eq) => ({ equipo: eq.id, eq, pos: "" }))).map((r) => `<a class="fila-equipo" href="${BASE}equipo/${r.equipo}/" style="${varsEquipo(r.eq)}">
-    <span class="fe-pos">${r.pos}</span>${escudo(r.eq, "l")}
-    <span class="fe-nombre"><strong>${esc(r.eq.nombre)}</strong><span>${esc(r.eq.estadio)}</span></span>
-    <span class="fe-dato">${r.pts == null ? "" : `${r.pts}<small>pts</small>`}</span>
-    <span class="fe-forma">${formaHTML(forma(r.equipo))}</span></a>`).join("");
-  return `<header class="titulo-pagina banda"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>Los ${D.equipos.length} de Primera</h1>
-    ${t.length ? `<p class="bajada">${D.equipos.length} clubes, ordenados por su posición en la fase regular.</p>` : ""}</header>
-  <div class="lista-equipos">${filas}</div>`;
-}
-
-function vistaEquipo(m) {
-  const e = EQ[m[1]];
-  if (!e) return noEncontrado();
-  const r = tabla().find((x) => x.equipo === e.id);
-  const goles = {};
-  goleadores().forEach((g) => (goles[g.id] = g.goles));
-  const plantel = Object.entries(JUG).filter(([, j]) => j.equipo === e.id).map(([id, j]) => ({ id, ...j }))
-    .sort((a, b) => ORDEN_POS[a.posicion] - ORDEN_POS[b.posicion] || (+a.dorsal || 99) - (+b.dorsal || 99));
-  const maximo = plantel.slice().sort((a, b) => (goles[b.id] || 0) - (goles[a.id] || 0))[0];
-  const grupos = Object.entries(POS_NOMBRE).map(([pos, titulo]) => {
-    const js = plantel.filter((j) => j.posicion === pos);
-    return js.length ? `<h3 class="grupo">${titulo} <span>${js.length}</span></h3><ol class="plantel">${js.map((j) =>
-      `<li><span class="d">${esc(j.dorsal ?? "–")}</span><span class="nom con-cara">${cara(j.id)}<span>${enlaceJ(j.id)}${j.pais && j.pais !== "Costa Rica" ? ` <small>${esc(pais(j.pais))}</small>` : ""}</span></span><span class="edad">${j.edad ? j.edad + " a" : ""}</span><span class="gl">${goles[j.id] ? goles[j.id] + " g" : ""}</span></li>`).join("")}</ol>` : "";
-  }).join("");
-  const partidos = delEquipo(e.id).sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
-  return `
-  <header class="cab-equipo banda" style="${varsEquipo(e)}">
-    ${escudo(e, "xxl")}
-    <div><p class="antetitulo">${esc(e.estadio)}</p><h1>${esc(e.nombre)}</h1></div>
-  </header>
-  ${r ? `<dl class="cifras">
-    <div><dt>Posición</dt><dd>${r.pos}.º</dd></div>
-    <div><dt>Puntos</dt><dd>${r.pts}</dd></div>
-    <div><dt>G · E · P</dt><dd>${r.pg}·${r.pe}·${r.pp}</dd></div>
-    <div><dt>Goles</dt><dd><span>${r.gf}<small>a favor</small></span> <span>${r.gc}<small>en contra</small></span></dd></div>
-    ${maximo && goles[maximo.id] ? `<div class="ancho"><dt>Máximo goleador</dt><dd>${enlaceJ(maximo.id)} <small>${goles[maximo.id]} goles</small></dd></div>` : ""}
-  </dl>` : ""}
-  <div class="columnas">
-    <div class="col-principal"><h2 class="seccion">Partidos <span>${partidos.length}</span></h2>
-      ${partidos.length ? `<div class="lista">${partidos.map((p) => filaPartido(p, { ronda: true })).join("")}</div>` : sinPartidos()}${enlaceCalendario("Llevar sus partidos a mi calendario")}</div>
-    <aside class="col-lateral larga">${bloqueNoticias(e.id)}${numerosEquipo(e.id)}${historiaEquipo(e.id)}<h2 class="seccion">El plantel</h2>${grupos}</aside>
-  </div>`;
-}
-
 function noEncontrado() {
   return `<header class="titulo-pagina banda"><h1>Ese balón se fue afuera</h1><p class="bajada">No encontramos esa página. <a href="${BASE}">Volver a la portada</a></p></header>`;
 }
@@ -624,7 +578,8 @@ function dibujar(vista, m) {
 }
 
 /* ---------- navegación ---------- */
-/* El cuarto valor indica que la página usa js/historia.js: se pinta de una vez y se completa al llegar. */
+/* El cuarto valor indica que la página usa js/historia.js: se pinta de una vez y se completa al llegar.
+   Si es una función, devuelve la promesa de lo que falta, o nada. */
 const SITIO = "https://futboltico.pages.dev/";
 const RUTAS = [
   [/^\/$/, vistaInicio, "inicio"],
@@ -640,7 +595,7 @@ const RUTAS = [
   [/^\/jugador\/(\w+)$/, vistaJugador, "estadisticas", true],
   [/^\/historia(?:\/([\w\/-]+))?$/, vistaHistoria, "historia", true],
   [/^\/equipos$/, vistaEquipos, "equipos"],
-  [/^\/equipo\/(\w+)$/, vistaEquipo, "equipos", true],
+  [/^\/equipo\/(\w+)$/, vistaEquipo, "equipos", datosEquipo],
 ];
 
 let primera = true, repintar = () => {};
@@ -692,10 +647,12 @@ function router(y = 0) {
     if (!m) continue;
     html = dibujar(vista, m);
     seccion = nombre;
-    if (usaHistoria && !hist()) cargarHistoria().then(() => {
+    const falta = typeof usaHistoria === "function" ? usaHistoria(m) : usaHistoria && !hist() && cargarHistoria();
+    if (falta) falta.then(() => {
       if (rutaActual() !== h) return;
       html = dibujar(vista, m);
       pintar(false);
+      if (!y) irAncla(); else if (scrollY < y) scrollTo(0, y);
     }, () => {
       const aviso = document.getElementById("carga-hist");
       if (aviso) aviso.textContent = "No se pudo abrir el archivo histórico. Revisa tu conexión y recarga la página.";
@@ -720,7 +677,7 @@ function router(y = 0) {
     const h1 = $app.querySelector("h1");
     document.title = tituloPagina(seccion ? h : "/?", h1?.textContent.replace(/\s+/g, " ").trim() || "Fútbol Tico");
     document.querySelector('link[rel="canonical"]')?.setAttribute("href", SITIO + (h === "/" ? "" : h.slice(1).replace(/^(historia\/duelos)\/.*/, "$1") + "/"));
-    if (navega) { window.scrollTo(0, y); window.dispatchEvent(new Event("cambio-pagina")); }
+    if (navega) { window.scrollTo(0, y); if (!y) irAncla(); window.dispatchEvent(new Event("cambio-pagina")); }
     if (h1) h1.tabIndex = -1;
     if ((navega && !primera) || enTitulo) h1?.focus({ preventScroll: true });
     else if (pieza && pieza !== "app") document.getElementById(pieza)?.focus({ preventScroll: true });

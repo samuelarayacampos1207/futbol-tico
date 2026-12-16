@@ -2,7 +2,7 @@
    Los datos están en js/historia.js, que genera historia.py. */
 
 const navHist = (a) => subnav("historia", [["", "Campeones"], ["records", "Récords"], ["torneos", "Torneos desde 2010"], ["duelos", "Cara a cara"]], a);
-const ID_CLUB = { Saprissa: "858", Alajuelense: "2057", Herediano: "862", "Cartaginés": "7239", "Pérez Zeledón": "7234", "San Carlos": "859", Liberia: "9361", Carmelita: "7238", "Universidad de Costa Rica": "7244" };
+const ID_CLUB = { Saprissa: "858", Alajuelense: "2057", Herediano: "862", "Cartaginés": "7239", "Pérez Zeledón": "7234", "San Carlos": "859", Liberia: "9361", Carmelita: "7238", "Universidad de Costa Rica": "7244", "Puntarenas FC": "7237" };
 const eqH = (id) => EQ[id] || { id, nombre: hist().equipos[id], corto: hist().equipos[id], sigla: hist().equipos[id].slice(0, 3).toUpperCase(), color: "#5d6b60", color2: "#e4eada" };
 const enlaceEq = (id) => { const e = eqH(id), c = `${escudo(e, "s")}<span>${esc(e.corto)}</span>`; return EQ[id] ? `<a href="${BASE}equipo/${id}/">${c}</a>` : `<span class="sin-enlace">${c}</span>`; };
 const clubWiki = (n) => (ID_CLUB[n] ? enlaceEq(ID_CLUB[n]) : `<span class="sin-enlace"><span>${esc(n)}</span></span>`);
@@ -140,14 +140,3 @@ document.addEventListener("change", (ev) => {
   if (id === "f-torneo") ir(`${BASE}historia/torneos/${ev.target.value}/`);
   if (id === "f-a" || id === "f-b") ir(rutaDuelo(v("f-a"), v("f-b")));
 });
-
-/* Resumen histórico en la página de cada equipo */
-function historiaEquipo(id) {
-  if (!hist()) return "";
-  const club = Object.keys(ID_CLUB).find((k) => ID_CLUB[k] === id), tit = hist().palmares.campeones.filter((c) => c.campeon === club);
-  const ps = partidosHist().filter((p) => p.local === id || p.visita === id), g = { G: 0, E: 0, P: 0 };
-  if (!ps.length) return "";
-  ps.forEach((p) => { const d = (p.gl - p.gv) * (p.local === id ? 1 : -1); g[d > 0 ? "G" : d < 0 ? "P" : "E"]++; });
-  return `<h2 class="seccion">Historia <a href="${rutaDuelo(id, id === "858" ? "2057" : "858")}">Cara a cara</a></h2>
-    <p class="resumen-h">${tit.length ? `<strong>${plural(tit.length, "título", "títulos")}</strong> de liga, el último en ${esc(nombreTorneo(tit[tit.length - 1].torneo))}. ` : ""}Desde ${ps[0].fecha.slice(0, 4)} suma ${g.G} victorias, ${g.E} empates y ${g.P} derrotas en ${ps.length} partidos registrados.</p>`;
-}

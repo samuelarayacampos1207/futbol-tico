@@ -200,6 +200,7 @@ function pintarNoticias() {
   });
   const activa = document.querySelector(".filtro-clubes .activa");
   if (activa) activa.parentElement.scrollLeft = activa.offsetLeft - activa.parentElement.offsetLeft - 16;
+  if (NOT.datos) quitarSinNoticias();
   avisoNuevas();
   if (NOT.datos) pintarVivo();
 }

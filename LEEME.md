@@ -16,7 +16,10 @@ Todo es gratis: los datos vienen de la API pública de ESPN y de Wikipedia en es
 | `css/estilos.css` | Sistema visual: colores, tipografías, tamaños y movimiento. |
 | `css/cancha.css` | Cabecera, panel de partido, escudos, caras, camisetas y top 5. |
 | `css/estadisticas.css` | Estilos de estadísticas, fichas e historia. |
-| `js/app.js` | Dibuja portada, tabla, partidos, partido, equipos y equipo, y maneja la navegación. |
+| `js/app.js` | Dibuja portada, tabla, partidos y partido, y maneja la navegación. |
+| `js/equipos.js`, `css/equipos.css` | Galería de clubes y página de cada club, con su menú de secciones. |
+| `clubes/NÚMERO-nombre.json` | Ficha de cada club. **Se edita a mano**; abajo está cómo. |
+| `js/clubes.js` | Lo básico de cada club, para la galería. **Lo genera `generar_paginas.py`** con las fichas y los títulos de `js/historia.js`. |
 | `js/simulador.js` | Simulador de resultados: global de las series y tabla. |
 | `js/estadisticas.js` | Dibuja goleo, estadísticas de jugadores y equipos, y la ficha de cada jugador. |
 | `js/vistas-historia.js` | Dibuja campeones, récords, torneos desde 2010 y cara a cara. |
@@ -56,6 +59,18 @@ py actualizar.py
 Tarda unos 20 segundos y reescribe `js/datos.js`. Para el archivo histórico y las fichas: `py historia.py` (1 o 2 minutos).
 
 Cuando empiece el Clausura, abre `actualizar.py`, cambia `TORNEO = "Apertura"` por `TORNEO = "Clausura"` y, en enero, `TEMPORADA` sigue siendo `2026` (la temporada 2026-27 de ESPN).
+
+## Editar la ficha de un club
+
+Abre su archivo en `clubes/` (por ejemplo, `clubes/858-saprissa.json`, que está completo y sirve de modelo) y después ejecuta `py generar_paginas.py`.
+
+- Todo es opcional: lo que no está no sale, y una sección vacía tampoco.
+- Los textos van en español (`es`) e inglés (`en`).
+- Cada dato lleva en `fuentes` una o más claves, y cada clave se explica al final del archivo con su medio, título y enlace.
+- En `hitos`, los que tienen `"principal": true` salen de entrada; los demás, con «Ver más momentos».
+- **No escribas aquí** los títulos de liga, los subcampeonatos, los goleadores del campeonato ni el cara a cara: salen solos de `js/historia.js`.
+- Lo que no se pueda confirmar va a `clubes/PENDIENTES.md`, no a la ficha.
+- Si dos jugadores de un club tienen el mismo número en la fuente, no se muestra el de ninguno.
 
 ## Verlo en tu computadora
 

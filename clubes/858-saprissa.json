@@ -370,8 +370,8 @@
     }
   ],
   "notaCopas": {
-    "es": "Unafut cuenta ocho torneos de Copa; RSSSF no incluye el de 1956.",
-    "en": "Unafut counts eight national cups; RSSSF leaves out the one from 1956.",
+    "es": "Las copas nacionales son ocho torneos de Copa, dos Supercopas y una Recopa. RSSSF no incluye la de 1956; Unafut sí.",
+    "en": "The national cups are eight cup tournaments, two Supercopas and one Recopa. RSSSF leaves out the one from 1956; Unafut counts it.",
     "fuentes": [
       "unafut",
       "rsssf-copa"
@@ -382,7 +382,7 @@
     "apodo": "La Cueva",
     "inaugurado": "1972-08-27",
     "capacidad": 20588,
-    "es": "Antes de tener casa propia, Saprissa jugaba en el Estadio Nacional. El suyo abrió el 27 de agosto de 1972 con un 1-1 ante Comunicaciones de Guatemala. La capacidad varía según la fuente: entre 20 500 y poco más de 23 000 personas.",
+    "es": "Antes de tener casa propia, Saprissa jugaba en el Estadio Nacional. El suyo abrió el 27 de agosto de 1972 con un 1-1 ante Comunicaciones de Guatemala. La capacidad varía según la fuente: entre 20 500 y poco más de 23 000 personas.",
     "en": "Before it had a home of its own, Saprissa played at the Estadio Nacional. Its ground opened on 27 August 1972 with a 1-1 draw against Comunicaciones of Guatemala. Capacity varies by source, from 20,500 to just over 23,000.",
     "fuentes": [
       "crhoy",
@@ -512,8 +512,8 @@
     },
     "crhoy": {
       "medio": "CRHoy",
-      "titulo": "50 años del estadio Ricardo Saprissa",
-      "url": "https://www.crhoy.com/",
+      "titulo": "La Cueva celebra su cumpleaños 50",
+      "url": "https://crhoy.com/deportes/la-cueva-esta-de-fiesta-celebra-su-cumpleanos-50/",
       "consultado": "2026-12-16"
     },
     "nacion-concacaf": {
@@ -536,8 +536,8 @@
     },
     "observador-2024": {
       "medio": "El Observador",
-      "titulo": "Título 40 de Saprissa (27 de mayo de 2024)",
-      "url": "https://observador.cr/",
+      "titulo": "Saprissa borda su estrella 40",
+      "url": "https://observador.cr/salud-al-tetracampeon-saprissa-borda-su-estrella-40-a-costa-de-su-archirrival-alajuelense/",
       "consultado": "2026-12-16"
     },
     "unafut": {
@@ -578,14 +578,14 @@
     },
     "coronado": {
       "medio": "Teletica",
-      "titulo": "Goles de Evaristo Coronado (nota 380438)",
-      "url": "https://www.teletica.com/",
+      "titulo": "Evaristo Coronado sobre Ariel Rodríguez",
+      "url": "https://www.teletica.com/deportivo-saprissa/evaristo-coronado-sobre-ariel-rodriguez-si-yo-pude-llegar-ahi-el-puede-hacerlo_380438",
       "consultado": "2026-12-16"
     },
     "ariel": {
       "medio": "Teletica",
-      "titulo": "Goles de Ariel Rodríguez (nota 417317)",
-      "url": "https://www.teletica.com/",
+      "titulo": "Ariel Rodríguez queda a 13 goles del récord",
+      "url": "https://www.teletica.com/deportivo-saprissa/ariel-rodriguez-queda-a-13-goles-del-record-de-evaristo-coronado_417317",
       "consultado": "2026-12-16"
     },
     "campos": {
