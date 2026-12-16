@@ -11,9 +11,13 @@
   <title>Inter SC: historia, plantel y partidos · Fútbol Tico</title>
   <meta name="description" content="Inter de San Carlos: fundado en 2016, estadio Carlos Ugalde Álvarez. Historia, ídolos, plantel y partidos del Apertura 2026.">
   <link rel="canonical" href="https://futboltico.pages.dev/equipo/131790/">
+  <link rel="alternate" hreflang="es" href="https://futboltico.pages.dev/equipo/131790/">
+  <link rel="alternate" hreflang="en" href="https://futboltico.pages.dev/en/equipo/131790/">
+  <link rel="alternate" hreflang="x-default" href="https://futboltico.pages.dev/equipo/131790/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Fútbol Tico">
   <meta property="og:locale" content="es_CR">
+  <meta property="og:locale:alternate" content="en_US">
   <meta property="og:title" content="Inter SC: historia, plantel y partidos · Fútbol Tico">
   <meta property="og:description" content="Inter de San Carlos: fundado en 2016, estadio Carlos Ugalde Álvarez. Historia, ídolos, plantel y partidos del Apertura 2026.">
   <meta property="og:url" content="https://futboltico.pages.dev/equipo/131790/">
@@ -28,12 +32,16 @@
   <meta name="twitter:image" content="https://futboltico.pages.dev/img/compartir/equipo-131790.jpg?v=37d2d368">
   <meta name="twitter:image:alt" content="Inter SC">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsTeam", "name": "Inter de San Carlos", "sport": "Fútbol", "url": "https://futboltico.pages.dev/equipo/131790/", "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131790.png", "memberOf": {"@type": "SportsOrganization", "name": "Primera División de Costa Rica"}, "alternateName": ["Inter SC", "Los Tafas"], "foundingDate": "2016", "address": {"@type": "PostalAddress", "addressLocality": "Ciudad Quesada", "addressRegion": "Alajuela", "addressCountry": "CR"}, "location": {"@type": "StadiumOrArena", "name": "Estadio Carlos Ugalde Álvarez", "address": {"@type": "PostalAddress", "addressCountry": "CR"}}, "sameAs": "https://es.wikipedia.org/wiki/Inter_de_San_Carlos", "image": "https://futboltico.pages.dev/img/compartir/equipo-131790.jpg?v=37d2d368", "description": "Inter de San Carlos: fundado en 2016, estadio Carlos Ugalde Álvarez. Historia, ídolos, plantel y partidos del Apertura 2026."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Portada", "item": "https://futboltico.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "Equipos", "item": "https://futboltico.pages.dev/equipos/"}, {"@type": "ListItem", "position": 3, "name": "Inter SC", "item": "https://futboltico.pages.dev/equipo/131790/"}]}</script>
   <meta name="theme-color" content="#f7f9f8">
   <script>
+    /* Quien eligió inglés va a la página en inglés */
+    try { if (localStorage.getItem("idioma") === "en" && !/^\/en(\/|$)/.test(location.pathname)) location.replace("/en" + location.pathname + location.search + location.hash); } catch { /* sin almacenamiento */ }
     /* Antes de pintar, para que la página no parpadee en claro */
     try { document.documentElement.dataset.tema = localStorage.getItem("tema") === "oscuro" ? "oscuro" : "claro"; } catch { document.documentElement.dataset.tema = "claro"; }
   </script>
   <link rel="icon" href="../../img/icono.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="../../img/icono-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,13 +56,14 @@
   <header class="cabecera">
     <div class="contenedor">
       <div class="mancheta">
-        <a href="../../" class="marca" aria-label="Fútbol Tico, portada"><img class="logo" src="../../img/logo.svg" alt="" width="48" height="48">Fútbol<span>Tico</span></a>
+        <a href="../../" class="marca" aria-label="Fútbol Tico, portada"><img class="logo" src="../../img/logo.svg" alt="" width="48" height="48">Fútbol <span>Tico</span></a>
         <div class="mandos">
           <p class="edicion" id="edicion"></p>
           <div class="idiomas" role="group" aria-label="Idioma">
-            <button type="button" data-idioma="es" lang="es" title="Español" aria-pressed="true">ES</button>
-            <button type="button" data-idioma="en" lang="en" title="English" aria-pressed="false">EN</button>
+            <a href="../../equipo/131790/" data-idioma="es" lang="es" hreflang="es" aria-label="ES, español" aria-current="true">ES</a>
+            <a href="../../en/equipo/131790/" data-idioma="en" lang="en" hreflang="en" aria-label="EN, English">EN</a>
           </div>
+          <button type="button" class="tema" data-buscar aria-label="Buscar" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L20.500 20.500"/></svg></button>
           <button type="button" class="tema" id="tema" aria-label="Cambiar a modo oscuro">
             <svg class="luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/></svg>
             <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M18.700 5.300l-1.400 1.400M6.700 17.300l-1.400 1.400"/></svg>
@@ -79,11 +88,11 @@
     <div class="contenedor">
       <div class="pie-columnas">
         <div class="pie-marca">
-          <a href="../../" class="marca" aria-label="Fútbol Tico, portada"><img class="logo" src="../../img/logo.svg" alt="" width="48" height="48">Fútbol<span>Tico</span></a>
+          <a href="../../" class="marca" aria-label="Fútbol Tico, portada"><img class="logo" src="../../img/logo.svg" alt="" width="48" height="48">Fútbol <span>Tico</span></a>
           <p>Resultados, estadísticas, historia y titulares de la Primera División de Costa Rica, en un solo lugar.</p>
         </div>
         <nav aria-labelledby="pie-t1"><h2 id="pie-t1">Secciones</h2>
-          <ul><li><a href="../../noticias/">Noticias</a></li><li><a href="../../partidos/">Partidos</a></li><li><a href="../../tabla/">Tabla</a></li><li><a href="../../estadisticas/">Estadísticas</a></li><li><a href="../../historia/">Historia</a></li><li><a href="../../simulador/">Simulador</a></li></ul></nav>
+          <ul><li><a href="../../noticias/">Noticias</a></li><li><a href="../../partidos/">Partidos</a></li><li><a href="../../tabla/">Tabla</a></li><li><a href="../../estadisticas/">Estadísticas</a></li><li><a href="../../historia/">Historia</a></li><li><a href="../../simulador/">Simulador</a></li><li><a href="../../calendario/">Calendario</a></li><li><button type="button" class="enlace" data-instalar hidden>Instalar la aplicación</button></li></ul></nav>
         <nav aria-labelledby="pie-t2"><h2 id="pie-t2">Equipos</h2><ul id="pie-clubes"></ul></nav>
         <div><h2>Fuentes</h2>
           <ul><li><a href="https://www.espn.co.cr/futbol/liga/_/nombre/crc.1" target="_blank" rel="noopener">ESPN</a></li><li><a href="https://www.sofascore.com/football/tournament/costa-rica/primera-division-apertura/11535" target="_blank" rel="noopener">Sofascore</a></li><li><a href="https://highlightly.net" target="_blank" rel="noopener">Highlightly</a></li><li><a href="https://es.wikipedia.org/wiki/Primera_Divisi%C3%B3n_de_Costa_Rica" target="_blank" rel="noopener">Wikipedia</a></li><li><a href="https://www.youtube.com/@FUTVCR" target="_blank" rel="noopener">FUTV</a></li><li><a href="../../noticias/">Medios de prensa</a></li></ul></div>
@@ -108,28 +117,12 @@
       <a href="../../equipos/" data-seccion="equipos">Equipos</a>
       <a href="../../historia/" data-seccion="historia">Historia</a>
       <a href="../../simulador/">Simulador</a>
+      <a href="../../equipos/comparar/">Comparar equipos</a>
+      <button type="button" data-instalar hidden>Instalar la aplicación</button>
     </nav>
   </div>
 
-  <script src="../../js/idioma.js"></script>
-  <script src="../../js/paginas.js"></script>
-  <script src="../../js/datos.js"></script>
-  <script src="../../js/fotos.js"></script>
-  <script src="../../js/estadisticas-partidos.js"></script>
-  <script src="../../js/estadisticas-jugadores.js"></script>
-  <script src="../../js/estadisticas.js"></script>
-  <script src="../../js/vistas-historia.js"></script>
-  <script src="../../js/noticias.js"></script>
-  <script src="../../js/vivo.js"></script>
-  <script src="../../js/reglamento.js"></script>
-  <script src="../../js/canales.js"></script>
-  <script src="../../js/agenda.js"></script>
-  <script src="../../js/sofascore-enlaces.js"></script>
-  <script src="../../js/sofascore.js"></script>
-  <script src="../../js/simulador.js"></script>
-  <script src="../../js/calendario.js"></script>
-  <script src="../../js/clubes.js"></script>
-  <script src="../../js/equipos.js"></script>
-  <script src="../../js/app.js"></script>
+  <script src="../../js/todo-datos.js"></script><!-- las dos las escribe generar_paginas.py con las demás de js/ -->
+  <script src="../../js/todo.js"></script>
 </body>
 </html>

@@ -27,7 +27,7 @@ function agendarHTML(p, aviso) {
     dates: p.sinHora ? `${dia(0)}/${dia(1)}` : `${iso(inicioDe(p))}/${iso(inicioDe(p) + 120 * MIN)}`,
     details: [[T(D.torneo.nombre), T(nombreRonda(claveRonda(p)))].join(", "), c && `${T("Dónde ver:")} ${c.canales.join(", ")}${c.habitual ? ` (${T("por confirmar")})` : ""}`, `${SITIO}partido/${p.id}/`].filter(Boolean).join("\n"),
   });
-  return `<details class="agendar"><summary>Agregar al calendario</summary><span><a href="https://calendar.google.com/calendar/render?${esc(q)}" target="_blank" rel="noopener">Google</a> <a href="${BASE}calendario/partido-${p.id}.ics" download>Apple u otro (.ics)</a></span></details>`;
+  return `<details class="agendar"><summary>Agregar al calendario</summary><span><a href="https://calendar.google.com/calendar/render?${esc(q)}" target="_blank" rel="noopener">Google</a> <a href="${RAIZ}calendario/partido-${p.id}.ics" download>Apple u otro (.ics)</a></span></details>`;
 }
 
 document.addEventListener("click", async (ev) => {

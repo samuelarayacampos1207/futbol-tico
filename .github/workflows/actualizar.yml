@@ -60,7 +60,7 @@ jobs:
         run: |
           git config user.name "actualizador"
           git config user.email "actions@users.noreply.github.com"
-          git add js/datos.js js/estadisticas-partidos.js js/estadisticas-jugadores.js js/jugadores-partidos.json js/historia.js js/fotos.js js/noticias.json js/clubes.js css/todo.css
+          git add -A js css/todo.css
           git add -A img/compartir
-          git add -A index.html 404.html sitemap.xml robots.txt calendario noticias tabla partidos partido estadisticas jugador equipos equipo historia simulador
+          git add -A index.html 404.html sitemap.xml robots.txt calendario noticias tabla partidos partido estadisticas jugador equipos equipo historia simulador en
           git diff --cached --quiet || (git commit -m "Datos actualizados" && git push)

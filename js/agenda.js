@@ -13,6 +13,9 @@ function avisoDe(p) {
   const a = NOT.datos?.avisos?.[p.id];
   const prensa = a?.estado && a.fecha === `${p.fecha} ${p.hora}` ? a : null; // si ESPN ya cambió la fecha, el aviso caducó
   const notas = (prensa?.notas || []).map((u) => NOT.datos.noticias.find((n) => n.u === u)).filter(Boolean);
+  // y, de primero, lo último que nombra a los dos equipos: la noticia puede haber cambiado desde el aviso
+  const ultima = NOT.datos?.noticias.filter((n) => n.e.includes(p.local) && n.e.includes(p.visita) && Math.abs(new Date(n.d) - inicioDe(p)) < 4 * 864e5).sort((x, y) => y.d.localeCompare(x.d))[0];
+  if (ultima && (p.estado === "suspendido" || notas.length) && !notas.includes(ultima)) { notas.unshift(ultima); notas.length = Math.min(notas.length, 2); }
   if (p.estado === "suspendido") return { tipo: p.motivo || "suspendido", texto: "Así lo indica ESPN, que todavía no publica una fecha nueva.", notas };
   if (prensa && CORTES.includes(prensa.estado)) return { tipo: prensa.estado, texto: `Lo informan ${prensa.medios} medios. ESPN todavía no publica una fecha nueva.`, notas };
   const pasaron = Date.now() - inicioDe(p);
@@ -87,7 +90,7 @@ function pintarCuentas() {
       return;
     }
     if (h.dataset.cuenta) {
-      const r = restante(p), clave = JSON.stringify([aviso?.tipo, aviso?.texto, aviso?.notas.length, !r.s, p.estado, IDIOMA]);
+      const r = restante(p), clave = JSON.stringify([aviso?.tipo, aviso?.texto, aviso?.notas.map((n) => n.u).join(), !r.s, p.estado, IDIOMA]);
       if (h.clave !== clave) { h.clave = clave; h.innerHTML = cuentaHTML(p, aviso); return; }
       const cifras = h.querySelectorAll(".cuenta-reloj b"), nombres = h.querySelectorAll(".cuenta-reloj small");
       if (cifras.length) r.partes.forEach(([n, uno, varios], i) => {
