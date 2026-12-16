@@ -45,6 +45,11 @@ jobs:
         if: inputs.completo || github.event.schedule == '40 9 * * 0'
         continue-on-error: true
         run: python fotos.py 100
+      - name: Dibujar las imágenes para compartir
+        continue-on-error: true
+        run: |
+          pip install --quiet pillow
+          python generar_imagenes.py
       - name: Escribir la página de cada dirección
         continue-on-error: true
         run: python generar_paginas.py
@@ -53,5 +58,6 @@ jobs:
           git config user.name "actualizador"
           git config user.email "actions@users.noreply.github.com"
           git add js/datos.js js/estadisticas-partidos.js js/estadisticas-jugadores.js js/jugadores-partidos.json js/historia.js js/fotos.js js/noticias.json
+          git add -A img/compartir
           git add -A index.html 404.html sitemap.xml robots.txt noticias tabla partidos partido estadisticas jugador equipos equipo historia simulador
           git diff --cached --quiet || (git commit -m "Datos actualizados" && git push)
