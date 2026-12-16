@@ -3,6 +3,7 @@
 Lee los canales públicos (RSS, mapas de noticias y la API de ESPN) de cada medio.
 Guarda solo titular, enlace, medio, hora, clubes mencionados y la dirección de la imagen
 de vista previa que el propio medio ofrece para compartir (og:image); no copia textos ni fotos.
+Anota qué canal dan los medios para cada partido por jugarse.
 También avisa si varios medios informan que un partido se suspendió o está en duda.
 Si un medio falla, se conservan sus noticias anteriores y se sigue con los demás.
 
@@ -404,6 +405,95 @@ def buscar_avisos(lista, partidos, previos):
     return salen
 
 
+# ---------- canal de cada partido, según la prensa ----------
+TV = {"FUTV": r"\bFUTV\b", "FOX": r"\bF(?:OX|ox)\b(?! News)", "Tubi": r"\bTubi\b", "Repretel": r"\bRepretel\b|\b[Cc]anal 6\b", "Teletica": r"\bTeletica\b|\b[Cc]anal 7\b", "TDMAX": r"\bTDMAX\b|\bTD\+"}
+# Solo frases que anuncian la transmisión, no las que cuentan lo que ya se vio
+ANUNCIA = (r"\b(?:sera|seran|podra|podran|se vera|se veran|estara|estaran|ira|iran) (?:\w+ ){0,5}(?:transmitid|televisad|ver|seguir|disponible|por)"
+           r"|\bse transmite\b|\btransmitiran?\b|\bemitiran?\b|\btransmision (?:de|por|en)\b|^(?:hora y )?(?:tv|transmision|canal(?:es)?|television|costa rica)(?: en costa rica| de tv)? dospuntos\b")
+AJENO_TV = r"centroamericana|concacaf|femenin[oa]s?|recopa|supercopa|amistoso|ascenso|seleccion|la sele|copa|mundial|sub ?\d\d|u ?\d\d"
+TITULAR_TV = r"donde (?:ver|mirar)|horarios?|hora|canal(?:es)?|tv|television|transmi\w+|jornadas?|programacion|fechas?"
+TV_DIAS, TV_NOTAS = 10, 12  # antigüedad máxima de una nota y cuántas se abren por pasada
+
+
+def equipos_en(texto, clubes):
+    t = normal(texto)
+    return [k for k, (seguro, dudoso) in clubes.items() if hay(seguro, t) or hay(dudoso, t)]
+
+
+def canales_de(texto):
+    return [k for k, patron in TV.items() if re.search(patron, texto)]
+
+
+def anuncia(texto):
+    """Si la frase anuncia una transmisión. Los dos puntos distinguen "Canal: FUTV" del menú "Canal 6" de una web"""
+    return re.search(ANUNCIA, normal(texto.replace(":", " dospuntos ")).strip())
+
+
+def leer_canales(titulo, pagina, clubes):
+    """Lo que una nota dice del canal: [[equipo, equipo, [canales], vale para los dos partidos de la serie]]"""
+    pagina = re.sub(r"<(script|style)\b.*?</\1>", " ", pagina, flags=re.S | re.I)
+    lineas = [limpio(x) for x in re.findall(r"<(?:p|li|h2|h3|h4|td)\b[^>]*>(.*?)</(?:p|li|h2|h3|h4|td)>", pagina, re.S)]
+    salen, bloque = [], None
+    for x in filter(None, lineas):
+        # "Escorpiones vs. San Carlos | Estadio… | Transmisión de Fox": los equipos van en el primer tramo
+        duelo = equipos_en(re.split(r"[|:,(]", x)[0], clubes) if len(x) < 260 and re.search(r"\bvs?\b\.?|\w ?[-–] ?\w", re.split(r"[|:,(]", x)[0]) else []
+        tv = canales_de(x)
+        if len(duelo) == 2:
+            bloque = [duelo, 5]
+            if tv and not hay(AJENO_TV, normal(x)):
+                salen.append([*duelo, tv, False])
+                bloque = None
+        elif bloque:  # el duelo en una línea y "Transmisión: FUTV" unas líneas después
+            bloque[1] -= 1
+            if tv and len(x) < 80 and anuncia(x):
+                salen.append([*bloque[0], tv, False])
+                bloque = None
+            elif not bloque[1]:
+                bloque = None
+    mios = equipos_en(titulo, clubes)
+    if not salen and len(mios) == 2:  # la nota habla de un solo partido
+        for x in lineas:
+            for frase in re.split(r"(?<=[a-zA-ZáéíóúÁÉÍÓÚ)])\. ", x):
+                t = normal(frase).strip()
+                if canales_de(frase) and anuncia(frase) and not hay(AJENO_TV + r"|no|ni", t):
+                    salen.append([*mios, canales_de(frase), hay(r"ambos|ambas|los dos", t)])
+    return salen
+
+
+def buscar_canales(lista, partidos, clubes, leidas, avisos):
+    """{partido: fecha, canales y fuente}. Si los medios no coinciden, no se da por confirmado."""
+    inicio = lambda p: dt.datetime.fromisoformat(f"{p['fecha']}T{p['hora']}:00-06:00").astimezone(UTC)
+    proximos = sorted((p for p in partidos if p["estado"] != "finalizado" and -0.2 < (inicio(p) - AHORA).total_seconds() / 86400 < TV_DIAS), key=inicio)
+    duelos = [{p["local"], p["visita"]} for p in proximos]
+    desde = (AHORA - dt.timedelta(days=TV_DIAS)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    sirven = [n for n in lista if n["d"] >= desde and not hay(AJENO_TV, normal(n["t"]))]
+    leidas = {n["u"]: leidas[n["u"]] for n in sirven if n["u"] in leidas}
+    abrir = [n for n in sirven if n["u"] not in leidas and (set(equipos_en(n["t"], clubes)) in duelos or (hay(TITULAR_TV, normal(n["t"])) and len(n["e"]) != 1))] if duelos else []
+    abrir.sort(key=lambda n: not hay(TITULAR_TV, normal(n["t"])))  # primero las que anuncian horario o canal
+    for n in abrir[:TV_NOTAS]:
+        try:
+            leidas[n["u"]] = leer_canales(n["t"], bajar(n["u"], 1_500_000, 15), clubes)
+        except (OSError, ValueError):
+            continue
+        time.sleep(0.4)
+    dicho = {}  # partido -> medio -> lo último que dijo
+    cambio = lambda p: (avisos.get(p["id"]) or {}).get("desde", "")  # si cambió de fecha, las notas viejas ya no cuentan
+    for n in sorted(sirven, key=lambda n: n["d"]):
+        for a, b, tv, serie in leidas.get(n["u"], []):
+            suyos = [p for p in proximos if {p["local"], p["visita"]} == {a, b} and n["d"] > cambio(p) and 0 < (inicio(p) - a_fecha(n["d"])).total_seconds() / 86400 < TV_DIAS]
+            for p in suyos if serie else suyos[:1]:
+                dicho.setdefault(p["id"], {}).setdefault(n["f"], {}).setdefault(n["u"], set()).update(tv)
+    salen = {}
+    for p in proximos:
+        ultimas = {f: list(v.items())[-1] for f, v in dicho.get(p["id"], {}).items()}
+        if not ultimas:
+            continue
+        coinciden = len({frozenset(tv - {"TDMAX"}) for _, tv in ultimas.values()}) == 1
+        todos = set().union(*(tv for _, tv in ultimas.values()))
+        salen[p["id"]] = {"fecha": p["fecha"], "canales": [k for k in TV if k in todos], "fuente": next(iter(ultimas.values()))[0]} if coinciden else {"fecha": p["fecha"], "dudoso": True}
+    return salen, leidas
+
+
 def main():
     clubes, jugadores, partidos = cargar_datos()
     try:
@@ -456,12 +546,21 @@ def main():
     for k, a in avisos.items():
         if a.get("estado"):
             print(f"  Aviso: partido {k} {a['estado']} ({a.get('medios', 0)} medios)")
+    canales, notas_tv = antes.get("canales", {}), antes.get("notas_tv", {})
+    try:
+        canales, notas_tv = buscar_canales(lista, partidos, clubes, notas_tv, avisos)
+    except Exception as e:
+        print(f"  Canales: falló ({str(e)[:80]})")
+    for k, c in canales.items():
+        print(f"  Canal: partido {k}, {', '.join(c['canales']) if c.get('canales') else 'los medios no coinciden'}")
     print(f"  Imágenes: {sum(bool(n.get('i')) for n in lista)} de {len(lista)} noticias")
 
     salida = {"revisado": AHORA.strftime("%Y-%m-%dT%H:%M:%SZ"),
               "fuentes": {f["id"]: {"nombre": f["nombre"], "web": f["web"], "ok": estado[f["id"]]} for f in FUENTES},
               "resumenes": {k: v for k, v in resumenes.items() if v.get("id")},
               "avisos": avisos,
+              "canales": canales,
+              "notas_tv": notas_tv,  # para no abrir dos veces la misma nota
               "noticias": lista}
     SALIDA.write_text(json.dumps(salida, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
     nuevas = len(set(frescas) - {n["u"] for n in antes["noticias"]})

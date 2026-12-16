@@ -97,10 +97,15 @@ def aviso(p):
     return a["estado"] if a.get("estado") in CORTES and a.get("fecha") == f"{p['fecha']} {p['hora']}" else ""
 
 
-def canales(p):
-    """Dónde verlo, si está confirmado para esa fecha. Igual que canalesDe en js/agenda.js"""
-    c = CANALES.get(p["id"]) or {}
-    return ", ".join(c.get("canales") or []) if not fin(p) and not aviso(p) and c.get("fecha") == p["fecha"] else ""
+def canales(p, habitual=True):
+    """Dónde verlo. Igual que canalesDe en js/agenda.js: a mano, la prensa o el habitual del equipo de casa"""
+    if fin(p) or aviso(p):
+        return ""
+    for c in ((CANALES.get("partidos") or {}).get(p["id"]), (NOTICIAS.get("canales") or {}).get(p["id"])):
+        if c and c.get("fecha") == p["fecha"] and (c.get("dudoso") or c.get("canales")):
+            return "" if c.get("dudoso") else ", ".join(c["canales"])
+    suyo = next((k for k, v in (CANALES.get("habitual") or {}).items() if corto(p["local"]) in v), "")
+    return f"{suyo} (por confirmar)" if suyo and habitual else ""
 
 
 def corto(i):
@@ -351,7 +356,7 @@ def hacer_partido(p):
     html += seccion("Partidos anteriores del torneo", lista_partidos(anteriores))
     html += seccion("Historial desde 2010", lista_h([q for q in PASADOS if {q["local"], q["visita"]} == {p["local"], p["visita"]}][-5:][::-1]))
     cuando = f"{ronda} del {TORNEO}, {fecha_larga(p['fecha'])}"
-    texto = f"{duelo(p)}. {cuando}. Goles, alineaciones, estadísticas e historial." if fin(p) else f"{duelo(p)}: {CORTES[corte].lower() if corte else 'hora, sede e historial'}. {cuando}{'' if corte else ', ' + p['hora']}.{' Dónde ver: ' + canales(p) + '.' if canales(p) else ''}"
+    texto = f"{duelo(p)}. {cuando}. Goles, alineaciones, estadísticas e historial." if fin(p) else f"{duelo(p)}: {CORTES[corte].lower() if corte else 'hora, sede e historial'}. {cuando}{'' if corte else ', ' + p['hora']}.{' Dónde ver: ' + canales(p, False) + '.' if canales(p, False) else ''}"
     pagina(f"partido/{p['id']}", f"{duelo(p)}: {DETALLE['partido']}", texto, html, datos_partido(p))
 
 

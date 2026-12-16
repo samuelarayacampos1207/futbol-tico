@@ -137,7 +137,7 @@ Orden de **Actualizar datos**: `actualizar.py` → `estadisticas_partidos.py` �
 | `js/noticias.js` | Noticias y carrusel |
 | `js/vivo.js` | Partidos en vivo y avisos de gol |
 | `js/agenda.js` | Cuenta regresiva, avisos de partidos, pie y menú del celular |
-| `js/canales.js` | Canal confirmado de cada partido |
+| `js/canales.js` | Canal habitual de cada equipo de casa y correcciones a mano |
 | `js/simulador.js` | Simulador |
 | `js/sofascore.js` | Recuadro de Sofascore |
 | `js/entrada.js` | Animación de entrada |
@@ -276,7 +276,7 @@ Si cambió el diseño de las imágenes para compartir, sube `DISENO` en `generar
 | Cambiar un color | Inicio de `css/estilos.css` |
 | Cambiar el menú o el pie | `plantilla.html`; los clubes del pie, en `js/agenda.js` |
 | Cambiar el nombre corto de un club | `NOMBRE_CORTO` en `actualizar.py` |
-| Poner el canal de un partido | `js/canales.js`: las instrucciones están al inicio del archivo |
+| El canal de un partido | Sale solo: `noticias.py` lo lee en las notas de prensa; si los medios no coinciden no sale nada, y si nadie lo publicó sale el habitual del equipo de casa, «por confirmar». Para corregir uno, o si un club cambia de televisora: `js/canales.js` |
 | Agregar un medio de noticias | `FUENTES` en `noticias.py` |
 | Cambiar la velocidad del carrusel | `CAR.cada` en `js/noticias.js` |
 | Ocultar la foto de un jugador | `EXCLUIR` en `fotos.py` |

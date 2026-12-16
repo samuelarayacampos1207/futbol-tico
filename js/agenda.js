@@ -24,16 +24,22 @@ function avisoDe(p) {
 }
 
 /* ---------- dónde verlo ---------- */
-/* Los canales confirmados de un partido por jugarse o en juego (js/canales.js). Si no se conocen, o si
-   el partido cambió de fecha o está suspendido, no sale nada. */
+/* El canal de un partido por jugarse o en juego: lo escrito a mano en js/canales.js, si no lo que publicó
+   la prensa (noticias.json) y si no el habitual del equipo de casa, que sale como "por confirmar".
+   No sale nada si el partido está suspendido o si los medios no coinciden. */
 function canalesDe(p, aviso) {
-  const c = typeof CANALES === "undefined" ? null : CANALES[p.id];
-  return c && !fin(p) && c.fecha === p.fecha && Array.isArray(c.canales) && c.canales.length && !CORTES.includes(aviso?.tipo) ? c : null;
+  if (fin(p) || CORTES.includes(aviso?.tipo)) return null;
+  const C = typeof CANALES === "undefined" ? {} : CANALES;
+  const sirve = (c) => c && c.fecha === p.fecha && (c.dudoso || (Array.isArray(c.canales) && c.canales.length));
+  const c = [C.partidos?.[p.id], NOT.datos?.canales?.[p.id]].find(sirve);
+  if (c) return c.dudoso ? null : c;
+  const suyo = Object.keys(C.habitual || {}).find((k) => C.habitual[k].includes(EQ[p.local].corto));
+  return suyo ? { canales: [suyo], habitual: true } : null;
 }
 /* "corto": solo el nombre, para las filas. "fuente": además, el enlace a la página que lo confirmó */
 function canalHTML(c, modo) {
   if (!c) return "";
-  const nombres = c.canales.map((x) => `<b translate="no">${esc(x)}</b>`).join(", ");
+  const nombres = c.canales.map((x) => `<b translate="no">${esc(x)}</b>`).join(", ") + (c.habitual ? ` <small>por confirmar</small>` : "");
   if (modo === "corto") return `<span class="oculto">Dónde ver:</span> ${nombres}`;
   return `<span>Dónde ver:</span> ${nombres}${modo === "fuente" && /^https?:\/\//.test(c.fuente || "") ? ` <a href="${esc(c.fuente)}" target="_blank" rel="noopener">Fuente</a>` : ""}`;
 }

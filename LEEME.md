@@ -32,13 +32,13 @@ Todo es gratis: los datos vienen de la API pública de ESPN y de Wikipedia en es
 | `js/estadisticas-jugadores.js`, `js/jugadores-partidos.json` | Asistencias, paradas, pases clave… de cada jugador: la suma del torneo (lo que lee el sitio) y el detalle por partido. También los escribe `estadisticas_partidos.py`. Si la fuente no tiene un dato, esa lista no aparece. |
 | `estadisticas_partidos.py` | Descarga esas estadísticas de Highlightly. Necesita una clave gratuita guardada en GitHub: Settings → Secrets and variables → Actions → `HIGHLIGHTLY_API_KEY`. La clave nunca se escribe en un archivo. |
 | `js/agenda.js`, `css/agenda.css` | Cuenta regresiva, avisos de partidos (suspendido, aplazado, cancelado, retrasado, en duda), pie de página y menú del celular. Un partido sale como suspendido, aplazado o cancelado si lo dice ESPN o si lo informan al menos dos medios. |
-| `js/canales.js` | Canal de cada partido. **Se edita a mano**: las instrucciones están al inicio. Solo se ponen los confirmados, con su fuente; si el partido cambia de fecha, deja de salir hasta corregirlo. |
+| `js/canales.js` | Canal habitual de cada equipo de casa y correcciones a mano. Lo normal es no tocarlo: `noticias.py` saca el canal de cada partido de la prensa, y si nadie lo ha publicado sale el habitual «por confirmar». |
 | `js/sofascore.js`, `css/sofascore.css` | Recuadro oficial de Sofascore con las alineaciones y las notas de cada partido. Sale desde 30 minutos antes del inicio. |
 | `js/sofascore-enlaces.js` | Qué partido de Sofascore corresponde a cada partido del sitio. **Lo genera `enlazar_sofascore.py`.** |
 | `enlazar_sofascore.py` | Se usa a mano una vez por torneo, y al definirse la fase final, para enlazar los partidos nuevos. Las instrucciones están al inicio del archivo. |
 | `img/logo.svg`, `img/icono.svg`, `img/icono-180.png` | Logo, ícono de la pestaña e ícono para la pantalla de inicio del celular. |
 | `js/entrada.js`, `css/entrada.css` | Animación al abrir el sitio. Para quitarla, borra de `plantilla.html` la línea que carga `js/entrada.js`. |
-| `noticias.py` | Junta los titulares de fútbol tico de 13 medios en `js/noticias.json` y une cada partido con su resumen del canal de YouTube de FUTV. Para agregar un medio, añade una línea en `FUENTES`. |
+| `noticias.py` | Junta los titulares de fútbol tico de 13 medios en `js/noticias.json` y une cada partido con su resumen del canal de YouTube de FUTV. También lee en esas notas el canal de TV de cada partido por jugarse. Para agregar un medio, añade una línea en `FUENTES`. |
 | `.github/workflows/noticias.yml` | Ejecuta `noticias.py` cada 5 minutos (GitHub puede atrasarlo) y guarda el resultado en la rama `noticias-datos`. |
 | `.github/workflows/actualizar.yml` | Ejecuta `actualizar.py` cada 2 horas y `historia.py` los domingos, gratis. |
 | `cloudflare/` | Programa y guía para que Cloudflare arranque los dos robots a su hora, porque GitHub puede atrasarlos o no arrancarlos. |

@@ -35,6 +35,7 @@
 .canal b { font-weight: 600; color: var(--tinta); }
 p.canal { text-align: center; color: var(--tinta-2); }
 .marcador p.canal { margin-top: 6px; }
+.canal small { font-size: var(--t-1); color: var(--tinta-2); }
 .canal a { color: var(--acento); margin-left: 6px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .fp-extra .canal { display: block; }
 .fp-extra .canal:empty { display: none; }
