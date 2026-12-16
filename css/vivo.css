@@ -63,3 +63,46 @@
   #aviso-gol { left: 16px; right: 16px; bottom: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .en-vivo > i, #aviso-gol { animation: none; } }
+
+.resuelto { max-width: 520px; margin: 18px auto 0; }
+.resuelto a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- frente a frente ---------- */
+.frente { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: end; }
+.frente div { display: grid; gap: 4px; }
+.frente .e { text-align: center; }
+.frente .b { text-align: right; }
+.frente strong { font: 600 condensed var(--t-6)/1 var(--f-texto); }
+.frente span { color: var(--tinta-2); }
+.panel .duelo-barra { height: 8px; margin: 12px 0 16px; }
+.panel .duelo-barra .a { background: var(--local); }
+.panel .duelo-barra .b { background: var(--visita); }
+.panel .lista-h li { grid-template-columns: 100px minmax(0, 1fr) 54px minmax(0, 1fr) 190px; }
+
+/* ---------- simulador ---------- */
+.a-simular { text-align: center; margin: 20px 0; }
+.a-simular.izq { text-align: left; }
+.a-simular a { display: inline-block; padding: 10px 0; color: var(--acento); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.sim-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
+.sim-serie .sim-cols > div:only-child { grid-column: 1 / -1; }
+.sim-lista { list-style: none; margin: 0; padding: 0; }
+.sim-partido { padding: 12px 0; border-bottom: 1px solid var(--filete); }
+.sim-cab { display: flex; justify-content: space-between; align-items: center; min-height: 32px; color: var(--tinta-2); }
+.sim-cab .enlace { padding: 4px 0; }
+.sim-eq { display: grid; grid-template-columns: auto minmax(0, 1fr) 44px 40px 44px; align-items: center; gap: 8px; padding: 4px 0; }
+.sim-nom { font-weight: 600; }
+.sim-eq button { appearance: none; width: 44px; height: 44px; border: 1px solid var(--tinta-3); border-radius: var(--r-s); background: none; color: var(--tinta); font: 600 var(--t-4)/1 var(--f-texto); cursor: pointer; touch-action: manipulation; }
+.sim-eq button:hover { background: var(--superficie); }
+.sim-eq [aria-disabled] { color: var(--tinta-3); border-color: var(--filete); cursor: default; }
+.sim-eq output { text-align: center; font: 600 condensed var(--t-5)/1 var(--f-texto); font-variant-numeric: tabular-nums; }
+.sim-res > p:not(.nota):not(.antetitulo) { font-size: var(--t-3); text-align: center; margin: 16px 0; }
+.sim-tabla .sim-res > p:not(.nota) { text-align: left; margin: 0 0 12px; font-size: var(--t-2); color: var(--tinta-2); }
+.sim-res .antetitulo { text-align: center; margin-bottom: 16px; }
+.sim-club { display: grid; justify-items: center; gap: 8px; font-weight: 600; }
+.sim-cambio { white-space: nowrap; min-width: 40px; font-weight: 600; }
+.sim-cambio.sube { color: var(--acento); }
+.sim-cambio.baja { color: var(--rojo-texto); }
+@media (max-width: 720px) {
+  .sim-cols { grid-template-columns: minmax(0, 1fr); }
+  .panel .lista-h li { grid-template-columns: minmax(0, 1fr) 54px minmax(0, 1fr); }
+}

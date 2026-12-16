@@ -13,6 +13,7 @@ Todo es gratis: los datos vienen de la API pública de ESPN y de Wikipedia en es
 | `css/cancha.css` | Cabecera, panel de partido, escudos, caras, camisetas y top 5. |
 | `css/estadisticas.css` | Estilos de estadísticas, fichas e historia. |
 | `js/app.js` | Dibuja portada, tabla, partidos, partido, equipos y equipo, y maneja la navegación. |
+| `js/simulador.js` | Simulador de resultados: global de las series y tabla. |
 | `js/estadisticas.js` | Dibuja goleo, estadísticas de jugadores y equipos, y la ficha de cada jugador. |
 | `js/vistas-historia.js` | Dibuja campeones, récords, torneos desde 2010 y cara a cara. |
 | `js/datos.js` | Los datos. **Lo genera `actualizar.py`: no hay que editarlo a mano.** |
@@ -85,6 +86,9 @@ Luego abre http://localhost:8000.
 - **Página de partido:** una columna de 800 px con tres pestañas (Resumen, Estadísticas y Alineaciones). Cada pestaña tiene su enlace: `#/partido/ID/estadisticas`. Si los colores de los dos clubes se parecen, `coloresPartido` le da a la visita su segundo color, gris o tinta.
 - **Portada:** primero lo que se juega o lo que viene, después la tabla, las noticias y lo demás. El orden está en `vistaInicio` (`js/app.js`).
 - **Voz:** los títulos de sección hablan como la afición («Lo que se viene», «Los romperredes»). El menú y los datos usan nombres directos, para que nadie se pierda.
+- **Simulador:** `js/simulador.js`, en `#/simulador`. Simula el global de las series pendientes y, si faltan jornadas, la tabla. No guarda nada.
+- **Final y gran final:** ESPN usa el mismo nombre para las dos. La segunda serie entre finalistas se muestra como gran final (`esGranFinal` en `js/app.js`). Si la final la gana el líder de la fase regular, es campeón de una vez.
+- **Resultados cambiados por Unafut:** se anotan a mano en `RESUELTOS` (`js/app.js`), siempre con el enlace a la fuente.
 - **Movimiento:** subrayado del menú, resaltado de filas al pasar el mouse y transición suave entre páginas. Todo se desactiva si el sistema pide reducir el movimiento.
 
 > Las noticias muestran solo el titular, el medio y la hora, con enlace a la nota original. La imagen es la vista previa que cada medio ofrece para compartir su nota (`og:image`): se carga desde su servidor, sin guardar copia. No se copian textos.

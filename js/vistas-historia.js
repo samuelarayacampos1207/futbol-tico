@@ -12,9 +12,10 @@ const torneoActual = DATOS.torneo.nombre.replace("Torneo de ", "");
 const WIKI_NOTA = `Fuente: <a href="https://es.wikipedia.org/wiki/Primera_Divisi%C3%B3n_de_Costa_Rica" rel="noopener">Wikipedia en español</a>, licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" rel="noopener">CC BY-SA 4.0</a>.`;
 
 /* Partidos históricos; el torneo en curso sale de js/datos.js, que se actualiza cada 2 horas. */
-let _ph;
+let _ph, _phCuantos;
 function partidosHist() {
-  if (_ph) return _ph;
+  if (_ph && _phCuantos === jugados().length) return _ph; // si termina un partido en vivo, se suma
+  _phCuantos = jugados().length;
   const h = hist();
   const viejos = h.partidos.map(([f, l, v, gl, gv, t, fa, pl, pv]) => ({ fecha: f, local: l, visita: v, gl, gv, torneo: h.torneos[t], fase: h.fases[fa], pl, pv })).filter((p) => p.torneo !== torneoActual);
   const nuevos = jugados().map((p) => ({ fecha: p.fecha, local: p.local, visita: p.visita, gl: p.golesLocal, gv: p.golesVisita, torneo: torneoActual, fase: p.fase, pl: p.penalesLocal, pv: p.penalesVisita }));
@@ -103,17 +104,22 @@ function histTorneos(sel) {
 }
 
 /* ---------- cara a cara ---------- */
-function histDuelos(a, b) {
-  const ps = partidosHist(), ids = [...new Set(ps.flatMap((p) => [p.local, p.visita]))].sort((x, y) => eqH(x).corto.localeCompare(eqH(y).corto));
-  if (!ids.includes(a)) a = "858";
-  if (!ids.includes(b) || b === a) b = a === "2057" ? "858" : "2057";
-  const A = eqH(a), B = eqH(b), d = ps.filter((p) => (p.local === a && p.visita === b) || (p.local === b && p.visita === a));
+/* Victorias, empates y goles entre dos equipos, vistos desde el equipo a */
+function cuentaDuelo(d, a) {
   const s = { ga: 0, gb: 0, e: 0, fa: 0, fb: 0 };
   d.forEach((p) => {
     const [x, y] = p.local === a ? [p.gl, p.gv] : [p.gv, p.gl];
     s.fa += x; s.fb += y;
     if (x > y) s.ga++; else if (x < y) s.gb++; else s.e++;
   });
+  return s;
+}
+function histDuelos(a, b) {
+  const ps = partidosHist(), ids = [...new Set(ps.flatMap((p) => [p.local, p.visita]))].sort((x, y) => eqH(x).corto.localeCompare(eqH(y).corto));
+  if (!ids.includes(a)) a = "858";
+  if (!ids.includes(b) || b === a) b = a === "2057" ? "858" : "2057";
+  const A = eqH(a), B = eqH(b), d = ps.filter((p) => (p.local === a && p.visita === b) || (p.local === b && p.visita === a));
+  const s = cuentaDuelo(d, a);
   const op = (v) => ids.map((id) => `<option value="${id}" ${id === v ? "selected" : ""}>${esc(eqH(id).corto)}</option>`).join("");
   const cuerpo = d.length ? `<section><div class="duelo-n"><div>${escudo(A, "xl")}<strong>${s.ga}</strong><span>gana ${esc(A.corto)}</span></div><div class="emp"><strong>${s.e}</strong><span>${s.e === 1 ? "empate" : "empates"}</span></div><div>${escudo(B, "xl")}<strong>${s.gb}</strong><span>gana ${esc(B.corto)}</span></div></div>
     <div class="duelo-barra" aria-hidden="true">${[["a", s.ga], ["e", s.e], ["b", s.gb]].filter(([, v]) => v).map(([c, v]) => `<i class="${c}" style="flex:${v}"></i>`).join("")}</div>

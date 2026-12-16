@@ -126,7 +126,7 @@ async function seguirPartidos() {
     VIVO.fallo = false;
   } catch { VIVO.fallo = true; }
   VIVO.ocupado = false;
-  if (lista.map(firma).join() !== antes && /^$|^#\/?$|^#\/(partidos|partido|equipo)\b/.test(location.hash)) repintar();
+  if (lista.map(firma).join() !== antes && /^$|^#\/?$|^#\/(partidos|partido|equipo|simulador|tabla)\b/.test(location.hash)) repintar();
   pintarVivo();
   programarVivo();
 }

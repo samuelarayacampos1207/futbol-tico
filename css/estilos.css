@@ -296,7 +296,7 @@ main.contenedor { padding-top: var(--aire); padding-bottom: 96px; min-height: 70
 
 .cronologia { list-style: none; padding: 0; margin: 0; position: relative; }
 .cronologia::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--filete); }
-.cronologia li { display: grid; grid-template-columns: 1fr 52px 1fr; align-items: center; padding: 7px 0; font-size: var(--t-2); }
+.cronologia li { display: grid; grid-template-columns: minmax(0, 1fr) 52px minmax(0, 1fr); align-items: center; padding: 7px 0; font-size: var(--t-2); }
 .cronologia .min { grid-column: 2; grid-row: 1; justify-self: center; font: 600 var(--t-1)/1.15 var(--f-texto); background: var(--papel); padding: 4px 0; position: relative; z-index: 1; min-width: 44px; text-align: center; color: var(--tinta-2); }
 .cronologia li.local .ico, .cronologia li.local .txt { grid-row: 1; }
 .cronologia li.local .txt { grid-column: 1; text-align: right; padding-right: 30px; }
@@ -390,7 +390,8 @@ main.contenedor { padding-top: var(--aire); padding-bottom: 96px; min-height: 70
   .camiseta { width: 26px; height: 26px; font-size: var(--t-1); }
   .ficha-nombre { font-size: var(--t-1); max-width: 100%; }
   .lider-goleo .cifra { font-size: 64px; }
-  .cronologia li { grid-template-columns: 1fr 44px 1fr; font-size: var(--t-1); }
+  .cronologia li { grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr); }
+  .cronologia .txt .entra, .cronologia .txt .sale { display: block; white-space: normal; }
   .cronologia li.local .txt { padding-right: 22px; }
   .cronologia li.visita .txt { padding-left: 22px; }
 }
