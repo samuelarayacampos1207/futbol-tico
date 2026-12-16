@@ -22,7 +22,9 @@ Todo es gratis: los datos vienen de la API pública de ESPN y de Wikipedia en es
 | `js/fotos.js` | Enlaces a las fotos. **Lo genera `fotos.py`.** |
 | `fotos.py` | Busca la foto de cada jugador en TheSportsDB, Wikimedia Commons y ESPN. Solo acepta la que coincide en nombre y fecha de nacimiento. |
 | `js/noticias.js`, `css/noticias.css` | Portal de noticias. Vuelve a consultar cada 2 minutos mientras la página está abierta. |
-| `js/vivo.js`, `css/vivo.css` | Partidos en vivo. La página consulta a ESPN cada 20 segundos mientras hay un partido en juego. Las estadísticas solo salen si ESPN las publica. |
+| `js/vivo.js`, `css/vivo.css` | Partidos en vivo. La página consulta a ESPN cada 20 segundos mientras hay un partido en juego. Durante el partido, las estadísticas solo salen si ESPN las publica. |
+| `js/estadisticas-partidos.js` | Posesión, tiros, esquinas y demás de cada partido terminado. **Lo genera `estadisticas_partidos.py`.** |
+| `estadisticas_partidos.py` | Descarga esas estadísticas de Highlightly. Necesita una clave gratuita guardada en GitHub: Settings → Secrets and variables → Actions → `HIGHLIGHTLY_API_KEY`. La clave nunca se escribe en un archivo. |
 | `js/agenda.js`, `css/agenda.css` | Cuenta regresiva, avisos de partidos (suspendido, aplazado, cancelado, retrasado, en duda), pie de página y menú del celular. Un partido sale como suspendido, aplazado o cancelado si lo dice ESPN o si lo informan al menos dos medios. |
 | `js/sofascore.js`, `css/sofascore.css` | Recuadro oficial de Sofascore con las alineaciones y las notas de cada partido. Sale desde 30 minutos antes del inicio. |
 | `js/sofascore-enlaces.js` | Qué partido de Sofascore corresponde a cada partido del sitio. **Lo genera `enlazar_sofascore.py`.** |
@@ -63,6 +65,7 @@ Luego abre http://localhost:8000.
 ## Límites de la fuente (importante)
 
 - ESPN publica alineaciones solo de algunos partidos de la liga tica. Por eso las alineaciones y las notas se muestran con el recuadro de Sofascore. Si un partido no está enlazado, sale la alineación de ESPN, y si no hay o viene incompleta, el sitio lo dice.
+- Highlightly permite 100 consultas al día en el plan gratis. Si un partido no trae estadísticas, se busca 4 veces y después no se muestra el bloque.
 - Sofascore no comparte sus datos, solo sus recuadros: sus notas no se pueden usar en las estadísticas del sitio.
 - ESPN no publica el esquema táctico. La cancha ubica a cada titular según su posición habitual (portero, defensa, medio, delantero) y solo se dibuja si el resultado es verosímil.
 - Tarjetas y cambios vienen solo en los partidos con alineación, así que esas cifras son mínimas. Los goles están casi completos.

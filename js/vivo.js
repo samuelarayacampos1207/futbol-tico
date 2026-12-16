@@ -142,11 +142,32 @@ const listaGoles = (p, lado) => p.eventos.filter((e) => e.tipo === "gol" && e.eq
   .map((e) => `<li>${enlaceJ(e.jugador, apellido(JUG[e.jugador]))} ${esc(e.min)}${e.penal ? " (p)" : ""}${e.autogol ? " (AG)" : ""}</li>`).join("");
 const relojHTML = (p) => `<span class="en-vivo"><i></i><span data-reloj="${p.id}">${esc(p.reloj || "En vivo")}</span></span>`;
 
+/* Partido terminado: js/estadisticas-partidos.js (Highlightly). En vivo: ESPN, si las publica. */
+const STATS_FINAL = [["pos", "Posesión", "%"], ["tiros", "Tiros"], ["arco", "Tiros al arco"], ["fuera", "Tiros desviados"], ["bloq", "Tiros bloqueados"], ["esq", "Tiros de esquina"],
+  ["ata", "Ataques"], ["ataj", "Atajadas"], ["fj", "Fueras de juego"], ["fal", "Faltas"], ["tl", "Tiros libres"], ["am", "Tarjetas amarillas"], ["ro", "Tarjetas rojas"]];
+function statsFinal(p) {
+  const e = fin(p) && typeof ESTADISTICAS !== "undefined" && ESTADISTICAS[p.id];
+  if (!e || !e.l) return null;
+  // Si ESPN dio las tarjetas, se cuentan esas para que coincidan con el minuto a minuto
+  const detalle = p.eventos.some((x) => x.tipo === "amarilla" || x.tipo === "roja");
+  const lado = (s, equipo) => {
+    const r = { ...s }, n = (tipo) => p.eventos.filter((x) => x.tipo === tipo && x.equipo === equipo).length;
+    if (s.arco != null && s.fuera != null && s.bloq != null) r.tiros = s.arco + s.fuera + s.bloq;
+    if (detalle) { r.am = n("amarilla"); r.ro = n("roja"); }
+    return r;
+  };
+  const l = lado(e.l, "local"), v = lado(e.v, "visita");
+  return STATS_FINAL.map(([k, titulo, u]) => ({ titulo, u: u || "", l: l[k], v: v[k] })).filter((x) => x.l != null && x.v != null);
+}
 function statsHTML(p) {
-  if (!p.stats) return "";
-  return `<section class="bloque"><h2 class="seccion">Estadísticas</h2><table class="stats-vivo"><thead class="oculto"><tr><th>${esc(EQ[p.local].corto)}</th><th>Dato</th><th>${esc(EQ[p.visita].corto)}</th></tr></thead><tbody>
-    ${p.stats.map((x) => { const t = x.l + x.v || 1; return `<tr><td class="${x.l > x.v ? "lidera" : ""}">${x.l}${x.u}</td><th scope="row">${x.titulo}<span class="balanza" aria-hidden="true"><i style="width:${(x.l / t) * 100}%"></i></span></th><td class="${x.v > x.l ? "lidera" : ""}">${x.v}${x.u}</td></tr>`; }).join("")}
-  </tbody></table></section>`;
+  const propias = statsFinal(p), filas = propias || p.stats;
+  if (!filas) {
+    const s = fin(p) && typeof SOFASCORE !== "undefined" && SOFASCORE[p.id];
+    return s ? `<section class="bloque"><h2 class="seccion">Estadísticas</h2><p class="nota">Este partido no tiene estadísticas aquí por ahora.</p><p><a class="boton" href="https://www.sofascore.com/football/match/${s[1]}#id:${s[0]},tab:statistics" target="_blank" rel="noopener">Ver estadísticas en Sofascore</a></p></section>` : "";
+  }
+  return `<section class="bloque"><h2 class="seccion">Estadísticas</h2><table class="stats-vivo"><thead><tr><th scope="col">${esc(EQ[p.local].corto)}</th><th scope="col"><span class="oculto">Dato</span></th><th scope="col">${esc(EQ[p.visita].corto)}</th></tr></thead><tbody>
+    ${filas.map((x) => { const t = x.l + x.v; return `<tr><td class="${x.l > x.v ? "lidera" : ""}">${x.l}${x.u}</td><th scope="row">${x.titulo}${t ? `<span class="balanza" aria-hidden="true"><i style="width:${(x.l / t) * 100}%"></i></span>` : ""}</th><td class="${x.v > x.l ? "lidera" : ""}">${x.v}${x.u}</td></tr>`; }).join("")}
+  </tbody></table>${propias ? `<p class="nota">Datos de Highlightly. Pueden variar un poco respecto a otras páginas.</p>` : ""}</section>`;
 }
 
 /* Resumen en video: el robot de noticias lo busca en el canal de FUTV */

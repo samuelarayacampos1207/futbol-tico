@@ -3,7 +3,7 @@
    Orden obligatorio en index.html (scripts clásicos que comparten el ámbito global):
    1. idioma.js           T, region. Necesita la cabecera ya escrita: pone idioma y tema al cargar.
    2. datos.js            DATOS. vistas-historia.js lo lee al cargar.
-   3. fotos.js            FOTOS
+   3. fotos.js            FOTOS; estadisticas-partidos.js  ESTADISTICAS
    4. estadisticas.js     hist, cargarHistoria, enlaceJ, pais, vistaGoleo, vistaStatsJugadores, vistaStatsEquipos, vistaJugador
    5. vistas-historia.js  eqH, historiaEquipo, vistaHistoria
    6. noticias.js         bloqueNoticias, huecoCarrusel, pintarNoticias, revisarNoticias, vistaNoticias

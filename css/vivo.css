@@ -17,6 +17,9 @@
 @keyframes entra { from { transform: translateY(16px); opacity: 0; } }
 
 .stats-vivo { width: 100%; max-width: 620px; border-collapse: collapse; }
+.stats-vivo thead th { width: 96px; padding: 0 0 4px; font-size: 14px; font-weight: 600; text-align: left; color: var(--tinta); }
+.stats-vivo thead th:nth-child(2) { width: auto; }
+.stats-vivo thead th:last-child { text-align: right; }
 .stats-vivo td { width: 74px; font: 500 19px/1.06 var(--f-titular); color: var(--tinta-2); padding: 12px 0; }
 .stats-vivo td:last-child { text-align: right; }
 .stats-vivo td.lidera { color: var(--tinta); font-weight: 600; }

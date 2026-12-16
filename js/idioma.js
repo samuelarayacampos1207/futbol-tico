@@ -58,6 +58,9 @@ const FRASES = {
   "Marcador corregido": "Score corrected", "Dato": "Stat",
   "Sin conexión con la fuente. Se vuelve a intentar sola.": "Lost contact with the source. Retrying automatically.", "Se actualiza sola cada 20 segundos.": "Updates automatically every 20 seconds.",
   "Posesión": "Possession", "Tiros": "Shots", "Tiros al arco": "Shots on target", "Tiros de esquina": "Corners", "Faltas": "Fouls", "Fueras de juego": "Offsides", "Atajadas": "Saves",
+  "Este partido no tiene estadísticas aquí por ahora.": "No statistics here for this match yet.", "Ver estadísticas en Sofascore": "See the stats on Sofascore",
+  "Tiros desviados": "Shots off target", "Tiros bloqueados": "Blocked shots", "Ataques": "Attacks", "Tiros libres": "Free kicks", "Tarjetas amarillas": "Yellow cards", "Tarjetas rojas": "Red cards",
+  "Datos de Highlightly. Pueden variar un poco respecto a otras páginas.": "Data from Highlightly. Figures may differ slightly from other sites.",
   // noticias
   "Buscando las últimas noticias…": "Looking for the latest news…", "Todas": "All", "Todos": "All", "Medio": "Outlet", "Hoy": "Today", "Ayer": "Yesterday", "Ver más noticias": "Show more news", "Filtrar por club": "Filter by club",
   "No hay noticias de este club en las últimas dos semanas.": "No news about this club in the last two weeks.", "hace un momento": "just now",
