@@ -13,7 +13,8 @@
     /* Antes de pintar, para que la página no parpadee en claro */
     try { document.documentElement.dataset.tema = localStorage.getItem("tema") || (matchMedia("(prefers-color-scheme: dark)").matches ? "oscuro" : "claro"); } catch { document.documentElement.dataset.tema = "claro"; }
   </script>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2314402a'/><text x='16' y='23' font-family='Didot,Georgia,serif' font-weight='600' font-size='15' text-anchor='middle' fill='%23f3eee7'>FT</text></svg>">
+  <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/icono-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,24,500;0,24,600;1,24,500&family=Instrument+Sans:wght@400;500;600;700&display=swap">
@@ -24,12 +25,14 @@
   <link rel="stylesheet" href="css/vivo.css">
   <link rel="stylesheet" href="css/agenda.css">
   <link rel="stylesheet" href="css/sofascore.css">
+  <link rel="stylesheet" href="css/entrada.css">
 </head>
 <body>
+  <script src="js/entrada.js"></script>
   <header class="cabecera">
     <div class="contenedor">
       <div class="mancheta">
-        <a href="#/" class="marca" aria-label="Fútbol Tico, portada">Fútbol<span>Tico</span></a>
+        <a href="#/" class="marca" aria-label="Fútbol Tico, portada"><img class="logo" src="img/logo.svg" alt="" width="48" height="48">Fútbol<span>Tico</span></a>
         <div class="mandos">
           <p class="edicion" id="edicion"></p>
           <div class="idiomas" role="group" aria-label="Idioma">
@@ -60,7 +63,7 @@
     <div class="contenedor">
       <div class="pie-columnas">
         <div class="pie-marca">
-          <a href="#/" class="marca" aria-label="Fútbol Tico, portada">Fútbol<span>Tico</span></a>
+          <a href="#/" class="marca" aria-label="Fútbol Tico, portada"><img class="logo" src="img/logo.svg" alt="" width="48" height="48">Fútbol<span>Tico</span></a>
           <p>Resultados, estadísticas, historia y titulares de la Primera División de Costa Rica, en un solo lugar.</p>
         </div>
         <nav aria-labelledby="pie-t1"><h2 id="pie-t1">Secciones</h2>

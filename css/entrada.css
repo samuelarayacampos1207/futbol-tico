@@ -1,0 +1,28 @@
+/* Logo en la cabecera y el pie */
+.marca { align-items: center; }
+.marca .logo { width: 1.22em; height: 1.22em; flex: none; margin-right: .06em; }
+@media (max-width: 370px) { .car-marcas button { min-width: 28px; } .car-marcas i { width: 20px; } .mancheta { gap: 10px; } .mancheta .marca { font-size: 23px; } .mancheta .mandos { gap: 2px; } .mancheta .mandos button { min-width: 36px; } }
+
+/* Entrada al abrir el sitio (js/entrada.js) */
+#entrada { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--cesped); color: var(--tiza); border-bottom: 4px solid #8ecba5; animation: e-fuera .6s 1.75s cubic-bezier(.7, 0, .2, 1) both; }
+#entrada.fuera { animation: e-saltar .35s cubic-bezier(.7, 0, .2, 1) both; }
+.entrada-centro { display: grid; justify-items: center; gap: 22px; }
+#entrada svg { width: clamp(132px, 34vmin, 210px); overflow: visible; }
+#entrada .marca { margin: 0; overflow: hidden; font-size: clamp(40px, 9vmin, 64px); line-height: 1.25; }
+#entrada .marca > * { animation: e-letras .55s .85s var(--ease) both; }
+#entrada .marca b { font-weight: 600; }
+#entrada .marca span { animation-delay: .95s; }
+.e-sube, .e-gira { transform-box: fill-box; transform-origin: center; }
+.e-sube { animation: e-sube .95s .25s cubic-bezier(.3, 1.45, .5, 1) both; }
+.e-gira { animation: e-gira 1.15s .25s cubic-bezier(.2, .7, .2, 1) both; }
+.e-volcan { animation: e-tierra .5s .05s var(--ease) both; }
+.e-loma { animation: e-tierra .5s .14s var(--ease) both; }
+.e-marco { stroke-dasharray: 1.03 1; animation: e-marco .8s var(--ease) both; }
+@keyframes e-fuera { to { transform: translateY(-100%); } }
+@keyframes e-saltar { to { transform: translateY(-100%); } }
+@keyframes e-letras { from { transform: translateY(110%); } }
+@keyframes e-sube { from { transform: translateY(48px); } }
+@keyframes e-gira { from { transform: rotate(-220deg); } }
+@keyframes e-tierra { from { transform: translateY(34px); } }
+@keyframes e-marco { from { stroke-dashoffset: 1.03; } }
+@media print { #entrada { display: none; } }

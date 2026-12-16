@@ -27,6 +27,8 @@ Todo es gratis: los datos vienen de la API pública de ESPN y de Wikipedia en es
 | `js/sofascore.js`, `css/sofascore.css` | Recuadro oficial de Sofascore con las alineaciones y las notas de cada partido. Sale desde 30 minutos antes del inicio. |
 | `js/sofascore-enlaces.js` | Qué partido de Sofascore corresponde a cada partido del sitio. **Lo genera `enlazar_sofascore.py`.** |
 | `enlazar_sofascore.py` | Se usa a mano una vez por torneo, y al definirse la fase final, para enlazar los partidos nuevos. Las instrucciones están al inicio del archivo. |
+| `img/logo.svg`, `img/icono.svg`, `img/icono-180.png` | Logo, ícono de la pestaña e ícono para la pantalla de inicio del celular. |
+| `js/entrada.js`, `css/entrada.css` | Animación al abrir el sitio. Para quitarla, borra de `index.html` la línea que carga `js/entrada.js`. |
 | `noticias.py` | Junta los titulares de fútbol tico de 13 medios en `js/noticias.json` y une cada partido con su resumen del canal de YouTube de FUTV. Para agregar un medio, añade una línea en `FUENTES`. |
 | `.github/workflows/noticias.yml` | Ejecuta `noticias.py` cada 5 minutos (GitHub puede atrasarlo) y guarda el resultado en la rama `noticias-datos`. |
 | `.github/workflows/actualizar.yml` | Ejecuta `actualizar.py` cada 2 horas y `historia.py` los domingos, gratis. |
