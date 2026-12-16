@@ -3,6 +3,9 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://futboltico.pages.dev/</loc></url>
   <url><loc>https://futboltico.pages.dev/tabla/</loc></url>
+  <url><loc>https://futboltico.pages.dev/tabla/acumulada/</loc></url>
+  <url><loc>https://futboltico.pages.dev/tabla/local/</loc></url>
+  <url><loc>https://futboltico.pages.dev/tabla/visita/</loc></url>
   <url><loc>https://futboltico.pages.dev/simulador/</loc></url>
   <url><loc>https://futboltico.pages.dev/noticias/</loc></url>
   <url><loc>https://futboltico.pages.dev/equipos/</loc></url>

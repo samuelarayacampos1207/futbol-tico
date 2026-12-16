@@ -127,6 +127,27 @@ function resultado(p, eqId) {
 function tabla() {
   return D.tabla.map((r) => ({ ...r, dg: r.gf - r.gc, eq: EQ[r.equipo] }));
 }
+/* Partidos con un marcador oficial distinto al de la cancha (js/reglamento.js) */
+const RESUELTOS = REGLAMENTO.resueltos;
+/* Orden del reglamento: puntos, sanciones, diferencia de gol y goles a favor. Lo mismo hace generar_paginas.py */
+const ordenar = (filas) => filas.map((r) => ({ ...r, dg: r.gf - r.gc, eq: EQ[r.equipo], sancion: REGLAMENTO.sancionados.includes(r.equipo) }))
+  .sort((a, b) => b.pts - a.pts || a.sancion - b.sancion || b.dg - a.dg || b.gf - a.gf || a.eq.corto.localeCompare(b.eq.corto)).map((r, i) => ({ ...r, pos: i + 1 }));
+const CUENTAS = ["pj", "pg", "pe", "pp", "gf", "gc", "pts"];
+/* Los dos torneos de la temporada: D.anterior es la tabla del Apertura cuando ya se juega el Clausura */
+const tablaAcumulada = () => ordenar(D.tabla.map((r) => {
+  const otra = D.anterior?.find((x) => x.equipo === r.equipo);
+  return { equipo: r.equipo, ...Object.fromEntries(CUENTAS.map((k) => [k, r[k] + (otra?.[k] || 0)])) };
+}));
+/* Solo lo hecho en casa ("local") o fuera ("visita"), en la fase regular */
+function tablaDe(lado) {
+  const s = Object.fromEntries(D.tabla.map((r) => [r.equipo, { equipo: r.equipo, ...Object.fromEntries(CUENTAS.map((k) => [k, 0])) }]));
+  jugados().filter((p) => p.fase === "regular" && s[p[lado]]).forEach((p) => {
+    const m = RESUELTOS[p.id]?.marcador || [p.golesLocal, p.golesVisita], [a, b] = lado === "local" ? m : [m[1], m[0]], x = s[p[lado]];
+    x.pj++; x.gf += a; x.gc += b;
+    if (a > b) { x.pg++; x.pts += 3; } else if (a === b) { x.pe++; x.pts++; } else x.pp++;
+  });
+  return ordenar(Object.values(s));
+}
 /* Los clubes en el orden de la tabla o, si aún no hay tabla, en el de la fuente */
 const clubes = () => (D.tabla.length ? tabla().map((r) => r.eq) : D.equipos);
 function goleadores() {
@@ -193,17 +214,19 @@ function filaPartido(p, opciones = {}) {
   </a>`;
 }
 
-function tablaHTML(filas, compacta, portada) {
+/* tipo: "" es la tabla del torneo, con la zona de clasificación; "acumulada" marca la de descenso; "local" y "visita", ninguna */
+function tablaHTML(filas, compacta, portada, tipo = "") {
   if (!filas.length) return `<p class="nota">Aún no hay tabla de este torneo.</p>`;
   const cab = compacta
     ? `<tr><th class="n">#</th><th class="eqc">Equipo</th><th>PJ</th><th>DG</th><th class="pts">Pts</th></tr>`
-    : `<tr><th class="n">#</th><th class="eqc">Equipo</th><th>PJ</th><th class="gep">G</th><th class="gep">E</th><th class="gep">P</th><th class="m">GF</th><th class="m">GC</th><th>DG</th><th class="pts">Pts</th><th class="m forma-col">Racha</th></tr>`;
+    : `<tr><th class="n">#</th><th class="eqc">Equipo</th><th>PJ</th><th class="gep">G</th><th class="gep">E</th><th class="gep">P</th><th class="m">GF</th><th class="m">GC</th><th>DG</th><th class="pts">Pts</th>${tipo ? "" : `<th class="m forma-col">Racha</th>`}</tr>`;
   const cuerpo = filas.map((r) => {
     const dg = r.dg > 0 ? "+" + r.dg : r.dg;
     const resto = compacta
       ? `<td>${r.pj}</td><td>${dg}</td><td class="pts">${r.pts}</td>`
-      : `<td>${r.pj}</td><td class="gep">${r.pg}</td><td class="gep">${r.pe}</td><td class="gep">${r.pp}</td><td class="m">${r.gf}</td><td class="m">${r.gc}</td><td>${dg}</td><td class="pts">${r.pts}</td><td class="m forma-col">${formaHTML(forma(r.equipo))}</td>`;
-    return `<tr class="${r.pos <= D.torneo.clasifican ? "clasifica" : ""} ${r.pos === D.torneo.clasifican ? "corte" : ""}">
+      : `<td>${r.pj}</td><td class="gep">${r.pg}</td><td class="gep">${r.pe}</td><td class="gep">${r.pp}</td><td class="m">${r.gf}</td><td class="m">${r.gc}</td><td>${dg}</td><td class="pts">${r.pts}</td>${tipo ? "" : `<td class="m forma-col">${formaHTML(forma(r.equipo))}</td>`}`;
+    const zona = tipo === "acumulada" ? (r.pos === filas.length ? "descenso" : "") : tipo ? "" : r.pos < D.torneo.clasifican ? "clasifica" : r.pos === D.torneo.clasifican ? "clasifica corte" : "";
+    return `<tr class="${zona}">
       <td class="n">${r.pos}</td>
       <td class="eqc"><a href="${BASE}equipo/${r.equipo}/">${escudo(r.eq, "s")}<span>${esc(compacta || portada ? r.eq.corto : r.eq.nombre)}</span></a></td>${resto}</tr>`;
   }).join("");
@@ -278,9 +301,21 @@ function vistaInicio() {
 }
 
 /* ---------- TABLA ---------- */
-function vistaTabla() {
+const TABLAS_POS = [["", "Torneo"], ["acumulada", "Acumulada"], ["local", "Local"], ["visita", "Visita"]];
+const FUENTE_DESCENSO = "https://www.nacion.com/puro-deporte/asi-se-decide-el-descenso-en-la-primera-division/L3N2P2FM4BDSXFOOKFKRZEUTW4/story/";
+function vistaTabla(m) {
+  const tipo = m[1] || "", nav = subnav("tabla", TABLAS_POS, tipo);
+  if (tipo) {
+    const [titulo, bajada] = { acumulada: ["La lucha por no descender", "Suma los puntos del Apertura y del Clausura de la temporada. El último desciende."], local: ["Los mejores en casa", "Solo los partidos de la fase regular jugados como local."], visita: ["Los mejores de visita", "Solo los partidos de la fase regular jugados como visitante."] }[tipo];
+    return `<header class="titulo-pagina banda"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>${titulo}</h1><p class="bajada">${bajada}</p></header>
+  ${nav}${tablaHTML(tipo === "acumulada" ? tablaAcumulada() : tablaDe(tipo), false, false, tipo)}
+  ${tipo !== "acumulada" ? `<p class="nota">El orden es por puntos, diferencia de gol y goles a favor.</p>`
+    : `<p class="leyenda-zona"><i></i> Zona de descenso</p>
+  <p class="nota">${D.anterior ? "" : "<span>Por ahora solo cuenta el Apertura; los puntos del Clausura se suman cuando empiece.</span> "}<span>Si hay empate en puntos, deciden las sanciones de la temporada, la diferencia de gol, los goles a favor y los partidos entre los empatados.</span> <span>Fuente del reglamento:</span> <a href="${FUENTE_DESCENSO}" target="_blank" rel="noopener">La Nación</a>.</p>`}`;
+  }
   return `<header class="titulo-pagina banda"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>${tituloTabla()}</h1>
     ${D.torneo.jornadas ? `<p class="bajada">Fase regular: ${D.torneo.jornadas} jornadas. Los primeros ${D.torneo.clasifican} pasan a semifinales.</p>` : ""}</header>
+  ${nav}
   ${haySimulador() ? `<p class="a-simular izq"><a href="${BASE}simulador/">¿Y si…? Simula los resultados</a></p>` : ""}
   ${tablaHTML(tabla(), false)}
   ${D.tabla.length ? `<p class="nota">Racha: últimos cinco partidos (incluye eliminatorias). G ganó · E empató · P perdió.</p>` : ""}`;
@@ -435,10 +470,6 @@ const panel = (k, html, extra = "") => `<div class="panel pp" role="tabpanel" id
 /* Nombres de los dos equipos con su color: encabeza la cronología y las estadísticas */
 const rivalesHTML = (p) => `<div class="rivales"><span>${esc(EQ[p.local].corto)}</span><span>${esc(EQ[p.visita].corto)}</span></div>`;
 
-/* Partidos que Unafut resolvió con un marcador distinto al de la cancha. Se agregan a mano, siempre con su fuente */
-const RESUELTOS = {
-  401876882: { texto: "En la cancha quedó 1-1. Unafut le dio el triunfo 3-0 a Herediano por alineación indebida de Puntarenas, y así cuenta en la tabla.", url: "https://www.unafut.com/en/2026/07/27/herediano-obtiene-los-tres-puntos-del-partido-ante-puntarenas-fc" },
-};
 const resueltoHTML = (p) => (RESUELTOS[p.id] ? `<div class="aviso resuelto"><p><strong>Resultado oficial</strong> <span>${RESUELTOS[p.id].texto}</span> <a href="${RESUELTOS[p.id].url}" target="_blank" rel="noopener">Ver la resolución</a></p></div>` : "");
 
 /* Lo que la fuente no dio de este partido */
@@ -582,7 +613,7 @@ const SITIO = "https://futboltico.pages.dev/";
 const RUTAS = [
   [/^\/$/, vistaInicio, "inicio"],
   [/^\/noticias(?:\/(\w+))?$/, vistaNoticias, "noticias"],
-  [/^\/tabla$/, vistaTabla, "tabla"],
+  [/^\/tabla(?:\/(acumulada|local|visita))?$/, vistaTabla, "tabla"],
   [/^\/partidos(?:\/([\w]+))?$/, vistaPartidos, "partidos"],
   [/^\/partido\/(\w+)$/, vistaPartido, "partidos", true],
   [/^\/simulador$/, vistaSimulador, "tabla"],

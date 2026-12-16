@@ -255,16 +255,22 @@ def main():
         p["eventos"].sort(key=lambda e: e["orden"])
 
     print("Descargando tabla de posiciones...")
-    tabla = []
+    tabla, anterior = [], []  # anterior: la del Apertura, para la tabla acumulada cuando ya se juega el Clausura
     for grupo in bajar(f"https://site.api.espn.com/apis/v2/sports/soccer/{LIGA}/standings").get("children", []):
-        if TORNEO.lower() not in grupo.get("name", "").lower():
+        nombre = grupo.get("name", "").lower()
+        destino = tabla if TORNEO.lower() in nombre else anterior if "apertura" in nombre else None
+        if destino is None:
             continue
         for en in grupo["standings"]["entries"]:
             d = {s["name"]: s.get("value") for s in en["stats"]}
-            tabla.append({"equipo": en["team"]["id"], "pos": int(d.get("rank") or 0), "pj": int(d["gamesPlayed"]),
+            destino.append({"equipo": en["team"]["id"], "pos": int(d.get("rank") or 0), "pj": int(d["gamesPlayed"]),
                           "pg": int(d["wins"]), "pe": int(d["ties"]), "pp": int(d["losses"]),
                           "gf": int(d["pointsFor"]), "gc": int(d["pointsAgainst"]), "pts": int(d["points"])})
     tabla.sort(key=lambda r: r["pos"])
+    if TORNEO == "Clausura" and not anterior:  # sin ella el descenso saldría mal: se conserva la que ya estaba
+        texto = SALIDA.read_text(encoding="utf-8")
+        viejos = json.loads(texto[texto.index("{"):texto.rindex("}") + 1])
+        anterior = viejos.get("anterior") or (viejos["tabla"] if "Apertura" in viejos["torneo"]["nombre"] else [])
 
     estadios = defaultdict(Counter)
     for p in partidos:
@@ -289,9 +295,9 @@ def main():
     datos = {
         "actualizado": datetime.now(HORA_CR).strftime("%Y-%m-%d %H:%M"),
         "fuente": "ESPN",
-        "torneo": {"nombre": f"Torneo de {TORNEO} {TEMPORADA}", "liga": "Primera División de Costa Rica",
+        "torneo": {"nombre": f"Torneo de {TORNEO} {TEMPORADA + (TORNEO == 'Clausura')}", "liga": "Primera División de Costa Rica",
                    "jornadas": max([p["jornada"] or 0 for p in partidos] or [0]), "clasifican": 4, "fase": fase_actual},
-        "equipos": equipos, "tabla": tabla, "jugadores": jugadores,
+        "equipos": equipos, "tabla": tabla, **({"anterior": anterior} if anterior else {}), "jugadores": jugadores,
         "partidos": sorted(partidos, key=lambda p: (p["fecha"], p["hora"])),
     }
     SALIDA.write_text("/* Generado por actualizar.py — no editar a mano. */\nconst DATOS = "

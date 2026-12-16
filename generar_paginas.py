@@ -39,6 +39,7 @@ try:
 except ValueError as error:  # se edita a mano: un error ahí no puede frenar todo lo demás
     CANALES = {}
     print(f"::warning::js/canales.js está mal escrito, así que no salen los canales: {error}")
+REGLAMENTO = leer("reglamento.js", "REGLAMENTO")
 NOTICIAS = json.loads((RAIZ / "js" / "noticias.json").read_text(encoding="utf-8"))
 PLANTILLA = (RAIZ / "plantilla.html").read_text(encoding="utf-8")
 EQ = {e["id"]: e for e in D["equipos"]}
@@ -166,15 +167,42 @@ def racha(i):
     return " ".join(r)
 
 
-def tabla_html():
+CUENTAS = ["pj", "pg", "pe", "pp", "gf", "gc", "pts"]
+
+
+def ordenar(filas):
+    filas = sorted(filas, key=lambda r: (-r["pts"], r["equipo"] in REGLAMENTO["sancionados"], r["gc"] - r["gf"], -r["gf"], corto(r["equipo"])))
+    return [{**r, "pos": i} for i, r in enumerate(filas, 1)]
+
+
+def tabla_acumulada():
+    antes = {r["equipo"]: r for r in D.get("anterior", [])}
+    return ordenar([{"equipo": r["equipo"], **{k: r[k] + antes.get(r["equipo"], {}).get(k, 0) for k in CUENTAS}} for r in TABLA])
+
+
+def tabla_de(lado):
+    """Solo lo hecho de local o de visita en la fase regular, igual que tablaDe en js/app.js"""
+    s = {r["equipo"]: {"equipo": r["equipo"], **dict.fromkeys(CUENTAS, 0)} for r in TABLA}
+    for p in PARTIDOS:
+        if not fin(p) or p["fase"] != "regular" or p[lado] not in s:
+            continue
+        a, b = (REGLAMENTO["resueltos"].get(p["id"], {}).get("marcador") or [p["golesLocal"], p["golesVisita"]])[:: 1 if lado == "local" else -1]
+        x = s[p[lado]]
+        for k, v in (("pj", 1), ("gf", a), ("gc", b), ("pg", a > b), ("pe", a == b), ("pp", a < b), ("pts", 3 * (a > b) + (a == b))):
+            x[k] += int(v)
+    return ordenar(s.values())
+
+
+def tabla_html(filas=None, tipo=""):
+    filas_t, zona = filas or TABLA, lambda r: (" class=descenso" if tipo == "acumulada" and r["pos"] == len(TABLA) else " class=clasifica" if not tipo and r["pos"] <= D["torneo"]["clasifican"] else "")
     if not TABLA:
         return '<p class="nota">Aún no hay tabla de este torneo.</p>'
     filas = "".join(
-        f'<tr{" class=clasifica" if r["pos"] <= D["torneo"]["clasifican"] else ""}><td class="n">{r["pos"]}</td><td class="eqc">{enlace("equipo/" + r["equipo"], escudo(r["equipo"]) + "<span>" + e(EQ[r["equipo"]]["nombre"]) + "</span>")}</td>'
-        f'<td>{r["pj"]}</td><td>{r["pg"]}</td><td>{r["pe"]}</td><td>{r["pp"]}</td><td class="m">{r["gf"]}</td><td class="m">{r["gc"]}</td><td>{r["gf"] - r["gc"]:+d}</td><td class="pts">{r["pts"]}</td><td class="m forma-col">{racha(r["equipo"])}</td></tr>'
-        for r in TABLA).replace("<td>+0</td>", "<td>0</td>")
+        f'<tr{zona(r)}><td class="n">{r["pos"]}</td><td class="eqc">{enlace("equipo/" + r["equipo"], escudo(r["equipo"]) + "<span>" + e(EQ[r["equipo"]]["nombre"]) + "</span>")}</td>'
+        f'<td>{r["pj"]}</td><td>{r["pg"]}</td><td>{r["pe"]}</td><td>{r["pp"]}</td><td class="m">{r["gf"]}</td><td class="m">{r["gc"]}</td><td>{r["gf"] - r["gc"]:+d}</td><td class="pts">{r["pts"]}</td>{"" if tipo else f'<td class="m forma-col">{racha(r["equipo"])}</td>'}</tr>'
+        for r in filas_t).replace("<td>+0</td>", "<td>0</td>")
     return ('<div class="desliza"><table class="tabla"><thead><tr><th class="n">#</th><th class="eqc">Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th>'
-            f'<th class="m">GF</th><th class="m">GC</th><th>DG</th><th class="pts">Pts</th><th class="m forma-col">Racha</th></tr></thead><tbody>{filas}</tbody></table></div>')
+            f'<th class="m">GF</th><th class="m">GC</th><th>DG</th><th class="pts">Pts</th>{"" if tipo else '<th class="m forma-col">Racha</th>'}</tr></thead><tbody>{filas}</tbody></table></div>')
 
 
 # ---------- archivo histórico ----------
@@ -370,6 +398,9 @@ def main():
     fija("", f'<h1 class="oculto">Fútbol Tico</h1>{seccion("Lo que se viene", lista_partidos(proximos[:5]))}{seccion("Tabla de posiciones", tabla_html())}{seccion("Últimos resultados", lista_partidos(ultimos))}{seccion("Noticias", titulares(cuantos=6))}{seccion("Los romperredes", lista_g(GOLES[:5]))}',
          datos={"@context": "https://schema.org", "@type": "WebSite", "name": "Fútbol Tico", "url": SITIO, "inLanguage": "es-CR"})
     fija("tabla", cabecera("Tabla de posiciones") + tabla_html())
+    fija("tabla/acumulada", cabecera("La lucha por no descender", PAGINAS["tabla/acumulada"][1]) + tabla_html(tabla_acumulada(), "acumulada"))
+    fija("tabla/local", cabecera("Los mejores en casa", PAGINAS["tabla/local"][1]) + tabla_html(tabla_de("local"), "local"))
+    fija("tabla/visita", cabecera("Los mejores de visita", PAGINAS["tabla/visita"][1]) + tabla_html(tabla_de("visita"), "visita"))
     fija("simulador", cabecera("¿Y si…?", PAGINAS["simulador"][1], "Simulador") + seccion("Partidos que faltan", lista_partidos(proximos)))
     fija("noticias", cabecera("Noticias", "", "Fútbol de Costa Rica") + titulares(cuantos=30))
     fija("equipos", cabecera(f"Los {len(EQ)} de Primera") + f'<ul>{"".join("<li>" + enlace("equipo/" + i, e(EQ[i]["nombre"])) + "</li>" for i in clubes)}</ul>')

@@ -46,7 +46,7 @@ Reglas que guían el proyecto:
 |---|---|---|
 | Portada | `/` | El partido en juego o el que viene, con cuenta regresiva; la tabla, el carrusel de noticias y lo destacado |
 | Noticias | `/noticias/` | Titulares de 13 fuentes. Con el número de un club (`/noticias/858/`), solo los suyos |
-| Tabla | `/tabla/` | Posiciones de la fase regular |
+| Tabla | `/tabla/` | Posiciones de la fase regular. En `/tabla/acumulada/`, Apertura y Clausura sumados con la zona de descenso; en `/tabla/local/` y `/tabla/visita/`, solo lo hecho en casa o fuera |
 | Partidos | `/partidos/` | Calendario y resultados por jornada, semifinales y final |
 | Partido | `/partido/NÚMERO/` | Marcador y tres pestañas: resumen, estadísticas y alineaciones |
 | Goleo | `/estadisticas/` | Goleadores y minutos en que caen los goles |
@@ -137,6 +137,7 @@ Orden de **Actualizar datos**: `actualizar.py` → `estadisticas_partidos.py` �
 | `js/noticias.js` | Noticias y carrusel |
 | `js/vivo.js` | Partidos en vivo y avisos de gol |
 | `js/agenda.js` | Cuenta regresiva, avisos de partidos, pie y menú del celular |
+| `js/reglamento.js` | Resultados que cambió la Unafut y clubes sancionados, que afectan las tablas |
 | `js/canales.js` | Canal habitual de cada equipo de casa y correcciones a mano |
 | `js/simulador.js` | Simulador |
 | `js/sofascore.js` | Recuadro de Sofascore |
@@ -280,7 +281,7 @@ Si cambió el diseño de las imágenes para compartir, sube `DISENO` en `generar
 | Agregar un medio de noticias | `FUENTES` en `noticias.py` |
 | Cambiar la velocidad del carrusel | `CAR.cada` en `js/noticias.js` |
 | Ocultar la foto de un jugador | `EXCLUIR` en `fotos.py` |
-| Anotar un resultado cambiado por Unafut | `RESUELTOS` en `js/app.js`, con enlace a la fuente |
+| Anotar un resultado cambiado por Unafut | `resueltos` en `js/reglamento.js`, con enlace a la fuente. Ahí también va `sancionados`, que se vacía cada temporada |
 | Quitar la animación de entrada | Borrar de `plantilla.html` la línea de `js/entrada.js` |
 | Mostrar asistencias y paradas | `MOSTRAR_JUGADORES = true` en `js/estadisticas.js`, tras revisar los datos |
 

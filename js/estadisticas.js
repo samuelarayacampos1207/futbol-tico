@@ -62,7 +62,8 @@ function statsEquipos() {
     let racha = 0;
     delEquipo(id).filter((p) => fin(p) && p.fase === "regular").sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora)).forEach((p) => {
       const casa = p.local === id, lado = casa ? "local" : "visita", res = resultado(p, id);
-      const gf = casa ? p.golesLocal : p.golesVisita, gc = casa ? p.golesVisita : p.golesLocal, pts = { G: 3, E: 1, P: 0 }[res];
+      const m = RESUELTOS[p.id]?.marcador, [mio, suyo] = m ? (casa ? m : [m[1], m[0]]) : [0, 0]; // los puntos, con el marcador oficial
+      const gf = casa ? p.golesLocal : p.golesVisita, gc = casa ? p.golesVisita : p.golesLocal, pts = m ? (mio > suyo ? 3 : mio === suyo ? 1 : 0) : { G: 3, E: 1, P: 0 }[res];
       if (!gc) s.cero++;
       if (!gf) s.sinMarcar++;
       if (casa) s.ptsL += pts; else s.ptsV += pts;
