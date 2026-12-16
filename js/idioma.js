@@ -59,6 +59,12 @@ const FRASES = {
   "Sin conexión con la fuente. Se vuelve a intentar sola.": "Lost contact with the source. Retrying automatically.", "Se actualiza sola cada 20 segundos.": "Updates automatically every 20 seconds.",
   "Posesión": "Possession", "Tiros": "Shots", "Tiros al arco": "Shots on target", "Tiros de esquina": "Corners", "Faltas": "Fouls", "Fueras de juego": "Offsides", "Atajadas": "Saves",
   "Este partido no tiene estadísticas aquí por ahora.": "No statistics here for this match yet.", "Ver estadísticas en Sofascore": "See the stats on Sofascore",
+  "Resumen": "Summary", "Partido": "Match", "Ataque": "Attack", "Disciplina": "Discipline", "Datos clave": "Key facts", "Ver todas las estadísticas": "See all the stats", "Marcador global": "Aggregate score", "Gana la final": "Winner:",
+  "Las estadísticas se agregan unas horas después del partido.": "Stats are added a few hours after the match.", "Datos de ESPN.": "Data from ESPN.",
+  "La fuente no da estadísticas durante este partido. Se agregan unas horas después de que termine.": "The source has no live stats for this match. They are added a few hours after it ends.",
+  "La fuente no dio el autor de un gol.": "The source did not name the scorer of one goal.", "La fuente no publicó las tarjetas ni los cambios de este partido.": "The source did not publish cards or substitutions for this match.",
+  "La fuente no publica las faltas. Datos de Highlightly. Pueden variar un poco respecto a otras páginas.": "The source does not publish fouls. Data from Highlightly. Figures may differ slightly from other sites.",
+  "La fuente no dio el total de tiros de este partido. La fuente no publica las faltas. Datos de Highlightly. Pueden variar un poco respecto a otras páginas.": "The source did not give total shots for this match, and does not publish fouls. Data from Highlightly. Figures may differ slightly from other sites.",
   "Tiros desviados": "Shots off target", "Tiros bloqueados": "Blocked shots", "Ataques": "Attacks", "Tiros libres": "Free kicks", "Tarjetas amarillas": "Yellow cards", "Tarjetas rojas": "Red cards",
   "Datos de Highlightly. Pueden variar un poco respecto a otras páginas.": "Data from Highlightly. Figures may differ slightly from other sites.",
   // noticias
@@ -128,6 +134,7 @@ const REGLAS = [
   [/^Noticias de (.+)$/, "$1 news"], [/^(\d+) noticias? nuevas?$/, (_, n) => num1(n, "new story", "new stories")],
   [/^Noticia (\d+) de (\d+)$/, "Story $1 of $2"],
   // en vivo
+  [/^La fuente no dio el autor de (\d+) goles\.$/, "The source did not name the scorers of $1 goals."],
   [/^¡Gol de (.+)!$/, "$1 goal!"], [/^Autogol de (.+)$/, "Own goal by $1"],
   // estadísticas
   [/^goles, (\d+) de penal$/, "goals, $1 from penalties"], [/^(\d+) de penal$/, "$1 from penalties"], [/^(\d+) de titular$/, "$1 started"], [/^(\d+) goles?$/, (_, n) => num1(n, "goal", "goals")],

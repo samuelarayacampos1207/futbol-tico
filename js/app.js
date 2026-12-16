@@ -46,17 +46,17 @@ const contraste = (a, b) => { const [x, y] = [luz(a), luz(b)].sort((m, n) => n -
    Si el principal es casi igual al fondo, se usa el segundo. */
 const FONDO = { claro: "#fcfbf7", oscuro: "#111613" }; // --papel en css/estilos.css
 const _tonos = {};
-function tonoClub(e, tema) {
-  return (_tonos[e.id + tema] ||= (() => {
+function tonoDe(color, tema) {
+  return (_tonos[color + tema] ||= (() => {
     const fondo = FONDO[tema], meta = rgb(tema === "claro" ? "#000000" : "#ffffff");
-    const base = contraste(e.color, fondo) < (tema === "claro" ? 2.2 : 1.3) && contraste(e.color2, fondo) >= 3 ? e.color2 : e.color;
     for (let k = 0; k <= 1; k += .04) {
-      const c = "#" + rgb(base).map((v, i) => Math.round(v + (meta[i] - v) * k).toString(16).padStart(2, "0")).join("");
+      const c = "#" + rgb(color).map((v, i) => Math.round(v + (meta[i] - v) * k).toString(16).padStart(2, "0")).join("");
       if (contraste(c, fondo) >= 3) return c;
     }
-    return base;
+    return color;
   })());
 }
+const tonoClub = (e, tema) => tonoDe(contraste(e.color, FONDO[tema]) < (tema === "claro" ? 2.2 : 1.3) && contraste(e.color2, FONDO[tema]) >= 3 ? e.color2 : e.color, tema);
 const varsEquipo = (e) => `--c1:${e.color};--c2:${e.color2};--t:${textoSobre(e.color)};--cl:${tonoClub(e, "claro")};--cd:${tonoClub(e, "oscuro")}`;
 
 /* ---------- rondas: jornadas, semifinales y final ---------- */
@@ -357,62 +357,127 @@ function cronologia(p) {
 function lineaPartido(p) {
   const goles = p.eventos.filter((e) => e.tipo === "gol"), total = p.golesLocal + p.golesVisita;
   if (!conMarcador(p) || !total || goles.length !== total) return "";
-  const largo = Math.max(...goles.map((e) => e.orden)) >= 91 ? 120 : 90, lugar = (e) => Math.min(98, (e.orden / largo) * 100);
+  const largo = p.eventos.some((e) => e.orden >= 91) ? 120 : 90, lugar = (e) => Math.min(98, (e.orden / largo) * 100);
   const ultimo = { local: -99, visita: -99 };
   const marcas = goles.slice().sort((a, b) => a.orden - b.orden).map((e) => {
     const x = lugar(e), junto = x - ultimo[e.equipo] < 7.5;
     if (!junto) ultimo[e.equipo] = x;
-    return `<span class="gol-l ${e.equipo}" style="left:${x.toFixed(1)}%;${varsEquipo(EQ[p[e.equipo]])}">${junto ? "" : esc(e.min)}</span>`;
+    return `<span class="gol-l ${e.equipo}" style="left:${x.toFixed(1)}%">${junto ? "" : esc(e.min)}</span>`;
   }).join("");
   const va = p.estado === "en_vivo" ? Math.min(100, ((parseInt(p.reloj, 10) || 0) / largo) * 100) : 100;
   return `<div class="linea-p ${va < 100 ? "viva" : ""}" style="--va:${va}%" aria-hidden="true">${[0, 45, 90, ...(largo > 90 ? [120] : [])].map((m) => `<i class="corte" style="left:min(${(m / largo) * 100}%, 100% - 1px)"></i>`).join("")}${marcas}</div>`;
 }
 
+/* Los dos colores de un partido. Si se parecen, la visita usa su segundo color y, si tampoco sirve, gris o tinta */
+const oklab = (hex) => {
+  const [r, g, b] = rgb(hex).map((v) => v / 255).map((v) => (v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4));
+  const [l, m, s] = [.4122 * r + .5363 * g + .0515 * b, .2119 * r + .6807 * g + .1074 * b, .0883 * r + .2817 * g + .63 * b].map(Math.cbrt);
+  return [.2105 * l + .7936 * m - .0041 * s, 1.978 * l - 2.4286 * m + .4506 * s, .0259 * l + .7828 * m - .8087 * s];
+};
+const distancia = (a, b) => Math.hypot(...oklab(a).map((v, i) => v - oklab(b)[i])) * 100;
+const GRIS = { claro: "#7d857f", oscuro: "#9aa39c" }, TINTA = { claro: "#16211b", oscuro: "#ebeee6" };
+function coloresPartido(p, tema) {
+  const L = EQ[p.local], V = EQ[p.visita], l = tonoClub(L, tema);
+  const otros = [tonoClub(V, tema), tonoDe(V.color2, tema), GRIS[tema]];
+  return [l, otros.find((c) => distancia(l, c) >= 20) || TINTA[tema]];
+}
+function varsPartido(p) {
+  const [ll, lv] = coloresPartido(p, "claro"), [dl, dv] = coloresPartido(p, "oscuro");
+  return `--ll:${ll};--lv:${lv};--dl:${dl};--dv:${dv}`;
+}
+
+/* ---------- pestañas del partido ---------- */
+const PESTANAS = [["resumen", "Resumen"], ["estadisticas", "Estadísticas"], ["alineaciones", "Alineaciones"]];
+const pestanaActual = () => { const t = (location.hash || "").match(/^#\/partido\/\w+\/(\w+)$/)?.[1]; return PESTANAS.some(([k]) => k === t) ? t : "resumen"; };
+/* Cambia de pestaña sin volver a dibujar la página. La dirección queda lista para compartir */
+function abrirPestana(k, foco) {
+  document.querySelectorAll('[role="tab"]').forEach((b) => {
+    const si = b.dataset.pestana === k;
+    b.setAttribute("aria-selected", si);
+    b.tabIndex = si ? 0 : -1;
+    document.getElementById(b.getAttribute("aria-controls")).hidden = !si;
+    if (si && foco) b.focus({ preventScroll: true });
+  });
+  history.replaceState(null, "", rutaActual() + (k === "resumen" ? "" : "/" + k));
+}
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest("[data-pestana]");
+  if (!b) return;
+  abrirPestana(b.dataset.pestana, true);
+  if (b.getAttribute("role") !== "tab") document.querySelector(".pestanas").scrollIntoView({ block: "center" });
+});
+document.addEventListener("keydown", (ev) => {
+  if (ev.target.getAttribute?.("role") !== "tab") return;
+  const i = PESTANAS.findIndex(([k]) => k === ev.target.dataset.pestana), n = PESTANAS.length;
+  const j = { ArrowRight: (i + 1) % n, ArrowLeft: (i + n - 1) % n, Home: 0, End: n - 1 }[ev.key];
+  if (j == null) return;
+  ev.preventDefault();
+  abrirPestana(PESTANAS[j][0], true);
+});
+const pestanasHTML = () => `<div class="pestanas pp" role="tablist" aria-label="Partido">${PESTANAS.map(([k, t]) => `<button type="button" role="tab" id="t-${k}" data-pestana="${k}" aria-controls="p-${k}" aria-selected="${k === pestanaActual()}" tabindex="${k === pestanaActual() ? 0 : -1}">${t}</button>`).join("")}</div>`;
+const panel = (k, html, extra = "") => `<div class="panel pp" role="tabpanel" id="p-${k}" aria-labelledby="t-${k}" tabindex="0" ${k === pestanaActual() ? "" : "hidden"} ${extra}>${html}</div>`;
+
+/* Nombres de los dos equipos con su color: encabeza la cronología y las estadísticas */
+const rivalesHTML = (p) => `<div class="rivales"><span>${esc(EQ[p.local].corto)}</span><span>${esc(EQ[p.visita].corto)}</span></div>`;
+
+/* Lo que la fuente no dio de este partido */
+function faltantes(p) {
+  if (!fin(p)) return "";
+  const goles = p.eventos.filter((e) => e.tipo === "gol").length, sin = p.golesLocal + p.golesVisita - goles;
+  return [sin > 0 ? (sin === 1 ? "La fuente no dio el autor de un gol." : `La fuente no dio el autor de ${sin} goles.`) : "",
+    p.alineaciones || p.eventos.some((e) => e.tipo !== "gol") ? "" : "La fuente no publicó las tarjetas ni los cambios de este partido."].filter(Boolean).map((t) => `<p class="nota">${t}</p>`).join("");
+}
+/* En semifinales y final: cómo va o cómo terminó la serie */
+function serieDe(p) {
+  const s = p.fase !== "regular" && series(p.fase).find((x) => x.partidos.includes(p));
+  if (!s || s.partidos.length < 2 || !s.partidos.some(conMarcador)) return "";
+  return `<p class="dato-serie"><span>Marcador global</span> <b>${esc(EQ[s.a].corto)} ${s.global[s.a]}-${s.global[s.b]} ${esc(EQ[s.b].corto)}</b>${s.ganador ? `<span>${p.fase === "final" ? "Gana la final" : "Avanza"} <strong>${esc(EQ[s.ganador].corto)}</strong>${s.nota ? ` (${s.nota})` : ""}</span>` : ""}</p>`;
+}
+function resumenPartido(p) {
+  if (!conMarcador(p)) {
+    const t = tabla(), info = (e) => { const r = t.find((x) => x.equipo === e.id);
+      return `<div class="previa-eq">${escudo(e, "l")}<div><strong>${esc(e.nombre)}</strong><span>${r ? `${r.pos}.º en la fase regular · ${r.pts} pts` : ""}</span>${formaHTML(forma(e.id))}</div></div>`; };
+    return `<section class="bloque"><h2 class="seccion">Previa</h2><div class="previa">${info(EQ[p.local])}${info(EQ[p.visita])}</div>${serieDe(p)}</section>`;
+  }
+  const clave = (filasStats(p) || []).filter((x) => ["pos", "arco", "esq", "am"].includes(x.k));
+  return `<section class="bloque"><h2 class="seccion">Minuto a minuto</h2>${lineaPartido(p)}${rivalesHTML(p)}${cronologia(p)}${faltantes(p)}</section>
+    ${clave.length || serieDe(p) ? `<section class="bloque"><h2 class="seccion">Datos clave</h2>${serieDe(p)}${clave.length ? `<ul class="cmp">${clave.map((x) => filaStat(p, x)).join("")}</ul><button type="button" class="enlace" data-pestana="estadisticas">Ver todas las estadísticas</button>` : ""}</section>` : ""}`;
+}
+function alineacionesPartido(p) {
+  const al = p.alineaciones, sofa = conSofa(p);
+  const verosimil = (lado) => { const f = (al[lado].formacion || "").split("-").map(Number);
+    return al[lado].completa && f[0] >= 3 && f[0] <= 5 && f[1] >= 2 && f[1] <= 6 && f[2] >= 1 && f[2] <= 3; };
+  const listas = al ? `<div class="dos">${listaAlineacion(p, "local")}${listaAlineacion(p, "visita")}</div>` : "";
+  if (sofa) return sofaHTML(p) + (al ? `<details class="alineacion-espn"><summary>Ver la lista de ESPN, con la ficha de cada jugador</summary>${listas}</details>` : "");
+  if (!conMarcador(p)) return `<section class="bloque"><h2 class="seccion">Alineaciones</h2><p class="nota">Las alineaciones se publican cerca de la hora del partido.</p></section>`;
+  return `<section class="bloque"><h2 class="seccion">Alineaciones</h2>
+    ${al && verosimil("local") && verosimil("visita") ? `${cancha(p)}<p class="nota nota-cancha">Ubicación aproximada según la posición habitual de cada jugador; la fuente no publica el esquema táctico.</p>`
+      : `<p class="nota">${!al ? "La fuente no publicó la alineación de este partido." : al.local.completa && al.visita.completa ? "No se dibuja la cancha porque la fuente no indica en qué puesto jugó cada titular." : "La fuente publicó la alineación incompleta, por eso no se dibuja la cancha."}</p>`}
+    ${listas}</section>`;
+}
+
 function vistaPartido(m) {
   const p = PARTIDOS.find((x) => x.id === m[1]);
   if (!p) return noEncontrado();
-  const L = EQ[p.local], V = EQ[p.visita], f = fin(p) || p.estado === "en_vivo";
-  const al = p.alineaciones;
-  const verosimil = (lado) => { const f = (al[lado].formacion || "").split("-").map(Number);
-    return al[lado].completa && f[0] >= 3 && f[0] <= 5 && f[1] >= 2 && f[1] <= 6 && f[2] >= 1 && f[2] <= 3; };
-  const completa = al && verosimil("local") && verosimil("visita");
-  let cuerpo;
-  if (!f) {
-    const t = tabla();
-    const info = (e) => { const r = t.find((x) => x.equipo === e.id);
-      return `<div class="previa-eq">${escudo(e, "l")}<div><strong>${esc(e.nombre)}</strong><span>${r ? `${r.pos}.º en la fase regular · ${r.pts} pts` : ""}</span>${formaHTML(forma(e.id))}</div></div>`; };
-    cuerpo = `<section class="bloque"><h2 class="seccion">Previa</h2><div class="previa">${info(L)}${info(V)}</div>
-      ${conSofa(p) ? "" : `<p class="nota">Las alineaciones se publican cerca de la hora del partido.</p>`}</section>${conSofa(p) ? sofaHTML(p) : ""}`;
-  } else {
-    const minutos = `<section class="bloque"><h2 class="seccion">Minuto a minuto</h2>${cronologia(p)}</section>`, vivo = p.estado === "en_vivo";
-    const listas = al ? `<div class="dos">${listaAlineacion(p, "local")}${listaAlineacion(p, "visita")}</div>` : "";
-    cuerpo = `
-    ${statsHTML(p)}${vivo ? minutos : ""}
-    ${conSofa(p) ? `${sofaHTML(p)}${al ? `<details class="alineacion-espn"><summary>Ver la lista de ESPN, con la ficha de cada jugador</summary>${listas}</details>` : ""}` : `<section class="bloque">
-      <h2 class="seccion">Alineaciones</h2>
-      ${completa ? `${cancha(p)}<p class="nota nota-cancha">Ubicación aproximada según la posición habitual de cada jugador; la fuente no publica el esquema táctico.</p>`
-        : `<p class="nota">${!al ? "La fuente no publicó la alineación de este partido." : al.local.completa && al.visita.completa ? "No se dibuja la cancha porque la fuente no indica en qué puesto jugó cada titular." : "La fuente publicó la alineación incompleta, por eso no se dibuja la cancha."}</p>`}
-      ${listas}
-    </section>`}
-    ${vivo ? "" : minutos}`;
-  }
+  const L = EQ[p.local], V = EQ[p.visita], f = conMarcador(p);
+  const lado = (e, cual) => `<div class="m-lado"><a href="#/equipo/${e.id}" class="m-eq">${escudo(e, "xl")}<span>${esc(e.corto)}</span></a>${f ? `<ul class="m-goles">${listaGoles(p, cual)}</ul>` : ""}</div>`;
+  // Los paneles van sueltos en la página, no dentro de otra caja: así ponerPagina puede conservar el recuadro de Sofascore
   return `
-  <header class="marcador banda" data-partido="${p.id}">
+  <header class="marcador pp" data-partido="${p.id}">
     <h1 class="oculto">${esc(L.corto)} ${f ? `${p.golesLocal}-${p.golesVisita}` : "vs"} ${esc(V.corto)}</h1>
-    <p class="antetitulo">${esc(nombreRonda(claveRonda(p)))} · ${fechaLarga(p.fecha)} · ${p.hora} · ${esc(p.estadio)}</p>
-    <div class="marcador-fila">
-      <a href="#/equipo/${L.id}" class="m-eq">${escudo(L, "xl")}<span>${esc(L.nombre)}</span></a>
+    <div class="marcador-fila">${lado(L, "local")}
       <div class="m-res">${f ? `<span>${p.golesLocal}<i>:</i>${p.golesVisita}</span>` : `<span class="hora">${p.hora}</span>`}
-        <small>${p.estado === "en_vivo" ? relojHTML(p) : f ? "Final" : ""}${p.penalesLocal != null ? ` · ${p.penalesLocal}-${p.penalesVisita} en penales` : ""}</small></div>
-      <a href="#/equipo/${V.id}" class="m-eq">${escudo(V, "xl")}<span>${esc(V.nombre)}</span></a>
-    </div>
+        <small>${p.estado === "en_vivo" ? relojHTML(p) : f ? "Final" : ""}${p.penalesLocal != null ? `<span>${p.penalesLocal}-${p.penalesVisita} en penales</span>` : ""}</small></div>
+      ${lado(V, "visita")}</div>
+    <p class="m-datos"><span>${esc(nombreRonda(claveRonda(p)))}</span><span>${fechaLarga(p.fecha)}${f ? "" : `, ${p.hora}`}</span><span>${esc(p.estadio)}</span></p>
     ${f ? "" : `<div class="cuenta" data-cuenta="${p.id}"></div>`}
-    ${f ? `<div class="m-goles"><ul>${listaGoles(p, "local")}</ul><ul>${listaGoles(p, "visita")}</ul></div>` : ""}
-    ${lineaPartido(p)}
     ${p.estado === "en_vivo" ? `<p id="nota-vivo"></p>` : ""}
     <div class="resumen-video" data-resumen="${p.id}"></div>
   </header>
-  ${cuerpo}`;
+  ${pestanasHTML()}
+  ${panel("resumen", resumenPartido(p), `style="${varsPartido(p)}"`)}
+  ${panel("estadisticas", statsHTML(p), `style="${varsPartido(p)}"`)}
+  ${panel("alineaciones", alineacionesPartido(p), conSofa(p) ? `data-sofa="${p.id}${f ? "" : "-previa"}" data-sofa-partido="${p.id}"` : "")}`;
 }
 
 /* ---------- EQUIPOS ---------- */
@@ -492,8 +557,10 @@ const RUTAS = [
 ];
 
 let primera = true, repintar = () => {};
+/* La pestaña de un partido no cuenta como otra página */
+const rutaActual = () => (location.hash || "#/").replace(/^(#\/partido\/\w+)\/\w*$/, "$1");
 function router() {
-  const h = location.hash || "#/";
+  const h = rutaActual();
   let html = noEncontrado(), seccion = "";
   for (const [re, vista, nombre, usaHistoria] of RUTAS) {
     const m = h.match(re);
@@ -501,7 +568,7 @@ function router() {
     html = dibujar(vista, m);
     seccion = nombre;
     if (usaHistoria && !hist()) cargarHistoria().then(() => {
-      if ((location.hash || "#/") !== h) return;
+      if (rutaActual() !== h) return;
       html = dibujar(vista, m);
       pintar(false);
     }, () => {
@@ -513,7 +580,7 @@ function router() {
   /* navega: cambio de página. Si no, es la misma con datos nuevos: no se mueve y el foco vuelve a donde estaba */
   const pintar = (navega = true) => {
     const foco = $app.contains(document.activeElement) ? document.activeElement : null;
-    const enTitulo = foco?.tagName === "H1", enlace = foco?.getAttribute("href");
+    const enTitulo = foco?.tagName === "H1", enlace = foco?.getAttribute("href"), pieza = foco?.id;
     ponerPagina($app, html);
     document.querySelectorAll(".nav a, .barra-movil a, #menu-mas a").forEach((a) => {
       const activo = a.dataset.seccion === seccion;
@@ -530,12 +597,13 @@ function router() {
     if (navega) window.scrollTo(0, 0);
     if (h1) h1.tabIndex = -1;
     if ((navega && !primera) || enTitulo) h1?.focus({ preventScroll: true });
+    else if (pieza && pieza !== "app") document.getElementById(pieza)?.focus({ preventScroll: true });
     else if (enlace) [...$app.querySelectorAll("a")].find((a) => a.getAttribute("href") === enlace)?.focus({ preventScroll: true });
   };
   /* Vuelve a dibujar la misma página con datos nuevos */
   repintar = () => {
     const ruta = RUTAS.find(([re]) => re.test(h));
-    if (!ruta || (location.hash || "#/") !== h) return;
+    if (!ruta || rutaActual() !== h) return;
     html = dibujar(ruta[1], h.match(ruta[0]));
     pintar(false);
   };

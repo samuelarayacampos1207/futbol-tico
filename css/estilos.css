@@ -233,17 +233,16 @@ main.contenedor { padding-top: var(--aire); padding-bottom: 96px; min-height: 70
 
 /* ---------- partido ---------- */
 .marcador { text-align: center; }
-.marcador-fila { display: grid; grid-template-columns: 1fr auto 1fr; gap: clamp(12px, 4vw, 48px); align-items: center; margin-top: 18px; }
-.m-eq { display: flex; flex-direction: column; align-items: center; gap: 10px; font: 600 clamp(16px, 1.8vw, 21px)/1.2 var(--f-texto); }
+.marcador-fila { display: grid; grid-template-columns: 1fr auto 1fr; gap: clamp(12px, 4vw, 48px); align-items: start; }
+.m-lado { min-width: 0; }
+.m-eq { display: flex; flex-direction: column; align-items: center; gap: 8px; font: 600 clamp(16px, 1.8vw, 21px)/1.2 var(--f-texto); }
 .m-eq:hover span { color: var(--acento); }
-.m-res { font: 600 condensed clamp(52px, 7.4vw, 88px)/1 var(--f-texto); display: flex; flex-direction: column; align-items: center; letter-spacing: -.02em; }
+.m-res { font: 600 condensed clamp(48px, 7vw, 72px)/1 var(--f-texto); display: flex; flex-direction: column; align-items: center; letter-spacing: -.02em; padding-top: clamp(6px, 1.4vw, 14px); }
 .m-res i { font-style: normal; color: var(--tinta-3); margin: 0 .06em; }
 .m-res .hora { font-size: .55em; }
-.m-res small { letter-spacing: 0; font: 600 var(--t-2)/1.2 var(--f-texto); color: var(--acento); margin-top: 8px; }
-.m-goles { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(60px, 14vw, 200px); margin-top: 18px; font-size: var(--t-2); color: var(--tinta-2); }
-.m-goles ul { list-style: none; padding: 0; margin: 0; }
-.m-goles ul:first-child { text-align: right; }
-.m-goles ul:last-child { text-align: left; }
+.m-res small { display: grid; justify-items: center; gap: 4px; letter-spacing: 0; font: 600 var(--t-2)/1.2 var(--f-texto); color: var(--acento); margin-top: 8px; }
+.m-goles { list-style: none; margin: 8px 0 0; padding: 0; color: var(--tinta-2); }
+.m-datos { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 16px; margin-top: 18px; color: var(--tinta-2); }
 .bloque { margin-top: 44px; }
 
 .cancha {
@@ -385,5 +384,4 @@ main.contenedor { padding-top: var(--aire); padding-bottom: 96px; min-height: 70
   .cronologia li { grid-template-columns: 1fr 44px 1fr; font-size: var(--t-1); }
   .cronologia li.local .txt { padding-right: 22px; }
   .cronologia li.visita .txt { padding-left: 22px; }
-  .m-goles { gap: 0 32px; }
 }

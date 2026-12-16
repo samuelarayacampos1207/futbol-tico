@@ -87,8 +87,7 @@ function aplicarMarcador(p, e) {
   if (p.estado !== "en_vivo") VIVO.cerrados.add(p.id);
 }
 
-const STATS = [["possessionPct", "Posesión", "%"], ["totalShots", "Tiros"], ["shotsOnTarget", "Tiros al arco"], ["wonCorners", "Tiros de esquina"],
-  ["foulsCommitted", "Faltas"], ["offsides", "Fueras de juego"], ["saves", "Atajadas"]];
+const STATS = [["possessionPct", "pos"], ["totalShots", "tiros"], ["shotsOnTarget", "arco"], ["wonCorners", "esq"], ["foulsCommitted", "fal"], ["offsides", "fj"], ["saves", "ataj"]];
 function aplicarResumen(p, s) {
   const al = {};
   (s.rosters || []).forEach((r) => {
@@ -106,7 +105,7 @@ function aplicarResumen(p, s) {
   const equipos = s.boxscore?.teams || [];
   const val = (id, n) => entero(equipos.find((t) => t.team.id === id)?.statistics?.find((q) => q.name === n)?.displayValue);
   // Si todo viene en cero es que la fuente no lleva la cuenta: mejor no mostrarlo
-  const filas = STATS.map(([n, titulo, u]) => ({ titulo, u: u || "", l: val(p.local, n), v: val(p.visita, n) })).filter((x) => x.l != null && x.v != null);
+  const filas = STATS.map(([n, k]) => ({ k, l: val(p.local, n), v: val(p.visita, n) })).filter((x) => x.l != null && x.v != null);
   p.stats = filas.some((x) => x.l + x.v > 0) ? filas : null;
 }
 
@@ -122,7 +121,7 @@ async function seguirPartidos() {
     const dias = [...new Set(lista.map((p) => p.fecha.replace(/-/g, "")))];
     const tandas = await Promise.all(dias.map((d) => pedirESPN(`scoreboard?dates=${d}`)));
     tandas.flatMap((t) => t.events || []).forEach((e) => { const p = lista.find((x) => x.id === e.id); if (p) aplicarMarcador(p, e); });
-    const abierto = lista.find((p) => location.hash === "#/partido/" + p.id);
+    const abierto = lista.find((p) => rutaActual() === "#/partido/" + p.id);
     if (abierto) aplicarResumen(abierto, await pedirESPN(`summary?event=${abierto.id}&lang=es&region=cr`));
     VIVO.fallo = false;
   } catch { VIVO.fallo = true; }
@@ -143,8 +142,11 @@ const listaGoles = (p, lado) => p.eventos.filter((e) => e.tipo === "gol" && e.eq
 const relojHTML = (p) => `<span class="en-vivo"><i></i><span data-reloj="${p.id}">${esc(p.reloj || "En vivo")}</span></span>`;
 
 /* Partido terminado: js/estadisticas-partidos.js (Highlightly). En vivo: ESPN, si las publica. */
-const STATS_FINAL = [["pos", "Posesión", "%"], ["tiros", "Tiros"], ["arco", "Tiros al arco"], ["fuera", "Tiros desviados"], ["bloq", "Tiros bloqueados"], ["esq", "Tiros de esquina"],
-  ["ata", "Ataques"], ["ataj", "Atajadas"], ["fj", "Fueras de juego"], ["fal", "Faltas"], ["tl", "Tiros libres"], ["am", "Tarjetas amarillas"], ["ro", "Tarjetas rojas"]];
+const GRUPOS = [
+  ["Posesión", [["pos", "Posesión", "%"]]],
+  ["Ataque", [["tiros", "Tiros"], ["arco", "Tiros al arco"], ["fuera", "Tiros desviados"], ["bloq", "Tiros bloqueados"], ["esq", "Tiros de esquina"], ["ata", "Ataques"], ["tl", "Tiros libres"], ["fj", "Fueras de juego"], ["ataj", "Atajadas"]]],
+  ["Disciplina", [["fal", "Faltas"], ["am", "Tarjetas amarillas"], ["ro", "Tarjetas rojas"]]],
+];
 function statsFinal(p) {
   const e = fin(p) && typeof ESTADISTICAS !== "undefined" && ESTADISTICAS[p.id];
   if (!e || !e.l) return null;
@@ -157,17 +159,28 @@ function statsFinal(p) {
     return r;
   };
   const l = lado(e.l, "local"), v = lado(e.v, "visita");
-  return STATS_FINAL.map(([k, titulo, u]) => ({ titulo, u: u || "", l: l[k], v: v[k] })).filter((x) => x.l != null && x.v != null);
+  return GRUPOS.flatMap(([, g]) => g.map(([k]) => ({ k, l: l[k], v: v[k] }))).filter((x) => x.l != null && x.v != null);
+}
+const filasStats = (p) => statsFinal(p) || p.stats;
+const ROTULO = Object.fromEntries(GRUPOS.flatMap(([, g]) => g.map(([k, t, u]) => [k, [t, u || ""]])));
+/* Dos barras enfrentadas: cada una crece desde el centro según su parte del total */
+function filaStat(p, x) {
+  const [titulo, u] = ROTULO[x.k], t = x.l + x.v, parte = (n) => (t ? (n / t) * 100 : 0).toFixed(1);
+  return `<li><span class="oculto"><span>${titulo}</span>: ${esc(EQ[p.local].corto)} ${x.l}${u}, ${esc(EQ[p.visita].corto)} ${x.v}${u}</span>
+    <span class="cmp-n ${x.l > x.v ? "lidera" : ""}" aria-hidden="true">${x.l}${u}</span><span class="cmp-t" aria-hidden="true">${titulo}</span><span class="cmp-n ${x.v > x.l ? "lidera" : ""}" aria-hidden="true">${x.v}${u}</span>
+    <span class="cmp-b" aria-hidden="true"><i><b style="width:${parte(x.l)}%"></b></i><i><b style="width:${parte(x.v)}%"></b></i></span></li>`;
 }
 function statsHTML(p) {
   const propias = statsFinal(p), filas = propias || p.stats;
   if (!filas) {
     const s = fin(p) && typeof SOFASCORE !== "undefined" && SOFASCORE[p.id];
-    return s ? `<section class="bloque"><h2 class="seccion">Estadísticas</h2><p class="nota">Este partido no tiene estadísticas aquí por ahora.</p><p><a class="boton" href="https://www.sofascore.com/football/match/${s[1]}#id:${s[0]},tab:statistics" target="_blank" rel="noopener">Ver estadísticas en Sofascore</a></p></section>` : "";
+    const texto = fin(p) ? "Este partido no tiene estadísticas aquí por ahora." : p.estado === "en_vivo" ? "La fuente no da estadísticas durante este partido. Se agregan unas horas después de que termine." : "Las estadísticas se agregan unas horas después del partido.";
+    return `<section class="bloque"><h2 class="seccion">Estadísticas</h2><p class="nota">${texto}</p>${s ? `<p><a class="boton claro" href="https://www.sofascore.com/football/match/${s[1]}#id:${s[0]},tab:statistics" target="_blank" rel="noopener">Ver estadísticas en Sofascore</a></p>` : ""}</section>`;
   }
-  return `<section class="bloque"><h2 class="seccion">Estadísticas</h2><table class="stats-vivo"><thead><tr><th scope="col">${esc(EQ[p.local].corto)}</th><th scope="col"><span class="oculto">Dato</span></th><th scope="col">${esc(EQ[p.visita].corto)}</th></tr></thead><tbody>
-    ${filas.map((x) => { const t = x.l + x.v; return `<tr><td class="${x.l > x.v ? "lidera" : ""}">${x.l}${x.u}</td><th scope="row">${x.titulo}${t ? `<span class="balanza" aria-hidden="true"><i style="width:${(x.l / t) * 100}%"></i></span>` : ""}</th><td class="${x.v > x.l ? "lidera" : ""}">${x.v}${x.u}</td></tr>`; }).join("")}
-  </tbody></table>${propias ? `<p class="nota">Datos de Highlightly. Pueden variar un poco respecto a otras páginas.</p>` : ""}</section>`;
+  const hay = (k) => filas.some((x) => x.k === k);
+  const grupos = GRUPOS.map(([titulo, g]) => [titulo, g.map(([k]) => filas.find((x) => x.k === k)).filter(Boolean)]).filter(([, g]) => g.length);
+  return rivalesHTML(p) + grupos.map(([titulo, g]) => `<section class="bloque"><h2 class="seccion">${titulo}</h2><ul class="cmp">${g.map((x) => filaStat(p, x)).join("")}</ul></section>`).join("")
+    + (propias ? `<p class="nota">${hay("tiros") ? "" : "La fuente no dio el total de tiros de este partido. "}${hay("fal") ? "" : "La fuente no publica las faltas. "}Datos de Highlightly. Pueden variar un poco respecto a otras páginas.</p>` : `<p class="nota">Datos de ESPN.</p>`);
 }
 
 /* Resumen en video: el robot de noticias lo busca en el canal de FUTV */
@@ -178,7 +191,7 @@ function resumenHTML(p) {
   if (v) return `<a class="boton claro" href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener">Ver el resumen en video</a>${v.penales ? `<a href="https://www.youtube.com/watch?v=${encodeURIComponent(v.penales)}" target="_blank" rel="noopener">Ver los penales</a>` : ""}`;
   if (Date.now() - inicioDe(p) < 24 * 60 * MIN) return `<span>El resumen en video aparecerá aquí cuando FUTV lo publique.</span>`;
   const q = encodeURIComponent(`Resumen ${EQ[p.local].corto} ${EQ[p.visita].corto}`);
-  return `<a href="${FUTV}/search?query=${q}" target="_blank" rel="noopener">Buscar el resumen en el canal de FUTV</a>`;
+  return `<a class="boton claro" href="${FUTV}/search?query=${q}" target="_blank" rel="noopener">Buscar el resumen en el canal de FUTV</a>`;
 }
 
 function pintarVivo() {
@@ -187,7 +200,7 @@ function pintarVivo() {
   document.querySelectorAll("[data-resumen]").forEach((h) => { h.innerHTML = resumenHTML(PARTIDOS.find((p) => p.id === h.dataset.resumen)); });
   const nota = document.getElementById("nota-vivo");
   if (nota) nota.textContent = VIVO.fallo ? "Sin conexión con la fuente. Se vuelve a intentar sola." : "Se actualiza sola cada 20 segundos.";
-  const h = location.hash || "#/";
+  const h = rutaActual();
   const ps = enJuego().filter((p) => h !== "#/partido/" + p.id);
   let barra = document.getElementById("barra-vivo");
   if (!ps.length) return barra?.remove();

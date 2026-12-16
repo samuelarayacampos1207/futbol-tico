@@ -11,10 +11,10 @@ const conSofa = (p) => {
 };
 const marcoSofa = (p) => `<iframe src="https://widgets.sofascore.com/${IDIOMA === "en" ? "en" : "es-ES"}/embed/lineups?id=${SOFASCORE[p.id][0]}&widgetTheme=${document.documentElement.dataset.tema === "oscuro" ? "dark" : "light"}" title="Alineaciones y notas de Sofascore" scrolling="no" loading="lazy"></iframe>`;
 
-/* data-sofa identifica el recuadro: al empezar el partido cambia, y así se carga de nuevo */
+/* data-sofa (en el panel de alineaciones) identifica el recuadro: al empezar el partido cambia, y así se carga de nuevo */
 function sofaHTML(p) {
   const [numero, direccion] = SOFASCORE[p.id], previa = !conMarcador(p);
-  return `<section class="bloque sofa" data-sofa="${p.id}${previa ? "-previa" : ""}" data-sofa-partido="${p.id}">
+  return `<section class="bloque sofa">
     <h2 class="seccion">${previa ? "Alineaciones" : "Alineaciones y notas"}</h2>
     <div class="sofa-marco"><p class="nota">Cargando las alineaciones de Sofascore…</p>${marcoSofa(p)}</div>
     <p class="nota">${previa ? "Si el recuadro todavía no muestra las alineaciones, es porque no se han publicado." : "Las notas las calcula Sofascore, del 3 al 10."}
@@ -28,7 +28,9 @@ function ponerPagina(app, html) {
   molde.innerHTML = html;
   const fija = app.querySelector(":scope > [data-sofa]"), nueva = molde.content.querySelector("[data-sofa]");
   if (!fija || fija.dataset.sofa !== nueva?.dataset.sofa) return app.replaceChildren(molde.content);
-  if (app.querySelector(".alineacion-espn")?.open) molde.content.querySelector(".alineacion-espn")?.setAttribute("open", "");
+  const vieja = fija.querySelector(".alineacion-espn"), lista = nueva.querySelector(".alineacion-espn");
+  if (lista) { lista.open = !!vieja?.open; vieja ? vieja.replaceWith(lista) : fija.append(lista); }
+  fija.hidden = nueva.hidden;
   const nodos = [...molde.content.childNodes], corte = nodos.indexOf(nueva);
   [...app.childNodes].forEach((n) => n !== fija && n.remove());
   fija.before(...nodos.slice(0, corte));
@@ -45,6 +47,6 @@ new MutationObserver(() => document.querySelectorAll("[data-sofa-partido]").forE
 
 /* Con la página abierta, el recuadro aparece solo al acercarse la hora */
 setInterval(() => {
-  const p = PARTIDOS.find((x) => location.hash === "#/partido/" + x.id);
+  const p = PARTIDOS.find((x) => rutaActual() === "#/partido/" + x.id);
   if (p && conSofa(p) !== !!document.querySelector("[data-sofa]")) repintar();
 }, 30 * 1000);

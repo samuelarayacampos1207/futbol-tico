@@ -31,7 +31,7 @@ img.escudo.xxl { --tam: 150px; }
 /* Borde de calcomanía: en modo oscuro hay escudos que se pierden contra el fondo */
 [data-tema="oscuro"] img.escudo { --b: 1.6px; filter: drop-shadow(var(--b) 0 0 #fff) drop-shadow(calc(var(--b) * -1) 0 0 #fff) drop-shadow(0 var(--b) 0 #fff) drop-shadow(0 calc(var(--b) * -1) 0 #fff); }
 [data-tema="oscuro"] img.escudo.s { --b: .8px; }
-.marcador img.escudo { --tam: clamp(60px, 8vw, 92px); }
+.marcador img.escudo { --tam: clamp(52px, 7vw, 76px); }
 
 .cara { --t-cara: 34px; display: inline-grid; place-items: center; flex: none; width: var(--t-cara); height: var(--t-cara); border-radius: 50%; overflow: hidden; background: var(--superficie); }
 .cara img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; display: block; }
@@ -84,18 +84,20 @@ img.escudo.xxl { --tam: 150px; }
 .cab-jugador .antetitulo a { display: inline-flex; align-items: center; gap: 8px; }
 .cab-jugador .antetitulo a:hover { color: var(--acento); }
 
-.marcador .m-goles { font-size: var(--t-2); }
 
 /* ---------- línea del partido: de 0 a 90, cada gol en su minuto ---------- */
-.linea-p { position: relative; height: 92px; max-width: 760px; margin: 20px auto 0; font: 600 condensed var(--t-2)/1 var(--f-texto); text-align: left; }
+.linea-p { position: relative; height: 92px; margin: 0 0 20px; font: 600 condensed var(--t-2)/1 var(--f-texto); text-align: left; }
 .linea-p::before { content: ""; position: absolute; inset: 45px 0 auto; height: 2px; background: var(--tinta); }
 .linea-p.viva::before { background: linear-gradient(90deg, var(--tinta) var(--va), var(--filete) var(--va)); }
+.linea-p:not(:has(.visita)) { height: 56px; }
+.linea-p:not(:has(.local)) { margin-top: -32px; }
 .linea-p .corte { position: absolute; top: 40px; width: 1px; height: 12px; background: var(--tinta); }
 .linea-p .gol-l { position: absolute; display: flex; flex-direction: column; align-items: center; width: 0; white-space: nowrap; }
-.linea-p .gol-l::before { content: ""; width: 4px; height: 22px; background: var(--club); }
+.linea-p .gol-l::before { content: ""; width: 4px; height: 22px; background: var(--local); }
 .linea-p .local { top: 0; justify-content: flex-end; height: 45px; gap: 5px; }
 .linea-p .local::before { order: 1; }
 .linea-p .visita { top: 47px; gap: 5px; }
+.linea-p .visita::before { background: var(--visita); }
 
 @media (max-width: 1000px) {
   .top5 { grid-template-columns: minmax(0, 1fr); }
