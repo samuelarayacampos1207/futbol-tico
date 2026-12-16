@@ -3,10 +3,11 @@
    primero en FRASES (texto exacto) y después en REGLAS (textos con números o nombres).
    Lo que no está en ninguna lista se queda en español: nombres propios y titulares de prensa.
    Si cambias un texto del sitio, cambia también su clave en este archivo. */
-/* Carpeta del sitio: "/" en Cloudflare, "/futbol-tico/" en GitHub. Todos los enlaces parten de aquí */
-const BASE = new URL("..", document.currentScript.src).pathname;
+/* RAIZ: carpeta del sitio, de donde salen los archivos. BASE: de donde parten los enlaces; en inglés todo está bajo /en/ */
+const RAIZ = new URL("..", document.currentScript.src).pathname;
+const IDIOMA = /^en(\/|$)/.test(location.pathname.slice(RAIZ.length)) ? "en" : "es";
+const BASE = RAIZ + (IDIOMA === "en" ? "en/" : "");
 const guardado = { leer: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, poner: (k, v) => { try { localStorage.setItem(k, v); } catch { /* sin almacenamiento */ } } };
-let IDIOMA = guardado.leer("idioma") === "en" ? "en" : "es";
 const region = () => (IDIOMA === "en" ? "en-US" : "es-CR");
 
 const FRASES = {
@@ -154,11 +155,82 @@ const FRASES = {
   "No se pudo mostrar esta página": "This page could not be displayed", "Es un error del sitio.": "This is a fault on the site.", "Foto:": "Photo:",
   "Ese balón se fue afuera": "That one went out of play", "No encontramos esa página.": "We couldn't find that page.", "Volver a la portada": "Back to the home page",
   "Cambiar a modo oscuro": "Switch to dark mode", "Cambiar a modo claro": "Switch to light mode", "Idioma": "Language",
+
+  /* mapa, comparación, probabilidades, buscador, mi equipo y aplicación */
+  "por decisión del torneo": "by a league ruling", "Tabla que se desliza": "Scrollable table", "Desciende": "Relegated",
+  "Cómo se calcula el riesgo de descender": "How the relegation risk is worked out",
+  "Cómo se calcula la probabilidad de clasificar": "How the chance of qualifying is worked out",
+  "Una computadora juega 10 000 veces los partidos que faltan y cuenta en cuántas queda cada club en esa posición.": "A computer plays the remaining matches 10,000 times and counts how often each club ends up in that position.",
+  "Los goles salen al azar, según lo que cada equipo ha anotado y recibido en la temporada y la ventaja de jugar en casa.": "Goals are drawn at random, based on what each team has scored and conceded this season and on home advantage.",
+  "Del Clausura supone el formato: todos contra todos, en casa y fuera.": "For the Clausura it assumes the format: everyone plays everyone, home and away.",
+  "No cuenta lesiones ni fichajes: es una estimación, no un pronóstico.": "It ignores injuries and signings: it is an estimate, not a prediction.",
+  "Así quedaría la tabla si los partidos terminaran ahora.": "This is how the table would look if the matches ended now.",
+  "Por jornada": "By round",
+  "Por fecha": "By date",
+  "Fase final": "Final phase",
+  "Jugados": "Played",
+  "El camino al título": "The road to the title",
+  "El número pequeño es el puesto en la fase regular y el grande, los goles de la serie.": "The small number is the regular-season position and the large one, the goals in the tie.",
+  "Si la final no la gana el primero de la fase regular, hay gran final entre los dos.": "If the regular-season leader does not win the final, the two play a grand final.",
+  "El cuadro se arma cuando termine la fase regular. Los primeros cuatro de la tabla juegan las semifinales.": "The bracket is set when the regular season ends. The top four in the table play the semi-finals.",
+  "¿Cuál es tu equipo?": "Which is your team?",
+  "Lo verás de primero": "You will see it first",
+  "Tu equipo": "Your team",
+  "Ver su página": "See its page",
+  "Sus noticias": "Its news",
+  "Su calendario": "Its calendar",
+  "Cambiar de equipo": "Change team",
+  "Es mi equipo": "My team",
+  "Hacerlo mi equipo": "Make it my team",
+  "De tu equipo": "About your team",
+  "Galería": "Gallery",
+  "Mapa": "Map",
+  "Comparar": "Compare",
+  "Comparar con otro": "Compare with another",
+  "Dónde juega cada uno": "Where each one plays",
+  "Toca un escudo para abrir la página del club.": "Tap a crest to open the club page.",
+  "Valle Central, ampliado": "Central Valley, enlarged",
+  "Cada club está en su ciudad; el punto no es el del estadio. Contorno:": "Each club is shown in its city; the point is not the stadium. Outline:",
+  "Elige dos equipos y míralos lado a lado.": "Pick two teams and see them side by side.",
+  "Primer equipo": "First team",
+  "Segundo equipo": "Second team",
+  "Esta temporada": "This season",
+  "Cara a cara desde 2010": "Head to head since 2010",
+  "Otros trofeos": "Other trophies",
+  "De visita": "Away",
+  "En casa": "At home",
+  "Victorias": "Wins",
+  "Buscar en el sitio": "Search the site",
+  "Cerrar": "Close",
+  "Resultados": "Results",
+  "Equipo, jugador, partido…": "Team, player, match…",
+  "Escribe el nombre de un equipo, un jugador o un partido.": "Type the name of a team, a player or a match.",
+  "No encontramos nada con ese nombre.": "We found nothing with that name.",
+  "Compartir": "Share",
+  "Enlace copiado": "Link copied",
+  "En la prensa": "In the press",
+  "Sin conexión.": "You are offline.",
+  "Estos datos son del": "This data is from",
+  "Instalar la aplicación": "Install the app",
+  "Los avisos están bloqueados en los ajustes de tu navegador.": "Notifications are blocked in your browser settings.",
+  "Dejar de avisarme": "Stop notifying me",
+  "Avisarme de los goles y partidos": "Notify me about goals and matches",
+  "Listo, ya no te llegarán avisos.": "Done, you will get no more notifications.",
+  "Listo. Te avisaremos del inicio, los goles, el final y los cambios de fecha.": "Done. We will tell you about kick-offs, goals, full time and date changes.",
+  "No se pudo. Inténtalo de nuevo en un rato.": "That did not work. Try again in a while.",
 };
 
 const num1 = (n, uno, varios) => `${n} ${+n === 1 ? uno : varios}`;
 const ordinal = (n) => n + (n % 100 > 10 && n % 100 < 14 ? "th" : { 1: "st", 2: "nd", 3: "rd" }[n % 10] || "th");
 const REGLAS = [
+  [/^Pasa (.+) por decisión del torneo, no por el marcador\.$/, "$1 go through by a league ruling, not on the score."],
+  [/^Lo cuentan (\d+) medios$/, "Covered by $1 outlets"],
+  [/^Árbitro: (.+)$/, "Referee: $1"],
+  [/^(\d+)\.º en la fase regular · (\d+) pts$/, "No. $1 in the regular season · $2 pts"],
+  [/^(\d+) empates? en (\d+) partidos?\.$/, "$1 drawn in $2 matches."],
+  [/^El recuadro es el Valle Central, donde juegan (\d+) de los (\d+)\.$/, "The box is the Central Valley, home to $1 of the $2."],
+  [/^sube (\d+)$/, "up $1"],
+  [/^baja (\d+)$/, "down $1"],
   [/^Fundado en (\d{4})$/, "Founded in $1"], [/^(\d+) títulos? de liga$/, (_, n) => num1(n, "league title", "league titles")], [/^Ver todos \((\d+)\)$/, "View all ($1)"],
   [/^Última actualización: (.+)\.$/, "Last updated: $1."],
   [/^\* Las tarjetas salen de los partidos con detalle publicado: entre (\d+) y (\d+) por equipo\.$/, "* Cards come from matches with published detail: between $1 and $2 per team."],
@@ -238,7 +310,6 @@ function T(s) {
 
 /* ---------- traducir lo que se pinta ---------- */
 const SIN_TRADUCIR = "script, style, .escudo, [lang='es']", ATRIBUTOS = ["title", "aria-label", "placeholder", "alt"];
-const original = new WeakMap();
 function cadaTexto(raiz, hacer) {
   if (raiz.nodeType === Node.TEXT_NODE) { if (!raiz.parentElement?.closest(SIN_TRADUCIR)) hacer(raiz, "data"); return; }
   if (raiz.nodeType !== Node.ELEMENT_NODE) return;
@@ -253,28 +324,19 @@ const ponerEn = (n, k, v) => (k === "data" ? (n.data = v) : n.setAttribute(k, v)
 function traducir(raiz) {
   cadaTexto(raiz, (n, k) => {
     const antes = leerDe(n, k), v = T(antes);
-    if (v === antes) return;
-    if (!original.has(n)) original.set(n, {});
-    original.get(n)[k] = [antes, v];
-    ponerEn(n, k, v);
+    if (v !== antes) ponerEn(n, k, v);
   });
-}
-function aEspanol() {
-  cadaTexto(document.body, (n, k) => { const o = original.get(n)?.[k]; if (o && leerDe(n, k) === o[1]) ponerEn(n, k, o[0]); });
 }
 const vigia = new MutationObserver((cambios) => {
   cambios.forEach((c) => (c.type === "childList" ? c.addedNodes.forEach((n) => n.isConnected && traducir(n)) : traducir(c.target)));
   vigia.takeRecords(); // lo que acabamos de escribir nosotros no se vuelve a revisar
 });
-function ponerIdioma(i) {
-  vigia.disconnect();
-  IDIOMA = i;
-  document.documentElement.lang = i === "en" ? "en" : "es-CR";
-  document.querySelectorAll("[data-idioma]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.idioma === i));
-  if (i === "es") return aEspanol();
+if (IDIOMA === "en") {
   traducir(document.body);
   vigia.observe(document.body, { childList: true, characterData: true, subtree: true });
 }
+/* La misma página en el otro idioma */
+const enOtroIdioma = (i) => RAIZ + (i === "en" ? "en/" : "") + location.pathname.slice(BASE.length) + location.search + location.hash;
 
 /* ---------- modo claro u oscuro ---------- */
 function ponerTema(t) {
@@ -292,13 +354,10 @@ document.addEventListener("click", (ev) => {
     ponerTema(t);
   }
   const b = ev.target.closest("[data-idioma]");
-  if (b && b.dataset.idioma !== IDIOMA) {
-    guardado.poner("idioma", b.dataset.idioma);
-    ponerIdioma(b.dataset.idioma);
-    ponerTema(document.documentElement.dataset.tema);
-    pintarEdicion();
-    repintar();
-  }
+  if (!b || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+  ev.preventDefault();
+  if (b.dataset.idioma === IDIOMA) return;
+  guardado.poner("idioma", b.dataset.idioma);
+  location.assign(enOtroIdioma(b.dataset.idioma));
 });
-ponerIdioma(IDIOMA);
 ponerTema(temaActual());
