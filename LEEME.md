@@ -11,6 +11,7 @@ Todo es gratis: los datos vienen de la API pública de ESPN y de Wikipedia en es
 | `index.html` | La portada. La escribe `generar_paginas.py`: no la edites a mano. |
 | `plantilla.html` | Molde de todas las páginas: cabecera, menú y pie. **Para cambiar algo de eso, edita este archivo** y ejecuta `py generar_paginas.py`. |
 | `generar_paginas.py` | Escribe `index.html`, la página de cada dirección, `404.html`, `robots.txt` y `sitemap.xml`. El robot lo ejecuta cada 2 horas. Necesita Python 3.12. |
+| `generar_imagenes.py`, `fuentes/` | Dibuja la imagen de 1200×630 que sale al compartir cada partido, equipo y jugador, en `img/compartir/`. Se ejecuta antes de `generar_paginas.py` y necesita Pillow (`py -m pip install pillow`). Solo rehace las que cambiaron. |
 | `js/paginas.js` | Título y descripción de cada sección para Google. |
 | `css/estilos.css` | Sistema visual: colores, tipografías, tamaños y movimiento. |
 | `css/cancha.css` | Cabecera, panel de partido, escudos, caras, camisetas y top 5. |

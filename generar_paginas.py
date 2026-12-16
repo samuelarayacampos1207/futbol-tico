@@ -33,6 +33,7 @@ D = leer("datos.js", "DATOS")
 H = leer("historia.js", "HISTORIA")
 PAGINAS = leer("paginas.js", "PAGINAS")
 DETALLE = leer("paginas.js", "DETALLE")
+STATS = leer("estadisticas-partidos.js", "ESTADISTICAS")
 NOTICIAS = json.loads((RAIZ / "js" / "noticias.json").read_text(encoding="utf-8"))
 PLANTILLA = (RAIZ / "plantilla.html").read_text(encoding="utf-8")
 EQ = {e["id"]: e for e in D["equipos"]}
@@ -40,6 +41,12 @@ JUG = D["jugadores"]
 PARTIDOS = sorted(D["partidos"], key=lambda p: (p["fecha"], p["hora"], p["id"]))
 TABLA = D["tabla"]
 TORNEO = D["torneo"]["nombre"]
+# Imagen para compartir de cada página (las dibuja generar_imagenes.py): nombre -> huella
+IMAGENES = RAIZ / "img" / "compartir" / "indice.json"
+IMAGENES = json.loads(IMAGENES.read_text(encoding="utf-8")) if IMAGENES.exists() else {}
+# Lo que se lista de cada partido, con los mismos nombres que js/vivo.js
+ROTULOS = [("pos", "Posesión", "%"), ("tiros", "Tiros", ""), ("arco", "Tiros al arco", ""), ("esq", "Tiros de esquina", ""), ("ata", "Ataques", ""), ("fj", "Fueras de juego", ""), ("am", "Tarjetas amarillas", ""), ("ro", "Tarjetas rojas", "")]
+PUESTOS = {"POR": "Portero", "DEF": "Defensa", "MED": "Mediocampista", "DEL": "Delantero"}
 
 
 # ---------- datos ----------
@@ -134,15 +141,93 @@ def lista_partidos(ps):
     return f'<div class="lista">{"".join(map(fila_partido, ps))}</div>' if ps else ""
 
 
+def racha(i):
+    """Los últimos cinco, con eliminatorias: G, E o P"""
+    r = []
+    for p in [p for p in PARTIDOS if fin(p) and i in (p["local"], p["visita"])][-5:]:
+        a, b = (p["golesLocal"], p["golesVisita"])[:: 1 if p["local"] == i else -1]
+        r.append("G" if a > b else "P" if a < b else "E")
+    return " ".join(r)
+
+
 def tabla_html():
     if not TABLA:
         return '<p class="nota">Aún no hay tabla de este torneo.</p>'
     filas = "".join(
         f'<tr{" class=clasifica" if r["pos"] <= D["torneo"]["clasifican"] else ""}><td class="n">{r["pos"]}</td><td class="eqc">{enlace("equipo/" + r["equipo"], escudo(r["equipo"]) + "<span>" + e(EQ[r["equipo"]]["nombre"]) + "</span>")}</td>'
-        f'<td>{r["pj"]}</td><td>{r["pg"]}</td><td>{r["pe"]}</td><td>{r["pp"]}</td><td class="m">{r["gf"]}</td><td class="m">{r["gc"]}</td><td>{r["gf"] - r["gc"]:+d}</td><td class="pts">{r["pts"]}</td></tr>'
+        f'<td>{r["pj"]}</td><td>{r["pg"]}</td><td>{r["pe"]}</td><td>{r["pp"]}</td><td class="m">{r["gf"]}</td><td class="m">{r["gc"]}</td><td>{r["gf"] - r["gc"]:+d}</td><td class="pts">{r["pts"]}</td><td class="m forma-col">{racha(r["equipo"])}</td></tr>'
         for r in TABLA).replace("<td>+0</td>", "<td>0</td>")
     return ('<div class="desliza"><table class="tabla"><thead><tr><th class="n">#</th><th class="eqc">Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th>'
-            f'<th class="m">GF</th><th class="m">GC</th><th>DG</th><th class="pts">Pts</th></tr></thead><tbody>{filas}</tbody></table></div>')
+            f'<th class="m">GF</th><th class="m">GC</th><th>DG</th><th class="pts">Pts</th><th class="m forma-col">Racha</th></tr></thead><tbody>{filas}</tbody></table></div>')
+
+
+# ---------- archivo histórico ----------
+def club_h(i):
+    return EQ[i]["corto"] if i in EQ else H["equipos"].get(i, "")
+
+
+def pasados():
+    """Partidos desde 2010, del más viejo al más nuevo, sin los del torneo actual"""
+    actual = TORNEO.replace("Torneo de ", "")
+    for x in H["partidos"]:
+        if H["torneos"][x[5]] != actual:
+            yield {"fecha": x[0], "local": x[1], "visita": x[2], "gl": x[3], "gv": x[4], "torneo": H["torneos"][x[5]], "fase": H["fases"][x[6]], "pen": f" ({x[7]}-{x[8]} en penales)" if len(x) > 8 else ""}
+
+
+PASADOS = list(pasados())
+
+
+def lista_h(ps, torneo=True):
+    return f'<ul>{"".join(f"<li>{fecha_larga(p["fecha"])}: {e(club_h(p["local"]))} {p["gl"]}-{p["gv"]} {e(club_h(p["visita"]))}{p["pen"]}{", " + p["torneo"] if torneo else ""}</li>" for p in ps)}</ul>' if ps else ""
+
+
+def tabla_torneo(t):
+    """Igual que en js/vistas-historia.js: calculada con los resultados de la fase regular"""
+    r = {}
+    for p in PASADOS:
+        if p["torneo"] == t and p["fase"] == "regular":
+            for i, a, b in ((p["local"], p["gl"], p["gv"]), (p["visita"], p["gv"], p["gl"])):
+                x = r.setdefault(i, [0] * 7)  # pj g e p gf gc pts
+                x[0] += 1
+                x[1 if a > b else 2 if a == b else 3] += 1
+                x[4] += a
+                x[5] += b
+                x[6] += 3 if a > b else a == b
+    filas = sorted(r.items(), key=lambda q: (-q[1][6], q[1][5] - q[1][4], -q[1][4]))
+    return ('<div class="desliza"><table class="tabla"><thead><tr><th class="n">#</th><th class="eqc">Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th class="m">GF</th><th class="m">GC</th><th>DG</th><th class="pts">Pts</th></tr></thead><tbody>'
+            + "".join(f'<tr><td class="n">{n}</td><td class="eqc">{e(club_h(i))}</td><td>{x[0]}</td><td>{x[1]}</td><td>{x[2]}</td><td>{x[3]}</td><td class="m">{x[4]}</td><td class="m">{x[5]}</td><td>{"+" if x[4] > x[5] else ""}{x[4] - x[5]}</td><td class="pts">{x[6]}</td></tr>' for n, (i, x) in enumerate(filas, 1))
+            + "</tbody></table></div>") if filas else ""
+
+
+def duelos():
+    """Balance desde 2010 entre los clubes de hoy"""
+    b = {}
+    actuales = [{"local": p["local"], "visita": p["visita"], "gl": p["golesLocal"], "gv": p["golesVisita"]} for p in PARTIDOS if fin(p)]
+    for p in PASADOS + actuales:
+        if p["local"] in EQ and p["visita"] in EQ:
+            par = tuple(sorted((p["local"], p["visita"]), key=lambda i: corto(i)))
+            x = b.setdefault(par, [0, 0, 0])
+            ga, gb = (p["gl"], p["gv"]) if p["local"] == par[0] else (p["gv"], p["gl"])
+            x[0 if ga > gb else 1 if ga == gb else 2] += 1
+    return f'<ul>{"".join(f"<li>{e(corto(a))} y {e(corto(c))}: {sum(x)} partidos. Ganó {e(corto(a))} {x[0]}, empates {x[1]}, ganó {e(corto(c))} {x[2]}.</li>" for (a, c), x in sorted(b.items(), key=lambda t: -sum(t[1])))}</ul>'
+
+
+def estadisticas_html(p):
+    s = STATS.get(p["id"]) or {}
+    if not fin(p) or not s.get("l"):
+        return ""
+    detalle = any(x["tipo"] in ("amarilla", "roja") for x in p["eventos"])
+    lados = []
+    for k, quien in (("l", "local"), ("v", "visita")):
+        x = dict(s[k])
+        if all(x.get(c) is not None for c in ("arco", "fuera", "bloq")):
+            x["tiros"] = x["arco"] + x["fuera"] + x["bloq"]
+        if detalle:
+            x["am"], x["ro"] = (sum(y["tipo"] == t and y["equipo"] == quien for y in p["eventos"]) for t in ("amarilla", "roja"))
+        lados.append(x)
+    l, v = lados
+    filas = "".join(f"<tr><td>{l[k]}{u}</td><th>{t}</th><td>{v[k]}{u}</td></tr>" for k, t, u in ROTULOS if l.get(k) is not None and v.get(k) is not None)
+    return f'<table class="tabla"><thead><tr><th>{e(corto(p["local"]))}</th><th></th><th>{e(corto(p["visita"]))}</th></tr></thead><tbody>{filas}</tbody></table>' if filas else ""
 
 
 def goleadores():
@@ -158,8 +243,8 @@ def goleadores():
 GOLES = goleadores()
 
 
-def titulares(club=""):
-    ns = [n for n in NOTICIAS["noticias"] if not club or club in n["e"]][:12]
+def titulares(club="", cuantos=12):
+    ns = [n for n in NOTICIAS["noticias"] if not club or club in n["e"]][:cuantos]
     medios = NOTICIAS["fuentes"]
     return f'<ul>{"".join(f"<li><a href={chr(34)}{e(n["u"])}{chr(34)} rel={chr(34)}noopener{chr(34)}>{e(n["t"])}</a> <small>{e(medios.get(n["f"], {}).get("nombre", ""))}</small></li>" for n in ns)}</ul>' if ns else ""
 
@@ -168,14 +253,29 @@ def titulares(club=""):
 escritas, SITEMAP = {}, []
 
 
+def imagen(ruta, titulo):
+    """Dirección y texto alternativo de la imagen para compartir. La huella hace que WhatsApp no use una vieja"""
+    tipo, _, i = ruta.partition("/")
+    nombre = {"partido": "partido-", "equipo": "equipo-", "noticias": "equipo-", "jugador": "jugador-"}.get(tipo, "?") + i
+    propia = nombre in IMAGENES
+    nombre = nombre if propia else "general"
+    return f"{SITIO}img/compartir/{nombre}.jpg?v={IMAGENES.get(nombre, 1)}", titulo.split(":")[0] if propia else "Fútbol Tico: Primera División de Costa Rica"
+
+
 def pagina(ruta, titulo, descripcion, contenido, datos=None, mapa=True):
     """ruta sin barras en los extremos: "" es la portada"""
     raiz = "../" * (ruta.count("/") + 1) if ruta else "./"
     url = SITIO + (ruta + "/" if ruta else "")
     completo = titulo if not ruta else f"{titulo} · Fútbol Tico"
     cabeza = "".join(f'  <meta name="google-site-verification" content="{v}">\n' for v in VERIFICACION) if not ruta else ""
+    foto, alt = imagen(ruta, titulo)
+    if datos and datos["@type"] != "WebSite":
+        datos["image"] = foto
+        datos["description"] = descripcion
     cabeza += (f'  <link rel="canonical" href="{url}">\n  <meta property="og:type" content="website">\n  <meta property="og:site_name" content="Fútbol Tico">\n  <meta property="og:locale" content="es_CR">\n'
-               f'  <meta property="og:title" content="{e(completo)}">\n  <meta property="og:description" content="{e(descripcion)}">\n  <meta property="og:url" content="{url}">\n  <meta property="og:image" content="{SITIO}img/icono-180.png">\n')
+               f'  <meta property="og:title" content="{e(completo)}">\n  <meta property="og:description" content="{e(descripcion)}">\n  <meta property="og:url" content="{url}">\n  <meta property="og:image" content="{foto}">\n'
+               f'  <meta property="og:image:type" content="image/jpeg">\n  <meta property="og:image:width" content="1200">\n  <meta property="og:image:height" content="630">\n  <meta property="og:image:alt" content="{e(alt)}">\n'
+               f'  <meta name="twitter:card" content="summary_large_image">\n  <meta name="twitter:title" content="{e(completo)}">\n  <meta name="twitter:description" content="{e(descripcion)}">\n  <meta name="twitter:image" content="{foto}">\n  <meta name="twitter:image:alt" content="{e(alt)}">\n')
     if datos:
         cabeza += f'  <script type="application/ld+json">{json.dumps(datos, ensure_ascii=False).replace("<", chr(92) + "u003c")}</script>\n'
     escribir(ruta + "/index.html" if ruta else "index.html", armar(raiz, completo, descripcion, cabeza, contenido))
@@ -198,8 +298,22 @@ def escribir(archivo, texto):
             f.write(texto)
 
 
+LOGO = "https://a.espncdn.com/i/teamlogos/soccer/500/{}.png"
+
+
+def datos_equipo(i):
+    x = EQ[i]
+    d = {"@context": "https://schema.org", "@type": "SportsTeam", "name": x["nombre"], "sport": "Fútbol", "url": f"{SITIO}equipo/{i}/", "logo": LOGO.format(i),
+         "memberOf": {"@type": "SportsOrganization", "name": "Primera División de Costa Rica"}}
+    if x["corto"] != x["nombre"]:
+        d["alternateName"] = x["corto"]
+    if x["estadio"]:
+        d["location"] = {"@type": "StadiumOrArena", "name": x["estadio"], "address": {"@type": "PostalAddress", "addressCountry": "CR"}}
+    return d
+
+
 def datos_partido(p):
-    equipo = lambda i: {"@type": "SportsTeam", "name": EQ[i]["nombre"]}
+    equipo = lambda i: {"@type": "SportsTeam", "name": EQ[i]["nombre"], "url": f"{SITIO}equipo/{i}/", "logo": LOGO.format(i)}
     estado = {"cancelado": "EventCancelled", "suspendido": "EventPostponed", "aplazado": "EventPostponed"}.get(aviso(p), "EventScheduled")
     d = {"@context": "https://schema.org", "@type": "SportsEvent", "name": f"{corto(p['local'])} vs {corto(p['visita'])}", "sport": "Fútbol",
          "startDate": f"{p['fecha']}T{p['hora']}:00-06:00" if not p.get("sinHora") else p["fecha"], "eventStatus": f"https://schema.org/{estado}",
@@ -217,11 +331,13 @@ def hacer_partido(p):
             + (f'<p><strong>{CORTES[corte]}</strong></p>' if corte else "")
             + (f'<p>{p["penalesLocal"]}-{p["penalesVisita"]} en penales</p>' if p.get("penalesLocal") is not None else "") + "</header>")
     html += seccion("Goles", f'<ul>{"".join(goles)}</ul>' if goles else "")
+    html += seccion("Estadísticas", estadisticas_html(p))
     al = p.get("alineaciones")
     if al:
         html += seccion("Alineaciones", "".join(f'<h3>{e(corto(p[k]))}</h3><p>{e(", ".join(nombre_jugador(j) for j in al[k]["titulares"]))}</p>' for k in ("local", "visita") if al[k]["titulares"]))
     anteriores = [q for q in PARTIDOS if fin(q) and q["fecha"] < p["fecha"] and {q["local"], q["visita"]} == {p["local"], p["visita"]}]
     html += seccion("Partidos anteriores del torneo", lista_partidos(anteriores))
+    html += seccion("Historial desde 2010", lista_h([q for q in PASADOS if {q["local"], q["visita"]} == {p["local"], p["visita"]}][-5:][::-1]))
     cuando = f"{ronda} del {TORNEO}, {fecha_larga(p['fecha'])}"
     texto = f"{duelo(p)}. {cuando}. Goles, alineaciones, estadísticas e historial." if fin(p) else f"{duelo(p)}: {CORTES[corte].lower() if corte else 'hora, sede e historial'}. {cuando}{'' if corte else ', ' + p['hora']}."
     pagina(f"partido/{p['id']}", f"{duelo(p)}: {DETALLE['partido']}", texto, html, datos_partido(p))
@@ -231,13 +347,14 @@ def main():
     clubes = [r["equipo"] for r in TABLA] or list(EQ)
     proximos = [p for p in PARTIDOS if not fin(p) and p["estado"] != "en_vivo"]
     ultimos = [p for p in PARTIDOS if fin(p)][-5:][::-1]
+    lista_g = lambda gs: f'<ol class="goleo-lista">{"".join("<li><span></span><span>" + enlace("jugador/" + i, e(nombre_jugador(i))) + " <small>" + e(corto(q)) + f"</small></span><b>{n}</b></li>" for n, i, q in gs)}</ol>'
     fija = lambda ruta, html, **k: pagina(ruta, *PAGINAS[ruta], html, **k)
 
-    fija("", f'<h1 class="oculto">Fútbol Tico</h1>{seccion("Lo que se viene", lista_partidos(proximos[:5]))}{seccion("Tabla de posiciones", tabla_html())}{seccion("Últimos resultados", lista_partidos(ultimos))}',
+    fija("", f'<h1 class="oculto">Fútbol Tico</h1>{seccion("Lo que se viene", lista_partidos(proximos[:5]))}{seccion("Tabla de posiciones", tabla_html())}{seccion("Últimos resultados", lista_partidos(ultimos))}{seccion("Noticias", titulares(cuantos=6))}{seccion("Los romperredes", lista_g(GOLES[:5]))}',
          datos={"@context": "https://schema.org", "@type": "WebSite", "name": "Fútbol Tico", "url": SITIO, "inLanguage": "es-CR"})
     fija("tabla", cabecera("Tabla de posiciones") + tabla_html())
-    fija("simulador", cabecera("¿Y si…?", PAGINAS["simulador"][1], "Simulador"))
-    fija("noticias", cabecera("Noticias", "", "Fútbol de Costa Rica") + titulares())
+    fija("simulador", cabecera("¿Y si…?", PAGINAS["simulador"][1], "Simulador") + seccion("Partidos que faltan", lista_partidos(proximos)))
+    fija("noticias", cabecera("Noticias", "", "Fútbol de Costa Rica") + titulares(cuantos=30))
     fija("equipos", cabecera(f"Los {len(EQ)} de Primera") + f'<ul>{"".join("<li>" + enlace("equipo/" + i, e(EQ[i]["nombre"])) + "</li>" for i in clubes)}</ul>')
 
     # Partidos por ronda
@@ -256,8 +373,7 @@ def main():
         hacer_partido(p)
 
     # Estadísticas y jugadores
-    lista_g = lambda gs: f'<ol class="goleo-lista">{"".join("<li><span></span><span>" + enlace("jugador/" + i, e(nombre_jugador(i))) + " <small>" + e(corto(q)) + f"</small></span><b>{n}</b></li>" for n, i, q in gs)}</ol>'
-    fija("estadisticas", cabecera("Los romperredes", PAGINAS["estadisticas"][1]) + lista_g(GOLES[:5]))
+    fija("estadisticas", cabecera("Los romperredes", PAGINAS["estadisticas"][1]) + lista_g(GOLES[:20]))
     fija("estadisticas/jugadores", cabecera("Jugador por jugador") + lista_g(GOLES[:40]))
     fija("estadisticas/equipos", cabecera("Los equipos, en números") + tabla_html())
     goles = {i: (n, q) for n, i, q in GOLES}
@@ -267,8 +383,12 @@ def main():
         n = goles.get(i, (0,))[0]
         marca = f"{n} {'gol' if n == 1 else 'goles'} en el {TORNEO}"
         club = f" ({q['corto']})" if q else ""
+        h = H["fichas"].get(i) or {}
+        detalle = [PUESTOS.get(j.get("posicion")), f"Dorsal {j['dorsal']}" if j.get("dorsal") else "", f"Nació el {fecha_larga(h['nacio']).split(', ')[1]}" if h.get("nacio") else "", j.get("pais") or h.get("pais"), f"{h['altura']} cm" if h.get("altura") else ""]
+        suyos = [p for p in PARTIDOS if any(x["tipo"] == "gol" and x.get("jugador") == i and not x.get("autogol") for x in p["eventos"])]
         pagina(f"jugador/{i}", f"{j['nombre']}: {DETALLE['jugador']}", f"{j['nombre']}{club}: {marca if n else 'partidos, trayectoria'} y estadísticas en la Primera División de Costa Rica.",
-               cabecera(j["nombre"], marca if n else "", q["nombre"] if q else "") + (f"<p>{enlace('equipo/' + q['id'], 'Ver ' + e(q['nombre']))}</p>" if q else ""), mapa=i in vistos)
+               cabecera(j["nombre"], marca if n else "", q["nombre"] if q else "") + (f"<p>{enlace('equipo/' + q['id'], 'Ver ' + e(q['nombre']))}</p>" if q else "")
+               + f'<ul>{"".join(f"<li>{e(str(t))}</li>" for t in detalle if t)}</ul>' + seccion("Partidos en los que marcó", lista_partidos(suyos)), mapa=i in vistos)
 
     # Equipos
     puestos = {r["equipo"]: r for r in TABLA}
@@ -278,7 +398,7 @@ def main():
         plantel = [k for k, j in JUG.items() if j.get("equipo") == i]
         pagina(f"equipo/{i}", f"{n}: {DETALLE['equipo']}", f"{n}: {donde}. Resultados del {TORNEO}, plantel, noticias e historia.",
                cabecera(n, donde, EQ[i]["estadio"]) + seccion("Partidos", lista_partidos([p for p in PARTIDOS if i in (p["local"], p["visita"])]))
-               + seccion("El plantel", f'<ul>{"".join("<li>" + enlace("jugador/" + k, e(JUG[k]["nombre"])) + "</li>" for k in plantel)}</ul>' if plantel else ""))
+               + seccion("El plantel", f'<ul>{"".join("<li>" + enlace("jugador/" + k, e(JUG[k]["nombre"])) + "</li>" for k in plantel)}</ul>' if plantel else "") + seccion("Noticias", titulares(i, 6)), datos_equipo(i))
         c = EQ[i]["corto"]
         pagina(f"noticias/{i}", f"Noticias de {c}", f"Los titulares más recientes de {n}, reunidos de los medios de Costa Rica.", cabecera(f"Noticias de {c}", "", "Fútbol de Costa Rica") + titulares(i))
 
@@ -286,15 +406,18 @@ def main():
     campeones = H["palmares"]["campeones"][::-1]
     largo = lambda t: re.sub(r"^([AICV])\. ", lambda m: {"A": "Apertura ", "C": "Clausura ", "I": "Invierno ", "V": "Verano "}[m[1]], t)
     fija("historia", cabecera("Los campeones", "", "Desde 1921") + f'<ul>{"".join(f"<li>{e(largo(c["torneo"]))}: <strong>{e(c["campeon"])}</strong>{", subcampeón " + e(c["sub"]) if c["sub"] else ""}</li>" for c in campeones)}</ul>')
-    fija("historia/records", cabecera("Récords", "", "Toda la historia") + f'<ol>{"".join(f"<li>{e(g["nombre"])}: {g["goles"]} goles</li>" for g in H["palmares"]["goleadores"][:10])}</ol>')
+    fija("historia/records", cabecera("Récords", "", "Toda la historia") + f'<ol>{"".join(f"<li>{e(g["nombre"])}: {g["goles"]} goles</li>" for g in H["palmares"]["goleadores"][:10])}</ol>'
+         + seccion("Más partidos jugados", f'<ol>{"".join(f"<li>{e(g["nombre"])}: {g["pj"]} partidos</li>" for g in H["palmares"]["juegos"][:10])}</ol>')
+         + seccion("Tabla de todos los tiempos", f'<ol>{"".join(f"<li>{e(g["equipo"])}: {g["pts"]} puntos, {g["titulos"]} {'título' if g['titulos'] == 1 else 'títulos'}</li>" for g in H["palmares"]["acumulada"][:15])}</ol>'))
     torneos = [t for t in H["torneos"]][::-1]
     ruta_t = lambda t: "historia/torneos/" + t.lower().replace(" ", "-")
     fija("historia/torneos", cabecera("Torneos desde 2010", "", "") + f'<ul>{"".join("<li>" + enlace(ruta_t(t), e(t)) + "</li>" for t in torneos)}</ul>')
     for t in torneos:
         c = next((x for x in campeones if largo(x["torneo"]) == t), None)
         texto = f"Campeón: {c['campeon']}. Subcampeón: {c['sub']}. Goleador: {c['goleador']}, {c['goles']} goles." if c else "Torneo en curso."
-        pagina(ruta_t(t), t, f"{t} de Costa Rica. {texto} Posiciones y resultados.", cabecera(t, texto, "Torneos desde 2010"))
-    fija("historia/duelos", cabecera("Cara a cara", PAGINAS["historia/duelos"][1], "Desde 2010"))
+        pagina(ruta_t(t), t, f"{t} de Costa Rica. {texto} Posiciones y resultados.", cabecera(t, texto, "Torneos desde 2010")
+               + seccion("Fase regular", tabla_torneo(t) if c else tabla_html()) + seccion("Eliminatorias", lista_h([p for p in PASADOS if p["torneo"] == t and p["fase"] != "regular"][::-1], False)))
+    fija("historia/duelos", cabecera("Cara a cara", PAGINAS["historia/duelos"][1], "Desde 2010") + duelos())
 
     # Dirección que no existe. Puede abrirse a cualquier profundidad, así que parte de la raíz del sitio
     escribir("404.html", armar("/", "No encontramos esa página · Fútbol Tico", "Esta dirección no existe en Fútbol Tico.", '  <meta name="robots" content="noindex">\n',

@@ -7,7 +7,7 @@ Escrita el 15 de diciembre de 2026, a partir del código publicado ese día.
 | Sitio | https://futboltico.pages.dev |
 | Código | https://github.com/samuelarayacampos1207/futbol-tico (público, rama `main`) |
 | Costo | Todo funciona con planes gratuitos |
-| Tecnología | HTML, CSS y JavaScript sin librerías; robots en Python sin paquetes que instalar |
+| Tecnología | HTML, CSS y JavaScript sin librerías; robots en Python. Solo las imágenes para compartir usan un paquete, Pillow |
 
 **Contenido**
 
@@ -115,7 +115,7 @@ Fuentes de noticias: La Nación, La Teja, CRHoy, Repretel, Everardo Herrera, Dia
 
 GitHub puede atrasar sus propios horarios. Por eso un programa gratuito de Cloudflare, `cloudflare/robots.js`, les avisa la hora. Se instala con `cloudflare/GUIA.md`.
 
-Orden de **Actualizar datos**: `actualizar.py` → `estadisticas_partidos.py` → `noticias.py` → `historia.py` y `fotos.py` (si toca) → `generar_paginas.py` → guardar. Si falla la descarga principal, el robot se detiene y el sitio conserva los datos anteriores. Si falla otro paso, los demás continúan.
+Orden de **Actualizar datos**: `actualizar.py` → `estadisticas_partidos.py` → `noticias.py` → `historia.py` y `fotos.py` (si toca) → `generar_imagenes.py` → `generar_paginas.py` → guardar. Si falla la descarga principal, el robot se detiene y el sitio conserva los datos anteriores. Si falla otro paso, los demás continúan.
 
 **Cupo de Highlightly.** El plan gratuito da 100 consultas al día. El robot usa 85 como máximo por pasada y deja 5 de reserva. Un partido sin datos se busca una vez al día, hasta 4 veces; si tiene más de 10 días, una sola vez.
 
@@ -144,7 +144,8 @@ Orden de **Actualizar datos**: `actualizar.py` → `estadisticas_partidos.py` �
 | `js/paginas.js` | Títulos y descripciones para Google |
 | `css/estilos.css` | Colores, letras, tamaños y base del diseño |
 | `css/*.css` (los demás) | Estilos de cada parte, con el nombre de su sección |
-| `img/` | Logo e íconos |
+| `img/` | Logo e íconos. `img/compartir/` la escribe un programa |
+| `fuentes/` | Letras de las imágenes para compartir, con su licencia libre (OFL) |
 | `LEEME.md` | Guía corta |
 
 ### Programas
@@ -157,6 +158,7 @@ Orden de **Actualizar datos**: `actualizar.py` → `estadisticas_partidos.py` �
 | `fotos.py` | `js/fotos.js` |
 | `noticias.py` | `js/noticias.json` |
 | `enlazar_sofascore.py` (a mano) | `js/sofascore-enlaces.js` |
+| `generar_imagenes.py` | `img/compartir/`: la imagen que sale al compartir cada partido, equipo y jugador |
 | `generar_paginas.py` | `index.html`, las carpetas de páginas, `404.html`, `sitemap.xml` y `robots.txt` |
 
 ### No se editan a mano
@@ -256,6 +258,8 @@ Luego abre http://localhost:8000. Si ves la versión anterior, presiona Ctrl + F
 ```powershell
 py generar_paginas.py
 ```
+
+Si cambió el diseño de las imágenes para compartir, sube `DISENO` en `generar_imagenes.py` y ejecútalo antes. Necesita `py -m pip install pillow`.
 
 **4. Antes de publicar, revisa:**
 
@@ -368,4 +372,5 @@ py -X utf8 estadisticas_partidos.py --copiada
 - Estadísticas de cada partido con Highlightly.
 - Rediseño completo: partido con pestañas, portada, simulador y direcciones reales.
 - Paleta nueva y cancha detrás del marcador.
+- Imagen propia al compartir cada partido, equipo y jugador, y contenido completo para buscadores.
 - «Escorpiones» como nombre corto y tabla «Cómo juega cada uno».
