@@ -189,7 +189,7 @@ function filaPartido(p, opciones = {}) {
     <span class="fp-eq l ${g === "l" ? "gana" : ""}"><span class="fp-nom">${esc(L.corto)}</span> ${escudo(L, "s")}</span>
     ${centro}
     <span class="fp-eq v ${g === "v" ? "gana" : ""}">${escudo(V, "s")} <span class="fp-nom">${esc(V.corto)}</span></span>
-    <span class="fp-extra">${pen}</span>
+    <span class="fp-extra">${pen}${fin(p) ? "" : `<span class="canal" data-canal="${p.id}" data-modo="corto"></span>`}</span>
   </a>`;
 }
 
@@ -215,7 +215,7 @@ function bloqueSerie(s, titulo) {
   const A = EQ[s.a], B = EQ[s.b];
   const partidos = s.partidos.map((p, i) => `<li><span>${i === 0 ? "Ida" : "Vuelta"} · ${fechaCorta(p.fecha)}${p.estado === "en_vivo" ? " · En vivo" : fin(p) ? "" : ` · <span data-hora="${p.id}">${p.hora}</span>`}</span>
       <a href="${BASE}partido/${p.id}/">${esc(EQ[p.local].corto)} ${conMarcador(p) ? `<b>${p.golesLocal}-${p.golesVisita}</b>` : "vs"} ${esc(EQ[p.visita].corto)}</a>
-      <span class="sede">${esc(p.estadio)}</span></li>`).join("");
+      <span class="sede">${esc(p.estadio)}</span>${fin(p) ? "" : `<span class="canal" data-canal="${p.id}"></span>`}</li>`).join("");
   const jugada = s.partidos.some(conMarcador);
   return `<article class="serie">
     <p class="antetitulo">${titulo}</p>
@@ -506,6 +506,7 @@ function vistaPartido(m) {
         <small>${p.estado === "en_vivo" ? relojHTML(p) : f ? "Final" : ""}${p.penalesLocal != null ? `<span>${p.penalesLocal}-${p.penalesVisita} en penales</span>` : ""}</small></div>
       ${lado(V, "visita")}</div>
     <p class="m-datos"><span>${esc(nombreRonda(claveRonda(p)))}</span><span>${fechaLarga(p.fecha)}${f ? "" : `, ${p.hora}`}</span><span>${esc(p.estadio)}</span></p>
+    ${fin(p) ? "" : `<p class="canal" data-canal="${p.id}" data-modo="fuente"></p>`}
     ${f ? "" : `<div class="cuenta" data-cuenta="${p.id}"></div>`}${resueltoHTML(p)}
     ${p.estado === "en_vivo" ? `<p id="nota-vivo"></p>` : ""}
     <div class="resumen-video" data-resumen="${p.id}"></div>

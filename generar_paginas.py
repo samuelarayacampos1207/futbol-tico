@@ -34,6 +34,11 @@ H = leer("historia.js", "HISTORIA")
 PAGINAS = leer("paginas.js", "PAGINAS")
 DETALLE = leer("paginas.js", "DETALLE")
 STATS = leer("estadisticas-partidos.js", "ESTADISTICAS")
+try:
+    CANALES = leer("canales.js", "CANALES")
+except ValueError as error:  # se edita a mano: un error ahí no puede frenar todo lo demás
+    CANALES = {}
+    print(f"::warning::js/canales.js está mal escrito, así que no salen los canales: {error}")
 NOTICIAS = json.loads((RAIZ / "js" / "noticias.json").read_text(encoding="utf-8"))
 PLANTILLA = (RAIZ / "plantilla.html").read_text(encoding="utf-8")
 EQ = {e["id"]: e for e in D["equipos"]}
@@ -92,6 +97,12 @@ def aviso(p):
     return a["estado"] if a.get("estado") in CORTES and a.get("fecha") == f"{p['fecha']} {p['hora']}" else ""
 
 
+def canales(p):
+    """Dónde verlo, si está confirmado para esa fecha. Igual que canalesDe en js/agenda.js"""
+    c = CANALES.get(p["id"]) or {}
+    return ", ".join(c.get("canales") or []) if not fin(p) and not aviso(p) and c.get("fecha") == p["fecha"] else ""
+
+
 def corto(i):
     return EQ[i]["corto"]
 
@@ -134,7 +145,7 @@ def fila_partido(p):
     penales = f'{p["penalesLocal"]}-{p["penalesVisita"]} pen.' if p.get("penalesLocal") is not None else ""
     return enlace(f"partido/{p['id']}", f'<span class="fp-fecha"><em>{nombre_ronda(clave_ronda(p))}</em>{fecha_larga(p["fecha"])}</span>'
                   f'<span class="fp-eq l"><span class="fp-nom">{e(corto(p["local"]))}</span> {escudo(p["local"])}</span><span class="res {"" if fin(p) else "prog"}">{centro}</span>'
-                  f'<span class="fp-eq v">{escudo(p["visita"])} <span class="fp-nom">{e(corto(p["visita"]))}</span></span><span class="fp-extra">{penales}</span>', "fila-partido")
+                  f'<span class="fp-eq v">{escudo(p["visita"])} <span class="fp-nom">{e(corto(p["visita"]))}</span></span><span class="fp-extra">{penales or e(canales(p))}</span>', "fila-partido")
 
 
 def lista_partidos(ps):
@@ -328,6 +339,7 @@ def hacer_partido(p):
     lado = lambda x: p[x["equipo"]]
     goles = [f'<li>{e(x["min"])} {e(nombre_jugador(x["jugador"]) if x.get("jugador") else "Gol")}{" (autogol)" if x.get("autogol") else " (penal)" if x.get("penal") else ""}, {e(corto(lado(x)))}</li>' for x in p["eventos"] if x["tipo"] == "gol"]
     html = (f'<header class="marcador pp"><h1>{e(duelo(p))}</h1><p class="m-datos"><span>{ronda}</span><span>{fecha_larga(p["fecha"])}{"" if fin(p) else ", " + e(p["hora"])}</span><span>{e(p["estadio"])}</span></p>'
+            + (f'<p class="canal">Dónde ver: <b>{e(canales(p))}</b></p>' if canales(p) else "")
             + (f'<p><strong>{CORTES[corte]}</strong></p>' if corte else "")
             + (f'<p>{p["penalesLocal"]}-{p["penalesVisita"]} en penales</p>' if p.get("penalesLocal") is not None else "") + "</header>")
     html += seccion("Goles", f'<ul>{"".join(goles)}</ul>' if goles else "")
@@ -339,7 +351,7 @@ def hacer_partido(p):
     html += seccion("Partidos anteriores del torneo", lista_partidos(anteriores))
     html += seccion("Historial desde 2010", lista_h([q for q in PASADOS if {q["local"], q["visita"]} == {p["local"], p["visita"]}][-5:][::-1]))
     cuando = f"{ronda} del {TORNEO}, {fecha_larga(p['fecha'])}"
-    texto = f"{duelo(p)}. {cuando}. Goles, alineaciones, estadísticas e historial." if fin(p) else f"{duelo(p)}: {CORTES[corte].lower() if corte else 'hora, sede e historial'}. {cuando}{'' if corte else ', ' + p['hora']}."
+    texto = f"{duelo(p)}. {cuando}. Goles, alineaciones, estadísticas e historial." if fin(p) else f"{duelo(p)}: {CORTES[corte].lower() if corte else 'hora, sede e historial'}. {cuando}{'' if corte else ', ' + p['hora']}.{' Dónde ver: ' + canales(p) + '.' if canales(p) else ''}"
     pagina(f"partido/{p['id']}", f"{duelo(p)}: {DETALLE['partido']}", texto, html, datos_partido(p))
 
 

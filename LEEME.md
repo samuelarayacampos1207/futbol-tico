@@ -32,6 +32,7 @@ Todo es gratis: los datos vienen de la API pública de ESPN y de Wikipedia en es
 | `js/estadisticas-jugadores.js`, `js/jugadores-partidos.json` | Asistencias, paradas, pases clave… de cada jugador: la suma del torneo (lo que lee el sitio) y el detalle por partido. También los escribe `estadisticas_partidos.py`. Si la fuente no tiene un dato, esa lista no aparece. |
 | `estadisticas_partidos.py` | Descarga esas estadísticas de Highlightly. Necesita una clave gratuita guardada en GitHub: Settings → Secrets and variables → Actions → `HIGHLIGHTLY_API_KEY`. La clave nunca se escribe en un archivo. |
 | `js/agenda.js`, `css/agenda.css` | Cuenta regresiva, avisos de partidos (suspendido, aplazado, cancelado, retrasado, en duda), pie de página y menú del celular. Un partido sale como suspendido, aplazado o cancelado si lo dice ESPN o si lo informan al menos dos medios. |
+| `js/canales.js` | Canal de cada partido. **Se edita a mano**: las instrucciones están al inicio. Solo se ponen los confirmados, con su fuente; si el partido cambia de fecha, deja de salir hasta corregirlo. |
 | `js/sofascore.js`, `css/sofascore.css` | Recuadro oficial de Sofascore con las alineaciones y las notas de cada partido. Sale desde 30 minutos antes del inicio. |
 | `js/sofascore-enlaces.js` | Qué partido de Sofascore corresponde a cada partido del sitio. **Lo genera `enlazar_sofascore.py`.** |
 | `enlazar_sofascore.py` | Se usa a mano una vez por torneo, y al definirse la fase final, para enlazar los partidos nuevos. Las instrucciones están al inicio del archivo. |

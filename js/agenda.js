@@ -1,7 +1,7 @@
 /* Próximos partidos: cuenta regresiva y avisos (suspendido, aplazado, cancelado, retrasado, en duda).
    Un aviso sale de dos sitios: el estado que publica ESPN y, como suele tardar, lo que informan
    los medios (lo calcula noticias.py y viene en noticias.json como "avisos").
-   Las vistas dejan huecos con data-cuenta, data-hora y data-falta; pintarCuentas() los llena y los mantiene al día. */
+   Las vistas dejan huecos con data-cuenta, data-hora, data-falta y data-canal; pintarCuentas() los llena y los mantiene al día. */
 const CORTES = ["suspendido", "aplazado", "cancelado"];
 const ETIQUETA = { suspendido: "Suspendido", aplazado: "Aplazado", cancelado: "Cancelado", retrasado: "Retrasado", duda: "En duda", hora: "Hora por confirmar", espera: "Sin confirmar" };
 const ETIQUETA_CORTA = { suspendido: "Susp.", aplazado: "Aplaz.", cancelado: "Canc." };
@@ -21,6 +21,21 @@ function avisoDe(p) {
   if (pasaron > 10 * MIN) return { tipo: "retrasado", texto: "Ya pasó la hora prevista y la fuente aún no marca el inicio.", notas };
   if (prensa) return { tipo: "duda", texto: prensa.serie ? "El partido de ida está en el aire, así que esta fecha también podría cambiar." : "Hay noticias que podrían cambiar la fecha de este partido.", notas };
   return p.sinHora ? { tipo: "hora", texto: "La fuente todavía no confirma la hora.", notas } : null;
+}
+
+/* ---------- dónde verlo ---------- */
+/* Los canales confirmados de un partido por jugarse o en juego (js/canales.js). Si no se conocen, o si
+   el partido cambió de fecha o está suspendido, no sale nada. */
+function canalesDe(p, aviso) {
+  const c = typeof CANALES === "undefined" ? null : CANALES[p.id];
+  return c && !fin(p) && c.fecha === p.fecha && Array.isArray(c.canales) && c.canales.length && !CORTES.includes(aviso?.tipo) ? c : null;
+}
+/* "corto": solo el nombre, para las filas. "fuente": además, el enlace a la página que lo confirmó */
+function canalHTML(c, modo) {
+  if (!c) return "";
+  const nombres = c.canales.map((x) => `<b translate="no">${esc(x)}</b>`).join(", ");
+  if (modo === "corto") return `<span class="oculto">Dónde ver:</span> ${nombres}`;
+  return `<span>Dónde ver:</span> ${nombres}${modo === "fuente" && /^https?:\/\//.test(c.fuente || "") ? ` <a href="${esc(c.fuente)}" target="_blank" rel="noopener">Fuente</a>` : ""}`;
 }
 
 /* ---------- cuenta regresiva ---------- */
@@ -46,8 +61,8 @@ function cuentaHTML(p, aviso) {
 
 function pintarCuentas() {
   const vistos = {};
-  document.querySelectorAll("[data-cuenta], [data-hora], [data-falta]").forEach((h) => {
-    const id = h.dataset.cuenta || h.dataset.hora || h.dataset.falta;
+  document.querySelectorAll("[data-cuenta], [data-hora], [data-falta], [data-canal]").forEach((h) => {
+    const id = h.dataset.cuenta || h.dataset.hora || h.dataset.falta || h.dataset.canal;
     if (!vistos[id]) {
       const p = PARTIDOS.find((x) => x.id === id);
       vistos[id] = { p, aviso: p && avisoDe(p) };
@@ -55,6 +70,11 @@ function pintarCuentas() {
     const { p, aviso } = vistos[id], corte = !!aviso && CORTES.includes(aviso.tipo);
     if (!p) return;
     h.closest("[data-partido]")?.classList.toggle("sin-fecha", corte);
+    if (h.dataset.canal) {
+      const html = canalHTML(canalesDe(p, aviso), h.dataset.modo);
+      if (h.clave !== html) { h.clave = html; h.innerHTML = html; }
+      return;
+    }
     if (h.dataset.cuenta) {
       const r = restante(p), clave = JSON.stringify([aviso?.tipo, aviso?.texto, aviso?.notas.length, !r.s, p.estado, IDIOMA]);
       if (h.clave !== clave) { h.clave = clave; h.innerHTML = cuentaHTML(p, aviso); return; }
@@ -86,6 +106,7 @@ function tarjetaVivo(p) {
     ${cabTarjeta(p)}
     <div class="proximo-duelo">${clubTarjeta(p.local)}<span class="proximo-res"><b>${p.golesLocal}<i>:</i>${p.golesVisita}</b>${relojHTML(p)}</span>${clubTarjeta(p.visita)}</div>
     <div class="proximo-goles">${goles("local")}${goles("visita")}</div>
+    <p class="canal" data-canal="${p.id}"></p>
     <a class="proximo-ver" href="${BASE}partido/${p.id}/">Ver el partido</a>
   </article>`;
 }
@@ -93,7 +114,7 @@ function tarjetaProximo(p) {
   return `<article class="proximo" data-partido="${p.id}">
     ${cabTarjeta(p)}
     <div class="proximo-duelo">${clubTarjeta(p.local)}<span class="proximo-vs">vs</span>${clubTarjeta(p.visita)}</div>
-    <p class="proximo-fecha"><span class="cuando"><span>${fechaLarga(p.fecha)}</span>, ${p.hora}</span><span>${esc(p.estadio)}</span></p>
+    <p class="proximo-fecha"><span class="cuando"><span>${fechaLarga(p.fecha)}</span>, ${p.hora}</span><span>${esc(p.estadio)}</span><span class="canal" data-canal="${p.id}"></span></p>
     <div class="cuenta" data-cuenta="${p.id}"></div>
     <a class="proximo-ver" href="${BASE}partido/${p.id}/">Ver la previa</a>
   </article>`;
