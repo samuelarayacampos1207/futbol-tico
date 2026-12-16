@@ -6,6 +6,7 @@
   },
   "ciudad": "Cartago",
   "provincia": "Cartago",
+  "coord": [9.864, -83.921],
   "wikipedia": "https://es.wikipedia.org/wiki/Club_Sport_Cartagin%C3%A9s",
   "fundacion": {
     "fecha": "1906-07-01",

@@ -6,6 +6,7 @@
   },
   "ciudad": "San Isidro de El General",
   "provincia": "San José",
+  "coord": [9.34, -83.734],
   "wikipedia": "https://es.wikipedia.org/wiki/Municipal_P%C3%A9rez_Zeled%C3%B3n",
   "fundacion": {
     "fecha": "1991-09-28",
