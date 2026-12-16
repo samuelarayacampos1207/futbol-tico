@@ -1,0 +1,341 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Futbol Tico//Calendario//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+NAME:Alajuelense · Fútbol Tico
+X-WR-CALNAME:Alajuelense · Fútbol Tico
+X-WR-TIMEZONE:America/Costa_Rica
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VEVENT
+UID:partido-401876880@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20260726T020000Z
+DTEND:20260726T040000Z
+SUMMARY:Sporting 1-1 Alajuelense
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 1\nhttps://futboltico.pages.dev/partido/401876880/
+URL:https://futboltico.pages.dev/partido/401876880/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-07-25
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876878@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20260802T020000Z
+DTEND:20260802T040000Z
+SUMMARY:Alajuelense 2-1 Escorpiones
+LOCATION:Alejandro Morera Soto
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 2\nhttps://futboltico.pages.dev/partido/401876878/
+URL:https://futboltico.pages.dev/partido/401876878/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-08-01
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876874@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20260810T000000Z
+DTEND:20260810T020000Z
+SUMMARY:Herediano 0-3 Alajuelense
+LOCATION:Estadio Carlos Alvarado
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 3\nhttps://futboltico.pages.dev/partido/401876874/
+URL:https://futboltico.pages.dev/partido/401876874/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-08-09
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876869@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20260815T220000Z
+DTEND:20260816T000000Z
+SUMMARY:Alajuelense 2-1 Puntarenas
+LOCATION:Alejandro Morera Soto
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 4\nhttps://futboltico.pages.dev/partido/401876869/
+URL:https://futboltico.pages.dev/partido/401876869/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-08-15
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876866@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20260824T000000Z
+DTEND:20260824T020000Z
+SUMMARY:Alajuelense 0-1 San Carlos
+LOCATION:Alejandro Morera Soto
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 5\nhttps://futboltico.pages.dev/partido/401876866/
+URL:https://futboltico.pages.dev/partido/401876866/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-08-23
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876860@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20260830T020000Z
+DTEND:20260830T040000Z
+SUMMARY:Pérez Zeledón 1-1 Alajuelense
+LOCATION:Estadio Municipal de Pérez Zeledón
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 6\nhttps://futboltico.pages.dev/partido/401876860/
+URL:https://futboltico.pages.dev/partido/401876860/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-08-29
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876857@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20260906T020000Z
+DTEND:20260906T040000Z
+SUMMARY:Alajuelense 0-2 Saprissa
+LOCATION:Alejandro Morera Soto
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 7\nhttps://futboltico.pages.dev/partido/401876857/
+URL:https://futboltico.pages.dev/partido/401876857/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-09-05
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876855@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20260914T000000Z
+DTEND:20260914T020000Z
+SUMMARY:Cartaginés 3-1 Alajuelense
+LOCATION:Estadio José Rafael "Fello" Meza Ivankovich
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 8\nhttps://futboltico.pages.dev/partido/401876855/
+URL:https://futboltico.pages.dev/partido/401876855/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-09-13
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876895@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20260920T230000Z
+DTEND:20260921T010000Z
+SUMMARY:Alajuelense 5-0 Inter SC
+LOCATION:Alejandro Morera Soto
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 9\nhttps://futboltico.pages.dev/partido/401876895/
+URL:https://futboltico.pages.dev/partido/401876895/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-09-20
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876845@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20261010T230000Z
+DTEND:20261011T010000Z
+SUMMARY:Puntarenas 1-1 Alajuelense
+LOCATION:Estadio Lito Pérez
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 10\nhttps://futboltico.pages.dev/partido/401876845/
+URL:https://futboltico.pages.dev/partido/401876845/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-10-10
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876841@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20261015T020000Z
+DTEND:20261015T040000Z
+SUMMARY:Alajuelense 1-1 Herediano
+LOCATION:Alejandro Morera Soto
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 11\nhttps://futboltico.pages.dev/partido/401876841/
+URL:https://futboltico.pages.dev/partido/401876841/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-10-14
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876892@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20261018T020000Z
+DTEND:20261018T040000Z
+SUMMARY:Inter SC 2-3 Alajuelense
+LOCATION:Estadio Carlos Ugalde Álvarez
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 12\nhttps://futboltico.pages.dev/partido/401876892/
+URL:https://futboltico.pages.dev/partido/401876892/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-10-17
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876833@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20261026T000000Z
+DTEND:20261026T020000Z
+SUMMARY:Alajuelense 1-0 Pérez Zeledón
+LOCATION:Alejandro Morera Soto
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 13\nhttps://futboltico.pages.dev/partido/401876833/
+URL:https://futboltico.pages.dev/partido/401876833/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-10-25
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876830@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20261101T220000Z
+DTEND:20261102T000000Z
+SUMMARY:Saprissa 0-0 Alajuelense
+LOCATION:Estadio Ricardo Saprissa
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 14\nhttps://futboltico.pages.dev/partido/401876830/
+URL:https://futboltico.pages.dev/partido/401876830/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-11-01
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876826@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20261105T020000Z
+DTEND:20261105T040000Z
+SUMMARY:Escorpiones 1-4 Alajuelense
+LOCATION:Estadio Ricardo Saprissa
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 15\nhttps://futboltico.pages.dev/partido/401876826/
+URL:https://futboltico.pages.dev/partido/401876826/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-11-04
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876820@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20261108T020000Z
+DTEND:20261108T040000Z
+SUMMARY:Alajuelense 2-0 Sporting
+LOCATION:Alejandro Morera Soto
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 16\nhttps://futboltico.pages.dev/partido/401876820/
+URL:https://futboltico.pages.dev/partido/401876820/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-11-07
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876819@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20261124T020000Z
+DTEND:20261124T040000Z
+SUMMARY:Alajuelense 1-2 Cartaginés
+LOCATION:Alejandro Morera Soto
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 17\nhttps://futboltico.pages.dev/partido/401876819/
+URL:https://futboltico.pages.dev/partido/401876819/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-11-23
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876815@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20261129T010000Z
+DTEND:20261129T030000Z
+SUMMARY:San Carlos 1-1 Alajuelense
+LOCATION:Estadio Carlos Ugalde Álvarez
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 18\nhttps://futboltico.pages.dev/partido/401876815/
+URL:https://futboltico.pages.dev/partido/401876815/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-11-28
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401915251@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20261210T020000Z
+DTEND:20261210T040000Z
+SUMMARY:Alajuelense 1-0 Saprissa
+LOCATION:Alejandro Morera Soto
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nSemi
+ finales\, ida\nhttps://futboltico.pages.dev/partido/401915251/
+URL:https://futboltico.pages.dev/partido/401915251/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-12-09
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401915247@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20261213T020000Z
+DTEND:20261213T040000Z
+SUMMARY:Saprissa 1-0 Alajuelense
+LOCATION:Estadio Ricardo Saprissa
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nSemi
+ finales\, vuelta\nhttps://futboltico.pages.dev/partido/401915247/
+URL:https://futboltico.pages.dev/partido/401915247/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-12-12
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401915250@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20261217T020000Z
+DTEND:20261217T040000Z
+SUMMARY:SUSPENDIDO: Alajuelense vs Cartaginés
+LOCATION:Alejandro Morera Soto
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nFina
+ l\, ida\nhttps://futboltico.pages.dev/partido/401915250/
+URL:https://futboltico.pages.dev/partido/401915250/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-12-16
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401915248@futboltico.pages.dev
+DTSTAMP:20261216T050051Z
+SEQUENCE:1
+DTSTART:20261220T020000Z
+DTEND:20261220T040000Z
+SUMMARY:Cartaginés vs Alajuelense
+LOCATION:Estadio José Rafael "Fello" Meza Ivankovich
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nFina
+ l\, vuelta\nDónde ver: FUTV\nhttps://futboltico.pages.dev/partido/4019152
+ 48/
+URL:https://futboltico.pages.dev/partido/401915248/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-12-19
+END:VEVENT
+END:VCALENDAR

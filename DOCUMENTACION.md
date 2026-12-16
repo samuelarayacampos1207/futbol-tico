@@ -48,6 +48,7 @@ Reglas que guían el proyecto:
 | Noticias | `/noticias/` | Titulares de 13 fuentes. Con el número de un club (`/noticias/858/`), solo los suyos |
 | Tabla | `/tabla/` | Posiciones de la fase regular. En `/tabla/acumulada/`, Apertura y Clausura sumados con la zona de descenso; en `/tabla/local/` y `/tabla/visita/`, solo lo hecho en casa o fuera |
 | Partidos | `/partidos/` | Calendario y resultados por jornada, semifinales y final |
+| Calendario | `/calendario/` | Suscripción a todos los partidos o a los de un equipo, en Google, iPhone, Mac u Outlook |
 | Partido | `/partido/NÚMERO/` | Marcador y tres pestañas: resumen, estadísticas y alineaciones |
 | Goleo | `/estadisticas/` | Goleadores y minutos en que caen los goles |
 | Jugadores | `/estadisticas/jugadores/` | Tabla con filtros y orden por columna |
@@ -139,6 +140,7 @@ Orden de **Actualizar datos**: `actualizar.py` → `estadisticas_partidos.py` �
 | `js/agenda.js` | Cuenta regresiva, avisos de partidos, pie y menú del celular |
 | `js/reglamento.js` | Resultados que cambió la Unafut y clubes sancionados, que afectan las tablas |
 | `js/canales.js` | Canal habitual de cada equipo de casa y correcciones a mano |
+| `js/calendario.js` | Página de calendarios y botón «Agregar al calendario» |
 | `js/simulador.js` | Simulador |
 | `js/sofascore.js` | Recuadro de Sofascore |
 | `js/entrada.js` | Animación de entrada |
@@ -161,6 +163,8 @@ Orden de **Actualizar datos**: `actualizar.py` → `estadisticas_partidos.py` �
 | `noticias.py` | `js/noticias.json` |
 | `enlazar_sofascore.py` (a mano) | `js/sofascore-enlaces.js` |
 | `generar_imagenes.py` | `img/compartir/`: la imagen que sale al compartir cada partido, equipo y jugador |
+| `calendario.py` (lo usa `generar_paginas.py`) | `calendario/*.ics`. Cada partido conserva su identificador, así que al cambiar de fecha se mueve en el calendario de la gente y no se duplica |
+| `_headers` (a mano) | Le dice a Cloudflare que los `.ics` son calendarios |
 | `generar_paginas.py` | `index.html`, las carpetas de páginas, `404.html`, `sitemap.xml` y `robots.txt` |
 
 ### No se editan a mano

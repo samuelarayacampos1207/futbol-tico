@@ -347,6 +347,7 @@ function vistaPartidos(m) {
   sel.partidos.forEach((p) => (porDia[p.fecha] ||= []).push(p));
   return `<header class="titulo-pagina banda"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>${esc(sel.nombre)}</h1></header>
   <nav class="rondas" aria-label="Rondas">${nav}</nav>
+  ${enlaceCalendario("Llevar los partidos a mi calendario")}
   ${Object.entries(porDia).map(([f, ps]) => `<h2 class="dia">${fechaLarga(f)}</h2><div class="lista">${ps.map((p) => filaPartido(p)).join("")}</div>`).join("")}
   <div class="paginar">${i > 0 ? `<a href="${BASE}partidos/${todas[i - 1].clave}/">← ${esc(todas[i - 1].nombre)}</a>` : "<span></span>"}${i < todas.length - 1 ? `<a href="${BASE}partidos/${todas[i + 1].clave}/">${esc(todas[i + 1].nombre)} →</a>` : ""}</div>`;
 }
@@ -553,7 +554,7 @@ function vistaPartido(m) {
       ${lado(V, "visita")}</div>
     <p class="m-datos"><span>${esc(nombreRonda(claveRonda(p)))}</span><span>${fechaLarga(p.fecha)}${f ? "" : `, ${p.hora}`}</span><span>${esc(p.estadio)}</span></p>
     ${fin(p) ? "" : `<p class="canal" data-canal="${p.id}" data-modo="fuente"></p>`}
-    ${f ? "" : `<div class="cuenta" data-cuenta="${p.id}"></div>`}${resueltoHTML(p)}
+    ${f ? "" : `<div class="cuenta" data-cuenta="${p.id}"></div><div class="agendar-hueco" data-agendar="${p.id}"></div>`}${resueltoHTML(p)}
     ${p.estado === "en_vivo" ? `<p id="nota-vivo"></p>` : ""}
     <div class="resumen-video" data-resumen="${p.id}"></div>
   </header>
@@ -605,7 +606,7 @@ function vistaEquipo(m) {
   </dl>` : ""}
   <div class="columnas">
     <div class="col-principal"><h2 class="seccion">Partidos <span>${partidos.length}</span></h2>
-      ${partidos.length ? `<div class="lista">${partidos.map((p) => filaPartido(p, { ronda: true })).join("")}</div>` : sinPartidos()}</div>
+      ${partidos.length ? `<div class="lista">${partidos.map((p) => filaPartido(p, { ronda: true })).join("")}</div>` : sinPartidos()}${enlaceCalendario("Llevar sus partidos a mi calendario")}</div>
     <aside class="col-lateral larga">${bloqueNoticias(e.id)}${historiaEquipo(e.id)}<h2 class="seccion">El plantel</h2>${grupos}</aside>
   </div>`;
 }
@@ -631,6 +632,7 @@ const RUTAS = [
   [/^\/tabla(?:\/(acumulada|local|visita))?$/, vistaTabla, "tabla"],
   [/^\/partidos(?:\/([\w]+))?$/, vistaPartidos, "partidos"],
   [/^\/partido\/(\w+)$/, vistaPartido, "partidos", true],
+  [/^\/calendario$/, vistaCalendario, "partidos"],
   [/^\/simulador$/, vistaSimulador, "tabla"],
   [/^\/(?:estadisticas|goleadores)$/, vistaGoleo, "estadisticas"],
   [/^\/estadisticas\/jugadores$/, vistaStatsJugadores, "estadisticas", true],

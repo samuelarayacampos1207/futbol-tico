@@ -1,7 +1,7 @@
 /* Próximos partidos: cuenta regresiva y avisos (suspendido, aplazado, cancelado, retrasado, en duda).
    Un aviso sale de dos sitios: el estado que publica ESPN y, como suele tardar, lo que informan
    los medios (lo calcula noticias.py y viene en noticias.json como "avisos").
-   Las vistas dejan huecos con data-cuenta, data-hora, data-falta y data-canal; pintarCuentas() los llena y los mantiene al día. */
+   Las vistas dejan huecos con data-cuenta, data-hora, data-falta, data-canal y data-agendar; pintarCuentas() los llena y los mantiene al día. */
 const CORTES = ["suspendido", "aplazado", "cancelado"];
 const ETIQUETA = { suspendido: "Suspendido", aplazado: "Aplazado", cancelado: "Cancelado", retrasado: "Retrasado", duda: "En duda", hora: "Hora por confirmar", espera: "Sin confirmar" };
 const ETIQUETA_CORTA = { suspendido: "Susp.", aplazado: "Aplaz.", cancelado: "Canc." };
@@ -67,8 +67,8 @@ function cuentaHTML(p, aviso) {
 
 function pintarCuentas() {
   const vistos = {};
-  document.querySelectorAll("[data-cuenta], [data-hora], [data-falta], [data-canal]").forEach((h) => {
-    const id = h.dataset.cuenta || h.dataset.hora || h.dataset.falta || h.dataset.canal;
+  document.querySelectorAll("[data-cuenta], [data-hora], [data-falta], [data-canal], [data-agendar]").forEach((h) => {
+    const id = h.dataset.cuenta || h.dataset.hora || h.dataset.falta || h.dataset.canal || h.dataset.agendar;
     if (!vistos[id]) {
       const p = PARTIDOS.find((x) => x.id === id);
       vistos[id] = { p, aviso: p && avisoDe(p) };
@@ -79,6 +79,11 @@ function pintarCuentas() {
     if (h.dataset.canal) {
       const html = canalHTML(canalesDe(p, aviso), h.dataset.modo);
       if (h.clave !== html) { h.clave = html; h.innerHTML = html; }
+      return;
+    }
+    if (h.dataset.agendar) {
+      const html = agendarHTML(p, aviso), clave = html + IDIOMA;
+      if (h.clave !== clave) { h.clave = clave; h.innerHTML = html; }
       return;
     }
     if (h.dataset.cuenta) {
@@ -122,6 +127,7 @@ function tarjetaProximo(p) {
     <div class="proximo-duelo">${clubTarjeta(p.local)}<span class="proximo-vs">vs</span>${clubTarjeta(p.visita)}</div>
     <p class="proximo-fecha"><span class="cuando"><span>${fechaLarga(p.fecha)}</span>, ${p.hora}</span><span>${esc(p.estadio)}</span><span class="canal" data-canal="${p.id}"></span></p>
     <div class="cuenta" data-cuenta="${p.id}"></div>
+    <div class="agendar-hueco" data-agendar="${p.id}"></div>
     <a class="proximo-ver" href="${BASE}partido/${p.id}/">Ver la previa</a>
   </article>`;
 }

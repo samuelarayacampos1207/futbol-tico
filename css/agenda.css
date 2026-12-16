@@ -61,6 +61,21 @@ p.canal { text-align: center; color: var(--tinta-2); }
 .aviso li a:hover span { text-decoration: underline; text-underline-offset: 3px; }
 .aviso li small { display: block; font-size: var(--t-1); font-weight: 400; color: var(--tinta-2); margin-top: 2px; }
 
+/* Calendarios */
+.agendar-hueco:empty { display: none; }
+.agendar-hueco { text-align: center; }
+.marcador .agendar-hueco { margin-top: 14px; }
+.agendar summary { display: inline-block; cursor: pointer; padding: 12px 4px; color: var(--acento); font-weight: 600; font-size: var(--t-2); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; list-style: none; }
+.agendar summary::-webkit-details-marker { display: none; }
+.agendar > span { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding-top: 6px; }
+.agendar > span a, .cal-botones a, .cal-botones button { display: inline-block; padding: 12px 14px; border: 1px solid var(--filete); border-radius: var(--r-s); background: none; color: var(--tinta); font: 600 var(--t-2)/1.2 var(--f-texto); cursor: pointer; transition: border-color .18s; }
+.agendar > span a:hover, .cal-botones a:hover, .cal-botones button:hover { border-color: var(--acento); color: var(--acento); }
+.calendarios { list-style: none; margin: 0; padding: 0; }
+.calendarios li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding: 14px 0; border-bottom: 1px solid var(--filete); }
+.cal-nombre { display: inline-flex; align-items: center; gap: 12px; }
+.cal-nombre strong { font-weight: 600; }
+.cal-botones { display: flex; flex-wrap: wrap; gap: 8px; }
+
 /* En el encabezado del partido */
 .marcador.sin-fecha .m-res .hora { text-decoration: line-through; text-decoration-thickness: 2px; opacity: .75; }
 .marcador .cuenta { max-width: 520px; margin: 26px auto 0; }

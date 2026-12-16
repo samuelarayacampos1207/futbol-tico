@@ -15,7 +15,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).parent
 SITIO = "https://futboltico.pages.dev/"
-CARPETAS = ["noticias", "tabla", "partidos", "partido", "estadisticas", "jugador", "equipos", "equipo", "historia", "simulador"]
+CARPETAS = ["noticias", "calendario", "tabla", "partidos", "partido", "estadisticas", "jugador", "equipos", "equipo", "historia", "simulador"]
 VERIFICACION = ["Ny_2_fOg8yJtatwFDKDf8cM99dWyklUVs4-scgdbXp4", "39Ks6q-ESOq0feGkLEHspGEVOjboXkMekjxS6Uz7BJk"]
 DIAS = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
@@ -388,6 +388,27 @@ def hacer_partido(p):
     pagina(f"partido/{p['id']}", f"{duelo(p)}: {DETALLE['partido']}", texto, html, datos_partido(p))
 
 
+def hacer_calendarios():
+    import calendario
+    def datos(p):
+        ida = [t for t in tandas if p["id"] in t and len(t) > 1]
+        ronda = nombre_ronda(clave_ronda(p)) + ((", ida" if ida[0][0] == p["id"] else ", vuelta") if ida else "")
+        tv = canales(p)
+        marcador = f" {p['golesLocal']}-{p['golesVisita']} " if fin(p) else " vs "
+        return {**{k: p[k] for k in ("id", "fecha", "local", "visita")}, "hora": "" if p.get("sinHora") else p["hora"], "lugar": p["estadio"], "aviso": aviso(p), "jugado": fin(p),
+                "titulo": corto(p["local"]) + marcador + corto(p["visita"]), "url": f"{SITIO}partido/{p['id']}/",
+                "detalle": "\n".join(filter(None, [f"Primera División de Costa Rica, {TORNEO}", ronda, f"Dónde ver: {tv}" if tv else "", f"{SITIO}partido/{p['id']}/"]))}
+    tandas = []
+    for fase in ("semifinal", "final"):
+        grupos = {}
+        for p in PARTIDOS:
+            if p["fase"] == fase:
+                grupos.setdefault(tuple(sorted((p["local"], p["visita"]))), []).append(p["id"])
+        tandas += [ids[i:i + 2] for ids in grupos.values() for i in range(0, len(ids), 2)]
+    n = calendario.escribir(list(map(datos, PARTIDOS)), {i: x["corto"] for i, x in EQ.items()})
+    print(f"{n} calendarios")
+
+
 def main():
     clubes = [r["equipo"] for r in TABLA] or list(EQ)
     proximos = [p for p in PARTIDOS if not fin(p) and p["estado"] != "en_vivo"]
@@ -401,6 +422,12 @@ def main():
     fija("tabla/acumulada", cabecera("La lucha por no descender", PAGINAS["tabla/acumulada"][1]) + tabla_html(tabla_acumulada(), "acumulada"))
     fija("tabla/local", cabecera("Los mejores en casa", PAGINAS["tabla/local"][1]) + tabla_html(tabla_de("local"), "local"))
     fija("tabla/visita", cabecera("Los mejores de visita", PAGINAS["tabla/visita"][1]) + tabla_html(tabla_de("visita"), "visita"))
+    ics = lambda a, t: f'<li><a href="{SITIO.replace("https", "webcal")}calendario/{a}.ics">{e(t)}</a></li>'
+    fija("calendario", cabecera("Los partidos en tu calendario", PAGINAS["calendario"][1]) + f'<ul>{ics("liga", "Todos los partidos")}{"".join(ics(i, EQ[i]["corto"]) for i in clubes)}</ul>')
+    try:
+        hacer_calendarios()
+    except Exception as error:  # un fallo aquí no frena las páginas
+        print(f"::warning::No se pudieron escribir los calendarios: {error}")
     fija("simulador", cabecera("¿Y si…?", PAGINAS["simulador"][1], "Simulador") + seccion("Partidos que faltan", lista_partidos(proximos)))
     fija("noticias", cabecera("Noticias", "", "Fútbol de Costa Rica") + titulares(cuantos=30))
     fija("equipos", cabecera(f"Los {len(EQ)} de Primera") + f'<ul>{"".join("<li>" + enlace("equipo/" + i, e(EQ[i]["nombre"])) + "</li>" for i in clubes)}</ul>')

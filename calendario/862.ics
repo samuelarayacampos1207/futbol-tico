@@ -1,0 +1,281 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Futbol Tico//Calendario//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+NAME:Herediano · Fútbol Tico
+X-WR-CALNAME:Herediano · Fútbol Tico
+X-WR-TIMEZONE:America/Costa_Rica
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VEVENT
+UID:partido-401876882@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20260724T020000Z
+DTEND:20260724T040000Z
+SUMMARY:Herediano 1-1 Puntarenas
+LOCATION:Estadio Carlos Alvarado
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 1\nhttps://futboltico.pages.dev/partido/401876882/
+URL:https://futboltico.pages.dev/partido/401876882/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-07-23
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876885@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20260803T003000Z
+DTEND:20260803T023000Z
+SUMMARY:Inter SC 1-1 Herediano
+LOCATION:Estadio Carlos Ugalde Álvarez
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 2\nhttps://futboltico.pages.dev/partido/401876885/
+URL:https://futboltico.pages.dev/partido/401876885/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-08-02
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876874@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20260810T000000Z
+DTEND:20260810T020000Z
+SUMMARY:Herediano 0-3 Alajuelense
+LOCATION:Estadio Carlos Alvarado
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 3\nhttps://futboltico.pages.dev/partido/401876874/
+URL:https://futboltico.pages.dev/partido/401876874/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-08-09
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876871@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20260815T020000Z
+DTEND:20260815T040000Z
+SUMMARY:San Carlos 1-0 Herediano
+LOCATION:Estadio Carlos Ugalde Álvarez
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 4\nhttps://futboltico.pages.dev/partido/401876871/
+URL:https://futboltico.pages.dev/partido/401876871/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-08-14
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876867@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20260823T020000Z
+DTEND:20260823T040000Z
+SUMMARY:Herediano 0-3 Sporting
+LOCATION:Estadio Carlos Alvarado
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 5\nhttps://futboltico.pages.dev/partido/401876867/
+URL:https://futboltico.pages.dev/partido/401876867/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-08-22
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876862@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20260830T170000Z
+DTEND:20260830T190000Z
+SUMMARY:Cartaginés 1-0 Herediano
+LOCATION:Estadio José Rafael "Fello" Meza Ivankovich
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 6\nhttps://futboltico.pages.dev/partido/401876862/
+URL:https://futboltico.pages.dev/partido/401876862/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-08-30
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876858@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20260905T230000Z
+DTEND:20260906T010000Z
+SUMMARY:Herediano 2-3 Pérez Zeledón
+LOCATION:Estadio Carlos Alvarado
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 7\nhttps://futboltico.pages.dev/partido/401876858/
+URL:https://futboltico.pages.dev/partido/401876858/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-09-05
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876854@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20260913T020000Z
+DTEND:20260913T040000Z
+SUMMARY:Escorpiones 0-2 Herediano
+LOCATION:Estadio Ricardo Saprissa
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 8\nhttps://futboltico.pages.dev/partido/401876854/
+URL:https://futboltico.pages.dev/partido/401876854/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-09-12
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876850@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20260920T020000Z
+DTEND:20260920T040000Z
+SUMMARY:Saprissa 2-0 Herediano
+LOCATION:Estadio Ricardo Saprissa
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 9\nhttps://futboltico.pages.dev/partido/401876850/
+URL:https://futboltico.pages.dev/partido/401876850/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-09-19
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876847@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20261011T020000Z
+DTEND:20261011T040000Z
+SUMMARY:Herediano 0-1 San Carlos
+LOCATION:Estadio Carlos Alvarado
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 10\nhttps://futboltico.pages.dev/partido/401876847/
+URL:https://futboltico.pages.dev/partido/401876847/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-10-10
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876841@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20261015T020000Z
+DTEND:20261015T040000Z
+SUMMARY:Alajuelense 1-1 Herediano
+LOCATION:Alejandro Morera Soto
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 11\nhttps://futboltico.pages.dev/partido/401876841/
+URL:https://futboltico.pages.dev/partido/401876841/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-10-14
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876837@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20261018T220000Z
+DTEND:20261019T000000Z
+SUMMARY:Pérez Zeledón 0-3 Herediano
+LOCATION:Estadio Municipal de Pérez Zeledón
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 12\nhttps://futboltico.pages.dev/partido/401876837/
+URL:https://futboltico.pages.dev/partido/401876837/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-10-18
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876834@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20261025T020000Z
+DTEND:20261025T040000Z
+SUMMARY:Herediano 3-1 Cartaginés
+LOCATION:Estadio Carlos Alvarado
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 13\nhttps://futboltico.pages.dev/partido/401876834/
+URL:https://futboltico.pages.dev/partido/401876834/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-10-24
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876828@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20261101T020000Z
+DTEND:20261101T040000Z
+SUMMARY:Sporting 1-0 Herediano
+LOCATION:Estadio Puente Piedra
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 14\nhttps://futboltico.pages.dev/partido/401876828/
+URL:https://futboltico.pages.dev/partido/401876828/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-10-31
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876827@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20261106T020000Z
+DTEND:20261106T040000Z
+SUMMARY:Herediano 0-2 Saprissa
+LOCATION:Estadio Carlos Alvarado
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 15\nhttps://futboltico.pages.dev/partido/401876827/
+URL:https://futboltico.pages.dev/partido/401876827/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-11-05
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876888@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20261109T003000Z
+DTEND:20261109T023000Z
+SUMMARY:Herediano 1-1 Inter SC
+LOCATION:Estadio Carlos Alvarado
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 16\nhttps://futboltico.pages.dev/partido/401876888/
+URL:https://futboltico.pages.dev/partido/401876888/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-11-08
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876816@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20261121T233000Z
+DTEND:20261122T013000Z
+SUMMARY:Puntarenas 2-1 Herediano
+LOCATION:Estadio Lito Pérez
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 17\nhttps://futboltico.pages.dev/partido/401876816/
+URL:https://futboltico.pages.dev/partido/401876816/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-11-21
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876813@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20261128T020000Z
+DTEND:20261128T040000Z
+SUMMARY:Herediano 2-1 Escorpiones
+LOCATION:Estadio Carlos Alvarado
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 18\nhttps://futboltico.pages.dev/partido/401876813/
+URL:https://futboltico.pages.dev/partido/401876813/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-11-27
+END:VEVENT
+END:VCALENDAR

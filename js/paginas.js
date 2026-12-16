@@ -8,6 +8,7 @@ const PAGINAS = {
   "tabla/local": ["Tabla de local", "Puntos, goles y resultados de los equipos de la Primera División de Costa Rica en los partidos de casa."],
   "tabla/visita": ["Tabla de visita", "Puntos, goles y resultados de los equipos de la Primera División de Costa Rica en los partidos fuera de casa."],
   "partidos": ["Partidos y resultados por jornada", "Calendario y resultados de la Primera División de Costa Rica, jornada por jornada, con semifinales y final."],
+  "calendario": ["Calendario de la Primera División", "Suscríbete al calendario de tu equipo o de toda la Primera División de Costa Rica en Google, iPhone u Outlook. Se actualiza solo."],
   "estadisticas": ["Goleadores de la Primera División", "Los máximos goleadores del torneo de Costa Rica y los minutos en que caen los goles."],
   "estadisticas/jugadores": ["Estadísticas de jugadores", "Goles, partidos, titularidades y tarjetas de los jugadores de la Primera División de Costa Rica."],
   "estadisticas/equipos": ["Estadísticas de equipos", "Mejor ataque, mejor defensa, vallas invictas y rendimiento en casa y de visita en la Primera División de Costa Rica."],

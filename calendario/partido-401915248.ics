@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Futbol Tico//Calendario//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+NAME:Cartaginés vs Alajuelense
+X-WR-CALNAME:Cartaginés vs Alajuelense
+X-WR-TIMEZONE:America/Costa_Rica
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VEVENT
+UID:partido-401915248@futboltico.pages.dev
+DTSTAMP:20261216T050051Z
+SEQUENCE:1
+DTSTART:20261220T020000Z
+DTEND:20261220T040000Z
+SUMMARY:Cartaginés vs Alajuelense
+LOCATION:Estadio José Rafael "Fello" Meza Ivankovich
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nFina
+ l\, vuelta\nDónde ver: FUTV\nhttps://futboltico.pages.dev/partido/4019152
+ 48/
+URL:https://futboltico.pages.dev/partido/401915248/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-12-19
+END:VEVENT
+END:VCALENDAR

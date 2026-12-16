@@ -1,0 +1,281 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Futbol Tico//Calendario//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+NAME:Inter SC · Fútbol Tico
+X-WR-CALNAME:Inter SC · Fútbol Tico
+X-WR-TIMEZONE:America/Costa_Rica
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VEVENT
+UID:partido-401876884@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20260725T230000Z
+DTEND:20260726T010000Z
+SUMMARY:Cartaginés 3-1 Inter SC
+LOCATION:Estadio José Rafael "Fello" Meza Ivankovich
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 1\nhttps://futboltico.pages.dev/partido/401876884/
+URL:https://futboltico.pages.dev/partido/401876884/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-07-25
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876885@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20260803T003000Z
+DTEND:20260803T023000Z
+SUMMARY:Inter SC 1-1 Herediano
+LOCATION:Estadio Carlos Ugalde Álvarez
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 2\nhttps://futboltico.pages.dev/partido/401876885/
+URL:https://futboltico.pages.dev/partido/401876885/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-08-02
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876901@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20260809T210000Z
+DTEND:20260809T230000Z
+SUMMARY:Inter SC 2-0 San Carlos
+LOCATION:Estadio Carlos Ugalde Álvarez
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 3\nhttps://futboltico.pages.dev/partido/401876901/
+URL:https://futboltico.pages.dev/partido/401876901/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-08-09
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876900@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20260816T220000Z
+DTEND:20260817T000000Z
+SUMMARY:Pérez Zeledón 0-1 Inter SC
+LOCATION:Estadio Municipal de Pérez Zeledón
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 4\nhttps://futboltico.pages.dev/partido/401876900/
+URL:https://futboltico.pages.dev/partido/401876900/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-08-16
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876899@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20260823T210000Z
+DTEND:20260823T230000Z
+SUMMARY:Inter SC 1-0 Saprissa
+LOCATION:Estadio Carlos Ugalde Álvarez
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 5\nhttps://futboltico.pages.dev/partido/401876899/
+URL:https://futboltico.pages.dev/partido/401876899/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-08-23
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876898@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20260829T020000Z
+DTEND:20260829T040000Z
+SUMMARY:Sporting 2-0 Inter SC
+LOCATION:Estadio Puente Piedra
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 6\nhttps://futboltico.pages.dev/partido/401876898/
+URL:https://futboltico.pages.dev/partido/401876898/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-08-28
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876897@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20260905T020000Z
+DTEND:20260905T040000Z
+SUMMARY:Escorpiones 0-2 Inter SC
+LOCATION:Estadio Ricardo Saprissa
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 7\nhttps://futboltico.pages.dev/partido/401876897/
+URL:https://futboltico.pages.dev/partido/401876897/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-09-04
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876896@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20260912T230000Z
+DTEND:20260913T010000Z
+SUMMARY:Inter SC 1-1 Puntarenas
+LOCATION:Estadio Carlos Ugalde Álvarez
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 8\nhttps://futboltico.pages.dev/partido/401876896/
+URL:https://futboltico.pages.dev/partido/401876896/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-09-12
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876895@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20260920T230000Z
+DTEND:20260921T010000Z
+SUMMARY:Alajuelense 5-0 Inter SC
+LOCATION:Alejandro Morera Soto
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 9\nhttps://futboltico.pages.dev/partido/401876895/
+URL:https://futboltico.pages.dev/partido/401876895/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-09-20
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876894@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20261010T210000Z
+DTEND:20261010T230000Z
+SUMMARY:Inter SC 1-1 Pérez Zeledón
+LOCATION:Estadio Carlos Ugalde Álvarez
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 10\nhttps://futboltico.pages.dev/partido/401876894/
+URL:https://futboltico.pages.dev/partido/401876894/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-10-10
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876893@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20261014T020000Z
+DTEND:20261014T040000Z
+SUMMARY:San Carlos 1-2 Inter SC
+LOCATION:Estadio Carlos Ugalde Álvarez
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 11\nhttps://futboltico.pages.dev/partido/401876893/
+URL:https://futboltico.pages.dev/partido/401876893/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-10-13
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876892@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20261018T020000Z
+DTEND:20261018T040000Z
+SUMMARY:Inter SC 2-3 Alajuelense
+LOCATION:Estadio Carlos Ugalde Álvarez
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 12\nhttps://futboltico.pages.dev/partido/401876892/
+URL:https://futboltico.pages.dev/partido/401876892/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-10-17
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876891@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20261025T000000Z
+DTEND:20261025T020000Z
+SUMMARY:Puntarenas 3-1 Inter SC
+LOCATION:Estadio Lito Pérez
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 13\nhttps://futboltico.pages.dev/partido/401876891/
+URL:https://futboltico.pages.dev/partido/401876891/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-10-24
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876890@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20261031T000000Z
+DTEND:20261031T020000Z
+SUMMARY:Inter SC 2-3 Escorpiones
+LOCATION:Estadio Carlos Ugalde Álvarez
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 14\nhttps://futboltico.pages.dev/partido/401876890/
+URL:https://futboltico.pages.dev/partido/401876890/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-10-30
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876889@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20261105T230000Z
+DTEND:20261106T010000Z
+SUMMARY:Inter SC 1-1 Cartaginés
+LOCATION:Estadio Carlos Ugalde Álvarez
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 15\nhttps://futboltico.pages.dev/partido/401876889/
+URL:https://futboltico.pages.dev/partido/401876889/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-11-05
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876888@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20261109T003000Z
+DTEND:20261109T023000Z
+SUMMARY:Herediano 1-1 Inter SC
+LOCATION:Estadio Carlos Alvarado
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 16\nhttps://futboltico.pages.dev/partido/401876888/
+URL:https://futboltico.pages.dev/partido/401876888/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-11-08
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876887@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20261122T220000Z
+DTEND:20261123T000000Z
+SUMMARY:Inter SC 2-4 Sporting
+LOCATION:Estadio Carlos Ugalde Álvarez
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 17\nhttps://futboltico.pages.dev/partido/401876887/
+URL:https://futboltico.pages.dev/partido/401876887/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-11-22
+END:VEVENT
+BEGIN:VEVENT
+UID:partido-401876886@futboltico.pages.dev
+DTSTAMP:20261216T045935Z
+SEQUENCE:0
+DTSTART:20261129T010000Z
+DTEND:20261129T030000Z
+SUMMARY:Saprissa 3-1 Inter SC
+LOCATION:Estadio Ricardo Saprissa
+DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nJorn
+ ada 18\nhttps://futboltico.pages.dev/partido/401876886/
+URL:https://futboltico.pages.dev/partido/401876886/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-FECHA-ORIGINAL:2026-11-28
+END:VEVENT
+END:VCALENDAR
