@@ -8,16 +8,16 @@
   <meta name="google-site-verification" content="Ny_2_fOg8yJtatwFDKDf8cM99dWyklUVs4-scgdbXp4">
   <meta name="google-site-verification" content="39Ks6q-ESOq0feGkLEHspGEVOjboXkMekjxS6Uz7BJk">
   <link rel="canonical" href="https://futboltico.pages.dev/">
-  <meta name="theme-color" content="#f8f9f4">
+  <meta name="theme-color" content="#fcfbf7">
   <script>
     /* Antes de pintar, para que la página no parpadee en claro */
-    try { document.documentElement.dataset.tema = localStorage.getItem("tema") || (matchMedia("(prefers-color-scheme: dark)").matches ? "oscuro" : "claro"); } catch { document.documentElement.dataset.tema = "claro"; }
+    try { document.documentElement.dataset.tema = localStorage.getItem("tema") === "oscuro" ? "oscuro" : "claro"; } catch { document.documentElement.dataset.tema = "claro"; }
   </script>
   <link rel="icon" href="img/icono.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="img/icono-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,24,500;0,24,600;1,24,500&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,24,500;0,24,600;1,24,500&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
   <link rel="stylesheet" href="css/estilos.css">
   <link rel="stylesheet" href="css/estadisticas.css">
   <link rel="stylesheet" href="css/cancha.css">

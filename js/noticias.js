@@ -37,7 +37,7 @@ const tiempoNota = (n, texto) => `<time datetime="${esc(n.d)}">${texto}</time>`;
 /* La imagen es la que cada medio ofrece para compartir su nota. Si no hay o falla, se muestran los escudos */
 function sinImagen(ids) {
   const es = ids.filter((i) => EQ[i]).slice(0, 2);
-  return `<span class="nota-img sin cesped">${es.length ? es.map((i) => escudo(EQ[i], "l")).join("") : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h12.500v14.500H6A2 2 0 0 1 4 17.500zM16.500 9H20v8.500a2 2 0 0 1-2 2h-1.500M7.200 9h6M7.200 12.500h6M7.200 16h3.500"/></svg>`}</span>`;
+  return `<span class="nota-img sin">${es.length ? es.map((i) => escudo(EQ[i], "l")).join("") : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h12.500v14.500H6A2 2 0 0 1 4 17.500zM16.500 9H20v8.500a2 2 0 0 1-2 2h-1.500M7.200 9h6M7.200 12.500h6M7.200 16h3.500"/></svg>`}</span>`;
 }
 const imagenNota = (n, ya) => (n.i ? `<span class="nota-img"><img src="${esc(urlSegura(n.i))}" alt="" data-nota="${esc(n.e.join(" "))}" ${ya ? "" : 'loading="lazy"'} decoding="async"></span>` : sinImagen(n.e));
 
@@ -53,7 +53,7 @@ function filaNota(n, relativa) {
 function vistaNoticias(m) {
   const club = EQ[m[1]];
   return `
-  <header class="titulo-pagina banda cesped"><p class="antetitulo">Fútbol de Costa Rica</p>
+  <header class="titulo-pagina banda"><p class="antetitulo">Fútbol de Costa Rica</p>
     <h1>${club ? `Noticias de ${esc(club.corto)}` : "Noticias"}</h1>
     <p class="bajada" data-noticias="estado">Buscando las últimas noticias…</p></header>
   <nav class="filtro-clubes" aria-label="Filtrar por club">

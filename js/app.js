@@ -38,7 +38,26 @@ function textoSobre(hex) {
   const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
   return 0.299 * r + 0.587 * g + 0.114 * b > 150 ? "#211a17" : "#fff";
 }
-const varsEquipo = (e) => `--c1:${e.color};--c2:${e.color2};--t:${textoSobre(e.color)}`;
+/* Contraste WCAG entre dos colores "#rrggbb" */
+const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+const luz = (hex) => rgb(hex).map((v) => v / 255).map((v) => (v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)).reduce((s, v, i) => s + v * [.2126, .7152, .0722][i], 0);
+const contraste = (a, b) => { const [x, y] = [luz(a), luz(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+/* El color del club, aclarado u oscurecido lo justo para distinguirse del fondo (3 a 1).
+   Si el principal es casi igual al fondo, se usa el segundo. */
+const FONDO = { claro: "#fcfbf7", oscuro: "#111613" }; // --papel en css/estilos.css
+const _tonos = {};
+function tonoClub(e, tema) {
+  return (_tonos[e.id + tema] ||= (() => {
+    const fondo = FONDO[tema], meta = rgb(tema === "claro" ? "#000000" : "#ffffff");
+    const base = contraste(e.color, fondo) < (tema === "claro" ? 2.2 : 1.3) && contraste(e.color2, fondo) >= 3 ? e.color2 : e.color;
+    for (let k = 0; k <= 1; k += .04) {
+      const c = "#" + rgb(base).map((v, i) => Math.round(v + (meta[i] - v) * k).toString(16).padStart(2, "0")).join("");
+      if (contraste(c, fondo) >= 3) return c;
+    }
+    return base;
+  })());
+}
+const varsEquipo = (e) => `--c1:${e.color};--c2:${e.color2};--t:${textoSobre(e.color)};--cl:${tonoClub(e, "claro")};--cd:${tonoClub(e, "oscuro")}`;
 
 /* ---------- rondas: jornadas, semifinales y final ---------- */
 const NOMBRE_FASE = { semifinal: "Semifinales", final: "Gran final", cuartos: "Cuartos de final" };
@@ -246,7 +265,7 @@ function vistaInicio() {
 
 /* ---------- TABLA ---------- */
 function vistaTabla() {
-  return `<header class="titulo-pagina banda cesped"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>Tabla de posiciones</h1>
+  return `<header class="titulo-pagina banda"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>Tabla de posiciones</h1>
     ${D.torneo.jornadas ? `<p class="bajada">Fase regular: ${D.torneo.jornadas} jornadas. Los primeros ${D.torneo.clasifican} pasan a semifinales.</p>` : ""}</header>
   ${tablaHTML(tabla(), false)}
   ${D.tabla.length ? `<p class="nota">Racha: últimos cinco partidos (incluye eliminatorias). G ganó · E empató · P perdió.</p>` : ""}`;
@@ -256,12 +275,12 @@ function vistaTabla() {
 function vistaPartidos(m) {
   const todas = rondas();
   const sel = todas.find((r) => r.clave === m[1]) || rondaActual();
-  if (!sel) return `<header class="titulo-pagina banda cesped"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>Partidos</h1></header>${sinPartidos()}`;
+  if (!sel) return `<header class="titulo-pagina banda"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>Partidos</h1></header>${sinPartidos()}`;
   const nav = todas.map((r) => `<a href="#/partidos/${r.clave}" class="${r.clave === sel.clave ? "activa" : ""} ${r.partidos.every(fin) ? "" : "pendiente"}" ${r.clave === sel.clave ? 'aria-current="true"' : ""}>${corto(r.clave)}</a>`).join("");
   const i = todas.findIndex((r) => r.clave === sel.clave);
   const porDia = {};
   sel.partidos.forEach((p) => (porDia[p.fecha] ||= []).push(p));
-  return `<header class="titulo-pagina banda cesped"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>${esc(sel.nombre)}</h1></header>
+  return `<header class="titulo-pagina banda"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>${esc(sel.nombre)}</h1></header>
   <nav class="rondas" aria-label="Rondas">${nav}</nav>
   ${Object.entries(porDia).map(([f, ps]) => `<h2 class="dia">${fechaLarga(f)}</h2><div class="lista">${ps.map((p) => filaPartido(p)).join("")}</div>`).join("")}
   <div class="paginar">${i > 0 ? `<a href="#/partidos/${todas[i - 1].clave}">← ${esc(todas[i - 1].nombre)}</a>` : "<span></span>"}${i < todas.length - 1 ? `<a href="#/partidos/${todas[i + 1].clave}">${esc(todas[i + 1].nombre)} →</a>` : ""}</div>`;
@@ -333,6 +352,22 @@ function cronologia(p) {
   return filas ? `<ol class="cronologia">${filas}</ol>` : `<p class="nota">Sin incidencias registradas.</p>`;
 }
 
+/* Línea del partido: los goles en su minuto, de 0 a 90 (o 120). Solo si la fuente dio el minuto de todos.
+   Es un dibujo: la lista de goles del encabezado dice lo mismo en texto. */
+function lineaPartido(p) {
+  const goles = p.eventos.filter((e) => e.tipo === "gol"), total = p.golesLocal + p.golesVisita;
+  if (!conMarcador(p) || !total || goles.length !== total) return "";
+  const largo = Math.max(...goles.map((e) => e.orden)) >= 91 ? 120 : 90, lugar = (e) => Math.min(98, (e.orden / largo) * 100);
+  const ultimo = { local: -99, visita: -99 };
+  const marcas = goles.slice().sort((a, b) => a.orden - b.orden).map((e) => {
+    const x = lugar(e), junto = x - ultimo[e.equipo] < 7.5;
+    if (!junto) ultimo[e.equipo] = x;
+    return `<span class="gol-l ${e.equipo}" style="left:${x.toFixed(1)}%;${varsEquipo(EQ[p[e.equipo]])}">${junto ? "" : esc(e.min)}</span>`;
+  }).join("");
+  const va = p.estado === "en_vivo" ? Math.min(100, ((parseInt(p.reloj, 10) || 0) / largo) * 100) : 100;
+  return `<div class="linea-p ${va < 100 ? "viva" : ""}" style="--va:${va}%" aria-hidden="true">${[0, 45, 90, ...(largo > 90 ? [120] : [])].map((m) => `<i class="corte" style="left:min(${(m / largo) * 100}%, 100% - 1px)"></i>`).join("")}${marcas}</div>`;
+}
+
 function vistaPartido(m) {
   const p = PARTIDOS.find((x) => x.id === m[1]);
   if (!p) return noEncontrado();
@@ -362,7 +397,7 @@ function vistaPartido(m) {
     ${vivo ? "" : minutos}`;
   }
   return `
-  <header class="marcador banda cesped" data-partido="${p.id}">
+  <header class="marcador banda" data-partido="${p.id}">
     <h1 class="oculto">${esc(L.corto)} ${f ? `${p.golesLocal}-${p.golesVisita}` : "vs"} ${esc(V.corto)}</h1>
     <p class="antetitulo">${esc(nombreRonda(claveRonda(p)))} · ${fechaLarga(p.fecha)} · ${p.hora} · ${esc(p.estadio)}</p>
     <div class="marcador-fila">
@@ -373,6 +408,7 @@ function vistaPartido(m) {
     </div>
     ${f ? "" : `<div class="cuenta" data-cuenta="${p.id}"></div>`}
     ${f ? `<div class="m-goles"><ul>${listaGoles(p, "local")}</ul><ul>${listaGoles(p, "visita")}</ul></div>` : ""}
+    ${lineaPartido(p)}
     ${p.estado === "en_vivo" ? `<p id="nota-vivo"></p>` : ""}
     <div class="resumen-video" data-resumen="${p.id}"></div>
   </header>
@@ -387,7 +423,7 @@ function vistaEquipos() {
     <span class="fe-nombre"><strong>${esc(r.eq.nombre)}</strong><span>${esc(r.eq.estadio)}</span></span>
     <span class="fe-dato">${r.pts == null ? "" : `${r.pts}<small>pts</small>`}</span>
     <span class="fe-forma">${formaHTML(forma(r.equipo))}</span></a>`).join("");
-  return `<header class="titulo-pagina banda cesped"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>Equipos</h1>
+  return `<header class="titulo-pagina banda"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>Equipos</h1>
     ${t.length ? `<p class="bajada">${D.equipos.length} clubes, ordenados por su posición en la fase regular.</p>` : ""}</header>
   <div class="lista-equipos">${filas}</div>`;
 }
@@ -416,7 +452,7 @@ function vistaEquipo(m) {
     <div><dt>Posición</dt><dd>${r.pos}.º</dd></div>
     <div><dt>Puntos</dt><dd>${r.pts}</dd></div>
     <div><dt>G · E · P</dt><dd>${r.pg}·${r.pe}·${r.pp}</dd></div>
-    <div><dt>Goles</dt><dd>${r.gf}<small>a favor</small> ${r.gc}<small>en contra</small></dd></div>
+    <div><dt>Goles</dt><dd><span>${r.gf}<small>a favor</small></span> <span>${r.gc}<small>en contra</small></span></dd></div>
     ${maximo && goles[maximo.id] ? `<div class="ancho"><dt>Máximo goleador</dt><dd>${enlaceJ(maximo.id)} <small>${goles[maximo.id]} goles</small></dd></div>` : ""}
   </dl>` : ""}
   <div class="columnas">
@@ -427,14 +463,14 @@ function vistaEquipo(m) {
 }
 
 function noEncontrado() {
-  return `<header class="titulo-pagina banda cesped"><h1>No encontramos esa página</h1><p class="bajada"><a href="#/">Volver a la portada</a></p></header>`;
+  return `<header class="titulo-pagina banda"><h1>No encontramos esa página</h1><p class="bajada"><a href="#/">Volver a la portada</a></p></header>`;
 }
 
 /* Si una vista falla al dibujarse, queda registrado y se muestra un aviso en lugar de una página en blanco */
 function dibujar(vista, m) {
   try { return vista(m); } catch (e) {
     console.error(e);
-    return `<header class="titulo-pagina banda cesped"><h1>No se pudo mostrar esta página</h1><p class="bajada">Es un error del sitio. <a href="#/">Volver a la portada</a></p></header>`;
+    return `<header class="titulo-pagina banda"><h1>No se pudo mostrar esta página</h1><p class="bajada">Es un error del sitio. <a href="#/">Volver a la portada</a></p></header>`;
   }
 }
 

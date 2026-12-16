@@ -28,7 +28,7 @@ function filaH(p, conTorneo = true) {
 }
 
 function vistaHistoria(m) {
-  if (!hist()) return `<header class="titulo-pagina banda cesped"><h1>Historia</h1><p class="bajada" id="carga-hist">Abriendo el archivo…</p></header>`;
+  if (!hist()) return `<header class="titulo-pagina banda"><h1>Historia</h1><p class="bajada" id="carga-hist">Abriendo el archivo…</p></header>`;
   const [vista, a, b] = (m[1] || "").split("/");
   return ({ "": histCampeones, records: histRecords, torneos: histTorneos, duelos: histDuelos }[vista] || noEncontrado)(a, b);
 }
@@ -42,7 +42,7 @@ function histCampeones() {
   const cs = hist().palmares.campeones, t = {};
   cs.forEach((c) => { const x = (t[c.campeon] ||= { club: c.campeon, n: 0 }); x.n++; x.ultimo = c.torneo; });
   const orden = Object.values(t).sort((a, b) => b.n - a.n || a.club.localeCompare(b.club)), max = orden[0].n;
-  return `<header class="titulo-pagina banda cesped"><p class="antetitulo">Desde 1921</p><h1>Los campeones</h1><p class="bajada">${cs.length} títulos repartidos entre ${orden.length} clubes. En 1954, 1956 y 1990 no hubo campeón.</p></header>
+  return `<header class="titulo-pagina banda"><p class="antetitulo">Desde 1921</p><h1>Los campeones</h1><p class="bajada">${cs.length} títulos repartidos entre ${orden.length} clubes. En 1954, 1956 y 1990 no hubo campeón.</p></header>
   ${navHist("")}
   <ol class="titulos">${orden.filter((x) => x.n > 1).map((x) => `<li><span class="tt-club">${clubWiki(x.club)}</span><b style="--v:${x.n / max}"></b><span class="tt-n">${x.n}</span><small>último: ${esc(nombreTorneo(x.ultimo))}</small></li>`).join("")}</ol>
   <p class="nota">Con un título: ${orden.filter((x) => x.n === 1).map((x) => `${esc(x.club)} (${esc(nombreTorneo(x.ultimo))})`).join(", ")}.</p>
@@ -63,7 +63,7 @@ function histRecords() {
     { k: "pg", t: "G", titulo: "Ganados" }, { k: "pe", t: "E", titulo: "Empatados" }, { k: "pp", t: "P", titulo: "Perdidos" },
     { k: "gf", t: "GF", titulo: "Goles a favor" }, { k: "gc", t: "GC", titulo: "Goles en contra" }, { k: "desde", t: "Desde", titulo: "Primera participación" },
   ];
-  return `<header class="titulo-pagina banda cesped"><p class="antetitulo">Toda la historia</p><h1>Récords</h1><p class="bajada">${esc(g.nombre)} es el máximo goleador de la Primera División, con ${g.goles} goles en ${g.pj} partidos.</p></header>
+  return `<header class="titulo-pagina banda"><p class="antetitulo">Toda la historia</p><h1>Récords</h1><p class="bajada">${esc(g.nombre)} es el máximo goleador de la Primera División, con ${g.goles} goles en ${g.pj} partidos.</p></header>
   ${navHist("records")}
   <div class="tops">
     <div><h3>Más goles</h3>${lista(w.goleadores, "goles", (x) => `${x.pj} partidos`)}</div>
@@ -92,7 +92,7 @@ function histTorneos(sel) {
   const completo = reg.length === n * (n - 1) && tab.every((x) => x.pj === 2 * (n - 1));
   const c = hist().palmares.campeones.find((x) => nombreTorneo(x.torneo) === t), i = todos.indexOf(t);
   const filas = tab.map((x, k) => `<tr><td class="n">${k + 1}</td><td class="eqc">${enlaceEq(x.id)}</td><td>${x.pj}</td><td>${x.pg}</td><td>${x.pe}</td><td>${x.pp}</td><td class="m">${x.gf}</td><td class="m">${x.gc}</td><td>${x.gf > x.gc ? "+" : ""}${x.gf - x.gc}</td><td class="pts">${x.pts}</td></tr>`).join("");
-  return `<header class="titulo-pagina banda cesped"><p class="antetitulo">Torneos desde 2010</p><h1>${esc(t)}</h1><p class="bajada">${c ? `Campeón: ${esc(c.campeon)}. Subcampeón: ${esc(c.sub)}. Goleador: ${esc(c.goleador)}, ${c.goles} goles.` : t === torneoActual ? "Torneo en curso." : ""}</p></header>
+  return `<header class="titulo-pagina banda"><p class="antetitulo">Torneos desde 2010</p><h1>${esc(t)}</h1><p class="bajada">${c ? `Campeón: ${esc(c.campeon)}. Subcampeón: ${esc(c.sub)}. Goleador: ${esc(c.goleador)}, ${c.goles} goles.` : t === torneoActual ? "Torneo en curso." : ""}</p></header>
   ${navHist("torneos")}
   <div class="filtros"><label>Torneo<select id="f-torneo">${todos.map((x) => `<option value="${slug(x)}" ${x === t ? "selected" : ""}>${esc(x)}</option>`).join("")}</select></label></div>
   <div class="columnas"><div class="col-principal"><h2 class="seccion">Fase regular</h2>
@@ -120,7 +120,7 @@ function histDuelos(a, b) {
     <p class="nota">${plural(d.length, "partido", "partidos")} · Goles: ${esc(A.corto)} ${s.fa}, ${esc(B.corto)} ${s.fb}. Los definidos por penales cuentan según el marcador del partido.</p></section>
     <h2 class="seccion">Últimos enfrentamientos</h2><ul class="lista-h">${d.slice(-15).reverse().map((p) => filaH(p)).join("")}</ul>`
     : `<p class="bajada">No hay partidos entre ${esc(A.corto)} y ${esc(B.corto)} en el archivo.</p>`;
-  return `<header class="titulo-pagina banda cesped"><p class="antetitulo">Desde 2010</p><h1>Cara a cara</h1><p class="bajada">Elige dos equipos para ver cómo les ha ido entre ellos en la liga.</p></header>
+  return `<header class="titulo-pagina banda"><p class="antetitulo">Desde 2010</p><h1>Cara a cara</h1><p class="bajada">Elige dos equipos para ver cómo les ha ido entre ellos en la liga.</p></header>
   ${navHist("duelos")}
   <div class="filtros"><label>Equipo<select id="f-a">${op(a)}</select></label><label>Rival<select id="f-b">${op(b)}</select></label></div>
   ${cuerpo}

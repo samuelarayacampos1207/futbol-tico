@@ -76,10 +76,12 @@ Luego abre http://localhost:8000.
 
 ## Sistema visual
 
-- **Tono:** programa de mano de una final: serif de alto contraste, mucho aire y filetes finos.
-- **Paleta:** fondo `#f8f9f4`, superficie `#edf0e6`, texto `#14231b` y verde `#1b6540` (único acento); en oscuro, `#101713`, `#1a241e`, `#e8ede2` y `#8ecba5`. El panel verde botella se reserva para los partidos. Rojo y amarillo solo para tarjetas, derrotas y partidos en vivo. La cabecera de cada equipo y jugador lleva un tono suave del color del club.
-- **Tipografías:** Bodoni Moda (titulares y marcadores) e Instrument Sans (interfaz y tablas).
-- **Radios por tamaño:** 2 px marcas · 4 px filas y botones · 6 px bloques · 10 px cancha y piezas grandes.
+- **Tono:** papel marfil, tinta y líneas finas. Nada de cajas repetidas, sombras ni fondos de color.
+- **Paleta:** fondo `#fcfbf7`, superficie `#f2f1e9`, texto `#16211b` y verde `#17603c` (único acento); en oscuro, `#111613`, `#1b221e`, `#ebeee6` y `#8ecba5`. Rojo y amarillo solo para tarjetas, derrotas, avisos y partidos en vivo.
+- **Colores de los clubes:** solo en detalles, con `var(--club)`. `tonoClub` (en `js/app.js`) aclara u oscurece el color lo justo para que contraste 3 a 1 con cada fondo, o usa el segundo color del club.
+- **Tipografías:** Bodoni Moda solo en el logo y los títulos grandes. Todo lo demás, en Instrument Sans; las cifras, en su versión condensada (`font: 600 condensed …`).
+- **Tamaños:** de `--t-1` (14 px: fechas, unidades y encabezados de tabla) a `--t-6`. El texto normal es `--t-2`, 16 px.
+- **Línea del partido:** el sello del sitio. Muestra los goles en su minuto, de 0 a 90. Solo sale si la fuente dio el minuto de todos los goles.
 - **Movimiento:** subrayado del menú, resaltado de filas al pasar el mouse y transición suave entre páginas. Todo se desactiva si el sistema pide reducir el movimiento.
 
 > Las noticias muestran solo el titular, el medio y la hora, con enlace a la nota original. La imagen es la vista previa que cada medio ofrece para compartir su nota (`og:image`): se carga desde su servidor, sin guardar copia. No se copian textos.
@@ -88,7 +90,7 @@ Luego abre http://localhost:8000.
 
 ## Idioma y modo oscuro
 
-- Los botones **ES / EN** y el sol o la luna están arriba a la derecha. La página recuerda la elección en cada navegador. Sin elección previa, abre en español y con el modo (claro u oscuro) del teléfono o la computadora.
+- Los botones **ES / EN** y el sol o la luna están arriba a la derecha. La página recuerda la elección en cada navegador. Sin elección previa, abre en español y en modo claro.
 - El sitio se escribe en español. Las traducciones están en `js/idioma.js`: `FRASES` para textos fijos y `REGLAS` para textos con números o nombres. **Si cambias un texto del sitio, cambia también su clave allí**; si no, ese texto saldrá en español en la versión en inglés.
 - Los titulares de noticias no se traducen: se muestran como los publicó cada medio.
 - Los colores de los dos modos están al inicio de `css/estilos.css` (`:root` y `:root[data-tema="oscuro"]`).

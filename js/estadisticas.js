@@ -139,7 +139,7 @@ function vistaGoleo() {
     p.eventos.filter((e) => e.tipo === "gol").forEach((e) => { total++; tr[tramoDe(e)]++; if (e.penal) penales++; if (e.autogol) autog++; });
   });
   const max = Math.max(...tr, 1), pj = jugados().length;
-  return `<header class="titulo-pagina banda cesped"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>Los cinco goleadores</h1>
+  return `<header class="titulo-pagina banda"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>Los cinco goleadores</h1>
     <p class="bajada">Fase regular y eliminatorias, sin autogoles ni penales de tanda.</p></header>
   ${navStats("")}
   ${bloques}
@@ -184,7 +184,7 @@ function vistaStatsJugadores() {
     { k: "rojas", t: "TR*", titulo: "Tarjetas rojas" },
     { k: "edad", t: "Edad", f: (x) => x.edad ?? "–" },
   ];
-  return `<header class="titulo-pagina banda cesped"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>Jugadores</h1>
+  return `<header class="titulo-pagina banda"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>Jugadores</h1>
     <p class="bajada">Toca el título de una columna para ordenar, o un nombre para abrir su ficha.</p></header>
   ${navStats("jugadores")}
   <div class="filtros"><label>Buscar<input type="search" id="f-q" value="${esc(filtro.q)}" placeholder="Nombre del jugador" autocomplete="off"></label>
@@ -203,7 +203,7 @@ document.addEventListener("input", (ev) => {
 
 /* ---------- equipos ---------- */
 function vistaStatsEquipos() {
-  const cabeza = `<header class="titulo-pagina banda cesped"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>Equipos en cifras</h1>
+  const cabeza = `<header class="titulo-pagina banda"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>Equipos en cifras</h1>
     <p class="bajada">Solo fase regular, para comparar a todos con los mismos partidos.</p></header>
   ${navStats("equipos")}`;
   if (!D.tabla.length || !jugados().some((p) => p.fase === "regular")) return cabeza + sinPartidos();
@@ -268,7 +268,6 @@ function vistaJugador(m) {
   const otros = f.torneos ? `<h2 class="seccion">Copas, selección y otras ligas <span>2026</span></h2>
     <div class="desliza"><table class="tabla"><thead><tr><th class="eqc fija">Torneo</th>${cols.map(([, t]) => `<th>${t}</th>`).join("")}</tr></thead><tbody>${f.torneos.map((t) => `<tr><td class="eqc fija">${esc(torneoES(t.torneo))}</td>${cols.map(([k]) => `<td>${t[k] ?? "–"}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
   return `<header class="cab-equipo cab-jugador banda" style="${varsEquipo(e)}">
-    ${ft && j.dorsal ? `<span class="fondo-dorsal" aria-hidden="true">${esc(j.dorsal)}</span>` : ""}
     ${ft ? `<img class="retrato ${ft.recorte ? "" : "entera"}" src="${esc(urlSegura(ft.url))}" alt="Foto de ${esc(j.nombre)}" data-jugador="${id}">` : camiseta(j)}
     <div><p class="antetitulo"><a href="#/equipo/${e.id}">${escudo(e, "s")}${esc(e.nombre)}</a></p><h1>${esc(j.nombre)}</h1><p class="bajada">${datos.map(esc).join(" · ")}</p></div></header>
   <dl class="cifras">

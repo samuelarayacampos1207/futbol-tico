@@ -210,14 +210,13 @@ function ponerIdioma(i) {
 }
 
 /* ---------- modo claro u oscuro ---------- */
-const oscuroSistema = matchMedia("(prefers-color-scheme: dark)");
 function ponerTema(t) {
   document.documentElement.dataset.tema = t;
-  document.querySelector('meta[name="theme-color"]').content = t === "oscuro" ? "#101713" : "#f8f9f4";
+  document.querySelector('meta[name="theme-color"]').content = t === "oscuro" ? "#111613" : "#fcfbf7";
   document.getElementById("tema").setAttribute("aria-label", T(t === "oscuro" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"));
 }
-const temaActual = () => guardado.leer("tema") || (oscuroSistema.matches ? "oscuro" : "claro");
-oscuroSistema.addEventListener("change", () => ponerTema(temaActual()));
+/* El claro es el diseño por defecto; el oscuro, solo si la persona lo elige */
+const temaActual = () => (guardado.leer("tema") === "oscuro" ? "oscuro" : "claro");
 
 document.addEventListener("click", (ev) => {
   if (ev.target.closest("#tema")) {

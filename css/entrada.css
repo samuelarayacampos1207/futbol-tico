@@ -4,7 +4,7 @@
 @media (max-width: 370px) { .car-marcas button { min-width: 28px; } .car-marcas i { width: 20px; } .mancheta { gap: 10px; } .mancheta .marca { font-size: 23px; } .mancheta .mandos { gap: 2px; } .mancheta .mandos button { min-width: 36px; } }
 
 /* Entrada al abrir el sitio (js/entrada.js) */
-#entrada { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--cesped); color: var(--tiza); border-bottom: 4px solid #8ecba5; animation: e-fuera .6s 1.75s cubic-bezier(.7, 0, .2, 1) both; }
+#entrada { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--papel); color: var(--tinta); border-bottom: 1px solid var(--tinta); animation: e-fuera .6s 1.75s cubic-bezier(.7, 0, .2, 1) both; }
 #entrada.fuera { animation: e-saltar .35s cubic-bezier(.7, 0, .2, 1) both; }
 .entrada-centro { display: grid; justify-items: center; gap: 22px; }
 #entrada svg { width: clamp(132px, 34vmin, 210px); overflow: visible; }
