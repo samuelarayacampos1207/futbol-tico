@@ -1,0 +1,17 @@
+/* ---------- logo ----------
+   Una portería hecha con la F y la T; el brazo de la F es la tilde de «Fútbol». Construcción y usos: docs/logo/GUIA.md */
+.marca { display: block; flex: none; }
+.marca .logo { display: block; height: clamp(28px, 3.4vw, 42px); width: auto; overflow: visible; fill: var(--tinta); }
+.l-arco, .l-poste { fill: none; stroke: var(--acento); stroke-width: 8; }
+.l-tilde, .l-tilde-2 { fill: var(--logo-tilde); }
+@media (max-width: 370px) { .mancheta { gap: 10px; } .mancheta .marca .logo { height: 25px; } .mancheta .mandos { gap: 2px; } .mancheta .mandos button { min-width: 36px; } .car-marcas button { min-width: 28px; } .car-marcas i { width: 20px; } }
+@media (max-width: 335px) { .mancheta .marca .logo { height: 21px; } }
+
+/* Primera página de la visita: se levanta la portería, entra la tilde y aparece el nombre. 780 ms, sin tapar nada */
+[data-entra] .cabecera .l-arco { animation: l-traza .38s var(--ease) backwards; }
+[data-entra] .cabecera .l-poste { animation: l-traza .24s .22s var(--ease) backwards; }
+[data-entra] .cabecera .l-tilde { animation: l-entra .28s .36s var(--ease) backwards; }
+[data-entra] .cabecera .l-nombre { animation: l-revela .38s .4s var(--ease) backwards; }
+@keyframes l-traza { from { stroke-dasharray: 1 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1 1; stroke-dashoffset: 0; } }
+@keyframes l-entra { from { transform: translateX(-26px); opacity: 0; } }
+@keyframes l-revela { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% 0 -20% 0); } }

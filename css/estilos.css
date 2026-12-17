@@ -2,7 +2,7 @@
    Fútbol Tico: sistema visual
    Fondo claro, tinta, verde para moverse y dorado para el líder. La página se ordena
    con líneas finas y espacio, no con cajas, sombras ni fondos.
-   Bodoni Moda solo en el logo y en el título de cada página;
+   Bodoni Moda solo en el título de cada página (el logo es un dibujo: docs/logo/GUIA.md);
    cifras y nombres, en Instrument Sans condensada.
    Los colores de cada club, solo en detalles: var(--club).
    ========================================================== */
@@ -10,9 +10,9 @@
    Todos los del sitio salen de aquí. Cada uno tiene su versión clara y su versión oscura;
    app.js lee las dos para ajustar los colores de cada club. */
 /* Letras de espera: las del teléfono, ajustadas a las medidas de las nuestras. Así nada se mueve cuando llegan (css/letras.css) */
-@font-face { font-family: "Espera Texto"; font-weight: 400 500; src: local("Arial"), local("Roboto"), local("Liberation Sans"); size-adjust: 99.7%; ascent-override: 97.3%; descent-override: 25.1%; line-gap-override: 0%; }
-@font-face { font-family: "Espera Texto"; font-weight: 600 700; src: local("Arial Bold"), local("Roboto Bold"), local("Liberation Sans Bold"), local("Arial"); size-adjust: 96%; ascent-override: 101%; descent-override: 26%; line-gap-override: 0%; }
-@font-face { font-family: "Espera Titular"; src: local("Georgia"), local("Times New Roman"), local("Noto Serif"), local("Liberation Serif"); size-adjust: 104.5%; ascent-override: 108.1%; descent-override: 38.3%; line-gap-override: 0%; }
+@font-face { font-family: "Espera Texto"; font-display: swap; font-weight: 400 500; src: local("Arial"), local("Roboto"), local("Liberation Sans"); size-adjust: 99.7%; ascent-override: 97.3%; descent-override: 25.1%; line-gap-override: 0%; }
+@font-face { font-family: "Espera Texto"; font-display: swap; font-weight: 600 700; src: local("Arial Bold"), local("Roboto Bold"), local("Liberation Sans Bold"), local("Arial"); size-adjust: 96%; ascent-override: 101%; descent-override: 26%; line-gap-override: 0%; }
+@font-face { font-family: "Espera Titular"; font-display: swap; src: local("Georgia"), local("Times New Roman"), local("Noto Serif"), local("Liberation Serif"); size-adjust: 104.5%; ascent-override: 108.1%; descent-override: 38.3%; line-gap-override: 0%; }
 :root {
   --papel-claro: #f7f9f8;       --papel-oscuro: #0f1719;        /* fondo */
   --superficie-claro: #ffffff;  --superficie-oscuro: #182226;
@@ -27,6 +27,7 @@
   --tarjeta-amarilla: #e8b400;
   --tarjeta-roja: #c22f2f;
   --halo: #ffffff;
+  --logo-tilde: #e0a526; /* la tilde del logo */
 }
 :root {
   color-scheme: light;
@@ -67,7 +68,6 @@
   --r-m: 6px;
   --r-l: 6px;
 
-  --ease: cubic-bezier(.2, .7, .2, 1);
 }
 :root[data-tema="oscuro"] {
   color-scheme: dark;
@@ -80,6 +80,7 @@
   --rojo: var(--rojo-oscuro);
   --filete: var(--filete-oscuro);
   --sobre-color: var(--papel-oscuro);
+  --logo-tilde: #e9b949;
   --cesped: var(--superficie-oscuro);
   --cesped-linea: color-mix(in srgb, var(--acento-oscuro) 45%, transparent);
   --cesped-texto: var(--tinta-oscuro);
@@ -106,8 +107,6 @@ main.contenedor { padding-top: var(--aire); padding-bottom: 96px; min-height: 70
 /* ---------- mancheta y navegación ---------- */
 .cabecera { background: var(--papel); border-bottom: 1px solid var(--filete); position: sticky; top: 0; z-index: 20; }
 .mancheta { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 0 14px; }
-.marca { font: 600 clamp(27px, 3.4vw, 40px)/1.06 var(--f-titular); letter-spacing: -.015em; display: flex; gap: .22em; }
-.marca span { font-style: italic; font-weight: 500; }
 .edicion { font: 400 var(--t-2)/1.3 var(--f-texto); text-align: right; color: var(--tinta-2); }
 .edicion span { font: 500 var(--t-1)/1.6 var(--f-texto); font-style: normal; color: var(--tinta-2); }
 
@@ -410,7 +409,6 @@ main.contenedor { padding-top: var(--aire); padding-bottom: 96px; min-height: 70
 .plantel .gl { font-weight: 700; color: var(--acento); text-align: right; }
 
 /* ---------- movimiento ---------- */
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; animation-timing-function: var(--ease); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }

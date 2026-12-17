@@ -2,7 +2,7 @@
    Con internet siempre manda lo más nuevo: primero la red y, si falla o tarda, lo guardado.
    Si algún día da problemas, se apaga reemplazando este archivo por el de docs/COMO-PUBLICAR.md (sección «Revertir»). */
 const CAJA = "futbol-tico-1", AJUSTES = "ajustes", FUERA = "escudos-1", ESPERA = 5000;
-const BASICO = ["/404.html", "/en/404.html", "/css/todo.css", "/css/letras.css", "/letras/instrument-400-700.woff2", "/letras/bodoni.woff2", "/js/todo-datos.js", "/js/todo.js", "/js/frases.js", "/js/entrada.js", "/js/historia.js", "/js/noticias.json", "/img/logo.svg", "/img/icono.svg", "/img/icono-192.png"];
+const BASICO = ["/404.html", "/en/404.html", "/css/todo.css", "/css/letras.css", "/letras/instrument-400-700.woff2", "/letras/bodoni.woff2", "/js/todo-datos.js", "/js/todo.js", "/js/todo-movimiento.js", "/js/frases.js", "/js/historia.js", "/js/noticias.json", "/img/icono.svg", "/img/icono-192.png"];
 const AJENOS = ["a.espncdn.com"], TOPE = 250;
 
 addEventListener("install", (ev) => { ev.waitUntil(caches.open(CAJA).then((c) => c.addAll(BASICO)).then(() => skipWaiting())); });

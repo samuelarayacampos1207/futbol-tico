@@ -18,8 +18,22 @@ Qué se eligió, por qué y qué se descartó.
 | **KV** | No. | D1 hace lo mismo aquí y permite buscar por club. |
 | **Workers para todo el sitio** | No. | Páginas escritas son más rápidas y no tienen límite de visitas. |
 | **Datos en vivo** | Siguen viniendo de ESPN al navegador. | Funciona, es gratis y no pasa por ningún servidor propio que pueda caerse. |
-| **View Transitions** | Se mantiene lo que había. | Más animación no ayuda a leer un resultado. |
 | **Imágenes para compartir** | Se mantienen: ya hay una por partido, club y jugador. | — |
 | **Pruebas** | Playwright, axe y Lighthouse CI, todas gratis y con licencia libre. | Solo se usan al revisar: no agregan nada a lo que descarga el visitante. |
 | **Analítica** | Cloudflare Web Analytics, si usted la activa. | No usa cookies y no hace falta aviso de consentimiento. |
 | **Agrupar noticias** | Reglas simples: tres palabras importantes en común, la mitad del titular y menos de 36 horas. | No cuesta nada y se entiende. Prefiere dejar dos notas separadas antes que juntar dos distintas. |
+
+## Logo y transiciones
+
+| Tema | Decisión | Por qué |
+|---|---|---|
+| **Librería de animación** | Ninguna. View Transitions, Web Animations y CSS. | El navegador ya hace todo lo pedido. Motion sumaría peso y un segundo sistema de animación. |
+| **Entrada del logo** | Ocurre dentro del encabezado, en 780 ms, una vez por visita. | La anterior tapaba la página más de dos segundos. Ahora se lee desde el primer instante. |
+| **Primera página** | Lo que ya se ve no se anima; solo lo que está más abajo. | La página llega escrita desde el servidor. Esconderla para hacerla aparecer la haría más lenta y la haría parpadear. |
+| **Números** | Rueda una tira de cifras; el número real no se toca. | Reescribirlo en cada cuadro obliga a recalcular la página, y un lector de pantalla leería cifras falsas. |
+| **Datos que llegan a media transición** | Esperan a que termine. | Volver a dibujar corta la animación. Son 0,4 segundos como máximo. |
+| **Gesto de volver del teléfono** | Si el navegador ya lo anima, el sitio no lo anima otra vez. | Se vería doble. |
+| **Cambio de idioma** | Sin transición. | Carga una página distinta, no cambia de sección. |
+| **Nombre en el logo** | Familjen Grotesk, guardada como dibujo. | No se descarga otra letra y siempre se ve igual. |
+| **Código del movimiento** | Va en un archivo aparte (js/todo-movimiento.js) que corre después de mostrar la página. | Dentro del paquete principal, retrasaba la tabla en celulares lentos. Mientras no llega, todo funciona sin animar. |
+| **Letras de espera** | Se muestran de una vez (font-display: swap). | Antes el texto se escondía unos 300 ms mientras el teléfono las buscaba. |

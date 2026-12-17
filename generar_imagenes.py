@@ -20,7 +20,7 @@ from generar_paginas import (CORTES, D, EQ, FICHAS, GOLES, JUG, PARTIDOS, RAIZ, 
 
 CARPETA = RAIZ / "img" / "compartir"
 INDICE = CARPETA / "indice.json"
-DISENO = 1  # súmale 1 si cambias el dibujo, para que se hagan todas de nuevo
+DISENO = 2  # súmale 1 si cambias el dibujo, para que se hagan todas de nuevo
 ANCHO, ALTO, AIRE = 1200, 630, 64
 CSS = (RAIZ / "css" / "estilos.css").read_text(encoding="utf-8")
 PAPEL, TINTA, TINTA2, ACENTO, DORADO, FILETE = (re.search(rf"--{c}-claro:\s*(#\w+)", CSS)[1] for c in ("papel", "tinta", "tinta-2", "acento", "dorado", "filete"))
@@ -58,12 +58,10 @@ def lienzo(arriba="", nombre=True):
     """Papel, cabecera con el logo y línea fina"""
     im = Image.new("RGB", (ANCHO, ALTO), PAPEL)
     d = ImageDraw.Draw(im)
-    logo = Image.open(RAIZ / "img" / "icono-180.png").convert("RGBA").resize((60, 60), Image.LANCZOS)
-    im.paste(logo, (AIRE, 34), logo)
-    x, f = AIRE + 76, letra(44, familia="BodoniModa")
     if nombre:
-        d.text((x, 80), "Fútbol", font=f, fill=TINTA, anchor="ls")
-        d.text((x + f.getlength("Fútbol "), 80), "Tico", font=letra(44, familia="BodoniModa-Italic"), fill=TINTA, anchor="ls")
+        logo = Image.open(RAIZ / "img" / "logo" / "horizontal-color.png").convert("RGBA")
+        logo = logo.resize((round(logo.width * 50 / logo.height), 50), Image.LANCZOS)
+        im.paste(logo, (AIRE, 38), logo)
     d.text((ANCHO - AIRE, 78), arriba, font=letra(26, 500), fill=TINTA2, anchor="rs")
     d.line((AIRE, 118, ANCHO - AIRE, 118), fill=FILETE, width=2)
     return im, d
@@ -175,16 +173,13 @@ def jugador(i):
 
 
 def general(_):
-    im, d = lienzo("futboltico.pages.dev", nombre=False)
-    cx = ANCHO // 2
-    d.line((cx, 120, cx, 539), fill=FILETE, width=2)
-    d.ellipse((cx - 190, 140, cx + 190, 520), outline=FILETE, width=2)
-    for y, (t, fam) in ((308, ("Fútbol", "BodoniModa")), (418, ("Tico", "BodoniModa-Italic"))):
-        f = letra(132, familia=fam)
-        w = f.getlength(t) / 2 + 12
-        d.rectangle((cx - w, y - 96, cx + w, y + 8), fill=PAPEL)
-        d.text((cx, y), t, font=f, fill=TINTA, anchor="ms")
-    pie(d, "Tabla, partidos y noticias de la Primera División de Costa Rica")
+    """La de todo el sitio: el logo cabe en el cuadrado del centro, que es lo que enseña WhatsApp"""
+    im = Image.new("RGB", (ANCHO, ALTO), ACENTO)
+    d = ImageDraw.Draw(im)
+    logo = Image.open(RAIZ / "img" / "logo" / "vertical-sobre-verde.png").convert("RGBA")
+    logo = logo.resize((560, round(logo.height * 560 / logo.width)), Image.LANCZOS)
+    im.paste(logo, ((ANCHO - 560) // 2, 150), logo)
+    d.text((ANCHO // 2, 510), "La Primera División de Costa Rica", font=letra(32, 500), fill="#f7f9f8", anchor="ms")
     return im
 
 
