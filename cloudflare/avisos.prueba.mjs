@@ -37,6 +37,6 @@ assert.equal(lite.prepare("SELECT COUNT(*) n FROM gente").get().n, 0, "borra a q
 assert.equal(cambio({ ga: 0, gb: 0, fase: "antes", fecha: "2027-01-17T20:00Z" }, { na: "A", nb: "B", ga: 0, gb: 0, fase: "antes", fecha: "2027-01-18T02:00Z" })[0][0], "Cambió la fecha");
 for (let i = 0; i < 95; i++) await pedir("/suscribir", { suscripcion: { endpoint: dir + i }, club: "2057", idioma: "es" });
 estado = 201; tipo = { name: "STATUS_POSTPONED", state: "pre" };
-assert.deepEqual([await minuto(), await minuto(), await minuto(), await minuto()], [40, 40, 15, 0], "reparte por minutos");
+assert.deepEqual([await minuto(), await minuto(), await minuto(), await minuto()], [30, 30, 30, 5], "reparte por minutos");
 await pedir("/borrar", { endpoint: dir + 1 }); assert.equal(lite.prepare("SELECT COUNT(*) n FROM gente").get().n, 94);
 console.log("Avisos: todo bien");

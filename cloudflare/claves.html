@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Claves para los avisos</title>
+<!-- Crea el par de claves que pide cloudflare/avisos.js. Todo ocurre en este navegador: no se envía ni se guarda nada. -->
+<style>body{font:16px/1.5 system-ui;max-width:640px;margin:40px auto;padding:0 16px}output{display:block;padding:12px;margin:4px 0 20px;border:1px solid;overflow-wrap:anywhere;font-family:monospace}button{font:inherit;padding:10px 16px}</style>
+<h1>Claves para los avisos</h1>
+<p>Abra este archivo en su computadora y cree las claves una sola vez. La privada es como una contraseña: péguela solo en Cloudflare.</p>
+<button type="button">Crear claves</button>
+<p>CLAVE_PUBLICA (también va en js/instalar.js)</p><output id="pub">—</output>
+<p>CLAVE_PRIVADA (secreta)</p><output id="pri">—</output>
+<script>
+document.querySelector("button").onclick = async () => {
+  const k = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign"]);
+  const raw = new Uint8Array(await crypto.subtle.exportKey("raw", k.publicKey));
+  pub.textContent = btoa(String.fromCharCode(...raw)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  pri.textContent = (await crypto.subtle.exportKey("jwk", k.privateKey)).d;
+};
+</script></html>

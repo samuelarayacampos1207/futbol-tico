@@ -4,7 +4,7 @@
    Cómo trabaja, para caber en el plan gratuito:
    - Cada minuto pregunta a ESPN por los partidos y compara con lo que tenía guardado.
    - Si algo cambió, guarda el texto y apunta a quién hay que tocarle la puerta.
-   - Manda hasta POR_MINUTO toques (el plan gratis permite 50 pedidos por ejecución); el resto sigue al minuto siguiente.
+   - Manda hasta POR_MINUTO toques (el plan gratis permite 50 pedidos por ejecución, contando los de la base); el resto sigue al minuto siguiente.
    - El toque va vacío: el teléfono pide aquí el texto (/ultimo). Así no hay que cifrar mensajes ni sale ningún dato.
 
    De cada persona solo se guarda la dirección que da su navegador, su club y el idioma. Sin nombres ni correos.
@@ -13,7 +13,7 @@
 
 const SITIO = "https://futboltico.pages.dev";
 const FUENTE = "https://site.api.espn.com/apis/site/v2/sports/soccer/crc.1/scoreboard";
-const POR_MINUTO = 40, TOPE = 5000, VIEJO = 20 * 60e3;
+const POR_MINUTO = 30, TOPE = 5000, VIEJO = 20 * 60e3;
 /* Solo se acepta la dirección de un servicio de avisos conocido: nadie puede usar esto para mandar pedidos a otro lado */
 const SERVICIOS = /^(fcm\.googleapis\.com|([\w-]+\.)*push\.services\.mozilla\.com|([\w-]+\.)*push\.apple\.com|([\w-]+\.)*notify\.windows\.com)$/;
 
@@ -87,10 +87,11 @@ export async function revisar(env, ahora = Date.now()) {
   const dia = (d) => new Date(ahora + d * 864e5).toISOString().slice(0, 10).replaceAll("-", "");
   const r = await fetch(`${FUENTE}?dates=${dia(-1)}-${dia(8)}&limit=100`);
   if (!r.ok) return;
+  const antes = Object.fromEntries((await env.DB.prepare("SELECT id, foto FROM partidos").all()).results.map((x) => [x.id, x.foto]));
   for (const ev of (await r.json()).events || []) {
-    const n = retrato(ev), foto = JSON.stringify(n), vieja = await env.DB.prepare("SELECT foto FROM partidos WHERE id = ?").bind(ev.id).first();
-    if (vieja?.foto === foto) continue;
-    const pasos = [env.DB.prepare("INSERT OR REPLACE INTO partidos VALUES (?, ?)").bind(ev.id, foto)], c = cambio(vieja && JSON.parse(vieja.foto), n);
+    const n = retrato(ev), foto = JSON.stringify(n), vieja = antes[ev.id];
+    if (vieja === foto) continue;
+    const pasos = [env.DB.prepare("INSERT OR REPLACE INTO partidos VALUES (?, ?)").bind(ev.id, foto)], c = cambio(vieja && JSON.parse(vieja), n);
     if (c) {
       const hacer = ([titulo, texto], raiz) => JSON.stringify({ titulo, texto, partido: ev.id, url: `${raiz}partido/${ev.id}/` });
       for (const club of [n.a, n.b]) pasos.push(env.DB.prepare("INSERT OR REPLACE INTO avisos VALUES (?, ?, ?, ?)").bind(club, ahora, hacer(c[0], "/"), hacer(c[1], "/en/")));
