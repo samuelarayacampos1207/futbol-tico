@@ -14,7 +14,7 @@ from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from generar_paginas import D, EQ, H, JUG, PARTIDOS, PROB, TABLA
+from generar_paginas import D, EQ, H, JUG, PARTIDOS, PROB, REGLAMENTO, TABLA
 
 errores, avisos = [], []
 CR = timezone(timedelta(hours=-6))
@@ -45,11 +45,13 @@ def revisar_tabla(filas, nombre, partidos=None):
         return
     cuenta = defaultdict(lambda: [0, 0, 0])
     for p in partidos:
-        for k, a, b in (("local", "golesLocal", "golesVisita"), ("visita", "golesVisita", "golesLocal")):
+        # si hubo una decisión de la Unafut, en la tabla vale ese marcador
+        gl, gv = REGLAMENTO["resueltos"].get(p["id"], {}).get("marcador", (p["golesLocal"], p["golesVisita"]))
+        for k, a, b in (("local", gl, gv), ("visita", gv, gl)):
             x = cuenta[p[k]]
             x[0] += 1
-            x[1] += p[a]
-            x[2] += p[b]
+            x[1] += a
+            x[2] += b
     for r in filas:
         # la tabla y el calendario de ESPN se actualizan con minutos de diferencia: no impide publicar
         aviso(cuenta[r["equipo"]] != [r["pj"], r["gf"], r["gc"]], f"{nombre}, {EQ[r['equipo']]['corto']}: la tabla dice {r['pj']} partidos y {r['gf']}-{r['gc']}; los resultados, {cuenta[r['equipo']]}")
