@@ -1,0 +1,57 @@
+/* ---------- movimiento ----------
+   Tres duraciones y tres curvas para todo el sitio. Solo se mueven transform, opacity y clip-path */
+:root {
+  --t-corto: .16s;   /* tocar, pasar el cursor */
+  --t-medio: .26s;   /* indicadores, páginas */
+  --t-largo: .38s;   /* piezas que viajan, números */
+  --ease: cubic-bezier(.2, .7, .2, 1);          /* llega: rápido y frena */
+  --ease-sale: cubic-bezier(.5, 0, .9, .4);     /* se va: acelera */
+  --ease-ambos: cubic-bezier(.55, .05, .15, 1); /* va de un lugar a otro */
+}
+
+/* Cambio de página: lo nuevo entra por la derecha al avanzar y por la izquierda al volver */
+::view-transition { background: var(--papel); }
+::view-transition-old(root) { animation: p-sale .14s var(--ease-sale) both; }
+::view-transition-new(root) { animation: p-entra var(--t-medio) .05s var(--ease) both; }
+[data-sentido="avanza"] { --viene: 16px; --va: -8px; }
+[data-sentido="vuelve"] { --viene: -16px; --va: 8px; }
+@keyframes p-sale { to { opacity: 0; transform: translateX(var(--va, 0)); } }
+@keyframes p-entra { from { opacity: 0; transform: translateX(var(--viene, 0)); } }
+/* El encabezado y la barra del celular se quedan quietos */
+::view-transition-group(cabecera), ::view-transition-group(barra-movil) { animation-duration: var(--t-medio); animation-timing-function: var(--ease); }
+::view-transition-old(cabecera), ::view-transition-old(barra-movil) { display: none; }
+::view-transition-new(cabecera), ::view-transition-new(barra-movil) { animation: none; }
+/* Escudos, fotos y marcador viajan de la tarjeta a la ficha */
+::view-transition-group(pieza-1), ::view-transition-group(pieza-2), ::view-transition-group(pieza-3) { animation-duration: var(--t-largo); animation-timing-function: var(--ease-ambos); z-index: 1; }
+::view-transition-old(pieza-1), ::view-transition-new(pieza-1), ::view-transition-old(pieza-2), ::view-transition-new(pieza-2), ::view-transition-old(pieza-3), ::view-transition-new(pieza-3) { height: 100%; object-fit: contain; animation-duration: var(--t-medio); }
+/* Claro y oscuro: el círculo lo abre js/movimiento.js */
+[data-sentido="tema"]::view-transition-old(root), [data-sentido="tema"]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+/* Números que ruedan hasta su cifra */
+.rueda { position: relative; display: inline-block; clip-path: inset(0); -webkit-text-fill-color: transparent; }
+.rueda::before { content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9"; position: absolute; left: 0; top: 0; white-space: pre; text-align: center; -webkit-text-fill-color: currentcolor; transform: translateY(calc(var(--n) * -10%)); animation: rueda .4s var(--ease) backwards; }
+@keyframes rueda { from { transform: none; } }
+.gol-nuevo { position: relative; display: inline-block; clip-path: inset(0); }
+.gol-nuevo::before { content: attr(data-antes); position: absolute; inset: 0; text-align: center; opacity: 0; animation: gol-sale var(--t-largo) var(--ease-ambos); }
+.gol-nuevo > span { display: inline-block; animation: gol-entra var(--t-largo) var(--ease-ambos), gol-late .4s var(--t-largo) var(--ease); }
+@keyframes gol-sale { from { opacity: 1; } to { opacity: 1; transform: translateY(-100%); } }
+@keyframes gol-entra { from { transform: translateY(100%); } }
+@keyframes gol-late { 40% { transform: scale(1.14); } }
+
+/* Indicador bajo el menú activo */
+.nav, .saltos > div, .pestanas { position: relative; }
+.indicador { position: absolute; left: 0; bottom: 0; width: 100px; height: 2px; background: var(--acento); transform-origin: 0 50%; transition: transform var(--t-medio) var(--ease-ambos); pointer-events: none; }
+.pestanas .indicador { height: 3px; bottom: -1px; }
+.indicador.quieto { transition: none; }
+.nav.con-indicador a.activo::after { transform: scaleX(0); transition: none; }
+.saltos .con-indicador a[aria-current], .pestanas.con-indicador [aria-selected="true"] { border-color: transparent; }
+
+/* Respuesta al cursor y al toque */
+.club, .boton, .mas, .ver-mas, .proximo-ver, .tema, .barra-movil a, .barra-movil button, .rondas a, .filtro-clubes a, .agendar > span a, .cal-botones a, .cal-botones button, .elige-fila button, .rivales-club a, .nota-tarjeta, .serie-duelo > a, .m-eq, .proximo-duelo a, .fila-partido, #subir { transition-property: color, background-color, border-color, opacity, scale; transition-duration: var(--t-corto); transition-timing-function: var(--ease); }
+.escudo, .nota-img img { transition: scale var(--t-medio) var(--ease); }
+@media (hover: hover) {
+  .club:hover .escudo, .serie-duelo > a:hover .escudo, .m-eq:hover .escudo, .proximo-duelo a:hover .escudo, .rivales-club a:hover .escudo { scale: 1.06; }
+  .nota-tarjeta:hover .nota-img img:not(.escudo) { scale: 1.03; }
+}
+.club:active, .boton:active, .mas:active, .ver-mas:active, .proximo-ver:active, .tema:active, .barra-movil a:active, .barra-movil button:active, .rondas a:active, .filtro-clubes a:active, .agendar > span a:active, .cal-botones :is(a, button):active, .elige-fila button:active, .rivales-club a:active, .serie-duelo > a:active, .m-eq:active, .proximo-duelo a:active, #subir:active { scale: .96; }
+.fila-partido:active, .nota-tarjeta:active { scale: .985; }

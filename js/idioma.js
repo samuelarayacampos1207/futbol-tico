@@ -63,7 +63,7 @@ document.addEventListener("click", (ev) => {
   if (ev.target.closest("#tema")) {
     const t = document.documentElement.dataset.tema === "oscuro" ? "claro" : "oscuro";
     guardado.poner("tema", t);
-    ponerTema(t);
+    cambiarTema(t);
   }
   const b = ev.target.closest("[data-idioma]");
   if (!b || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;

@@ -68,7 +68,6 @@
   --r-m: 6px;
   --r-l: 6px;
 
-  --ease: cubic-bezier(.2, .7, .2, 1);
 }
 :root[data-tema="oscuro"] {
   color-scheme: dark;
@@ -410,7 +409,6 @@ main.contenedor { padding-top: var(--aire); padding-bottom: 96px; min-height: 70
 .plantel .gl { font-weight: 700; color: var(--acento); text-align: right; }
 
 /* ---------- movimiento ---------- */
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; animation-timing-function: var(--ease); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }

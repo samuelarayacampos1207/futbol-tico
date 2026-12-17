@@ -215,7 +215,8 @@ function marcarSalto() {
   as.forEach((a) => a.removeAttribute("aria-current"));
   activa.setAttribute("aria-current", "true");
   const pista = menu.firstElementChild;
-  pista.scrollLeft = activa.offsetLeft - pista.offsetLeft - 60;
+  pista.scrollTo({ left: activa.offsetLeft - 60, behavior: quieto.matches ? "instant" : "smooth" });
+  indicar(pista, activa);
 }
 let esperaSalto = 0;
 const pedirSalto = () => { esperaSalto ||= requestAnimationFrame(() => { esperaSalto = 0; marcarSalto(); }); };

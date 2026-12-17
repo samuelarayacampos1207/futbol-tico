@@ -624,7 +624,7 @@ def hacer_calendarios():
 
 
 # Una sola hoja de estilo: en el celular, cada archivo aparte retrasa el primer dibujo. El orden importa
-ESTILOS = ["estilos", "estadisticas", "cancha", "noticias", "vivo", "agenda", "sofascore", "equipos", "extras", "logo"]
+ESTILOS = ["estilos", "estadisticas", "cancha", "noticias", "vivo", "agenda", "sofascore", "equipos", "extras", "logo", "movimiento"]
 
 
 def unir_estilos():
@@ -634,7 +634,7 @@ def unir_estilos():
 
 # Los programas del sitio van en dos archivos: uno con los datos, que cambia a cada rato, y otro con el código
 JS_DATOS = ["datos", "fotos", "estadisticas-partidos", "estadisticas-jugadores", "probabilidades", "reglamento", "canales", "sofascore-enlaces", "clubes", "mapa", "paginas"]
-JS_CODIGO = ["idioma", "estadisticas", "vistas-historia", "noticias", "vivo", "agenda", "sofascore", "simulador", "calendario", "equipos", "comparar", "mi-equipo", "buscar", "instalar", "app"]
+JS_CODIGO = ["idioma", "estadisticas", "vistas-historia", "noticias", "vivo", "agenda", "sofascore", "simulador", "calendario", "equipos", "comparar", "mi-equipo", "buscar", "instalar", "movimiento", "app"]
 
 
 def sin_comentarios(js):

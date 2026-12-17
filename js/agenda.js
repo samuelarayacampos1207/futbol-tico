@@ -118,7 +118,7 @@ function tarjetaVivo(p) {
   const goles = (lado) => `<ul class="m-goles">${listaGoles(p, lado)}</ul>`;
   return `<article class="proximo vivo" data-partido="${p.id}">
     ${cabTarjeta(p)}
-    <div class="proximo-duelo">${clubTarjeta(p.local)}<span class="proximo-res"><b>${p.golesLocal}<i>:</i>${p.golesVisita}</b>${relojHTML(p)}</span>${clubTarjeta(p.visita)}</div>
+    <div class="proximo-duelo">${clubTarjeta(p.local)}<span class="proximo-res"><b data-cifra="${p.id}">${p.golesLocal}<i>:</i>${p.golesVisita}</b>${relojHTML(p)}</span>${clubTarjeta(p.visita)}</div>
     <div class="proximo-goles">${goles("local")}${goles("visita")}</div>
     <p class="canal" data-canal="${p.id}"></p>
     <p class="nota-ultima" data-ultima></p>

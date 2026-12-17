@@ -54,7 +54,7 @@ document.addEventListener("click", (ev) => {
 if (ev.target.closest("#tema")) {
 const t = document.documentElement.dataset.tema === "oscuro" ? "claro" : "oscuro";
 guardado.poner("tema", t);
-ponerTema(t);
+cambiarTema(t);
 }
 const b = ev.target.closest("[data-idioma]");
 if (!b || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
@@ -1181,7 +1181,7 @@ function tarjetaVivo(p) {
 const goles = (lado) => `<ul class="m-goles">${listaGoles(p, lado)}</ul>`;
 return `<article class="proximo vivo" data-partido="${p.id}">
 ${cabTarjeta(p)}
-<div class="proximo-duelo">${clubTarjeta(p.local)}<span class="proximo-res"><b>${p.golesLocal}<i>:</i>${p.golesVisita}</b>${relojHTML(p)}</span>${clubTarjeta(p.visita)}</div>
+<div class="proximo-duelo">${clubTarjeta(p.local)}<span class="proximo-res"><b data-cifra="${p.id}">${p.golesLocal}<i>:</i>${p.golesVisita}</b>${relojHTML(p)}</span>${clubTarjeta(p.visita)}</div>
 <div class="proximo-goles">${goles("local")}${goles("visita")}</div>
 <p class="canal" data-canal="${p.id}"></p>
 <p class="nota-ultima" data-ultima></p>
@@ -1594,7 +1594,8 @@ if (!activa || activa.hasAttribute("aria-current")) return;
 as.forEach((a) => a.removeAttribute("aria-current"));
 activa.setAttribute("aria-current", "true");
 const pista = menu.firstElementChild;
-pista.scrollLeft = activa.offsetLeft - pista.offsetLeft - 60;
+pista.scrollTo({ left: activa.offsetLeft - 60, behavior: quieto.matches ? "instant" : "smooth" });
+indicar(pista, activa);
 }
 let esperaSalto = 0;
 const pedirSalto = () => { esperaSalto ||= requestAnimationFrame(() => { esperaSalto = 0; marcarSalto(); }); };
@@ -1810,6 +1811,145 @@ if (!s) return;
 if (miEquipo()) apuntarAvisos().then(() => mandarAvisos("/suscribir", { suscripcion: s.toJSON(), club: miEquipo(), idioma: IDIOMA })).catch(() => {});
 else mandarAvisos("/borrar", { endpoint: s.endpoint }).then(() => s.unsubscribe()).catch(() => {});
 });
+const MOV = { n: history.state?.n || 0, ruta: "", turno: 0, fin: null };
+const seMueve = () => document.visibilityState === "visible" && !quieto.matches;
+const FICHA = /^\/(equipo|jugador|partido)\/\w+$/;
+
+const enPantalla = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; };
+const juntar = (local, marcador, visita) => ({ "pieza-1": local, "pieza-2": visita, "pieza-3": marcador });
+function piezasFicha(ruta) {
+const uno = (q) => $app.querySelector(q);
+if (ruta.startsWith("/equipo/")) return { "pieza-1": uno(".cab-equipo > .escudo") };
+if (ruta.startsWith("/jugador/")) return { "pieza-1": uno(".cab-jugador > .retrato, .cab-jugador > .cara") };
+const es = $app.querySelectorAll(".marcador-fila .escudo");
+return juntar(es[0], uno(".marcador-fila .m-res > span"), es[1]);
+}
+function piezasEnlace(a, ruta) {
+if (!a) return {};
+if (ruta.startsWith("/jugador/")) return { "pieza-1": (a.querySelector(".cara") || a.closest("li, td, .lider-goleo")?.querySelector(".cara")) };
+if (ruta.startsWith("/equipo/")) return { "pieza-1": a.querySelector(".escudo") };
+const caja = a.closest(".proximo") || a, es = caja.querySelectorAll(".escudo");
+return es.length === 2 ? juntar(es[0], caja.querySelector(".res, .proximo-res b, .proximo-vs"), es[1]) : {};
+}
+const enlaceA = (ruta) => [...$app.querySelectorAll("a[href]")].filter((a) => a.pathname === BASE + ruta.slice(1) + "/" && enPantalla(a))
+.find((a) => Object.values(piezasEnlace(a, ruta)).some(Boolean));
+function nombrar(piezas) {
+document.querySelectorAll("[data-viaja]").forEach((el) => { el.style.viewTransitionName = ""; delete el.dataset.viaja; });
+Object.entries(piezas).forEach(([nombre, el]) => { if (el && enPantalla(el)) { el.style.viewTransitionName = nombre; el.dataset.viaja = ""; } });
+}
+function prestarImagen(destino, origen) {
+if (destino?.tagName !== "IMG" || origen?.tagName !== "IMG" || destino.complete) return;
+destino.style.background = `center / contain no-repeat url("${origen.currentSrc || origen.src}")`;
+destino.loading = "eager";
+destino.addEventListener("load", () => { destino.style.background = ""; }, { once: true });
+}
+
+function cambiarPagina(pintar, ruta, sentido, enlace) {
+const antes = MOV.ruta, turno = ++MOV.turno, raiz = document.documentElement;
+MOV.ruta = ruta;
+if (!document.startViewTransition || !seMueve() || !sentido) { pintar(); return; }
+const regresa = FICHA.test(antes) && (sentido === "vuelve" || !FICHA.test(ruta));
+const cual = regresa ? antes : ruta, hayFicha = FICHA.test(cual);
+const salen = !hayFicha ? {} : regresa ? piezasFicha(antes) : piezasEnlace($app.contains(enlace) ? enlace : enlaceA(ruta), ruta);
+const cabecera = document.querySelector(".cabecera"), barra = document.querySelector(".barra-movil");
+const fijas = { cabecera, "barra-movil": barra };
+Object.keys(salen).forEach((k) => { if (!salen[k] || !enPantalla(salen[k])) delete salen[k]; });
+raiz.dataset.sentido = sentido;
+nombrar({ ...salen, ...fijas });
+const t = document.startViewTransition(() => {
+pintar();
+const llegan = !hayFicha ? {} : regresa ? piezasEnlace(enlaceA(antes), antes) : piezasFicha(ruta);
+Object.keys(llegan).forEach((k) => (salen[k] ? prestarImagen(llegan[k], salen[k]) : delete llegan[k]));
+nombrar({ ...llegan, ...fijas });
+});
+[t.ready, t.updateCallbackDone].forEach((pr) => pr.catch(() => {}));
+MOV.fin = t.finished.catch(() => {}).then(() => { if (turno === MOV.turno) { nombrar({}); delete raiz.dataset.sentido; } });
+}
+
+function cambiarTema(t) {
+if (!document.startViewTransition || !seMueve()) return ponerTema(t);
+const raiz = document.documentElement, r = document.getElementById("tema").getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+const turno = ++MOV.turno, radio = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+nombrar({});
+raiz.dataset.sentido = "tema";
+const v = document.startViewTransition(() => ponerTema(t));
+v.ready.then(() => raiz.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radio}px at ${x}px ${y}px)`] },
+{ duration: 400, easing: getComputedStyle(raiz).getPropertyValue("--ease-ambos"), pseudoElement: "::view-transition-new(root)" })).catch(() => {});
+v.updateCallbackDone.catch(() => {});
+v.finished.catch(() => {}).then(() => { if (turno === MOV.turno) delete raiz.dataset.sentido; });
+}
+
+const CIFRAS = ".tabla .pts, .cifras dd, .tt-n, .lider-goleo .cifra, .marcas-eq dd:not(.quienes), .goleo-lista b, .mio-caja b";
+function rodar(el) {
+const texto = el.firstChild;
+if (texto?.nodeType !== 3 || !/^\s*\d{1,4}\s*$/.test(texto.data)) return;
+const original = texto.data, caja = document.createElement("span");
+caja.innerHTML = [...original.trim()].map((d) => `<span class="rueda" style="--n:${d}">${d}</span>`).join("");
+texto.replaceWith(caja);
+setTimeout(() => caja.replaceWith(original), 700);
+}
+
+const ENTRAN = ".fila-partido, .clubes > li, .nota-tarjeta, .tabla tbody tr, .titulos li, .goleo-lista li, .plantel li, .top5-lista li, .serie, .proximo, .trofeo, .rivales-club li, .partidos-jug li";
+const PASO = 28; // milésimas entre una y la siguiente
+function mostrar(el, i) {
+if (el.matches(ENTRAN)) el.animate([{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }], { duration: 300, delay: Math.min(i, 10) * PASO, easing: MOV.curva, fill: "backwards" });
+if (el.matches(CIFRAS)) rodar(el);
+}
+const alEntrar = new IntersectionObserver((xs) => {
+if (!seMueve()) return;
+xs.filter((x) => x.isIntersecting).forEach((x, i) => { alEntrar.unobserve(x.target); mostrar(x.target, i); });
+}, { rootMargin: "0px 0px -8px 0px" });
+function prepararEntradas(primera) {
+alEntrar.disconnect();
+if (!seMueve()) return;
+MOV.curva ||= getComputedStyle(document.documentElement).getPropertyValue("--ease").trim() || "ease-out";
+const els = [...$app.querySelectorAll(`${ENTRAN}, ${CIFRAS}`)].slice(0, 240).map((el) => [el, el.getBoundingClientRect()]).filter(([, r]) => r.height);
+let i = 0;
+els.forEach(([el, r]) => {
+if (r.top >= innerHeight - 8) alEntrar.observe(el);
+else if (!primera && r.bottom > 0) mostrar(el, el.matches(ENTRAN) ? i++ : i);
+});
+}
+
+const leerCifras = () => Object.fromEntries([...$app.querySelectorAll("[data-cifra]")].map((el) => [el.dataset.cifra, [...el.childNodes].map((n) => n.textContent)]));
+function moverCifras(antes) {
+if (!seMueve()) return;
+$app.querySelectorAll("[data-cifra]").forEach((el) => {
+const v = antes[el.dataset.cifra];
+if (!v || v.length !== el.childNodes.length) return;
+[...el.childNodes].forEach((n, i) => {
+if (n.nodeType !== 3 || n.data === v[i]) return;
+const caja = document.createElement("span");
+caja.className = "gol-nuevo";
+caja.dataset.antes = v[i].trim();
+caja.append(Object.assign(document.createElement("span"), { textContent: n.data }));
+n.replaceWith(caja);
+});
+});
+}
+
+function indicar(menu, activo) {
+if (!menu) return;
+let i = menu.querySelector(":scope > .indicador");
+if (!activo) return i?.remove(), menu.classList.remove("con-indicador");
+const nuevo = !i;
+if (nuevo) {
+i = document.createElement("i");
+i.className = "indicador quieto";
+i.setAttribute("aria-hidden", "true");
+menu.append(i);
+menu.classList.add("con-indicador");
+}
+i.style.transform = `translateX(${activo.offsetLeft}px) scaleX(${activo.offsetWidth / 100})`;
+if (nuevo) requestAnimationFrame(() => requestAnimationFrame(() => i.classList.remove("quieto")));
+}
+function indicarTodo() {
+indicar(document.querySelector(".nav"), document.querySelector(".nav .activo"));
+indicar(document.querySelector(".saltos > div"), document.querySelector(".saltos [aria-current]"));
+indicar(document.querySelector(".pestanas"), document.querySelector(".pestanas [aria-selected='true']"));
+}
+addEventListener("resize", indicarTodo);
+document.fonts?.addEventListener("loadingdone", indicarTodo);
 const D = DATOS;
 const $app = document.getElementById("app");
 const EQ = Object.fromEntries(D.equipos.map((e) => [e.id, e]));
@@ -2005,7 +2145,7 @@ const L = EQ[p.local], V = EQ[p.visita];
 const g = fin(p) ? (p.golesLocal > p.golesVisita ? "l" : p.golesLocal < p.golesVisita ? "v" : "") : "";
 const centro = fin(p)
 ? `<span class="res">${p.golesLocal}<b>:</b>${p.golesVisita}</span>`
-: p.estado === "en_vivo" ? `<span class="res vivo">${p.golesLocal ?? 0}<b>:</b>${p.golesVisita ?? 0}</span>`
+: p.estado === "en_vivo" ? `<span class="res vivo" data-cifra="${p.id}">${p.golesLocal ?? 0}<b>:</b>${p.golesVisita ?? 0}</span>`
 : `<span class="res prog" data-hora="${p.id}">${p.hora}</span>`;
 const pen = p.estado === "en_vivo" ? relojHTML(p) : p.penalesLocal != null ? `<span class="pen">${p.penalesLocal}-${p.penalesVisita} pen.</span>` : fin(p) ? "" : `<span data-falta="${p.id}"></span>`;
 return `<a class="fila-partido ${esMio(p.local) || esMio(p.visita) ? "mio" : ""}" href="${BASE}partido/${p.id}/">
@@ -2289,6 +2429,7 @@ b.tabIndex = si ? 0 : -1;
 document.getElementById(b.getAttribute("aria-controls")).hidden = !si;
 if (si && foco) b.focus({ preventScroll: true });
 });
+indicarTodo();
 history.replaceState(history.state, "", location.pathname + (k === "resumen" ? "" : "#" + k));
 }
 document.addEventListener("click", (ev) => {
@@ -2369,7 +2510,7 @@ return `
 <header class="marcador pp" data-partido="${p.id}">
 <h1 class="oculto">${esc(L.corto)} ${f ? `${p.golesLocal}-${p.golesVisita}` : "vs"} ${esc(V.corto)}</h1>
 <div class="marcador-fila">${lado(L, "local")}
-<div class="m-res">${f ? `<span>${p.golesLocal}<i>:</i>${p.golesVisita}</span>` : `<span class="hora">${p.hora}</span>`}
+<div class="m-res">${f ? `<span data-cifra="${p.id}">${p.golesLocal}<i>:</i>${p.golesVisita}</span>` : `<span class="hora">${p.hora}</span>`}
 <small>${p.estado === "en_vivo" ? relojHTML(p) : f ? "Final" : ""}${p.penalesLocal != null ? `<span>${p.penalesLocal}-${p.penalesVisita} en penales</span>` : ""}</small></div>
 ${lado(V, "visita")}</div>
 <p class="m-datos"><span>${esc(nombreRonda(claveRonda(p)))}</span><span>${fechaLarga(p.fecha)}${f ? "" : `, ${p.hora}`}</span><span>${esc(p.estadio)}</span>${p.arbitro ? `<span>Árbitro: ${esc(p.arbitro)}</span>` : ""}</p>
@@ -2450,22 +2591,28 @@ const v = location.hash.slice(2).replace(/\/+$/, "").replace(/^goleadores$/, "es
 const p = v.match(/^partido\/(\w+)\/(\w+)$/), d = v.match(/^historia\/duelos\/(\w+)\/(\w+)$/);
 history.replaceState(null, "", p ? `${BASE}partido/${p[1]}/#${p[2]}` : d ? rutaDuelo(d[1], d[2]) : BASE + (v ? v + "/" : ""));
 }
-function ir(url) {
+function ir(url, enlace) {
 clearTimeout(esperaY);
-history.replaceState({ y: scrollY }, "");
-history.pushState(null, "", url);
-router();
+history.replaceState({ ...history.state, y: scrollY }, "");
+history.pushState({ n: ++MOV.n }, "", url);
+router(0, "avanza", enlace);
 }
 document.addEventListener("click", (ev) => {
 const a = ev.target.closest("a[href]");
 if (!a || ev.defaultPrevented || ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey || a.target || a.getAttribute("href").startsWith("#") || a.origin !== location.origin || !a.pathname.startsWith(BASE)) return;
 ev.preventDefault();
-ir(a.href);
+ir(a.href, a);
 });
 history.scrollRestoration = "manual";
 let esperaY;
-addEventListener("scroll", () => { clearTimeout(esperaY); esperaY = setTimeout(() => history.replaceState({ y: scrollY }, ""), 200); }, { passive: true });
-addEventListener("popstate", (ev) => { clearTimeout(esperaY); pasarEnlaceViejo(); router(ev.state?.y || 0); });
+addEventListener("scroll", () => { clearTimeout(esperaY); esperaY = setTimeout(() => history.replaceState({ ...history.state, y: scrollY }, ""), 200); }, { passive: true });
+addEventListener("popstate", (ev) => {
+clearTimeout(esperaY);
+pasarEnlaceViejo();
+const n = ev.state?.n || 0, sentido = n < MOV.n ? "vuelve" : "avanza";
+MOV.n = n;
+router(ev.state?.y || 0, ev.hasUAVisualTransition ? "" : sentido); // si el navegador ya animó el gesto, no se anima dos veces
+});
 
 function tituloPagina(r, h1) {
 const en = IDIOMA === "en", clave = r.slice(1), fija = (en ? PAGINAS_EN : PAGINAS)[clave], [que, id] = clave.split("/");
@@ -2475,7 +2622,7 @@ const igual = que === "jugador" && JUG[id] && Object.values(JUG).filter((j) => j
 return `${fija ? fija[0] : T(h1) + igual + (tipo ? ": " + tipo : "")} · Fútbol Tico`;
 }
 
-function router(y = 0) {
+function router(y = 0, sentido = "", enlace) {
 const h = rutaActual();
 let html = noEncontrado(), seccion = "";
 for (const [re, vista, nombre, usaHistoria] of RUTAS) {
@@ -2484,7 +2631,7 @@ if (!m) continue;
 html = dibujar(vista, m);
 seccion = nombre;
 const falta = typeof usaHistoria === "function" ? usaHistoria(m) : usaHistoria && !hist() && cargarHistoria();
-if (falta) falta.then(() => {
+if (falta) falta.then(() => MOV.fin).then(() => {
 if (rutaActual() !== h) return;
 html = dibujar(vista, m);
 pintar(false);
@@ -2498,6 +2645,7 @@ break;
 const pintar = (navega = true) => {
 const foco = $app.contains(document.activeElement) ? document.activeElement : null;
 const enTitulo = foco?.tagName === "H1", enlace = foco?.getAttribute("href"), pieza = foco?.id;
+const cifras = navega ? null : leerCifras();
 ponerPagina($app, html);
 document.querySelectorAll(".nav a, .barra-movil a, #menu-mas a").forEach((a) => {
 const activo = a.dataset.seccion === seccion;
@@ -2506,7 +2654,7 @@ activo ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-curren
 });
 document.querySelector(".barra-movil button").classList.toggle("activo", !!document.querySelector("#menu-mas .activo"));
 const menu = document.querySelector(".nav"), activo = menu.querySelector(".activo");
-if (activo) menu.scrollLeft = activo.offsetLeft - menu.offsetLeft - 60;
+if (activo) menu.scrollLeft = activo.offsetLeft - 60;
 pintarNoticias();
 pintarVivo();
 pintarAvisos();
@@ -2515,6 +2663,8 @@ const h1 = $app.querySelector("h1");
 document.title = tituloPagina(seccion ? h : "/?", h1?.textContent.replace(/\s+/g, " ").trim() || "Fútbol Tico");
 document.querySelector('link[rel="canonical"]')?.setAttribute("href", SITIO + (IDIOMA === "en" ? "en/" : "") + (h === "/" ? "" : h.slice(1).replace(/^(historia\/duelos)\/.*/, "$1") + "/"));
 if (navega) { window.scrollTo(0, y); if (!y) irAncla(); window.dispatchEvent(new Event("cambio-pagina")); }
+if (navega) prepararEntradas(primera); else moverCifras(cifras);
+indicarTodo();
 if (h1) h1.tabIndex = -1;
 if ((navega && !primera) || enTitulo) h1?.focus({ preventScroll: true });
 else if (pieza && pieza !== "app") document.getElementById(pieza)?.focus({ preventScroll: true });
@@ -2526,10 +2676,8 @@ if (!ruta || rutaActual() !== h) return;
 html = dibujar(ruta[1], h.match(ruta[0]));
 pintar(false);
 };
-const animar = document.startViewTransition && document.visibilityState === "visible" && !matchMedia("(prefers-reduced-motion: reduce)").matches;
-if (!animar || primera) { pintar(); primera = false; return; }
-const t = document.startViewTransition(() => pintar());
-[t.ready, t.finished, t.updateCallbackDone].forEach((pr) => pr.catch(() => {}));
+cambiarPagina(pintar, h, primera ? "" : sentido, enlace);
+primera = false;
 }
 
 function pintarEdicion() {
