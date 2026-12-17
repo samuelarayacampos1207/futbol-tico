@@ -11,9 +11,9 @@
    Todos los del sitio salen de aquí. Cada uno tiene su versión clara y su versión oscura;
    app.js lee las dos para ajustar los colores de cada club. */
 /* Letras de espera: las del teléfono, ajustadas a las medidas de las nuestras. Así nada se mueve cuando llegan (css/letras.css) */
-@font-face { font-family: "Espera Texto"; font-weight: 400 500; src: local("Arial"), local("Roboto"), local("Liberation Sans"); size-adjust: 99.7%; ascent-override: 97.3%; descent-override: 25.1%; line-gap-override: 0%; }
-@font-face { font-family: "Espera Texto"; font-weight: 600 700; src: local("Arial Bold"), local("Roboto Bold"), local("Liberation Sans Bold"), local("Arial"); size-adjust: 96%; ascent-override: 101%; descent-override: 26%; line-gap-override: 0%; }
-@font-face { font-family: "Espera Titular"; src: local("Georgia"), local("Times New Roman"), local("Noto Serif"), local("Liberation Serif"); size-adjust: 104.5%; ascent-override: 108.1%; descent-override: 38.3%; line-gap-override: 0%; }
+@font-face { font-family: "Espera Texto"; font-display: swap; font-weight: 400 500; src: local("Arial"), local("Roboto"), local("Liberation Sans"); size-adjust: 99.7%; ascent-override: 97.3%; descent-override: 25.1%; line-gap-override: 0%; }
+@font-face { font-family: "Espera Texto"; font-display: swap; font-weight: 600 700; src: local("Arial Bold"), local("Roboto Bold"), local("Liberation Sans Bold"), local("Arial"); size-adjust: 96%; ascent-override: 101%; descent-override: 26%; line-gap-override: 0%; }
+@font-face { font-family: "Espera Titular"; font-display: swap; src: local("Georgia"), local("Times New Roman"), local("Noto Serif"), local("Liberation Serif"); size-adjust: 104.5%; ascent-override: 108.1%; descent-override: 38.3%; line-gap-override: 0%; }
 :root {
   --papel-claro: #f7f9f8;       --papel-oscuro: #0f1719;        /* fondo */
   --superficie-claro: #ffffff;  --superficie-oscuro: #182226;

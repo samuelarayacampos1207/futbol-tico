@@ -17,6 +17,9 @@
    Del 4 al 9 usan funciones de app.js (esc, EQ, tabla…), pero solo después de cargar, así que entre ellos el orden es libre. */
 
 const D = DATOS;
+/* Lo comparte con js/movimiento.js, que llega después */
+var MOV = { n: history.state?.n || 0, fin: null };
+const animar = (n, ...xs) => window[n]?.(...xs);
 const $app = document.getElementById("app");
 const EQ = Object.fromEntries(D.equipos.map((e) => [e.id, e]));
 const JUG = D.jugadores;
@@ -534,7 +537,7 @@ function abrirPestana(k, foco) {
     document.getElementById(b.getAttribute("aria-controls")).hidden = !si;
     if (si && foco) b.focus({ preventScroll: true });
   });
-  indicarTodo();
+  animar("indicarTodo");
   history.replaceState(history.state, "", location.pathname + (k === "resumen" ? "" : "#" + k));
 }
 document.addEventListener("click", (ev) => {
@@ -769,7 +772,7 @@ function router(y = 0, sentido = "", enlace) {
   const pintar = (navega = true) => {
     const foco = $app.contains(document.activeElement) ? document.activeElement : null;
     const enTitulo = foco?.tagName === "H1", enlace = foco?.getAttribute("href"), pieza = foco?.id;
-    const cifras = navega ? null : leerCifras();
+    const cifras = navega ? null : animar("leerCifras");
     ponerPagina($app, html);
     document.querySelectorAll(".nav a, .barra-movil a, #menu-mas a").forEach((a) => {
       const activo = a.dataset.seccion === seccion;
@@ -787,8 +790,8 @@ function router(y = 0, sentido = "", enlace) {
     document.title = tituloPagina(seccion ? h : "/?", h1?.textContent.replace(/\s+/g, " ").trim() || "Fútbol Tico");
     document.querySelector('link[rel="canonical"]')?.setAttribute("href", SITIO + (IDIOMA === "en" ? "en/" : "") + (h === "/" ? "" : h.slice(1).replace(/^(historia\/duelos)\/.*/, "$1") + "/"));
     if (navega) { window.scrollTo(0, y); if (!y) irAncla(); window.dispatchEvent(new Event("cambio-pagina")); }
-    if (navega) prepararEntradas(primera); else moverCifras(cifras);
-    indicarTodo();
+    if (!navega) animar("moverCifras", cifras);
+    if (!primera) { if (navega) animar("prepararEntradas", false); animar("indicarTodo"); }
     if (h1) h1.tabIndex = -1;
     if ((navega && !primera) || enTitulo) h1?.focus({ preventScroll: true });
     else if (pieza && pieza !== "app") document.getElementById(pieza)?.focus({ preventScroll: true });
@@ -801,7 +804,8 @@ function router(y = 0, sentido = "", enlace) {
     html = dibujar(ruta[1], h.match(ruta[0]));
     pintar(false);
   };
-  cambiarPagina(pintar, h, primera ? "" : sentido, enlace);
+  if (window.cambiarPagina) cambiarPagina(pintar, h, primera ? "" : sentido, enlace);
+  else pintar();
   primera = false;
 }
 

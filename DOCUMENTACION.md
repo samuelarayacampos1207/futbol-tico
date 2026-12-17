@@ -149,6 +149,7 @@ Orden de **Actualizar datos**: `actualizar.py` → `estadisticas_partidos.py` �
 | `js/simulador.js` | Simulador |
 | `js/sofascore.js` | Recuadro de Sofascore |
 | `css/logo.css` | Logo y su entrada (guía en `docs/logo/GUIA.md`) |
+| `js/movimiento.js`, `css/movimiento.css` | Cambio de página, piezas que viajan, números e indicadores. Las duraciones se cambian en las primeras líneas del CSS |
 | `js/idioma.js` | Traducciones y modo claro u oscuro |
 | `js/paginas.js` | Títulos y descripciones para Google |
 | `css/estilos.css` | Colores, letras, tamaños y base del diseño |

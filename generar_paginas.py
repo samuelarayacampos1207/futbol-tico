@@ -634,7 +634,7 @@ def unir_estilos():
 
 # Los programas del sitio van en dos archivos: uno con los datos, que cambia a cada rato, y otro con el código
 JS_DATOS = ["datos", "fotos", "estadisticas-partidos", "estadisticas-jugadores", "probabilidades", "reglamento", "canales", "sofascore-enlaces", "clubes", "mapa", "paginas"]
-JS_CODIGO = ["idioma", "estadisticas", "vistas-historia", "noticias", "vivo", "agenda", "sofascore", "simulador", "calendario", "equipos", "comparar", "mi-equipo", "buscar", "instalar", "movimiento", "app"]
+JS_CODIGO = ["idioma", "estadisticas", "vistas-historia", "noticias", "vivo", "agenda", "sofascore", "simulador", "calendario", "equipos", "comparar", "mi-equipo", "buscar", "instalar", "app"]
 
 
 def sin_comentarios(js):
@@ -649,7 +649,7 @@ def unir_programas():
         if n == "canales" and not CANALES:
             return "const CANALES = {};"
         return (RAIZ / "js" / f"{n}.js").read_text(encoding="utf-8").strip()
-    for nombre, partes in (("todo-datos", JS_DATOS), ("todo", JS_CODIGO)):
+    for nombre, partes in (("todo-datos", JS_DATOS), ("todo", JS_CODIGO), ("todo-movimiento", ["movimiento"])):
         escribir(f"js/{nombre}.js", "/* Generado por generar_paginas.py con las demás partes de js/: no editar a mano */\n" + "".join(sin_comentarios(texto(n)) + "\n" for n in partes))
 
 
@@ -673,7 +673,10 @@ def paginas():
 
     fija("", f'<h1 class="oculto">Fútbol Tico</h1>{seccion("Lo que se viene", lista_partidos(proximos[:5]))}{seccion("Tabla de posiciones", tabla_html())}{seccion("Últimos resultados", lista_partidos(ultimos))}{seccion("Noticias", titulares(cuantos=6))}{seccion("Los romperredes", lista_g(GOLES[:5]))}',
          datos={"@context": "https://schema.org", "@type": "WebSite", "name": "Fútbol Tico", "url": SITIO, "inLanguage": "en" if IDIO == "en" else "es-CR"})
-    fija("tabla", cabecera("Tabla de posiciones") + tabla_html())
+    # El mismo encabezado que escribe app.js (tituloTabla): si cambia al abrir, el navegador lo cuenta como una carga tardía
+    regular = [p for p in PARTIDOS if p["fase"] == "regular"]
+    t = D["torneo"]
+    fija("tabla", cabecera("Así quedó la tabla" if regular and all(map(fin, regular)) else "Así va la tabla", f"Fase regular: {t['jornadas']} jornadas. Los primeros {t['clasifican']} pasan a semifinales." if t.get("jornadas") else "") + tabla_html())
     fija("tabla/acumulada", cabecera("La lucha por no descender", PAGINAS["tabla/acumulada"][1]) + tabla_html(tabla_acumulada(), "acumulada"))
     fija("tabla/local", cabecera("Los mejores en casa", PAGINAS["tabla/local"][1]) + tabla_html(tabla_de("local"), "local"))
     fija("tabla/visita", cabecera("Los mejores de visita", PAGINAS["tabla/visita"][1]) + tabla_html(tabla_de("visita"), "visita"))

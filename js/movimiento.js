@@ -1,9 +1,11 @@
 /* Movimiento: cambio de página, piezas que viajan, números que ruedan, entradas e indicadores.
    Todo con lo que ya trae el navegador (View Transitions, Web Animations y CSS): sin librerías.
    Si el navegador no lo tiene o la persona pide menos movimiento, la página cambia igual, sin animar.
-   Las duraciones y las curvas están en css/movimiento.css. */
-const MOV = { n: history.state?.n || 0, ruta: "", turno: 0, fin: null };
+   Las duraciones y las curvas están en css/movimiento.css.
+   Llega aparte y después de mostrar la página (generar_paginas.py): mientras tanto, todo cambia sin animar. */
+Object.assign(MOV, { ruta: rutaActual(), turno: 0 });
 const seMueve = () => document.visibilityState === "visible" && !quieto.matches;
+const despues = (f) => (window.requestIdleCallback ? requestIdleCallback(f, { timeout: 1500 }) : setTimeout(f, 300));
 const FICHA = /^\/(equipo|jugador|partido)\/\w+$/;
 
 /* ---------- piezas que viajan ----------
@@ -114,9 +116,11 @@ function prepararEntradas(primera) {
 }
 
 /* ---------- marcador en vivo: el gol nuevo empuja al número anterior ---------- */
-const leerCifras = () => Object.fromEntries([...$app.querySelectorAll("[data-cifra]")].map((el) => [el.dataset.cifra, [...el.childNodes].map((n) => n.textContent)]));
+function leerCifras() {
+  return Object.fromEntries([...$app.querySelectorAll("[data-cifra]")].map((el) => [el.dataset.cifra, [...el.childNodes].map((n) => n.textContent)]));
+}
 function moverCifras(antes) {
-  if (!seMueve()) return;
+  if (!antes || !seMueve()) return;
   $app.querySelectorAll("[data-cifra]").forEach((el) => {
     const v = antes[el.dataset.cifra];
     if (!v || v.length !== el.childNodes.length) return;
@@ -154,3 +158,5 @@ function indicarTodo() {
 }
 addEventListener("resize", indicarTodo);
 document.fonts?.addEventListener("loadingdone", indicarTodo);
+/* La primera página ya está dibujada: se prepara lo de abajo cuando el navegador quede libre */
+despues(() => { prepararEntradas(true); indicarTodo(); });
