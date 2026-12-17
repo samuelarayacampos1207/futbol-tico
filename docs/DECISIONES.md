@@ -35,3 +35,5 @@ Qué se eligió, por qué y qué se descartó.
 | **Gesto de volver del teléfono** | Si el navegador ya lo anima, el sitio no lo anima otra vez. | Se vería doble. |
 | **Cambio de idioma** | Sin transición. | Carga una página distinta, no cambia de sección. |
 | **Nombre en el logo** | Familjen Grotesk, guardada como dibujo. | No se descarga otra letra y siempre se ve igual. |
+| **Código del movimiento** | Va en un archivo aparte (js/todo-movimiento.js) que corre después de mostrar la página. | Dentro del paquete principal, retrasaba la tabla en celulares lentos. Mientras no llega, todo funciona sin animar. |
+| **Letras de espera** | Se muestran de una vez (font-display: swap). | Antes el texto se escondía unos 300 ms mientras el teléfono las buscaba. |
