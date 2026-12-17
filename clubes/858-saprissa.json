@@ -402,6 +402,26 @@
       ]
     },
     {
+      "nombre": "Walter Centeno",
+      "es": "El Paté. Campeón de la Concacaf y tercero en el Mundial de Clubes en 2005. Su camiseta 8 cuelga en lo más alto del estadio Ricardo Saprissa.",
+      "en": "Known as Paté. CONCACAF champion and third at the Club World Cup in 2005. His number 8 shirt hangs high in the Ricardo Saprissa stadium.",
+      "fuentes": [
+        "wiki-centeno",
+        "espn-despedidas",
+        "observador-numeros"
+      ]
+    },
+    {
+      "nombre": "Alonso Solís",
+      "es": "Jugó 292 partidos de liga con el club y anotó 98 goles. Su camiseta 10 también cuelga en lo más alto del Ricardo Saprissa.",
+      "en": "He played 292 league games for the club and scored 98 goals. His number 10 shirt also hangs high in the Ricardo Saprissa.",
+      "fuentes": [
+        "wiki-solis",
+        "wiki-centeno",
+        "observador-numeros"
+      ]
+    },
+    {
       "nombre": "Ariel Rodríguez",
       "es": "Segundo en la lista histórica, con 151 goles a setiembre de 2026.",
       "en": "Second on the all-time list, with 151 goals as of September 2026.",
@@ -619,6 +639,30 @@
       "medio": "La Nación",
       "titulo": "100 datos alrededor de Alajuelense",
       "url": "https://www.nacion.com/puro-deporte/futbol-nacional/un-vistazo-a-100-datos-alrededor-de-alajuelense/MKIWSCZHSZARRON4L4IHBAPYIQ/story/",
+      "consultado": "2026-12-16"
+    },
+    "espn-despedidas": {
+      "medio": "ESPN",
+      "titulo": "Las cinco despedidas más épicas de jugadores ticos",
+      "url": "https://espndeportes.espn.com/futbol/costa-rica/nota/_/id/7517625/cinco-espectaculares-despedidas-a-jugadores-ticos",
+      "consultado": "2026-12-16"
+    },
+    "observador-numeros": {
+      "medio": "El Observador",
+      "titulo": "Christian Bolaños dice adiós al fútbol; el 2 estará en lo más alto del Ricardo Saprissa",
+      "url": "https://observador.cr/christian-bolanos-dice-adios-al-futbol-el-2-estara-en-lo-mas-alto-del-ricardo-saprissa/",
+      "consultado": "2026-12-16"
+    },
+    "wiki-centeno": {
+      "medio": "Wikipedia",
+      "titulo": "Walter Centeno",
+      "url": "https://en.wikipedia.org/wiki/Walter_Centeno",
+      "consultado": "2026-12-16"
+    },
+    "wiki-solis": {
+      "medio": "Wikipedia",
+      "titulo": "Alonso Solís",
+      "url": "https://en.wikipedia.org/wiki/Alonso_Sol%C3%ADs",
       "consultado": "2026-12-16"
     }
   }
