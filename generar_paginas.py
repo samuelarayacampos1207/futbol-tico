@@ -624,7 +624,7 @@ def hacer_calendarios():
 
 
 # Una sola hoja de estilo: en el celular, cada archivo aparte retrasa el primer dibujo. El orden importa
-ESTILOS = ["estilos", "estadisticas", "cancha", "noticias", "vivo", "agenda", "sofascore", "equipos", "extras", "entrada"]
+ESTILOS = ["estilos", "estadisticas", "cancha", "noticias", "vivo", "agenda", "sofascore", "equipos", "extras", "logo"]
 
 
 def unir_estilos():

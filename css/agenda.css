@@ -88,8 +88,7 @@ p.canal { text-align: center; color: var(--tinta-2); }
 .pie a { display: inline-block; padding: 5px 0; }
 .pie a:hover { color: var(--acento); text-decoration: underline; text-underline-offset: 4px; }
 .pie-columnas { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1.1fr); gap: 36px clamp(24px, 4vw, 56px); }
-.pie .marca { font-size: 34px; padding: 0; display: inline-flex; }
-.pie .marca:hover { text-decoration: none; }
+.pie .marca .logo { height: 38px; }
 .pie-marca p { margin-top: 14px; max-width: 34ch; line-height: 1.5; }
 .pie h2 { font: 600 var(--t-2)/1.3 var(--f-texto); margin: 0 0 10px; padding-bottom: 10px; border-bottom: 1px solid var(--filete); }
 .pie ul { list-style: none; margin: 0; padding: 0; }

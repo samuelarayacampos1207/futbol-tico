@@ -2,7 +2,7 @@
    Fútbol Tico: sistema visual
    Fondo claro, tinta, verde para moverse y dorado para el líder. La página se ordena
    con líneas finas y espacio, no con cajas, sombras ni fondos.
-   Bodoni Moda solo en el logo y en el título de cada página;
+   Bodoni Moda solo en el título de cada página (el logo es un dibujo: docs/logo/GUIA.md);
    cifras y nombres, en Instrument Sans condensada.
    Los colores de cada club, solo en detalles: var(--club).
    ========================================================== */
@@ -27,6 +27,7 @@
   --tarjeta-amarilla: #e8b400;
   --tarjeta-roja: #c22f2f;
   --halo: #ffffff;
+  --logo-tilde: #e0a526; /* la tilde del logo */
 }
 :root {
   color-scheme: light;
@@ -80,6 +81,7 @@
   --rojo: var(--rojo-oscuro);
   --filete: var(--filete-oscuro);
   --sobre-color: var(--papel-oscuro);
+  --logo-tilde: #e9b949;
   --cesped: var(--superficie-oscuro);
   --cesped-linea: color-mix(in srgb, var(--acento-oscuro) 45%, transparent);
   --cesped-texto: var(--tinta-oscuro);
@@ -106,8 +108,6 @@ main.contenedor { padding-top: var(--aire); padding-bottom: 96px; min-height: 70
 /* ---------- mancheta y navegación ---------- */
 .cabecera { background: var(--papel); border-bottom: 1px solid var(--filete); position: sticky; top: 0; z-index: 20; }
 .mancheta { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 0 14px; }
-.marca { font: 600 clamp(27px, 3.4vw, 40px)/1.06 var(--f-titular); letter-spacing: -.015em; display: flex; gap: .22em; }
-.marca span { font-style: italic; font-weight: 500; }
 .edicion { font: 400 var(--t-2)/1.3 var(--f-texto); text-align: right; color: var(--tinta-2); }
 .edicion span { font: 500 var(--t-1)/1.6 var(--f-texto); font-style: normal; color: var(--tinta-2); }
 

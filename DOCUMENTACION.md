@@ -148,7 +148,7 @@ Orden de **Actualizar datos**: `actualizar.py` → `estadisticas_partidos.py` �
 | `js/calendario.js` | Página de calendarios y botón «Agregar al calendario» |
 | `js/simulador.js` | Simulador |
 | `js/sofascore.js` | Recuadro de Sofascore |
-| `js/entrada.js` | Animación de entrada |
+| `css/logo.css` | Logo y su entrada (guía en `docs/logo/GUIA.md`) |
 | `js/idioma.js` | Traducciones y modo claro u oscuro |
 | `js/paginas.js` | Títulos y descripciones para Google |
 | `css/estilos.css` | Colores, letras, tamaños y base del diseño |
@@ -295,7 +295,7 @@ Si cambió el diseño de las imágenes para compartir, sube `DISENO` en `generar
 | Cambiar la velocidad del carrusel | `CAR.cada` en `js/noticias.js` |
 | Ocultar la foto de un jugador | `EXCLUIR` en `fotos.py` |
 | Anotar un resultado cambiado por Unafut | `resueltos` en `js/reglamento.js`, con enlace a la fuente. Ahí también va `sancionados`, que se vacía cada temporada |
-| Quitar la animación de entrada | Borrar de `plantilla.html` la línea de `js/entrada.js` |
+| Quitar la animación de entrada | Borrar de `plantilla.html` la línea que pone `dataset.entra` |
 | Mostrar asistencias y paradas | `MOSTRAR_JUGADORES = true` en `js/estadisticas.js`, tras revisar los datos |
 
 ### Actualizar los datos a mano
