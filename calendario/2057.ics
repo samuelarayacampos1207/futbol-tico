@@ -308,18 +308,18 @@ TRANSP:TRANSPARENT
 X-FECHA-ORIGINAL:2026-12-12
 END:VEVENT
 BEGIN:VEVENT
-UID:partido-401915250@futboltico.pages.dev
-DTSTAMP:20261216T223237Z
-SEQUENCE:1
-DTSTART:20261217T020000Z
-DTEND:20261217T040000Z
-SUMMARY:SUSPENDIDO: Alajuelense vs Sporting
-LOCATION:Alejandro Morera Soto
+UID:partido-401915248@futboltico.pages.dev
+DTSTAMP:20261217T061710Z
+SEQUENCE:0
+DTSTART:20261220T020000Z
+DTEND:20261220T040000Z
+SUMMARY:SUSPENDIDO: Sporting vs Alajuelense
+LOCATION:Estadio José Rafael "Fello" Meza Ivankovich
 DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nFina
- l\nhttps://futboltico.pages.dev/partido/401915250/
-URL:https://futboltico.pages.dev/partido/401915250/
+ l\nhttps://futboltico.pages.dev/partido/401915248/
+URL:https://futboltico.pages.dev/partido/401915248/
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-FECHA-ORIGINAL:2026-12-16
+X-FECHA-ORIGINAL:2026-12-19
 END:VEVENT
 END:VCALENDAR
