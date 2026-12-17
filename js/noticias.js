@@ -39,7 +39,7 @@ function sinImagen(ids) {
   const es = ids.filter((i) => EQ[i]).slice(0, 2);
   return `<span class="nota-img sin">${es.length ? es.map((i) => escudo(EQ[i], "l")).join("") : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h12.500v14.500H6A2 2 0 0 1 4 17.500zM16.500 9H20v8.500a2 2 0 0 1-2 2h-1.500M7.200 9h6M7.200 12.500h6M7.200 16h3.500"/></svg>`}</span>`;
 }
-const imagenNota = (n, ya) => (n.i ? `<span class="nota-img"><img src="${esc(urlSegura(n.i))}" alt="" data-nota="${esc(n.e.join(" "))}" ${ya ? "" : 'loading="lazy"'} decoding="async"></span>` : sinImagen(n.e));
+const imagenNota = (n, ya) => (n.i ? `<span class="nota-img"><img src="${esc(urlSegura(n.i.replace(/&width=720$/, `&width=${ya ? (innerWidth < 600 ? 600 : 720) : 400}`)))}" alt="" data-nota="${esc(n.e.join(" "))}" ${ya ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></span>` : sinImagen(n.e));
 
 function tarjetaNota(n, clase = "", relativa = true) {
   return `<a class="nota-tarjeta ${clase}" ${enlaceNota(n)}>${imagenNota(n, clase === "grande")}
@@ -52,7 +52,7 @@ function filaNota(n, relativa) {
 /* ---------- la misma noticia en varios medios ----------
    Dos titulares van juntos si se publicaron con menos de 36 horas de diferencia y comparten al menos tres palabras
    importantes y la mitad de las del más corto. Los nombres de los clubes y las palabras de siempre no cuentan. */
-const COMUNES = new Set("costa rica rican liga futbol primera division apertura clausura torneo final finales partido partidos equipo equipos jugador jugadores tecnico campeonato nacional unafut contra sobre despues antes tras ante desde hasta entre para como cuando donde porque esta este estos estas seria sera tiene tienen hace horas video fotos asi dice ahora nuevo nueva gran todo todos puede pueden alajuelense saprissa herediano cartagines carlos puntarenas sporting escorpiones belen inter perez zeledon manudos morados brumosos".split(" "));
+const COMUNES = new Set("toma tomar decision decisiones ultima ultimo primer primera primero costa rica rican liga futbol primera division apertura clausura torneo final finales partido partidos equipo equipos jugador jugadores tecnico campeonato nacional unafut contra sobre despues antes tras ante desde hasta entre para como cuando donde porque esta este estos estas seria sera tiene tienen hace horas video fotos asi dice ahora nuevo nueva gran todo todos puede pueden alajuelense saprissa herediano cartagines carlos puntarenas sporting escorpiones belen inter perez zeledon manudos morados brumosos".split(" "));
 const palabrasDe = (n) => (n.palabras ||= new Set(llano(n.t).split(/[^a-z0-9]+/).filter((w) => w.length > 3 && !COMUNES.has(w))));
 function mismaHistoria(a, b) {
   if (Math.abs(new Date(a.d) - new Date(b.d)) > 36 * 36e5) return false;
@@ -74,7 +74,7 @@ function otrosMedios(g) {
 const prensaPartido = (p) => `<div data-noticias="partido" data-partido="${p.id}"></div>`;
 function prensaLlena(id) {
   const p = PARTIDOS.find((x) => x.id === id), dia = inicioDe(p);
-  const ns = agrupar(NOT.datos.noticias.filter((n) => n.e.includes(p.local) && n.e.includes(p.visita) && new Date(n.d) > dia - 4 * 864e5 && new Date(n.d) < dia + 4 * 864e5)).slice(0, 5);
+  const ns = agrupar(NOT.datos.noticias.filter((n) => !/femenin|sub.?\d\d/i.test(n.t) && n.e.includes(p.local) && n.e.includes(p.visita) && new Date(n.d) > dia - 4 * 864e5 && new Date(n.d) < dia + 4 * 864e5)).slice(0, 5);
   return ns.length ? `<section class="bloque"><h2 class="seccion">En la prensa</h2><ol class="notas breves">${ns.map((g) => filaNota(g[0], true)).join("")}</ol></section>` : "";
 }
 

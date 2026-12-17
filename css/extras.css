@@ -86,3 +86,6 @@
   .mapas { grid-template-columns: minmax(0, 1fr); }
   .mio-caja { grid-template-columns: minmax(0, 1fr); padding-left: 14px; }
 }
+
+/* Mientras llegan las noticias, el pie espera abajo y no brinca */
+[data-noticias="lista"] { min-height: 100vh; }

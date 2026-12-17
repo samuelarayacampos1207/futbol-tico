@@ -392,6 +392,8 @@ def pagina(ruta, titulo, descripcion, contenido, datos=None, mapa=True, en=None)
     url = direccion(ruta)
     completo = titulo if not ruta else f"{titulo} · Fútbol Tico"
     cabeza = "".join(f'  <meta name="google-site-verification" content="{v}">\n' for v in VERIFICACION) if not ruta else ""
+    if ruta.startswith("noticias"):  # las notas empiezan a bajar junto con los programas, no después
+        cabeza += f'  <link rel="preload" as="fetch" crossorigin href="{raiz}{"../" if ingles_va else ""}js/noticias.json">\n'
     foto, alt = imagen(ruta, titulo)
     if datos and datos["@type"] != "WebSite":
         datos["image"] = foto
@@ -417,6 +419,7 @@ def armar(raiz, titulo, descripcion, cabeza, contenido, ruta=""):
     camino = ruta + "/" if ruta else ""
     valores = {"aviso": "<!-- Generada por generar_paginas.py desde plantilla.html: no editar a mano -->\n", "titulo": e(titulo), "descripcion": e(descripcion), "cabeza": cabeza, "contenido": contenido, "lang": "en" if va else "es-CR",
                "es": (raiz + "../" + camino if va and raiz != "/en/" else "/" if raiz == "/en/" else raiz + camino), "en": (raiz + camino if va else raiz + "en/" + camino),
+               "frases": f'  <script defer src="{archivos}js/frases.js"></script>\n' if va else "",
                "marca_es": "" if va else ' aria-current="true"', "marca_en": ' aria-current="true"' if va else ""}
     base = PLANTILLA if not va else PLANTILLA_EN
     html = re.sub(r"\{\{(\w+)\}\}", lambda m: valores.get(m[1], m[0]), base)
@@ -634,6 +637,12 @@ JS_DATOS = ["datos", "fotos", "estadisticas-partidos", "estadisticas-jugadores",
 JS_CODIGO = ["idioma", "estadisticas", "vistas-historia", "noticias", "vivo", "agenda", "sofascore", "simulador", "calendario", "equipos", "comparar", "mi-equipo", "buscar", "instalar", "app"]
 
 
+def sin_comentarios(js):
+    """Quita los comentarios que ocupan líneas enteras y la sangría: son para quien edita, no para quien visita"""
+    js = re.sub(r"(?m)^[ ]*/\*(?:(?!\*/)[\s\S])*\*/[ ]*\n", "", js + "\n")
+    return re.sub(r"(?m)^[ ]*//.*\n|^[ ]+", "", js).strip()
+
+
 def unir_programas():
     """Los que se editan a mano ya se revisaron al leerlos; si canales.js está mal escrito, va vacío para no tumbar el sitio"""
     def texto(n):
@@ -641,7 +650,7 @@ def unir_programas():
             return "const CANALES = {};"
         return (RAIZ / "js" / f"{n}.js").read_text(encoding="utf-8").strip()
     for nombre, partes in (("todo-datos", JS_DATOS), ("todo", JS_CODIGO)):
-        escribir(f"js/{nombre}.js", "/* Generado por generar_paginas.py con las demás partes de js/: no editar a mano */\n" + "".join(texto(n) + "\n" for n in partes))
+        escribir(f"js/{nombre}.js", "/* Generado por generar_paginas.py con las demás partes de js/: no editar a mano */\n" + "".join(sin_comentarios(texto(n)) + "\n" for n in partes))
 
 
 def main():

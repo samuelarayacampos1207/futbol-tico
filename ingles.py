@@ -1,7 +1,7 @@
 """
 Versión en inglés de las páginas: traduce los textos del HTML que arma generar_paginas.py.
 
-Usa el mismo diccionario que el sitio (FRASES y las REGLAS simples de js/idioma.js) y, para los textos que
+Usa el mismo diccionario que el sitio (FRASES y las REGLAS simples de js/frases.js) y, para los textos que
 solo existen en las páginas generadas, la lista de abajo. Lo que no está en ninguna se queda en español:
 nombres propios y titulares. `py ingles.py` enseña los textos en español que quedan en las páginas en inglés.
 """
@@ -12,7 +12,7 @@ from html import escape, unescape
 from pathlib import Path
 
 RAIZ = Path(__file__).parent
-IDIOMA_JS = (RAIZ / "js" / "idioma.js").read_text(encoding="utf-8")
+FRASES_JS = (RAIZ / "js" / "frases.js").read_text(encoding="utf-8")
 _cadena = r'"((?:[^"\\]|\\.)*)"'
 
 
@@ -20,7 +20,7 @@ def _limpia(s):
     return s.replace('\\"', '"').replace("\\\\", "\\")
 
 
-_bloque = lambda nombre, cierre: IDIOMA_JS[IDIOMA_JS.index(f"const {nombre} ="):IDIOMA_JS.index(cierre, IDIOMA_JS.index(f"const {nombre} ="))]
+_bloque = lambda nombre, cierre: FRASES_JS[FRASES_JS.index(f"const {nombre} ="):FRASES_JS.index(cierre, FRASES_JS.index(f"const {nombre} ="))]
 FRASES = {_limpia(a): _limpia(b) for a, b in re.findall(_cadena + r":\s*" + _cadena, _bloque("FRASES", "\n};"))}
 DEL_SITIO = [(a, re.sub(r"\$(\d)", r"\\g<\1>", _limpia(b))) for a, b in re.findall(r"\[/(\^(?:[^/\\\n]|\\.)*\$)/,\s*" + _cadena + r"\]", _bloque("REGLAS", "\n];"))]
 

@@ -51,6 +51,7 @@ class Sitio(http.server.SimpleHTTPRequestHandler):
 
 class Servidor(http.server.ThreadingHTTPServer):
     allow_reuse_address = False  # en Windows, True dejaría dos servidores en el mismo puerto
+    request_queue_size = 128  # con el 5 de fábrica rechaza pedidos cuando se abren varias páginas a la vez
 
     def handle_error(self, *a):
         pass

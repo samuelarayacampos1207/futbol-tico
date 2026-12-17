@@ -10,6 +10,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Noticias del fútbol de Costa Rica · Fútbol Tico</title>
   <meta name="description" content="Los titulares más recientes de la Primera División, reunidos de los medios de Costa Rica y con enlace a cada nota.">
+  <link rel="preload" as="fetch" crossorigin href="../js/noticias.json">
   <link rel="canonical" href="https://futboltico.pages.dev/noticias/">
   <link rel="alternate" hreflang="es" href="https://futboltico.pages.dev/noticias/">
   <link rel="alternate" hreflang="en" href="https://futboltico.pages.dev/en/noticias/">
@@ -42,12 +43,9 @@
   <link rel="icon" href="../img/icono.svg" type="image/svg+xml">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="../img/icono-180.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://a.espncdn.com">
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,24,500;0,24,600;1,24,500&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,24,500;0,24,600;1,24,500&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" media="print" onload="this.media='all'"><!-- así la letra no frena la página -->
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,24,500;0,24,600;1,24,500&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap"></noscript>
+  <link rel="stylesheet" id="letras" href="../css/letras.css" media="print"><!-- la activa js/entrada.js, para que la letra no frene la página -->
+  <noscript><link rel="stylesheet" href="../css/letras.css"></noscript>
   <link rel="stylesheet" href="../css/todo.css"><!-- la escribe generar_paginas.py con las demás de css/ -->
 </head>
 <body>
@@ -121,7 +119,7 @@
     </nav>
   </div>
 
-  <script src="../js/todo-datos.js"></script><!-- las dos las escribe generar_paginas.py con las demás de js/ -->
-  <script src="../js/todo.js"></script>
+  <script defer src="../js/todo-datos.js"></script><!-- las dos las escribe generar_paginas.py con las demás de js/ -->
+  <script defer src="../js/todo.js"></script>
 </body>
 </html>

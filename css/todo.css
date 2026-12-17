@@ -1295,6 +1295,9 @@ p.canal { text-align: center; color: var(--tinta-2); }
   .mapas { grid-template-columns: minmax(0, 1fr); }
   .mio-caja { grid-template-columns: minmax(0, 1fr); padding-left: 14px; }
 }
+
+/* Mientras llegan las noticias, el pie espera abajo y no brinca */
+[data-noticias="lista"] { min-height: 100vh; }
 /* Logo en la cabecera y el pie */
 .marca { align-items: center; }
 .marca .logo { width: 1.22em; height: 1.22em; flex: none; margin-right: .06em; }

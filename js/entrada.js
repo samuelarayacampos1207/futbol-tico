@@ -1,3 +1,11 @@
+/* Las letras propias: en la primera visita esperan a que la página ya se vea; después salen del navegador y van de una vez */
+(() => {
+  const poner = () => { document.getElementById("letras").media = "all"; };
+  let ya = false;
+  try { ya = localStorage.getItem("letras") === "1"; localStorage.setItem("letras", "1"); } catch { /* sin almacenamiento */ }
+  ya || document.readyState === "complete" ? poner() : addEventListener("load", poner);
+})();
+
 /* Entrada: al abrir el sitio, el balón sale detrás del volcán y aparece el nombre. Dura unos 2 segundos.
    Se ve una vez por visita (no al recargar ni al cambiar de sección), se salta con un toque o una tecla,
    y no sale si el dispositivo pide menos movimiento. La página se carga debajo mientras tanto.
