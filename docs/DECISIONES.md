@@ -1,0 +1,25 @@
+# Decisiones
+
+Qué se eligió, por qué y qué se descartó.
+
+| Tema | Decisión | Por qué |
+|---|---|---|
+| **Astro u otro sistema** | No. Se mantiene el generador en Python. | Las 1 132 páginas ya salen escritas en HTML, en segundos y sin instalar nada. Migrar sería rehacer todo para llegar al mismo resultado. |
+| **Inglés** | Dirección propia: `/en/…`, escrita en el HTML. | Antes se traducía en el navegador y Google no lo veía. La misma lista de frases sirve para el generador y para la página, así no se contradicen. |
+| **Un solo archivo de JavaScript** | Sí, se une al generar. | Había más de 20 archivos. Los originales siguen separados para trabajar cómodo. |
+| **Probabilidades** | Modelo de Poisson, 10 000 repeticiones, explicado en la página. | Es simple, se puede explicar en tres frases y con los mismos datos da lo mismo. No se publica «probabilidad de ser campeón»: con pocos partidos de eliminatoria sería adivinar. |
+| **Calendario del Clausura** | Mientras no exista, se supone todos contra todos, en casa y fuera. | Es el [formato anunciado](https://www.nacion.com/puro-deporte/futbol/como-se-jugara-la-primera-division-con-10-o-12/YTJPN6WA7BGAXCQLORX5USBL6M/story/). La página lo dice. |
+| **Semifinal decidida en la mesa** | Si la final la juega quien perdió en la cancha, pasa ese equipo y se explica. | Ocurrió el 15 de diciembre de 2026. Manda quién juega la final según ESPN, no el marcador. |
+| **Mapa** | Dibujo propio de 3 KB con datos de Natural Earth (dominio público). | Un mapa de Google o Leaflet pesa cientos de KB y avisa a terceros de cada visita. |
+| **Buscador** | Propio, sobre los datos que la página ya tiene. | Pagefind es bueno para textos largos; aquí se buscan nombres y habría que descargar un índice aparte. |
+| **Mi equipo** | Se guarda solo en el dispositivo. | Sin cuentas, sin datos personales, sin costo. |
+| **Sin conexión** | Primero la red y, si falla, lo guardado con su hora. | En un sitio de resultados, mostrar algo viejo sin decirlo sería peor que no mostrar nada. |
+| **Avisos al teléfono** | Worker + D1, escrito y probado, pero apagado. | Necesita claves y recursos en su cuenta de Cloudflare. El aviso va vacío y el teléfono pide el texto: menos código, y cabe en el plan gratis. |
+| **KV** | No. | D1 hace lo mismo aquí y permite buscar por club. |
+| **Workers para todo el sitio** | No. | Páginas escritas son más rápidas y no tienen límite de visitas. |
+| **Datos en vivo** | Siguen viniendo de ESPN al navegador. | Funciona, es gratis y no pasa por ningún servidor propio que pueda caerse. |
+| **View Transitions** | Se mantiene lo que había. | Más animación no ayuda a leer un resultado. |
+| **Imágenes para compartir** | Se mantienen: ya hay una por partido, club y jugador. | — |
+| **Pruebas** | Playwright, axe y Lighthouse CI, todas gratis y con licencia libre. | Solo se usan al revisar: no agregan nada a lo que descarga el visitante. |
+| **Analítica** | Cloudflare Web Analytics, si usted la activa. | No usa cookies y no hace falta aviso de consentimiento. |
+| **Agrupar noticias** | Reglas simples: tres palabras importantes en común, la mitad del titular y menos de 36 horas. | No cuesta nada y se entiende. Prefiere dejar dos notas separadas antes que juntar dos distintas. |
