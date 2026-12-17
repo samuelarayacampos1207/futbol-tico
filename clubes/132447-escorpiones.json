@@ -6,6 +6,7 @@
   },
   "ciudad": "Belén",
   "provincia": "Heredia",
+  "coord": [9.978, -84.188],
   "wikipedia": "https://es.wikipedia.org/wiki/Escorpiones_de_Bel%C3%A9n_F%C3%BAtbol_Club",
   "fundacion": {
     "fecha": "2021",

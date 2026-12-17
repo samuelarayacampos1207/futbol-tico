@@ -6,7 +6,7 @@ let cargaHist = null;
 function cargarHistoria() {
   return (cargaHist ||= new Promise((ok, mal) => {
     const s = document.createElement("script");
-    s.src = BASE + "js/historia.js";
+    s.src = RAIZ + "js/historia.js";
     s.onload = ok;
     s.onerror = () => { cargaHist = null; s.remove(); mal(new Error("historia")); };
     document.head.append(s);
@@ -370,7 +370,7 @@ function vistaJugador(m) {
     <div class="desliza"><table class="tabla"><thead><tr><th class="eqc fija">Torneo</th>${cols.map(([, t]) => `<th>${t}</th>`).join("")}</tr></thead><tbody>${f.torneos.map((t) => `<tr><td class="eqc fija">${esc(torneoES(t.torneo))}</td>${cols.map(([k]) => `<td>${t[k] ?? "–"}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
   return `<header class="cab-equipo cab-jugador banda" style="${varsEquipo(e)}">
     ${ft ? `<img class="retrato ${ft.recorte ? "" : "entera"}" src="${esc(urlSegura(ft.url))}" alt="Foto de ${esc(j.nombre)}" data-jugador="${id}">` : camiseta(j)}
-    <div><p class="antetitulo"><a href="${BASE}equipo/${e.id}/">${escudo(e, "s")}${esc(e.nombre)}</a></p><h1>${esc(j.nombre)}</h1><p class="bajada">${datos.map(esc).join(" · ")}</p></div></header>
+    <div><p class="antetitulo"><a href="${BASE}equipo/${e.id}/">${escudo(e, "s")}${esc(e.nombre)}</a></p><h1>${esc(j.nombre)}</h1><p class="bajada">${datos.map(esc).join(" · ")}</p>${botonCompartir()}</div></header>
   <dl class="cifras">
     <div><dt>Goles</dt><dd>${s.goles}${s.penales ? ` <small>${s.penales} de penal</small>` : ""}</dd></div>
     <div><dt>Partidos*</dt><dd>${s.partidos}${s.partidos ? ` <small>${s.titular} de titular</small>` : ""}</dd></div>

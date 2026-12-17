@@ -6,7 +6,7 @@
 const FICHAS = {};
 function cargarFicha(id) {
   const archivo = CLUBES[id]?.archivo;
-  return (archivo ? fetch(`${BASE}clubes/${archivo}`).then((r) => (r.ok ? r.json() : Promise.reject(new Error(archivo)))) : Promise.resolve({}))
+  return (archivo ? fetch(`${RAIZ}clubes/${archivo}`).then((r) => (r.ok ? r.json() : Promise.reject(new Error(archivo)))) : Promise.resolve({}))
     .catch((e) => { console.error(e); return {}; }).then((d) => { FICHAS[id] = d; });
 }
 const datosEquipo = (m) => (hist() && FICHAS[m[1]] ? null : Promise.all([cargarHistoria(), cargarFicha(m[1])]));
@@ -29,7 +29,7 @@ function vistaEquipos() {
   }).join("");
   return `<header class="titulo-pagina banda"><p class="antetitulo">${esc(D.torneo.nombre)}</p><h1>Los ${D.equipos.length} de Primera</h1>
     <p class="bajada">Elige un club para conocer su temporada, su historia y su plantel.</p></header>
-  <ul class="clubes">${tarjetas}</ul>`;
+  ${navEquipos("")}<ul class="clubes">${tarjetas}</ul>`;
 }
 
 /* ---------- piezas ---------- */
@@ -176,7 +176,8 @@ function vistaEquipo(m) {
     ["noticias", NOT.datos && !NOT.datos.noticias.some((n) => n.e.includes(e.id)) ? "" : bloqueNoticias(e.id), "Noticias"],
   ].filter(([, html]) => html);
   return `<header class="cab-equipo banda" style="${varsEquipo(e)}">${escudo(e, "xxl")}
-    <div><h1>${esc(e.nombre)}</h1><dl class="datos-club">${datos.map(([t, v]) => `<div><dt>${t}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></div></header>
+    <div><h1>${esc(e.nombre)}</h1><dl class="datos-club">${datos.map(([t, v]) => `<div><dt>${t}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+      <p class="acciones-club">${botonMio(e.id)} <a href="${BASE}equipos/comparar/?a=${e.id}">Comparar con otro</a> <button type="button" class="enlace" data-compartir>Compartir</button></p></div></header>
   <nav class="saltos" aria-label="Secciones del club"><div>${secciones.filter((s) => s[2]).map(([id, , t]) => `<a href="#${id}">${t}</a>`).join("")}</div></nav>
   ${secciones.map(([id, html]) => `<section class="sec-club" id="${id}" tabindex="-1">${html}</section>`).join("")}`;
 }

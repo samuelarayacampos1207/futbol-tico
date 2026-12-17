@@ -6,6 +6,7 @@
   },
   "ciudad": "Alajuela",
   "provincia": "Alajuela",
+  "coord": [10.017, -84.214],
   "wikipedia": "https://es.wikipedia.org/wiki/Liga_Deportiva_Alajuelense",
   "fundacion": {
     "fecha": "1919-06-18",

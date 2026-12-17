@@ -48,8 +48,8 @@ function serieSim(s, fase, gran) {
 
 /* ---------- tabla: puntos, diferencia de goles y goles a favor ---------- */
 function tablaSim() {
-  const filas = Object.fromEntries((D.tabla.length ? tabla() : D.equipos.map((e, i) => ({ pos: i + 1, equipo: e.id, eq: e, pj: 0, pg: 0, pe: 0, pp: 0, gf: 0, gc: 0, pts: 0 }))).map((r) => [r.equipo, { ...r, antes: r.pos }]));
-  PARTIDOS.filter((p) => p.fase === "regular" && !fin(p)).forEach((p) => {
+  const filas = Object.fromEntries((D.tabla.length ? tablaFuente() : D.equipos.map((e, i) => ({ pos: i + 1, equipo: e.id, eq: e, pj: 0, pg: 0, pe: 0, pp: 0, gf: 0, gc: 0, pts: 0 }))).map((r) => [r.equipo, { ...r, antes: r.pos }]));
+  PARTIDOS.filter((p) => p.fase === "regular" && (!fin(p) || p.recien)).forEach((p) => {
     const m = marcadorSim(p);
     if (m) [[p.local, m[0], m[1]], [p.visita, m[1], m[0]]].forEach(([id, a, b]) => {
       const r = filas[id];

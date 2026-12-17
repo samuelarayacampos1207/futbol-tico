@@ -70,9 +70,10 @@ function aplicarMarcador(p, e) {
   const c = e.competitions[0], st = e.status, tipo = st.type || {};
   const L = c.competitors.find((x) => x.team.id === p.local), V = c.competitors.find((x) => x.team.id === p.visita);
   if (!L || !V) return;
-  const antes = { l: p.golesLocal ?? 0, v: p.golesVisita ?? 0 };
+  const antes = { l: p.golesLocal ?? 0, v: p.golesVisita ?? 0 }, habiaTerminado = fin(p);
   p.motivo = Object.entries(MOTIVOS).find(([k]) => tipo.name?.includes(k))?.[1];
   p.estado = p.motivo && p.motivo !== "retrasado" ? "suspendido" : tipo.completed ? "finalizado" : tipo.state === "in" ? "en_vivo" : "programado";
+  if (fin(p) && !habiaTerminado) p.recien = true; // la tabla de la fuente todavía no lo cuenta
   p.reloj = p.estado === "en_vivo" ? relojDe(st) : "";
   if (!conMarcador(p)) return;
   p.golesLocal = entero(L.score) ?? 0;
@@ -101,6 +102,8 @@ function aplicarResumen(p, s) {
     al[lado] = { titulares, suplentes: ids(false), completa: titulares.length === 11, formacion: `${n("DEF")}-${n("MED")}-${n("DEL")}` };
   });
   if (al.local?.titulares.length && al.visita?.titulares.length) p.alineaciones = al;
+  const juez = s.gameInfo?.officials?.find((o) => o.position?.name === "Referee")?.displayName;
+  if (juez) p.arbitro = juez;
   const evs = eventosResumen(p, s.keyEvents);
   if (evs.length && golesDe(evs) >= golesDe(p.eventos)) p.eventos = evs;
   const equipos = s.boxscore?.teams || [];

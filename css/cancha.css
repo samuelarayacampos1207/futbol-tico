@@ -3,10 +3,10 @@
 /* ---------- idioma y tema ---------- */
 .mandos { display: flex; align-items: center; gap: 22px; }
 .idiomas { display: flex; align-items: center; }
-.idiomas button, .tema { appearance: none; border: 0; background: none; color: var(--tinta-2); font: 500 var(--t-2)/1 var(--f-texto); min-width: 40px; min-height: 44px; cursor: pointer; transition: color .18s; }
-.idiomas button:hover, .tema:hover { color: var(--acento); }
-.idiomas button + button { border-left: 0; }
-.idiomas button[aria-pressed="true"] { color: var(--acento); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.idiomas a, .tema { appearance: none; border: 0; background: none; color: var(--tinta-2); font: 500 var(--t-2)/1 var(--f-texto); min-width: 40px; min-height: 44px; cursor: pointer; transition: color .18s; }
+.idiomas a:hover, .tema:hover { color: var(--acento); }
+.idiomas a { display: grid; place-items: center; text-decoration: none; }
+.idiomas a[aria-current] { color: var(--acento); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 .tema { display: grid; place-items: center; padding: 0; color: var(--tinta); }
 .tema svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .tema .sol, [data-tema="oscuro"] .tema .luna { display: none; }
@@ -23,6 +23,7 @@
 /* ---------- escudos, caras y camisetas ---------- */
 img.escudo.escudo { border-radius: 0; background: none; box-shadow: none; object-fit: contain; }
 img.escudo.s { --tam: 26px; }
+img.escudo.m { --tam: 38px; }
 img.escudo.l { --tam: 52px; }
 img.escudo.xl { --tam: 92px; }
 img.escudo.xxl { --tam: 150px; }
@@ -61,7 +62,7 @@ img.escudo.xxl { --tam: 150px; }
 .top5-lista strong { display: block; font: 600 var(--t-3)/1.2 var(--f-texto); margin-bottom: 4px; }
 .top5-lista .eq { display: flex; align-items: center; gap: 7px; font-size: var(--t-2); color: var(--tinta-2); margin-bottom: 7px; }
 .top5-lista .g { font: 600 condensed var(--t-6)/1.06 var(--f-texto); }
-.boton { display: inline-block; font-weight: 600; background: var(--acento); color: var(--sobre-color); border-radius: var(--r-s); padding: 13px 18px; transition: background-color .18s; }
+.boton { display: inline-block; border: 0; cursor: pointer; font: 600 var(--t-2)/1.35 var(--f-texto); background: var(--acento); color: var(--sobre-color); border-radius: var(--r-s); padding: 13px 18px; transition: background-color .18s; }
 .boton:hover { background: var(--tinta); color: var(--papel); }
 .goleo-mas { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; margin-top: 26px; }
 .goleo-mas .nota { margin: 0; }

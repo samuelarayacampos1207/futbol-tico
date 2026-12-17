@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-{{aviso}}<html lang="es-CR">
+{{aviso}}<html lang="{{lang}}">
 <head>
   <meta charset="UTF-8">
   <script>
@@ -11,31 +11,32 @@
   <meta name="description" content="{{descripcion}}">
 {{cabeza}}  <meta name="theme-color" content="#f7f9f8">
   <script>
+    /* Quien eligió inglés va a la página en inglés */
+    try { if (localStorage.getItem("idioma") === "en" && !/^\/en(\/|$)/.test(location.pathname)) location.replace("/en" + location.pathname + location.search + location.hash); } catch { /* sin almacenamiento */ }
     /* Antes de pintar, para que la página no parpadee en claro */
     try { document.documentElement.dataset.tema = localStorage.getItem("tema") === "oscuro" ? "oscuro" : "claro"; } catch { document.documentElement.dataset.tema = "claro"; }
   </script>
-  <link rel="icon" href="{{raiz}}img/icono.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="{{raiz}}img/icono-180.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" href="{{archivos}}img/icono.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="{{archivos}}img/icono-180.png">
   <link rel="preconnect" href="https://a.espncdn.com">
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,24,500;0,24,600;1,24,500&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,24,500;0,24,600;1,24,500&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" media="print" onload="this.media='all'"><!-- así la letra no frena la página -->
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,24,500;0,24,600;1,24,500&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap"></noscript>
-  <link rel="stylesheet" href="{{raiz}}css/todo.css"><!-- la escribe generar_paginas.py con las demás de css/ -->
+  <link rel="stylesheet" id="letras" href="{{archivos}}css/letras.css" media="print"><!-- la activa js/entrada.js, para que la letra no frene la página -->
+  <noscript><link rel="stylesheet" href="{{archivos}}css/letras.css"></noscript>
+  <link rel="stylesheet" href="{{archivos}}css/todo.css"><!-- la escribe generar_paginas.py con las demás de css/ -->
 </head>
 <body>
-  <script src="{{raiz}}js/entrada.js"></script>
+  <script src="{{archivos}}js/entrada.js"></script>
   <header class="cabecera">
     <div class="contenedor">
       <div class="mancheta">
-        <a href="{{raiz}}" class="marca" aria-label="Fútbol Tico, portada"><img class="logo" src="{{raiz}}img/logo.svg" alt="" width="48" height="48">Fútbol<span>Tico</span></a>
+        <a href="{{raiz}}" class="marca" aria-label="Fútbol Tico, portada"><img class="logo" src="{{archivos}}img/logo.svg" alt="" width="48" height="48">Fútbol <span>Tico</span></a>
         <div class="mandos">
           <p class="edicion" id="edicion"></p>
           <div class="idiomas" role="group" aria-label="Idioma">
-            <button type="button" data-idioma="es" lang="es" title="Español" aria-pressed="true">ES</button>
-            <button type="button" data-idioma="en" lang="en" title="English" aria-pressed="false">EN</button>
+            <a href="{{es}}" data-idioma="es" lang="es" hreflang="es" aria-label="ES, español"{{marca_es}}>ES</a>
+            <a href="{{en}}" data-idioma="en" lang="en" hreflang="en" aria-label="EN, English"{{marca_en}}>EN</a>
           </div>
+          <button type="button" class="tema" data-buscar aria-label="Buscar" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L20.500 20.500"/></svg></button>
           <button type="button" class="tema" id="tema" aria-label="Cambiar a modo oscuro">
             <svg class="luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/></svg>
             <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M18.700 5.300l-1.400 1.400M6.700 17.300l-1.400 1.400"/></svg>
@@ -60,11 +61,11 @@
     <div class="contenedor">
       <div class="pie-columnas">
         <div class="pie-marca">
-          <a href="{{raiz}}" class="marca" aria-label="Fútbol Tico, portada"><img class="logo" src="{{raiz}}img/logo.svg" alt="" width="48" height="48">Fútbol<span>Tico</span></a>
+          <a href="{{raiz}}" class="marca" aria-label="Fútbol Tico, portada"><img class="logo" src="{{archivos}}img/logo.svg" alt="" width="48" height="48">Fútbol <span>Tico</span></a>
           <p>Resultados, estadísticas, historia y titulares de la Primera División de Costa Rica, en un solo lugar.</p>
         </div>
         <nav aria-labelledby="pie-t1"><h2 id="pie-t1">Secciones</h2>
-          <ul><li><a href="{{raiz}}noticias/">Noticias</a></li><li><a href="{{raiz}}partidos/">Partidos</a></li><li><a href="{{raiz}}tabla/">Tabla</a></li><li><a href="{{raiz}}estadisticas/">Estadísticas</a></li><li><a href="{{raiz}}historia/">Historia</a></li><li><a href="{{raiz}}simulador/">Simulador</a></li></ul></nav>
+          <ul><li><a href="{{raiz}}noticias/">Noticias</a></li><li><a href="{{raiz}}partidos/">Partidos</a></li><li><a href="{{raiz}}tabla/">Tabla</a></li><li><a href="{{raiz}}estadisticas/">Estadísticas</a></li><li><a href="{{raiz}}historia/">Historia</a></li><li><a href="{{raiz}}simulador/">Simulador</a></li><li><a href="{{raiz}}calendario/">Calendario</a></li><li><button type="button" class="enlace" data-instalar hidden>Instalar la aplicación</button></li></ul></nav>
         <nav aria-labelledby="pie-t2"><h2 id="pie-t2">Equipos</h2><ul id="pie-clubes"></ul></nav>
         <div><h2>Fuentes</h2>
           <ul><li><a href="https://www.espn.co.cr/futbol/liga/_/nombre/crc.1" target="_blank" rel="noopener">ESPN</a></li><li><a href="https://www.sofascore.com/football/tournament/costa-rica/primera-division-apertura/11535" target="_blank" rel="noopener">Sofascore</a></li><li><a href="https://highlightly.net" target="_blank" rel="noopener">Highlightly</a></li><li><a href="https://es.wikipedia.org/wiki/Primera_Divisi%C3%B3n_de_Costa_Rica" target="_blank" rel="noopener">Wikipedia</a></li><li><a href="https://www.youtube.com/@FUTVCR" target="_blank" rel="noopener">FUTV</a></li><li><a href="{{raiz}}noticias/">Medios de prensa</a></li></ul></div>
@@ -89,28 +90,12 @@
       <a href="{{raiz}}equipos/" data-seccion="equipos">Equipos</a>
       <a href="{{raiz}}historia/" data-seccion="historia">Historia</a>
       <a href="{{raiz}}simulador/">Simulador</a>
+      <a href="{{raiz}}equipos/comparar/">Comparar equipos</a>
+      <button type="button" data-instalar hidden>Instalar la aplicación</button>
     </nav>
   </div>
 
-  <script src="{{raiz}}js/idioma.js"></script>
-  <script src="{{raiz}}js/paginas.js"></script>
-  <script src="{{raiz}}js/datos.js"></script>
-  <script src="{{raiz}}js/fotos.js"></script>
-  <script src="{{raiz}}js/estadisticas-partidos.js"></script>
-  <script src="{{raiz}}js/estadisticas-jugadores.js"></script>
-  <script src="{{raiz}}js/estadisticas.js"></script>
-  <script src="{{raiz}}js/vistas-historia.js"></script>
-  <script src="{{raiz}}js/noticias.js"></script>
-  <script src="{{raiz}}js/vivo.js"></script>
-  <script src="{{raiz}}js/reglamento.js"></script>
-  <script src="{{raiz}}js/canales.js"></script>
-  <script src="{{raiz}}js/agenda.js"></script>
-  <script src="{{raiz}}js/sofascore-enlaces.js"></script>
-  <script src="{{raiz}}js/sofascore.js"></script>
-  <script src="{{raiz}}js/simulador.js"></script>
-  <script src="{{raiz}}js/calendario.js"></script>
-  <script src="{{raiz}}js/clubes.js"></script>
-  <script src="{{raiz}}js/equipos.js"></script>
-  <script src="{{raiz}}js/app.js"></script>
+  <script defer src="{{archivos}}js/todo-datos.js"></script><!-- las dos las escribe generar_paginas.py con las demás de js/ -->
+{{frases}}  <script defer src="{{archivos}}js/todo.js"></script>
 </body>
 </html>
