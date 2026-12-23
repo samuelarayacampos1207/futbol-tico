@@ -1418,14 +1418,14 @@ X-FECHA-ORIGINAL:2026-12-13
 END:VEVENT
 BEGIN:VEVENT
 UID:partido-401915250@futboltico.pages.dev
-DTSTAMP:20261222T081601Z
-SEQUENCE:1
+DTSTAMP:20261223T181623Z
+SEQUENCE:2
 DTSTART:20261224T020000Z
 DTEND:20261224T040000Z
 SUMMARY:Alajuelense vs Cartaginés
 LOCATION:Alejandro Morera Soto
 DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nFina
- l\, ida\nDónde ver: FUTV\nhttps://futboltico.pages.dev/partido/401915250/
+ l\, ida\nhttps://futboltico.pages.dev/partido/401915250/
 URL:https://futboltico.pages.dev/partido/401915250/
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
