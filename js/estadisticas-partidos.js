@@ -93,5 +93,6 @@ const ESTADISTICAS = {
 "401915246":{"l":{"ata":124,"tl":9,"sb":19,"sm":8,"pos":59,"arco":1,"esq":9,"fj":0,"ro":0,"fuera":2,"bloq":7,"am":4},"v":{"ata":87,"tl":15,"sb":12,"sm":9,"pos":41,"arco":0,"esq":1,"fj":0,"ro":0,"fuera":4,"bloq":4,"am":2},"ok":1},
 "401915247":{"l":{"ata":167,"tl":22,"sb":30,"sm":11,"pos":57,"arco":4,"esq":9,"fj":1,"ro":0,"fuera":10,"bloq":3,"am":3},"v":{"ata":126,"tl":21,"sb":32,"sm":19,"pos":43,"arco":5,"esq":5,"fj":1,"ro":0,"fuera":4,"bloq":1,"am":5},"ok":1},
 "401915249":{"l":{"ata":142,"tl":16,"sb":15,"sm":8,"pos":60,"arco":5,"esq":5,"fj":1,"ro":0,"fuera":9,"bloq":9,"am":2},"v":{"ata":115,"tl":10,"sb":13,"sm":10,"pos":40,"arco":1,"esq":1,"fj":0,"ro":1,"fuera":4,"bloq":2,"am":3},"ok":1},
+"401915250":{"l":{"ata":90,"tl":12,"sb":16,"sm":7,"pos":47,"arco":5,"esq":7,"fj":0,"ro":0,"fuera":4,"am":3},"v":{"ata":120,"tl":17,"sb":23,"sm":6,"pos":53,"arco":3,"esq":4,"fj":2,"ro":0,"fuera":7,"am":3}},
 "401915251":{"l":{"ata":46,"tl":12,"sb":26,"sm":14,"pos":46,"arco":2,"esq":5,"fj":1,"ro":0,"fuera":2,"bloq":3,"am":2},"v":{"ata":48,"tl":17,"sb":24,"sm":12,"pos":54,"arco":2,"esq":4,"fj":2,"ro":0,"fuera":7,"bloq":5,"am":3},"ok":1}
 };
