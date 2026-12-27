@@ -325,15 +325,14 @@ X-FECHA-ORIGINAL:2026-12-23
 END:VEVENT
 BEGIN:VEVENT
 UID:partido-401915248@futboltico.pages.dev
-DTSTAMP:20261226T161715Z
-SEQUENCE:2
+DTSTAMP:20261227T041722Z
+SEQUENCE:3
 DTSTART:20261227T020000Z
 DTEND:20261227T040000Z
-SUMMARY:Cartaginés vs Alajuelense
+SUMMARY:Cartaginés 3-0 Alajuelense
 LOCATION:Estadio José Rafael "Fello" Meza Ivankovich
 DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nFina
- l\, vuelta\nDónde ver: FUTV\nhttps://futboltico.pages.dev/partido/4019152
- 48/
+ l\, vuelta\nhttps://futboltico.pages.dev/partido/401915248/
 URL:https://futboltico.pages.dev/partido/401915248/
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
