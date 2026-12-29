@@ -310,15 +310,14 @@ X-FECHA-ORIGINAL:2026-12-12
 END:VEVENT
 BEGIN:VEVENT
 UID:partido-401955589@futboltico.pages.dev
-DTSTAMP:20261228T141730Z
-SEQUENCE:0
+DTSTAMP:20261229T161613Z
+SEQUENCE:1
 DTSTART:20261231T020000Z
 DTEND:20261231T040000Z
 SUMMARY:Cartaginés vs Saprissa
 LOCATION:Estadio José Rafael "Fello" Meza Ivankovich
 DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nGran
-  final\, ida\nDónde ver: FUTV\nhttps://futboltico.pages.dev/partido/40195
- 5589/
+  final\, ida\nhttps://futboltico.pages.dev/partido/401955589/
 URL:https://futboltico.pages.dev/partido/401955589/
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
