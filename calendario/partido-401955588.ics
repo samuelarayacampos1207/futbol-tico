@@ -10,15 +10,14 @@ REFRESH-INTERVAL;VALUE=DURATION:PT2H
 X-PUBLISHED-TTL:PT2H
 BEGIN:VEVENT
 UID:partido-401955588@futboltico.pages.dev
-DTSTAMP:20261228T141730Z
-SEQUENCE:0
+DTSTAMP:20261231T041606Z
+SEQUENCE:1
 DTSTART:20270103T220000Z
 DTEND:20270104T000000Z
 SUMMARY:Saprissa vs Cartaginés
 LOCATION:Estadio Ricardo Saprissa
 DESCRIPTION:Primera División de Costa Rica\, Torneo de Apertura 2026\nGran
-  final\, vuelta\nDónde ver: FUTV (por confirmar)\nhttps://futboltico.page
- s.dev/partido/401955588/
+  final\, vuelta\nhttps://futboltico.pages.dev/partido/401955588/
 URL:https://futboltico.pages.dev/partido/401955588/
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
